@@ -1,0 +1,9 @@
+﻿# Git ignore for Content Workflow
+node_modules
+ContentWorkflow/projects/**/output
+*.log
+__pycache__
+*.env
+.DS_Store
+dist
+build
