@@ -1,0 +1,175 @@
+{
+  "video": "C:\\MIHA\\Content  Creation Workflow\\docs\\AUDIT_EVIDENCE\\v6\\slice-fixture-a.mp4",
+  "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 12,
+    "hasAudio": true,
+    "videoCodec": "h264",
+    "audioCodec": "aac"
+  },
+  "safeZones": {
+    "top": 290,
+    "bottom": 420,
+    "left": 60,
+    "right": 130
+  },
+  "checks": {
+    "dimensions": true,
+    "captionBox": [
+      {
+        "x0": 143,
+        "y0": 1340,
+        "x1": 868,
+        "y1": 1469,
+        "brightPixels": 14846
+      },
+      {
+        "x0": 143,
+        "y0": 1340,
+        "x1": 868,
+        "y1": 1469,
+        "brightPixels": 14845
+      },
+      {
+        "x0": 143,
+        "y0": 1340,
+        "x1": 868,
+        "y1": 1469,
+        "brightPixels": 14845
+      },
+      {
+        "x0": 143,
+        "y0": 1340,
+        "x1": 868,
+        "y1": 1469,
+        "brightPixels": 14846
+      },
+      {
+        "x0": 131,
+        "y0": 1340,
+        "x1": 874,
+        "y1": 1456,
+        "brightPixels": 15006
+      },
+      {
+        "x0": 131,
+        "y0": 1340,
+        "x1": 874,
+        "y1": 1456,
+        "brightPixels": 15006
+      },
+      {
+        "x0": 131,
+        "y0": 1340,
+        "x1": 874,
+        "y1": 1456,
+        "brightPixels": 15006
+      },
+      {
+        "x0": 131,
+        "y0": 1340,
+        "x1": 874,
+        "y1": 1456,
+        "brightPixels": 15006
+      },
+      {
+        "x0": 134,
+        "y0": 1340,
+        "x1": 877,
+        "y1": 1469,
+        "brightPixels": 19662
+      },
+      {
+        "x0": 134,
+        "y0": 1340,
+        "x1": 877,
+        "y1": 1469,
+        "brightPixels": 19662
+      },
+      {
+        "x0": 134,
+        "y0": 1340,
+        "x1": 877,
+        "y1": 1469,
+        "brightPixels": 19662
+      },
+      {
+        "x0": 134,
+        "y0": 1340,
+        "x1": 877,
+        "y1": 1469,
+        "brightPixels": 19662
+      }
+    ],
+    "captionContrast": [
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21
+    ],
+    "actionBarNonBgPixels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sourceCard": {
+      "runFrames": 96,
+      "runSeconds": 3.2,
+      "firstFrame": 180,
+      "totalVideoFrames": 360
+    },
+    "mouthEnvelope": {
+      "correlation": 0.957,
+      "distinctMouthStates": 6,
+      "sampledEnvelope": [
+        0.907,
+        0.229,
+        0.879,
+        0.907,
+        0.229,
+        0.879,
+        0.907,
+        0.229,
+        0.879,
+        0.907,
+        0.229,
+        0.879
+      ],
+      "mouthDarkPixels": [
+        407,
+        81,
+        341,
+        394,
+        105,
+        369,
+        268,
+        112,
+        365,
+        437,
+        102,
+        362
+      ]
+    }
+  },
+  "pass": true,
+  "failures": []
+}

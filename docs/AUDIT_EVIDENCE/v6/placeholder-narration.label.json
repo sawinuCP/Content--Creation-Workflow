@@ -1,0 +1,7 @@
+{
+  "label": "PLACEHOLDER — synthetic 220 Hz sine with amplitude modulation, not real narration",
+  "purpose": "Drive mouth open/closed states for the fixture-A Remotion slice",
+  "generator": "ffmpeg lavfi aevalsrc 0.6*sin(2*PI*220*t)*(0.2+0.8*abs(sin(2*PI*t/3))), PCM s16le 24 kHz mono, 12 s",
+  "isRealNarration": false,
+  "durationSeconds": 12
+}
