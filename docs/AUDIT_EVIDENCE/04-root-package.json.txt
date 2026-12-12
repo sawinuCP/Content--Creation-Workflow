@@ -1,0 +1,31 @@
+﻿{
+  "name": "content-workflow",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local-first social media shorts automation: idea to approved local MP4 package.",
+  "engines": {
+    "node": ">=22.16.0",
+    "npm": ">=9.8.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "cli": "npm run start -w @content-workflow/local-api --",
+    "dev:api": "npm run serve -w @content-workflow/local-api",
+    "dev:web": "npm run dev -w @content-workflow/local-web",
+    "spike:ffmpeg": "node scripts/spike-ffmpeg.mjs",
+    "spike:remotion": "node scripts/spike-remotion.mjs",
+    "spike:claude": "node scripts/spike-claude.mjs",
+    "lint:skills": "tsx scripts/lint-skills.ts",
+    "sample:render": "tsx scripts/sample-render.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

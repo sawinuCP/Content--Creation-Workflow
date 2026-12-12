@@ -26,6 +26,7 @@ export const FORWARD_TRANSITIONS: TransitionRule[] = [
   { from: "CLAIMS_VERIFIED", to: "SCRIPT_DRAFT", kind: "forward" },
   { from: "BRIEF_DRAFT", to: "BRIEF_APPROVED", kind: "approval", requiredArtifacts: ["brief"], humanGate: true },
   { from: "BRIEF_APPROVED", to: "CLAIMS_DRAFT", kind: "forward", requiredArtifacts: ["brief"] },
+  { from: "BRIEF_APPROVED", to: "RESEARCH_READY", kind: "forward", requiredArtifacts: ["brief"] },
   { from: "RESEARCH_READY", to: "CLAIMS_DRAFT", kind: "forward", requiredArtifacts: ["brief"] },
   { from: "SCRIPT_DRAFT", to: "SCRIPT_APPROVED", kind: "approval", requiredArtifacts: ["brief", "script"], humanGate: true },
   { from: "SCRIPT_APPROVED", to: "NARRATION_READY", kind: "forward", requiredArtifacts: ["script"] },

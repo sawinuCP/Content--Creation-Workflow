@@ -1,0 +1,42 @@
+{
+  "defaultTemplate": "bold-centered-safe",
+  "templates": [
+    {
+      "id": "bold-centered-safe",
+      "captionStyle": "bold-centered-safe",
+      "motion": "slow-push-in",
+      "fit": "cover",
+      "transitionOut": "cut"
+    },
+    {
+      "id": "type-forward",
+      "captionStyle": "type-forward",
+      "motion": "snap-zoom",
+      "fit": "cover",
+      "transitionOut": "cut"
+    },
+    {
+      "id": "documentary-cut",
+      "captionStyle": "lower-third-safe",
+      "motion": "static",
+      "fit": "contain",
+      "transitionOut": "dissolve"
+    },
+    {
+      "id": "kinetic-stack",
+      "experimental": true,
+      "captionStyle": "type-forward",
+      "motion": "snap-zoom",
+      "fit": "cover",
+      "transitionOut": "cut"
+    },
+    {
+      "id": "poster-card",
+      "experimental": true,
+      "captionStyle": "lower-third-safe",
+      "motion": "slow-push-in",
+      "fit": "contain",
+      "transitionOut": "dissolve"
+    }
+  ]
+}

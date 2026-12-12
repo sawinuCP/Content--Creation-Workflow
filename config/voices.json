@@ -1,0 +1,10 @@
+{
+  "engine": "windows-sapi",
+  "fallbackEngine": "placeholder-sine",
+  "optionalEngine": "kokoro",
+  "defaultVoice": "af_heart",
+  "auditionCandidates": ["af_heart", "af_bella", "af_nicole", "bf_emma"],
+  "sampleRate": 24000,
+  "speed": 1.0,
+  "notes": "Interactive Windows runs use SAPI. Tests set CONTENT_WORKFLOW_FORCE_PLACEHOLDER=1. Kokoro requires CONTENT_WORKFLOW_KOKORO=1 and local weights."
+}

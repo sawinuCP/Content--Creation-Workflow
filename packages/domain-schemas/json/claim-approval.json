@@ -1,0 +1,27 @@
+{
+  "$id": "claim-approval.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "gate", "claimLedgerSha256", "approvedAt", "approvedBy", "decisions"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "gate": { "type": "number", "const": 0 },
+    "claimLedgerSha256": { "type": "string" },
+    "approvedAt": { "type": "string" },
+    "approvedBy": { "type": "string", "const": "local-user" },
+    "decisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claimId", "decision"],
+        "properties": {
+          "claimId": { "type": "string" },
+          "decision": { "type": "string", "enum": ["approved", "removed", "rephrased"] },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

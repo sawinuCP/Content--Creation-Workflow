@@ -1,0 +1,51 @@
+{
+  "root": "./ContentWorkflow",
+  "bindAddress": "127.0.0.1",
+  "port": 3847,
+  "budgetUsd": 1.0,
+  "targetDurationMs": {
+    "min": 45000,
+    "max": 60000,
+    "toleranceMs": 2500
+  },
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "videoCodec": "h264",
+    "audioCodec": "aac"
+  },
+  "audio": {
+    "targetIntegratedLufs": -14,
+    "truePeakCeilingDb": -1.0
+  },
+  "ffmpegPath": "ffmpeg",
+  "ffprobePath": "ffprobe",
+  "pythonPath": "python",
+  "renderer": {
+    "default": "ffmpeg",
+    "remotion": {
+      "image": "content-workflow/remotion-renderer:4.0.548",
+      "imageDigest": "",
+      "cpus": "3",
+      "memory": "4g",
+      "shmSize": "1g",
+      "concurrency": 2,
+      "timeoutMs": 1800000
+    }
+  },
+  "visionQc": false,
+  "mfa": {
+    "enabled": false,
+    "envFlag": "CONTENT_WORKFLOW_MFA",
+    "image": "mmcauliffe/montreal-forced-aligner:v3.4.4",
+    "config": "config/mfa.json"
+  },
+  "pinnedVersions": {
+    "node": "22.16.0",
+    "python": "3.11.9",
+    "remotion": "4.0.548",
+    "ffmpeg": "2025-07-07-git-d2828ab284-full_build (gyan.dev)",
+    "mfaDocker": "mmcauliffe/montreal-forced-aligner:v3.4.4"
+  }
+}

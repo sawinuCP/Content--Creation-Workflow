@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "version": 1,
+  "idea": "something viral",
+  "message": "",
+  "audience": "",
+  "objective": "",
+  "cta": "",
+  "targetDurationMs": 60000,
+  "language": "en",
+  "locale": "en-US",
+  "factual": false,
+  "tone": "",
+  "pace": "medium",
+  "visualStyle": "",
+  "narrationVoice": "af_heart",
+  "sourceMaterial": "",
+  "availableLocalMedia": [],
+  "exclusions": []
+}

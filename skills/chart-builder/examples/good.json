@@ -1,0 +1,14 @@
+{
+  "type": "bar",
+  "title": "Roles cut by quarter",
+  "unit": "roles",
+  "labels": [
+    "Q2",
+    "Q3"
+  ],
+  "values": [
+    120,
+    400
+  ],
+  "sourceClaimId": "c1"
+}

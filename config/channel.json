@@ -1,0 +1,60 @@
+{
+  "id": "evidence-office-us",
+  "version": "3.0.0",
+  "language": "en",
+  "locale": "en-US",
+  "audience": "US working adults who follow AI, layoffs, the economy, jobs, and paychecks",
+  "tone": {
+    "voice": "plain-spoken, dry, specific",
+    "humorRatio": 0.2,
+    "usefulRatio": 0.8,
+    "readingLevel": "plain English; short sentences; no jargon without a definition",
+    "politics": "non-partisan; describe incentives and tradeoffs, never campaign for a party or candidate"
+  },
+  "topics": [
+    "AI",
+    "layoffs",
+    "economy",
+    "jobs",
+    "paychecks"
+  ],
+  "bannedPhrases": [
+    "in today's video",
+    "smash that like button",
+    "game-changer",
+    "let's dive in",
+    "without further ado",
+    "at the end of the day",
+    "it is what it is",
+    "trust me",
+    "everyone knows",
+    "the data proves",
+    "experts say",
+    "studies show",
+    "literally",
+    "unprecedented"
+  ],
+  "advicePolicy": {
+    "blockPersonalizedFinancialAdvice": true,
+    "blockPersonalizedLegalAdvice": true,
+    "blockPersonalizedCareerAdvice": true,
+    "allowed": "general explanation, tradeoffs, and questions to ask a qualified professional"
+  },
+  "disclosure": {
+    "aiAssistanceLabel": "Written with AI assistance; verified by a human.",
+    "syntheticVoiceLabel": "Synthetic narration.",
+    "sponsorshipLabel": "Paid partnership.",
+    "alwaysShowSourceCardForNumbers": true,
+    "minimumSourceCardMs": 3000
+  },
+  "variation": {
+    "maxSameFormatInARow": 2,
+    "maxSameHookLayoutInARow": 1,
+    "maxSameChartTypeInARow": 2
+  },
+  "formats": [
+    "decoder",
+    "job_check",
+    "translator"
+  ]
+}

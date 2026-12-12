@@ -1,0 +1,47 @@
+{
+  "$id": "script-schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "version",
+    "treatmentTitle",
+    "spokenText",
+    "beats",
+    "claims"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "version": { "type": "integer", "minimum": 1 },
+    "treatmentTitle": { "type": "string", "minLength": 1 },
+    "spokenText": { "type": "string", "minLength": 1 },
+    "beats": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "purpose", "text"],
+        "properties": {
+          "id": { "type": "string" },
+          "purpose": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claimId", "text", "evidenceIds"],
+        "properties": {
+          "claimId": { "type": "string" },
+          "text": { "type": "string" },
+          "evidenceIds": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "estimatedDurationMs": { "type": "integer" },
+    "measuredAuditionMs": { "type": "integer" }
+  }
+}

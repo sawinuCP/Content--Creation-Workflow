@@ -1,0 +1,9 @@
+# Informal lock recorded at Phase 0 scaffolding (3 Dec 2026).
+# Runtime workers use the Python 3.11 stdlib plus optional packages below.
+# Generate a true lock with: pip freeze > python/requirements.lock after a successful 3.11 install.
+# Do not pip-install weights into the repo.
+python==3.11.9
+# Default TTS is Windows SAPI (no pip package). Kokoro is optional:
+kokoro>=0.9.4,<1.0.0
+soundfile>=0.12.1
+numpy>=1.26.0,<3

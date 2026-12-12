@@ -1,0 +1,9 @@
+{
+  "provider": "compatible-test",
+  "capabilities": {
+    "structuredOutputs": false,
+    "strictTools": false,
+    "tokenCounting": false
+  },
+  "expectedError": "capability_missing"
+}

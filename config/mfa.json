@@ -1,0 +1,15 @@
+{
+  "enabledByDefault": false,
+  "envFlag": "CONTENT_WORKFLOW_MFA",
+  "mode": "auto",
+  "image": "mmcauliffe/montreal-forced-aligner:v3.4.4",
+  "imageDigest": "sha256:3b209369bac2336bc86d93abd04fd18e33d8681dd8368ab01e2f5322ddbef77a",
+  "cpus": "3",
+  "memory": "3g",
+  "network": "none",
+  "acousticModel": "english_mfa",
+  "dictionary": "english_us_mfa",
+  "modelsRelDir": "models/mfa",
+  "timeoutSec": 1800,
+  "notes": "mode off|on|auto. auto uses MFA only when Docker, the image, and models are present. Download models once with: python python/alignment-worker/worker.py, stdin {\"op\":\"mfa-download\"}. Alignment runs with --network none."
+}

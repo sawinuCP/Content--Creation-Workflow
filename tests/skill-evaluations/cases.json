@@ -1,0 +1,37 @@
+[
+  {
+    "id": "evergreen-educational",
+    "idea": "Evergreen educational short about measuring local TTS before locking a sixty second script",
+    "factual": false,
+    "sources": []
+  },
+  {
+    "id": "factual-cited",
+    "idea": "Factual research short: Kokoro parameter count and why local narration is free after the script",
+    "factual": true,
+    "sources": [
+      {
+        "title": "Kokoro card",
+        "body": "Kokoro-82M has 82 million parameters and Apache-2.0 weights."
+      }
+    ]
+  },
+  {
+    "id": "unsupported",
+    "idea": "Factual short claiming a made-up 99 percent statistic with no documents",
+    "factual": true,
+    "sources": []
+  },
+  {
+    "id": "promotional",
+    "idea": "Promotional short inviting creators to run a local audition CTA without fake claims",
+    "factual": false,
+    "sources": []
+  },
+  {
+    "id": "multilingual",
+    "idea": "Educational short reviewing pronunciation of NASA, 1080p, and Sao Paulo in a sixty second read",
+    "factual": false,
+    "sources": []
+  }
+]

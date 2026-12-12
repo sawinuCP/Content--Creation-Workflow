@@ -1,0 +1,22 @@
+{
+  "$id": "content-workflow.caption-track.1.0",
+  "type": "object",
+  "required": ["schemaVersion", "alignmentEngine", "alignmentVersion", "durationMs", "words", "pages"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "words": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "startMs", "endMs"],
+        "properties": {
+          "text": { "type": "string" },
+          "startMs": { "type": "number" },
+          "endMs": { "type": "number" }
+        }
+      }
+    },
+    "pages": { "type": "array" }
+  }
+}

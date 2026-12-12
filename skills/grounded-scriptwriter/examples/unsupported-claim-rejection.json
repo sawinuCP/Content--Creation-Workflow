@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "version": 1,
+  "treatmentTitle": "Insufficient evidence",
+  "spokenText": "I cannot honestly state a statistic that is not in the supplied sources, so this draft only covers what the documents actually say.",
+  "beats": [
+    { "id": "hook", "purpose": "hook", "text": "No source, no claim." },
+    { "id": "context", "purpose": "context", "text": "The supplied documents do not support the requested statistic." },
+    { "id": "p1", "purpose": "progression", "text": "Remove the unsupported number instead of inventing a citation." },
+    { "id": "p2", "purpose": "progression", "text": "Keep only statements that map to evidence IDs." },
+    { "id": "payoff", "purpose": "payoff", "text": "The script stays shorter and honest." },
+    { "id": "cta", "purpose": "close", "text": "Add a source, then regenerate." }
+  ],
+  "claims": []
+}

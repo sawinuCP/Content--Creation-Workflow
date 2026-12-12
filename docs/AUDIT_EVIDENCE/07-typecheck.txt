@@ -1,0 +1,944 @@
+
+FAIL apps\local-api\tsconfig.json
+apps/local-api/src/capabilities.ts(1,23): error TS2307: Cannot find module 'node:child_process' or its corresponding type declarations.
+apps/local-api/src/capabilities.ts(2,34): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+apps/local-api/src/capabilities.ts(3,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+apps/local-api/src/capabilities.ts(4,68): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+apps/local-api/src/capabilities.ts(55,38): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/capabilities.ts(59,24): error TS7006: Parameter 'code' implicitly has an 'any' type.
+apps/local-api/src/capabilities.ts(83,24): error TS7006: Parameter 'code' implicitly has an 'any' type.
+apps/local-api/src/cli.ts(2,25): error TS2307: Cannot find module 'commander' or its corresponding type declarations.
+apps/local-api/src/cli.ts(6,31): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+apps/local-api/src/cli.ts(22,20): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/cli.ts(25,3): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/commands/generate.ts(1,25): error TS2307: Cannot find module 'commander' or its corresponding type declarations.
+apps/local-api/src/commands/generate.ts(2,43): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+apps/local-api/src/commands/generate.ts(14,42): error TS7006: Parameter 'c' implicitly has an 'any' type.
+apps/local-api/src/commands/project.ts(1,25): error TS2307: Cannot find module 'commander' or its corresponding type declarations.
+apps/local-api/src/commands/project.ts(2,33): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+apps/local-api/src/commands/project.ts(3,27): error TS2307: Cannot find module 'node:child_process' or its corresponding type declarations.
+apps/local-api/src/commands/project.ts(4,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+apps/local-api/src/commands/project.ts(5,63): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+apps/local-api/src/commands/project.ts(14,8): error TS2307: Cannot find module '@content-workflow/shorts-v3' or its corresponding type declarations.
+apps/local-api/src/commands/project.ts(15,101): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+apps/local-api/src/commands/project.ts(16,96): error TS2307: Cannot find module '@content-workflow/delivery' or its corresponding type declarations.
+apps/local-api/src/commands/project.ts(27,8): error TS2307: Cannot find module '@content-workflow/workflow-engine' or its corresponding type declarations.
+apps/local-api/src/commands/project.ts(138,26): error TS7006: Parameter 'f' implicitly has an 'any' type.
+apps/local-api/src/commands/project.ts(138,57): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/commands/project.ts(168,60): error TS18046: 'err' is of type 'unknown'.
+apps/local-api/src/commands/project.ts(168,83): error TS18046: 'err' is of type 'unknown'.
+apps/local-api/src/commands/project.ts(169,11): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/commands/project.ts(197,26): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/commands/project.ts(315,35): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(1,73): error TS2307: Cannot find module 'node:http' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(2,23): error TS2307: Cannot find module 'node:child_process' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(3,34): error TS2307: Cannot find module 'node:fs' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(4,49): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(5,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(6,77): error TS2307: Cannot find module '@content-workflow/claude-client' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(7,101): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(8,36): error TS2307: Cannot find module '@content-workflow/skill-loader' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(9,36): error TS2307: Cannot find module '@content-workflow/stage-runtime' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(19,8): error TS2307: Cannot find module '@content-workflow/script-workflow' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(28,8): error TS2307: Cannot find module '@content-workflow/delivery' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(29,35): error TS2307: Cannot find module '@content-workflow/media-production-tool' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(30,53): error TS2307: Cannot find module '@content-workflow/narration' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(41,8): error TS2307: Cannot find module '@content-workflow/storyboard' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(42,34): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(50,8): error TS2307: Cannot find module '@content-workflow/workflow-engine' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(64,8): error TS2307: Cannot find module '@content-workflow/shorts-v3' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(65,79): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+apps/local-api/src/http/server.ts(83,17): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(84,55): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(85,10): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(88,80): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(89,17): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(92,26): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(97,10): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(132,28): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(306,25): error TS2339: Property 'stale' does not exist on type '{}'.
+apps/local-api/src/http/server.ts(307,22): error TS2339: Property 'kind' does not exist on type '{}'.
+apps/local-api/src/http/server.ts(371,33): error TS18046: 'err' is of type 'unknown'.
+apps/local-api/src/http/server.ts(371,56): error TS18046: 'err' is of type 'unknown'.
+apps/local-api/src/http/server.ts(528,16): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(728,17): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(728,61): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/http/server.ts(751,32): error TS7006: Parameter 'req' implicitly has an 'any' type.
+apps/local-api/src/http/server.ts(751,37): error TS7006: Parameter 'res' implicitly has an 'any' type.
+apps/local-api/src/http/server.ts(761,56): error TS7006: Parameter 'err' implicitly has an 'any' type.
+apps/local-api/src/jobs/recover.ts(1,25): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+apps/local-api/src/jobs/recover.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+apps/local-api/src/jobs/recover.ts(3,43): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+apps/local-api/src/jobs/runner.ts(1,65): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+apps/local-api/src/jobs/runner.ts(2,55): error TS2307: Cannot find module '@content-workflow/media-production-tool' or its corresponding type declarations.
+apps/local-api/src/jobs/runner.ts(116,22): error TS7006: Parameter 'progress' implicitly has an 'any' type.
+apps/local-api/src/jobs/store.ts(1,54): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+apps/local-api/src/jobs/store.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+apps/local-api/src/jobs/store.ts(3,32): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+apps/local-api/src/jobs/store.ts(4,33): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+apps/local-api/src/mock-handler.ts(1,36): error TS2307: Cannot find module '@content-workflow/stage-runtime' or its corresponding type declarations.
+apps/local-api/src/runtime-factory.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+apps/local-api/src/runtime-factory.ts(10,8): error TS2307: Cannot find module '@content-workflow/claude-client' or its corresponding type declarations.
+apps/local-api/src/runtime-factory.ts(11,49): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+apps/local-api/src/runtime-factory.ts(12,36): error TS2307: Cannot find module '@content-workflow/skill-loader' or its corresponding type declarations.
+apps/local-api/src/runtime-factory.ts(13,75): error TS2307: Cannot find module '@content-workflow/stage-runtime' or its corresponding type declarations.
+apps/local-api/src/runtime-factory.ts(23,28): error TS7006: Parameter 'req' implicitly has an 'any' type.
+apps/local-api/src/runtime-factory.ts(29,37): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/runtime-factory.ts(42,8): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+apps/local-api/src/serve.ts(1,31): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+FAIL apps\local-web\tsconfig.json
+apps/local-web/src/App.tsx(1,74): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+apps/local-web/src/App.tsx(178,40): error TS7006: Parameter 'cur' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(339,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(339,5): error TS2307: Cannot find module 'react/jsx-runtime' or its corresponding type declarations.
+apps/local-web/src/App.tsx(340,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(341,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(342,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(343,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(344,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(345,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(346,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(347,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(348,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(348,58): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(349,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(349,82): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(350,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(351,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(352,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(394,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(395,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(397,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(398,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(399,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(400,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(400,53): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(401,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(403,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(404,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(406,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(407,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(407,55): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(408,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(412,26): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(414,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(418,26): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(420,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(421,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(421,70): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(422,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(422,35): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(423,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(424,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(426,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(427,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(429,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(431,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(431,62): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(433,29): error TS7006: Parameter 'proj' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(434,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(439,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(439,80): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(440,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(441,21): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(441,100): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(442,37): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(442,77): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(443,37): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(443,78): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(444,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(445,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(448,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(449,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(451,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(453,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(454,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(454,28): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(455,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(457,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(458,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(460,21): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(460,63): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(462,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(463,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(463,75): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(464,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(464,83): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(465,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(486,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(487,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(488,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(504,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(505,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(506,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(506,42): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(507,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(507,42): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(508,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(514,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(515,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(517,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(518,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(518,33): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(519,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(522,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(523,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(524,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(525,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(525,39): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(526,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(526,33): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(527,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(528,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(529,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(529,39): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(530,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(530,41): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(531,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(532,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(533,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(533,39): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(534,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(534,40): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(535,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(536,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(537,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(575,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(576,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(577,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(578,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(578,43): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(579,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(580,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(580,51): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(581,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(581,90): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(582,28): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(582,68): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(584,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(584,81): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(586,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(587,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(588,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(589,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(589,26): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(590,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(590,36): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(591,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(592,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(594,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(598,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(599,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(600,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(600,62): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(601,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(604,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(606,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(608,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(610,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(612,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(614,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(623,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(624,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(640,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(641,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(642,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(643,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(643,22): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(644,26): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(644,42): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(645,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(646,20): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(646,59): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(647,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(648,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(648,56): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(649,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(666,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(668,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(691,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(691,42): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(692,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(696,20): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(699,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(703,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(706,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(713,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(715,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(715,77): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(738,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(738,43): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(739,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(739,57): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(740,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(740,42): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(741,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(741,71): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(742,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(744,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(744,50): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(746,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(748,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(749,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(749,44): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(750,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(750,30): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(751,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(753,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(781,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(781,49): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(782,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(786,20): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(789,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(804,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(805,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(805,112): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(826,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(834,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(834,75): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(852,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(853,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(854,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(855,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(855,23): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(856,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(856,29): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(857,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(857,27): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(858,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(859,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(860,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(862,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(863,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(863,29): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(864,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(864,32): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(865,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(865,30): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(866,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(868,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(869,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(871,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(871,46): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(964,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(964,68): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(965,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(965,66): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(966,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(966,54): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(967,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(967,60): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(968,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(981,21): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(981,90): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(983,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(984,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(985,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(986,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(986,30): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(987,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(987,101): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(988,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(989,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(989,71): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(990,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(991,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(992,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(993,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(993,51): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(994,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(994,65): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(995,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(996,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(997,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(997,50): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(998,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(998,64): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(999,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1000,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1001,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1007,26): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(1009,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1016,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1017,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1018,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1021,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1021,87): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1023,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1025,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1026,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1028,21): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1030,21): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1030,66): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1032,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1033,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1034,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1034,48): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1035,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1035,66): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1036,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1038,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1039,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1040,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1042,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1044,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1047,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1047,91): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1049,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1051,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1052,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1053,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1053,46): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1054,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1056,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1057,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1058,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1058,75): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1059,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1060,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1060,78): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1061,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1062,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1062,58): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1063,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1067,28): error TS7006: Parameter 'e' implicitly has an 'any' type.
+apps/local-web/src/App.tsx(1072,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1072,53): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1074,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1076,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1078,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1079,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1081,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1095,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1096,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1098,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1099,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1106,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1107,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1110,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1112,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1113,45): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1113,83): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1114,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1116,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1117,39): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1117,77): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1119,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1121,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1123,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1128,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1131,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1132,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1133,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1133,75): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1134,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1134,86): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1135,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1136,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1145,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1146,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1146,49): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1147,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1148,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1150,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1156,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1157,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1157,65): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1159,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1161,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1162,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1162,117): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1163,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1163,36): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1164,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1166,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1168,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1172,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1175,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1185,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1186,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1187,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1187,72): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1188,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1188,52): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1189,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1189,41): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1190,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1191,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1192,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1193,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1194,20): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1194,57): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1195,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1220,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1222,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1223,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1223,119): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1224,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1224,49): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1225,13): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1227,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1229,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1229,54): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1231,28): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1231,69): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1238,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1239,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1239,43): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1240,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1240,43): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/App.tsx(1241,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+apps/local-web/src/main.tsx(1,19): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+apps/local-web/src/main.tsx(2,28): error TS2307: Cannot find module 'react-dom/client' or its corresponding type declarations.
+apps/local-web/src/main.tsx(7,3): error TS2307: Cannot find module 'react/jsx-runtime' or its corresponding type declarations.
+FAIL containers\remotion-renderer\tsconfig.json
+containers/remotion-renderer/src/prepare-assets.ts(1,33): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+containers/remotion-renderer/src/prepare-assets.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+containers/remotion-renderer/src/render.ts(1,33): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+containers/remotion-renderer/src/render.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+containers/remotion-renderer/src/render.ts(3,31): error TS2307: Cannot find module 'node:url' or its corresponding type declarations.
+containers/remotion-renderer/src/render.ts(4,24): error TS2307: Cannot find module '@remotion/bundler' or its corresponding type declarations.
+containers/remotion-renderer/src/render.ts(5,48): error TS2307: Cannot find module '@remotion/renderer' or its corresponding type declarations.
+containers/remotion-renderer/src/render.ts(12,3): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+containers/remotion-renderer/src/render.ts(15,47): error TS2534: A function returning 'never' cannot have a reachable end point.
+containers/remotion-renderer/src/render.ts(17,3): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+containers/remotion-renderer/src/render.ts(21,19): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+containers/remotion-renderer/src/render.ts(62,39): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+containers/remotion-renderer/src/render.ts(71,20): error TS7031: Binding element 'progress' implicitly has an 'any' type.
+containers/remotion-renderer/src/render.ts(71,30): error TS7031: Binding element 'renderedFrames' implicitly has an 'any' type.
+containers/remotion-renderer/src/Root.tsx(1,19): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+containers/remotion-renderer/src/Root.tsx(2,43): error TS2307: Cannot find module 'remotion' or its corresponding type declarations.
+containers/remotion-renderer/src/Root.tsx(15,5): error TS2307: Cannot find module 'react/jsx-runtime' or its corresponding type declarations.
+containers/remotion-renderer/src/Root.tsx(23,29): error TS7031: Binding element 'props' implicitly has an 'any' type.
+containers/remotion-renderer/src/Short.tsx(1,19): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+containers/remotion-renderer/src/Short.tsx(10,8): error TS2307: Cannot find module 'remotion' or its corresponding type declarations.
+containers/remotion-renderer/src/Short.tsx(34,9): error TS7031: Binding element 'scene' implicitly has an 'any' type.
+containers/remotion-renderer/src/Short.tsx(34,16): error TS7031: Binding element 'index' implicitly has an 'any' type.
+containers/remotion-renderer/src/Short.tsx(34,23): error TS7031: Binding element 'scenes' implicitly has an 'any' type.
+containers/remotion-renderer/src/Short.tsx(34,31): error TS7031: Binding element 'fps' implicitly has an 'any' type.
+containers/remotion-renderer/src/Short.tsx(51,5): error TS2307: Cannot find module 'react/jsx-runtime' or its corresponding type declarations.
+containers/remotion-renderer/src/Short.tsx(78,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+containers/remotion-renderer/src/Short.tsx(95,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+containers/remotion-renderer/src/Short.tsx(110,47): error TS7031: Binding element 'scenes' implicitly has an 'any' type.
+containers/remotion-renderer/src/Short.tsx(110,55): error TS7031: Binding element 'fps' implicitly has an 'any' type.
+containers/remotion-renderer/src/Short.tsx(113,20): error TS7006: Parameter 'scene' implicitly has an 'any' type.
+containers/remotion-renderer/src/Short.tsx(113,27): error TS7006: Parameter 'index' implicitly has an 'any' type.
+FAIL packages\asset-catalog\tsconfig.json
+packages/asset-catalog/src/index.ts(1,28): error TS2307: Cannot find module 'node:crypto' or its corresponding type declarations.
+packages/asset-catalog/src/index.ts(2,44): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/asset-catalog/src/index.ts(3,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/asset-catalog/src/index.ts(4,27): error TS2307: Cannot find module 'node:child_process' or its corresponding type declarations.
+packages/asset-catalog/src/index.ts(5,51): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/asset-catalog/src/index.ts(30,38): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+FAIL packages\claude-client\tsconfig.json
+packages/claude-client/src/client.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/claude-client/src/client.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/claude-client/src/fetch-transport.ts(5,15): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/claude-client/src/replay-transport.ts(1,44): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/claude-client/src/replay-transport.ts(2,28): error TS2307: Cannot find module 'node:crypto' or its corresponding type declarations.
+packages/claude-client/src/replay-transport.ts(3,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/claude-client/src/replay-transport.ts(78,40): error TS2503: Cannot find namespace 'NodeJS'.
+packages/claude-client/src/replay-transport.ts(78,60): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/claude-client/src/replay-transport.ts(85,57): error TS2503: Cannot find namespace 'NodeJS'.
+packages/claude-client/src/replay-transport.ts(85,77): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/claude-client/src/routing.ts(29,59): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+FAIL packages\composition-templates\tsconfig.json
+packages/composition-templates/src/remotion-contract.ts(1,41): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+FAIL packages\delivery\tsconfig.json
+packages/delivery/src/archive.ts(1,46): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/delivery/src/archive.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/delivery/src/archive.ts(3,28): error TS2307: Cannot find module 'node:crypto' or its corresponding type declarations.
+packages/delivery/src/archive.ts(4,34): error TS2307: Cannot find module 'node:fs' or its corresponding type declarations.
+packages/delivery/src/archive.ts(5,26): error TS2307: Cannot find module 'node:stream/promises' or its corresponding type declarations.
+packages/delivery/src/archive.ts(6,56): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/delivery/src/archive.ts(29,14): error TS7006: Parameter 'src' implicitly has an 'any' type.
+packages/delivery/src/archive.ts(93,35): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/delivery/src/compliance.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/delivery/src/compliance.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/delivery/src/compliance.ts(3,81): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/delivery/src/compliance.ts(34,43): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/delivery/src/compliance.ts(40,73): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/delivery/src/compliance.ts(44,48): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/delivery/src/compliance.ts(49,84): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/delivery/src/compliance.ts(52,38): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/delivery/src/compliance.ts(56,21): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/delivery/src/compliance.ts(57,70): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/delivery/src/inventory.ts(1,49): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/delivery/src/inventory.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/delivery/src/inventory.ts(3,28): error TS2307: Cannot find module 'node:crypto' or its corresponding type declarations.
+packages/delivery/src/inventory.ts(4,43): error TS2307: Cannot find module '@content-workflow/composition-templates' or its corresponding type declarations.
+packages/delivery/src/inventory.ts(53,11): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/delivery/src/logs.ts(1,35): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/delivery/src/logs.ts(2,28): error TS2307: Cannot find module 'node:crypto' or its corresponding type declarations.
+packages/delivery/src/logs.ts(3,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/delivery/src/packager.ts(1,36): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/delivery/src/packager.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/delivery/src/packager.ts(3,50): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/delivery/src/packager.ts(4,58): error TS2307: Cannot find module '@content-workflow/workflow-engine' or its corresponding type declarations.
+packages/delivery/src/vision.ts(1,43): error TS2307: Cannot find module '@content-workflow/usage-ledger' or its corresponding type declarations.
+PASS packages\domain-schemas\tsconfig.json
+FAIL packages\local-storage\tsconfig.json
+packages/local-storage/src/atomic.ts(1,28): error TS2307: Cannot find module 'node:crypto' or its corresponding type declarations.
+packages/local-storage/src/atomic.ts(2,56): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/local-storage/src/atomic.ts(3,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/local-storage/src/atomic.ts(9,36): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/atomic.ts(30,28): error TS2503: Cannot find namespace 'NodeJS'.
+packages/local-storage/src/atomic.ts(40,76): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/atomic.ts(42,47): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/atomic.ts(44,21): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/config.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/local-storage/src/config.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/local-storage/src/config.ts(3,31): error TS2307: Cannot find module 'node:url' or its corresponding type declarations.
+packages/local-storage/src/config.ts(4,33): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/local-storage/src/config.ts(59,38): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/config.ts(61,16): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/config.ts(76,19): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/config.ts(89,17): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/config.ts(90,18): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/config.ts(91,17): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/config.ts(97,15): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/events.ts(1,35): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/local-storage/src/events.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/local-storage/src/flags.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/local-storage/src/flags.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/local-storage/src/flags.ts(45,17): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/flags.ts(53,15): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/local-storage/src/languages.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/local-storage/src/languages.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/local-storage/src/layout.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/local-storage/src/layout.ts(2,23): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/local-storage/src/layout.ts(4,51): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/local-storage/src/lock.ts(1,43): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/local-storage/src/lock.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/local-storage/src/paths.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/local-storage/src/paths.ts(2,33): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+FAIL packages\media-production-tool\tsconfig.json
+packages/media-production-tool/src/ass.ts(1,35): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/ass.ts(2,60): error TS2307: Cannot find module '@content-workflow/composition-templates' or its corresponding type declarations.
+packages/media-production-tool/src/ass.ts(36,35): error TS7006: Parameter 'page' implicitly has an 'any' type.
+packages/media-production-tool/src/compose.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/media-production-tool/src/compose.ts(2,38): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/media-production-tool/src/compose.ts(3,41): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/compose.ts(4,34): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/media-production-tool/src/compose.ts(5,29): error TS2307: Cannot find module '@content-workflow/composition-templates' or its corresponding type declarations.
+packages/media-production-tool/src/compose.ts(98,7): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/media-production-tool/src/golden.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/media-production-tool/src/golden.ts(6,40): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/media-production-tool/src/inspect.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/media-production-tool/src/inspect.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/media-production-tool/src/inspect.ts(3,34): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/media-production-tool/src/inspect.ts(4,41): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/inspect.ts(23,42): error TS7006: Parameter 's' implicitly has an 'any' type.
+packages/media-production-tool/src/inspect.ts(30,52): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/media-production-tool/src/mix.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/media-production-tool/src/mix.ts(2,34): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/media-production-tool/src/mix.ts(3,41): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/normalize.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/media-production-tool/src/normalize.ts(2,23): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/media-production-tool/src/normalize.ts(3,41): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/normalize.ts(4,34): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/media-production-tool/src/pack.ts(1,36): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/media-production-tool/src/pack.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/media-production-tool/src/pack.ts(3,82): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/pack.ts(4,33): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/media-production-tool/src/pack.ts(5,23): error TS2307: Cannot find module '@content-workflow/narration' or its corresponding type declarations.
+packages/media-production-tool/src/pack.ts(18,47): error TS7006: Parameter 'w' implicitly has an 'any' type.
+packages/media-production-tool/src/pack.ts(33,27): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/media-production-tool/src/produce.ts(1,40): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/media-production-tool/src/produce.ts(2,16): error TS2307: Cannot find module 'node:os' or its corresponding type declarations.
+packages/media-production-tool/src/produce.ts(3,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/media-production-tool/src/produce.ts(10,8): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/produce.ts(11,58): error TS2307: Cannot find module '@content-workflow/composition-templates' or its corresponding type declarations.
+packages/media-production-tool/src/produce.ts(12,67): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/media-production-tool/src/produce.ts(13,102): error TS2307: Cannot find module '@content-workflow/workflow-engine' or its corresponding type declarations.
+packages/media-production-tool/src/produce.ts(21,56): error TS2307: Cannot find module '@content-workflow/delivery' or its corresponding type declarations.
+packages/media-production-tool/src/produce.ts(171,44): error TS7006: Parameter 'f' implicitly has an 'any' type.
+packages/media-production-tool/src/produce.ts(171,81): error TS7006: Parameter 'f' implicitly has an 'any' type.
+packages/media-production-tool/src/produce.ts(173,44): error TS7006: Parameter 'f' implicitly has an 'any' type.
+packages/media-production-tool/src/produce.ts(173,79): error TS7006: Parameter 'f' implicitly has an 'any' type.
+packages/media-production-tool/src/produce.ts(217,20): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/media-production-tool/src/produce.ts(263,96): error TS18046: 'err' is of type 'unknown'.
+packages/media-production-tool/src/qc.ts(1,22): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/media-production-tool/src/qc.ts(2,42): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/renderers/index.ts(1,33): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/renderers/remotion-docker.ts(1,42): error TS2307: Cannot find module 'node:child_process' or its corresponding type declarations.
+packages/media-production-tool/src/renderers/remotion-docker.ts(2,35): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/media-production-tool/src/renderers/remotion-docker.ts(3,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/media-production-tool/src/renderers/remotion-docker.ts(4,41): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/renderers/remotion-docker.ts(55,38): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/media-production-tool/src/renderers/remotion-docker.ts(58,38): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/media-production-tool/src/renderers/remotion-docker.ts(62,24): error TS7006: Parameter 'code' implicitly has an 'any' type.
+packages/media-production-tool/src/renderers/remotion-docker.ts(83,34): error TS7006: Parameter 'scene' implicitly has an 'any' type.
+packages/media-production-tool/src/renderers/remotion-docker.ts(176,24): error TS2503: Cannot find namespace 'NodeJS'.
+packages/media-production-tool/src/renderers/remotion-docker.ts(199,42): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/media-production-tool/src/renderers/remotion-docker.ts(231,42): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/media-production-tool/src/renderers/remotion-docker.ts(234,28): error TS7006: Parameter 'err' implicitly has an 'any' type.
+packages/media-production-tool/src/renderers/remotion-docker.ts(235,28): error TS7006: Parameter 'code' implicitly has an 'any' type.
+packages/media-production-tool/src/renderers/types.ts(1,74): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/runner.ts(1,23): error TS2307: Cannot find module 'node:child_process' or its corresponding type declarations.
+packages/media-production-tool/src/runner.ts(2,28): error TS2307: Cannot find module 'node:crypto' or its corresponding type declarations.
+packages/media-production-tool/src/runner.ts(3,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/media-production-tool/src/runner.ts(50,37): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/media-production-tool/src/runner.ts(53,37): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/media-production-tool/src/runner.ts(56,24): error TS7006: Parameter 'err' implicitly has an 'any' type.
+packages/media-production-tool/src/runner.ts(60,24): error TS7006: Parameter 'code' implicitly has an 'any' type.
+packages/media-production-tool/src/validate-manifest.ts(1,42): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/media-production-tool/src/validate-manifest.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/media-production-tool/src/validate-manifest.ts(3,55): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/media-production-tool/src/validate-manifest.ts(4,74): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/media-production-tool/src/validate-manifest.ts(5,42): error TS2307: Cannot find module '@content-workflow/composition-templates' or its corresponding type declarations.
+FAIL packages\narration\tsconfig.json
+packages/narration/src/captions.ts(1,61): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/narration/src/clone.ts(1,42): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/narration/src/clone.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/narration/src/clone.ts(3,35): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/narration/src/clone.ts(4,34): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/narration/src/ffmpeg.ts(1,27): error TS2307: Cannot find module 'node:child_process' or its corresponding type declarations.
+packages/narration/src/ffmpeg.ts(2,34): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/narration/src/ffmpeg.ts(3,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/narration/src/pipeline.ts(1,62): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/narration/src/pipeline.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/narration/src/pipeline.ts(11,8): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/narration/src/pipeline.ts(12,50): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/narration/src/pipeline.ts(13,59): error TS2307: Cannot find module '@content-workflow/workflow-engine' or its corresponding type declarations.
+packages/narration/src/pipeline.ts(30,7): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/narration/src/pipeline.ts(33,7): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/narration/src/pipeline.ts(58,7): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/narration/src/text.ts(1,28): error TS2307: Cannot find module 'node:crypto' or its corresponding type declarations.
+packages/narration/src/text.ts(2,44): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/narration/src/workers.ts(1,27): error TS2307: Cannot find module 'node:child_process' or its corresponding type declarations.
+packages/narration/src/workers.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/narration/src/workers.ts(3,34): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/narration/src/workers.ts(12,15): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+FAIL packages\script-workflow\tsconfig.json
+packages/script-workflow/src/artifacts.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/script-workflow/src/artifacts.ts(2,51): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/script-workflow/src/artifacts.ts(3,48): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/script-workflow/src/artifacts.ts(4,45): error TS2307: Cannot find module '@content-workflow/workflow-engine' or its corresponding type declarations.
+packages/script-workflow/src/audition.ts(1,27): error TS2307: Cannot find module 'node:child_process' or its corresponding type declarations.
+packages/script-workflow/src/audition.ts(2,33): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/script-workflow/src/audition.ts(3,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/script-workflow/src/audition.ts(4,90): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/script-workflow/src/audition.ts(5,50): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/script-workflow/src/audition.ts(6,33): error TS2307: Cannot find module '@content-workflow/narration' or its corresponding type declarations.
+packages/script-workflow/src/audition.ts(7,45): error TS2307: Cannot find module '@content-workflow/workflow-engine' or its corresponding type declarations.
+packages/script-workflow/src/audition.ts(74,7): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/script-workflow/src/brief-md.ts(1,36): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/script-workflow/src/brief-md.ts(17,71): error TS7006: Parameter 'q' implicitly has an 'any' type.
+packages/script-workflow/src/pdf.ts(1,29): error TS2307: Cannot find module 'node:zlib' or its corresponding type declarations.
+packages/script-workflow/src/pdf.ts(3,34): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/script-workflow/src/pdf.ts(7,37): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/script-workflow/src/pdf.ts(17,21): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/script-workflow/src/revisions.ts(1,54): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/script-workflow/src/revisions.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/script-workflow/src/revisions.ts(3,53): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/script-workflow/src/revisions.ts(17,13): error TS7006: Parameter 'line' implicitly has an 'any' type.
+packages/script-workflow/src/revisions.ts(26,48): error TS7006: Parameter 'n' implicitly has an 'any' type.
+packages/script-workflow/src/sources.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/script-workflow/src/sources.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/script-workflow/src/sources.ts(3,69): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/script-workflow/src/sources.ts(4,87): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/script-workflow/src/sources.ts(35,16): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/script-workflow/src/sources.ts(42,17): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/script-workflow/src/sources.ts(42,68): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+FAIL packages\shorts-v3\tsconfig.json
+packages/shorts-v3/src/color.ts(1,43): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/config.test.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/config.test.ts(2,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+packages/shorts-v3/src/config.test.ts(3,66): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/config.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/shorts-v3/src/config.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/config.ts(3,31): error TS2307: Cannot find module 'node:url' or its corresponding type declarations.
+packages/shorts-v3/src/config.ts(4,43): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/config.ts(180,97): error TS7006: Parameter 'f' implicitly has an 'any' type.
+packages/shorts-v3/src/failure-fixtures.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+packages/shorts-v3/src/failure-fixtures.test.ts(2,41): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/fixtures.test.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/fixtures.test.ts(2,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+packages/shorts-v3/src/fixtures.test.ts(71,44): error TS7006: Parameter 'c' implicitly has an 'any' type.
+packages/shorts-v3/src/fixtures.ts(10,8): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/gate0.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/gate0.ts(2,64): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/shorts-v3/src/gate0.ts(3,43): error TS2307: Cannot find module '@content-workflow/workflow-engine' or its corresponding type declarations.
+packages/shorts-v3/src/gate0.ts(4,92): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/guards.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+packages/shorts-v3/src/guards.test.ts(2,56): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/guards.test.ts(84,25): error TS7006: Parameter '_name' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(84,32): error TS7006: Parameter 'text' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(84,38): error TS7006: Parameter 'claims' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(84,46): error TS7006: Parameter 'pass' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(147,25): error TS7006: Parameter '_name' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(147,32): error TS7006: Parameter 'text' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(147,38): error TS7006: Parameter 'passesErrors' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(164,25): error TS7006: Parameter '_name' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(164,32): error TS7006: Parameter 'text' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(164,38): error TS7006: Parameter 'pass' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(180,25): error TS7006: Parameter '_name' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(180,32): error TS7006: Parameter 'n' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(180,35): error TS7006: Parameter 'ms' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(180,39): error TS7006: Parameter 'pass' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(202,25): error TS7006: Parameter '_name' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(202,32): error TS7006: Parameter 'history' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(202,41): error TS7006: Parameter 'candidate' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(202,52): error TS7006: Parameter 'pass' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(220,25): error TS7006: Parameter '_name' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(220,32): error TS7006: Parameter 'box' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(220,37): error TS7006: Parameter 'pass' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(236,25): error TS7006: Parameter '_name' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(236,32): error TS7006: Parameter 'pairs' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.test.ts(236,39): error TS7006: Parameter 'pass' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.ts(8,8): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/guards.ts(93,43): error TS7006: Parameter 'c' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.ts(94,60): error TS7006: Parameter 'd' implicitly has an 'any' type.
+packages/shorts-v3/src/guards.ts(117,40): error TS2339: Property 'id' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(120,52): error TS2339: Property 'id' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(120,109): error TS2339: Property 'id' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(123,19): error TS2339: Property 'decision' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(123,51): error TS2339: Property 'status' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(125,50): error TS2339: Property 'id' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(126,26): error TS2339: Property 'id' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(130,15): error TS2339: Property 'status' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(132,53): error TS2339: Property 'id' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(132,107): error TS2339: Property 'id' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(135,16): error TS2339: Property 'kind' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(135,46): error TS2339: Property 'kind' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(135,73): error TS2339: Property 'kind' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(135,105): error TS2339: Property 'sources' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(137,52): error TS2339: Property 'id' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(137,112): error TS2339: Property 'id' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(140,15): error TS2339: Property 'numbers' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(140,43): error TS2339: Property 'sources' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(142,59): error TS2339: Property 'id' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(143,26): error TS2339: Property 'id' does not exist on type '{}'.
+packages/shorts-v3/src/guards.ts(436,52): error TS7006: Parameter 's' implicitly has an 'any' type.
+packages/shorts-v3/src/package.test.ts(1,57): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/shorts-v3/src/package.test.ts(2,16): error TS2307: Cannot find module 'node:os' or its corresponding type declarations.
+packages/shorts-v3/src/package.test.ts(3,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/package.test.ts(4,49): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+packages/shorts-v3/src/package.test.ts(5,44): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/package.test.ts(55,3): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+packages/shorts-v3/src/package.ts(1,40): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/shorts-v3/src/package.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/package.ts(3,57): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/package.ts(4,43): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/package.ts(5,50): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/shorts-v3/src/package.ts(84,29): error TS7006: Parameter 's' implicitly has an 'any' type.
+packages/shorts-v3/src/skills.test.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/skills.test.ts(2,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+packages/shorts-v3/src/skills.ts(1,41): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/shorts-v3/src/skills.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/theme.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+packages/shorts-v3/src/theme.test.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/theme.ts(1,34): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/voice.test.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/voice.test.ts(2,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+packages/shorts-v3/src/voice.test.ts(3,38): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/voice.ts(1,38): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.test.ts(1,57): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.test.ts(2,16): error TS2307: Cannot find module 'node:os' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.test.ts(3,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.test.ts(4,49): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.test.ts(5,71): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.test.ts(6,34): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.test.ts(7,29): error TS2307: Cannot find module '@content-workflow/workflow-engine' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.test.ts(105,45): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+packages/shorts-v3/src/workflow.test.ts(108,75): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+packages/shorts-v3/src/workflow.test.ts(108,100): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+packages/shorts-v3/src/workflow.test.ts(117,45): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+packages/shorts-v3/src/workflow.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.ts(3,64): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.ts(4,87): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/shorts-v3/src/workflow.ts(22,38): error TS7006: Parameter 'c' implicitly has an 'any' type.
+packages/shorts-v3/src/workflow.ts(22,75): error TS7006: Parameter 'c' implicitly has an 'any' type.
+packages/shorts-v3/src/workflow.ts(36,53): error TS7006: Parameter 'd' implicitly has an 'any' type.
+FAIL packages\skill-loader\tsconfig.json
+packages/skill-loader/src/loader.ts(1,35): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/skill-loader/src/loader.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+FAIL packages\stage-runtime\tsconfig.json
+packages/stage-runtime/src/mock-handler.ts(1,71): error TS2307: Cannot find module '@content-workflow/claude-client' or its corresponding type declarations.
+packages/stage-runtime/src/prompts.ts(1,34): error TS2307: Cannot find module '@content-workflow/skill-loader' or its corresponding type declarations.
+packages/stage-runtime/src/prompts.ts(2,46): error TS2307: Cannot find module '@content-workflow/skill-loader' or its corresponding type declarations.
+packages/stage-runtime/src/prompts.ts(3,52): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/stage-runtime/src/prompts.ts(24,44): error TS2339: Property 'path' does not exist on type '{}'.
+packages/stage-runtime/src/prompts.ts(24,64): error TS2339: Property 'sha256' does not exist on type '{}'.
+packages/stage-runtime/src/prompts.ts(24,78): error TS2339: Property 'stale' does not exist on type '{}'.
+packages/stage-runtime/src/runtime.ts(1,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/stage-runtime/src/runtime.ts(2,96): error TS2307: Cannot find module '@content-workflow/claude-client' or its corresponding type declarations.
+packages/stage-runtime/src/runtime.ts(3,81): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/stage-runtime/src/runtime.ts(4,48): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/stage-runtime/src/runtime.ts(5,35): error TS2307: Cannot find module '@content-workflow/skill-loader' or its corresponding type declarations.
+packages/stage-runtime/src/runtime.ts(6,42): error TS2307: Cannot find module '@content-workflow/usage-ledger' or its corresponding type declarations.
+packages/stage-runtime/src/runtime.ts(7,59): error TS2307: Cannot find module '@content-workflow/workflow-engine' or its corresponding type declarations.
+packages/stage-runtime/src/runtime.ts(8,65): error TS2307: Cannot find module '@content-workflow/script-workflow' or its corresponding type declarations.
+packages/stage-runtime/src/tools.ts(1,77): error TS2307: Cannot find module '@content-workflow/claude-client' or its corresponding type declarations.
+packages/stage-runtime/src/tools.ts(2,35): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/stage-runtime/src/validate.ts(1,29): error TS2307: Cannot find module '@content-workflow/claude-client' or its corresponding type declarations.
+packages/stage-runtime/src/validate.ts(2,67): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/stage-runtime/src/validate.ts(3,39): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/stage-runtime/src/validate.ts(21,49): error TS7006: Parameter 'field' implicitly has an 'any' type.
+FAIL packages\storyboard\tsconfig.json
+packages/storyboard/src/ab-eval.ts(1,38): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/storyboard/src/compiler.ts(1,24): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/storyboard/src/compiler.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/storyboard/src/compiler.ts(3,73): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/storyboard/src/compiler.ts(4,53): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/storyboard/src/compiler.ts(26,39): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/storyboard/src/compiler.ts(49,28): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/storyboard/src/compiler.ts(70,31): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/storyboard/src/compiler.ts(71,40): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/storyboard/src/compiler.ts(73,31): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/storyboard/src/compiler.ts(74,40): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/storyboard/src/compiler.ts(74,69): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/storyboard/src/ledger.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/storyboard/src/ledger.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/storyboard/src/ledger.ts(3,28): error TS2307: Cannot find module 'node:crypto' or its corresponding type declarations.
+packages/storyboard/src/ledger.ts(4,47): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/storyboard/src/ledger.ts(5,87): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/storyboard/src/ledger.ts(8,17): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/storyboard/src/ledger.ts(35,13): error TS2580: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+packages/storyboard/src/ledger.ts(48,35): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/storyboard/src/pipeline.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/storyboard/src/pipeline.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/storyboard/src/pipeline.ts(3,88): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/storyboard/src/pipeline.ts(4,33): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/storyboard/src/pipeline.ts(5,76): error TS2307: Cannot find module '@content-workflow/workflow-engine' or its corresponding type declarations.
+packages/storyboard/src/pipeline.ts(25,38): error TS7006: Parameter 's' implicitly has an 'any' type.
+packages/storyboard/src/pipeline.ts(25,72): error TS7006: Parameter 's' implicitly has an 'any' type.
+packages/storyboard/src/pipeline.ts(107,28): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/storyboard/src/pipeline.ts(138,26): error TS7006: Parameter 's' implicitly has an 'any' type.
+packages/storyboard/src/scenes.ts(1,51): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/storyboard/src/templates.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/storyboard/src/templates.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/storyboard/src/templates.ts(3,52): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+FAIL packages\usage-ledger\tsconfig.json
+packages/usage-ledger/src/index.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+packages/usage-ledger/src/index.ts(1,45): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/usage-ledger/src/index.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/usage-ledger/src/index.ts(3,39): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/usage-ledger/src/index.ts(17,13): error TS7006: Parameter 'line' implicitly has an 'any' type.
+packages/usage-ledger/src/index.ts(18,16): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+packages/usage-ledger/src/index.ts(18,21): error TS7006: Parameter 'row' implicitly has an 'any' type.
+FAIL packages\workflow-engine\tsconfig.json
+packages/workflow-engine/src/engine.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/workflow-engine/src/engine.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/workflow-engine/src/engine.ts(14,8): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/workflow-engine/src/engine.ts(20,8): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/workflow-engine/src/engine.ts(52,49): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/workflow-engine/src/engine.ts(54,47): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/workflow-engine/src/engine.ts(158,49): error TS7006: Parameter 'field' implicitly has an 'any' type.
+packages/workflow-engine/src/gate1.ts(1,26): error TS2307: Cannot find module 'node:fs/promises' or its corresponding type declarations.
+packages/workflow-engine/src/gate1.ts(2,18): error TS2307: Cannot find module 'node:path' or its corresponding type declarations.
+packages/workflow-engine/src/gate1.ts(3,66): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/workflow-engine/src/gate1.ts(4,39): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/workflow-engine/src/gate1.ts(5,30): error TS2307: Cannot find module '@content-workflow/local-storage' or its corresponding type declarations.
+packages/workflow-engine/src/gate1.ts(7,36): error TS2307: Cannot find module '@content-workflow/domain-schemas' or its corresponding type declarations.
+packages/workflow-engine/src/gate1.ts(18,40): error TS7006: Parameter 'field' implicitly has an 'any' type.
+packages/workflow-engine/src/gate1.ts(35,51): error TS7006: Parameter 's' implicitly has an 'any' type.
+packages/workflow-engine/src/gate1.ts(36,53): error TS7006: Parameter 'e' implicitly has an 'any' type.
+packages/workflow-engine/src/gate1.ts(82,48): error TS7006: Parameter 'a' implicitly has an 'any' type.

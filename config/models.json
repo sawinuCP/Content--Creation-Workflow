@@ -1,0 +1,35 @@
+{
+  "provider": "anthropic",
+  "baseUrl": "https://api.anthropic.com",
+  "apiKeyEnv": "ANTHROPIC_API_KEY",
+  "anthropicVersion": "2023-06-01",
+  "timeoutMs": 120000,
+  "models": {
+    "brief": "claude-haiku-5-5",
+    "research": "claude-haiku-5-5",
+    "script": "claude-sonnet-5-5",
+    "narrationPlan": "claude-haiku-5-5",
+    "storyboard": "claude-sonnet-5-5",
+    "visionQc": "claude-haiku-5-5",
+    "escalation": "claude-opus-5-5",
+    "economical": "claude-haiku-5-5",
+    "creative": "claude-sonnet-5-5",
+    "claims": "claude-sonnet-5-5",
+    "claimVerification": "claude-haiku-5-5",
+    "hook": "claude-sonnet-5-5",
+    "visual": "claude-sonnet-5-5",
+    "chart": "claude-haiku-5-5",
+    "compliance": "claude-haiku-5-5",
+    "risk": "claude-haiku-5-5"
+  },
+  "v3Routes": {
+    "claims": "claims",
+    "script": "script",
+    "narration": "narrationPlan",
+    "storyboard": "storyboard",
+    "visual": "visual",
+    "chart": "chart",
+    "compliance": "compliance",
+    "risk": "risk"
+  }
+}

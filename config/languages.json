@@ -1,0 +1,28 @@
+{
+  "default": "en",
+  "languages": [
+    {
+      "id": "en",
+      "label": "English",
+      "ttsEngine": "kokoro",
+      "benchmarked": true,
+      "captionFont": "Arial"
+    },
+    {
+      "id": "es",
+      "label": "Spanish",
+      "ttsEngine": "melotts-pending",
+      "benchmarked": false,
+      "captionFont": "Arial",
+      "notes": "Enable CONTENT_WORKFLOW_LANG_EXPERIMENTAL=1 only after pronunciation/alignment listening tests."
+    },
+    {
+      "id": "pt-BR",
+      "label": "Portuguese (Brazil)",
+      "ttsEngine": "piper-pending",
+      "benchmarked": false,
+      "captionFont": "Arial",
+      "notes": "Glyphs áéíóúãõç must render; do not ship as default until a human listening pass."
+    }
+  ]
+}

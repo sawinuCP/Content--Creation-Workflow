@@ -1,0 +1,12 @@
+﻿apps\local-web\src\App.tsx:596: const cls = i < idx ? "done" : i === idx ? "current" : "todo";
+docs\benchmarks.md:23: | 30s narration | mfa-docker | TBD | TBD | TBD |
+docs\benchmarks.md:24: | 60s narration | mfa-docker | TBD | TBD | TBD |
+docs\benchmarks.md:25: | 60s narration | energy-forced-align | TBD | TBD | TBD |
+docs\benchmarks.md:46: | ffmpeg | preview | 540×960 | TBD | TBD | TBD | pass |
+docs\benchmarks.md:47: | ffmpeg | final | 1080×1920 | TBD | TBD | TBD | pass |
+docs\benchmarks.md:63: | ffmpeg | preview | 540×960 | TBD | TBD | TBD | TBD |
+docs\benchmarks.md:64: | ffmpeg | final | 1080×1920 | TBD | TBD | TBD | TBD |
+docs\benchmarks.md:65: | remotion-docker | preview | 540×960 | TBD | TBD | TBD | TBD |
+docs\benchmarks.md:66: | remotion-docker | final | 1080×1920 | TBD | TBD | TBD | TBD |
+docs\v3-skills.md:44: examples, eval cases, and unresolved `TODO`/`TBD`/`FIXME` markers. It reads files only;
+packages\shorts-v3\src\skills.ts:100: if (/\b(TODO|TBD|FIXME)\b/.test(raw)) errors.push(`${name}: contains an unresolved TODO/TBD/FIXME`);

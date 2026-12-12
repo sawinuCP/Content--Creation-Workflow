@@ -1,0 +1,42 @@
+﻿apps\local-api\src\http\server.ts:94: if (total > maxBytes) throw new Error("Upload exceeds the maximum allowed size");
+apps\local-api\src\http\server.ts:122: const base = path.basename(name || "upload.bin");
+apps\local-api\src\http\server.ts:124: return cleaned || "upload.bin";
+apps\local-api\src\http\server.ts:518: // Browser upload: raw bytes in the body, metadata in the query string.
+apps\local-api\src\http\server.ts:519: if (req.method === "POST" && rest === "assets/upload") {
+apps\local-api\src\http\server.ts:532: send(res, 413, { error: err instanceof Error ? err.message : "Upload too large" });
+apps\local-api\src\http\server.ts:536: send(res, 400, { error: "Empty upload" });
+apps\local-web\src\App.tsx:910: const upload = async (files: FileList | null) => {
+apps\local-web\src\App.tsx:915: "Upload media",
+apps\local-web\src\App.tsx:923: const res = await fetch(p(`assets/upload?${qs.toString()}`), {
+apps\local-web\src\App.tsx:961: description="Scene timing is derived from captions. Upload real images/video, assign one per scene, then approve Gate 2."
+apps\local-web\src\App.tsx:991: <div className="asset-upload">
+apps\local-web\src\App.tsx:1007: onChange={(e) => void upload(e.target.files)}
+apps\local-web\src\App.tsx:1013: title={license.trim() ? "Choose files to upload" : "Enter a license first"}
+apps\local-web\src\App.tsx:1015: {busy === "Upload media" ? "Uploading…" : "Upload media"}
+apps\local-web\src\App.tsx:1021: <p className="muted">No media yet. Upload files to build your scene visuals.</p>
+docs\adr\0002-claude-messages-api.md:8: Call Claude through our own `ClaudeClient` and skill loader (blueprint Option A), not the Claude Agent SDK and not MCP.
+docs\user-guide.md:130: ## Manual upload checklist
+docs\user-guide.md:136: 5. Upload by hand. This app does not call YouTube, TikTok, or Instagram.
+packages\delivery\src\compliance.ts:40: ? `Disclose AI-generated stills/clips on upload (${generated.map((a) => a.id).join(", ")}).`
+packages\delivery\src\compliance.ts:94: detail: "Manual upload: enable YouTube/TikTok/Instagram AI or realistic-content labels if the destination requires them. This app does not publish.",
+skills\package-builder\eval-cases.json:13: "id": "no-upload",
+skills\package-builder\SKILL.md:27: 5. Stop at the local package; do not upload or publish.
+skills\package-builder\SKILL.md:33: - No publishing, uploading, MCP, cloud storage, or authentication.
+PLAN.md:101: - No publishing/upload, MCP, cloud storage, auth, or shell construction from model output.
+README.md:3: Local-first automation for **~60 second, 1080×1920 vertical shorts**. The workflow ends at a local delivery package (`DELIVERED`). Publishing to YouTube/TikTok/Instagram is manual and out of scope.
+README.md:36: - No publishing, upload, MCP, cloud storage, or authentication.
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:26: | 6 | **Compliance lost when publishing was removed.** Manual upload still needs AI-disclosure decisions and an asset-license trail. | New `compliance-checklist.md` and `asset-ledger.json` in the output package, plus a deterministic compliance step (sections 3, 10). |
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:43: 3. The system does not publish to YouTube, TikTok, or Instagram.
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:44: 4. The final result is a local video package that you review and upload manually.
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:46: 6. No MCP server is required.
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:137: Yes. The final workflow state is `DELIVERED`, not `PUBLISHED`. The output folder contains the MP4, optional SRT, transcript, cover frame, credits, asset ledger, compliance checklist, reproducibility manifest, and QC report. You upload manually and choose platform metadata, disclosures, privacy, and scheduling.
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:139: ### 2.4 Are MCP servers needed?
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:367: - whether any realistic AI-generated or synthetically altered visuals or voice were used (so you know whether to apply the platform's AI-disclosure setting at upload);
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:372: Then the package is written to `output/`. No upload API, OAuth, scheduling, or analytics code is included.
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:864: No user table, roles, sessions, passwords, OAuth grants, publishing jobs, or analytics entities.
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:1332: 8. Document installation, model download, configuration, backup, upgrade, troubleshooting, and manual upload checklist.
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:1395: **Explicitly excluded unless requirements change:** S3/cloud storage, application authentication or multi-tenancy, MCP, automatic social publishing, platform OAuth, and social analytics ingestion.
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:1458: The model does not need MCP, authentication, publishing access, S3, or dozens of editing tools. It needs precise context, schema-constrained outputs, human gates, and one safe local production capability.
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:1506: ### Platform policy (relevant to the manual upload step)
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:1508: - YouTube altered or synthetic content disclosure: <https://support.google.com/youtube/answer/14328491>
+SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md:1509: - YouTube monetization policy clarifications, July 2026: <https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/>

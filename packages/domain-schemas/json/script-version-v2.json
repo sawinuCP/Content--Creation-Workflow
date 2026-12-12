@@ -1,0 +1,43 @@
+{
+  "$id": "script-version-v2.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "version", "format", "title", "hookLayout", "hook", "spokenText", "wordCount", "estimatedDurationMs", "beats", "claims", "disclosures", "fixture"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "2.0" },
+    "version": { "type": "number" },
+    "format": { "type": "string", "enum": ["decoder", "job_check", "translator"] },
+    "title": { "type": "string" },
+    "hookLayout": { "type": "string", "enum": ["statement", "question", "number", "contrast"] },
+    "hook": { "type": "string" },
+    "spokenText": { "type": "string" },
+    "wordCount": { "type": "number" },
+    "estimatedDurationMs": { "type": "number" },
+    "fixture": { "type": "boolean" },
+    "disclosures": { "type": "array", "items": { "type": "string" } },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claimId", "text"],
+        "properties": { "claimId": { "type": "string" }, "text": { "type": "string" } }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "purpose", "text", "claimIds"],
+        "properties": {
+          "id": { "type": "string" },
+          "purpose": { "type": "string", "enum": ["hook", "context", "evidence", "chart", "payoff", "close"] },
+          "text": { "type": "string" },
+          "claimIds": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

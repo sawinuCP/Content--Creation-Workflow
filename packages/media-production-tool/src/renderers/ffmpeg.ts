@@ -11,19 +11,17 @@ export type FfmpegRendererOptions = {
  * Default renderer. Preserves the original behavior exactly: normalize the manifest assets,
  * then compose clips + overlays with the pinned host FFmpeg.
  */
-async function loadThemeZones(projectRoot: string): Promise<{ topPx: number; bottomPx: number; leftPx: number; rightPx: number }> {
-  try {
-    const { theme } = await loadV3Configs(projectRoot);
-    return {
-      topPx: theme.safeZones.topPx,
-      bottomPx: theme.safeZones.bottomPx,
-      leftPx: theme.safeZones.leftPx,
-      rightPx: theme.safeZones.rightPx,
-    };
-  } catch {
-    // Fallback to FFmpeg default if theme.json is missing or invalid
-    return { topPx: 290, bottomPx: 420, leftPx: 60, rightPx: 130 };
-  }
+async function loadThemeZones(): Promise<{ topPx: number; bottomPx: number; leftPx: number; rightPx: number }> {
+  // Fail loudly when the theme is missing or invalid: the repo's
+  // config/theme.json is the only source of layout numbers, so there is no
+  // hardcoded fallback. Project roots do not carry their own config.
+  const { theme } = await loadV3Configs();
+  return {
+    topPx: theme.safeZones.topPx,
+    bottomPx: theme.safeZones.bottomPx,
+    leftPx: theme.safeZones.leftPx,
+    rightPx: theme.safeZones.rightPx,
+  };
 }
 
 export function createFfmpegRenderer(options: FfmpegRendererOptions): VisualRenderer {
@@ -37,7 +35,7 @@ export function createFfmpegRenderer(options: FfmpegRendererOptions): VisualRend
       const warnings: string[] = [];
       const total = request.manifest.scenes.length;
       request.onProgress?.({ value: 0, message: "normalize-assets" });
-      const themeZones = await loadThemeZones(request.projectRoot);
+      const themeZones = await loadThemeZones();
       const composed = await normalizeManifestAssets(options.ffmpegPath, request.projectRoot, request.manifest, request.size);
       request.onProgress?.({ value: 0.1, message: "compose-visual", totalFrames: total });
       const videoPath = await composeVisual(options.ffmpegPath, request.projectRoot, composed, request.size, request.workDir, themeZones);

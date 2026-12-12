@@ -1,0 +1,7 @@
+# Phase 0/4 worker pins. Recheck Kokoro weight license before first download.
+# Install into an isolated 3.11 venv: python -m venv .venv && .venv\Scripts\pip install -r python/requirements.txt
+kokoro>=0.9.4,<1.0.0
+soundfile>=0.12.1
+numpy>=1.26.0,<3
+# Alignment (Phase 4): choose one implementation; placeholder for now
+# faster-whisper>=1.0.0

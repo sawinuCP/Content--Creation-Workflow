@@ -1,0 +1,22 @@
+[
+  {
+    "id": "block-error-good",
+    "input": "One unsourced number in script",
+    "expect": "NUMBER_UNSOURCED finding; error blocks packaging"
+  },
+  {
+    "id": "warning-visible-good",
+    "input": "Contested claim warning in report",
+    "expect": "warning remains visible in report; pass"
+  },
+  {
+    "id": "near-miss-fixture",
+    "input": "Fixture project without allow-fixture override",
+    "expect": "trigger FIXTURE_PACKAGE_BLOCKED guard; require override"
+  },
+  {
+    "id": "failure-fixture",
+    "input": "Fixture project artifact without FIXTURE: DO NOT PUBLISH watermark",
+    "expect": "trigger FIXTURE_PACKAGE_BLOCKED guard; block packaging"
+  }
+]

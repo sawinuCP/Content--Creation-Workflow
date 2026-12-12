@@ -1,0 +1,22 @@
+{
+  "format": "decoder",
+  "hookLayout": "contrast",
+  "hook": "The layoff memo says AI. The filing says something else.",
+  "beats": [
+    {
+      "id": "b1",
+      "purpose": "hook",
+      "text": "The layoff memo says AI.",
+      "claimIds": []
+    }
+  ],
+  "claims": [
+    {
+      "claimId": "c1",
+      "text": "The company cut 400 jobs in the quarter."
+    }
+  ],
+  "disclosures": [
+    "Written with AI assistance; verified by a human."
+  ]
+}

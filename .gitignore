@@ -1,6 +1,10 @@
 ﻿# Git ignore for Content Workflow
 node_modules
-ContentWorkflow/projects/**/output
+# Large generated/downloaded runtime data (MFA models, project outputs, archives)
+ContentWorkflow/models
+ContentWorkflow/projects
+ContentWorkflow/archives
+tmp_filelist.txt
 *.log
 __pycache__
 *.env

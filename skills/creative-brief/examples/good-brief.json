@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "version": 1,
+  "idea": "Why local TTS makes short-form narration free after the script is approved",
+  "message": "Measure duration with a real voice before you lock the script",
+  "audience": "solo creators automating shorts",
+  "objective": "teach",
+  "cta": "Run the local audition on your next draft",
+  "targetDurationMs": 60000,
+  "language": "en",
+  "locale": "en-US",
+  "factual": false,
+  "tone": "direct",
+  "pace": "medium",
+  "visualStyle": "bold type on B-roll",
+  "narrationVoice": "af_heart",
+  "sourceMaterial": "",
+  "availableLocalMedia": [],
+  "exclusions": ["greetings", "you won't believe"]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "anchor-word-good",
+    "input": "Component starts at 4.2s; caption word at 4.2s is index 18",
+    "expect": "anchorWordIndex=18"
+  },
+  {
+    "id": "safe-zone-pass",
+    "input": "Caption box bottom is 1500 within safe area",
+    "expect": "pass; no action bar violation"
+  },
+  {
+    "id": "near-miss-action-bar",
+    "input": "Caption box bottom is 1700 near the platform action bar",
+    "expect": "trigger SAFE_ZONE_CAPTION guard; caution required"
+  },
+  {
+    "id": "failure-action-bar",
+    "input": "Caption box bottom is 1800 in the platform action bar",
+    "expect": "trigger SAFE_ZONE_CAPTION guard; block caption placement"
+  }
+]

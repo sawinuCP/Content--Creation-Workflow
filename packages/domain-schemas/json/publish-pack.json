@@ -1,0 +1,34 @@
+{
+  "$id": "publish-pack.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "episodeId", "title", "format", "fixture", "doNotPublish", "caption", "hashtags", "disclosures", "sources", "artifacts", "createdAt"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "episodeId": { "type": "string" },
+    "title": { "type": "string" },
+    "format": { "type": "string", "enum": ["decoder", "job_check", "translator"] },
+    "fixture": { "type": "boolean" },
+    "doNotPublish": { "type": "boolean" },
+    "caption": { "type": "string" },
+    "hashtags": { "type": "array", "items": { "type": "string" } },
+    "disclosures": { "type": "array", "items": { "type": "string" } },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claimId", "publisher", "title"],
+        "properties": {
+          "claimId": { "type": "string" },
+          "publisher": { "type": "string" },
+          "title": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    },
+    "artifacts": { "type": "object" },
+    "watermark": { "type": "string" },
+    "createdAt": { "type": "string" }
+  }
+}

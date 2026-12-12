@@ -1,0 +1,52 @@
+{
+  "format": "decoder",
+  "components": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "anchorWordIndex": 0,
+      "startMs": 0,
+      "endMs": 3200,
+      "layout": "contrast",
+      "transitionOut": "cut"
+    },
+    {
+      "id": "s2",
+      "type": "chart",
+      "anchorWordIndex": 24,
+      "startMs": 3200,
+      "endMs": 12000,
+      "layout": "bar",
+      "chart": {
+        "type": "bar",
+        "title": "Roles cut",
+        "labels": [
+          "Q2",
+          "Q3"
+        ],
+        "values": [
+          120,
+          400
+        ]
+      },
+      "transitionOut": "paper-wipe"
+    },
+    {
+      "id": "s3",
+      "type": "source-card",
+      "anchorWordIndex": 40,
+      "startMs": 12000,
+      "endMs": 15500,
+      "layout": "source",
+      "sourceCard": {
+        "claimId": "c1",
+        "sourceId": "s1",
+        "publisher": "Example Corp",
+        "title": "Q3 filing",
+        "label": "SOURCE",
+        "durationMs": 3500
+      },
+      "transitionOut": "cut"
+    }
+  ]
+}

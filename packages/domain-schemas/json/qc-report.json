@@ -1,0 +1,11 @@
+{
+  "$id": "content-workflow.qc-report.1.0",
+  "type": "object",
+  "required": ["schemaVersion", "passed", "findings"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "passed": { "type": "boolean" },
+    "findings": { "type": "array" }
+  }
+}

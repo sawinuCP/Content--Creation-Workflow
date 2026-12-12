@@ -1,0 +1,22 @@
+[
+  {
+    "id": "good-package",
+    "input": "Package with all artifacts, source cards, and disclosures",
+    "expect": "package ready; QC_PASSED"
+  },
+  {
+    "id": "good-fixture-marked",
+    "input": "Fixture package with allow-fixture override and watermark",
+    "expect": "fixture allowed; watermark visible; pass"
+  },
+  {
+    "id": "near-miss-missing-card",
+    "input": "Package with number claim but no source card attached",
+    "expect": "trigger SOURCE_CARD_MISSING guard; require source card"
+  },
+  {
+    "id": "failure-missing-card",
+    "input": "Package with $400 number claim and no source card visible",
+    "expect": "trigger SOURCE_CARD_MISSING guard; block packaging until card added"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "format": "decoder",
+  "angle": "Three decoders in a row for layoff explanation",
+  "targetDurationMs": 45000,
+  "hookLayout": "contrast",
+  "partisanFrame": false
+}

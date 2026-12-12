@@ -1,0 +1,25 @@
+﻿
+Count Name           
+----- ----           
+  165 .ts            
+  102 .json          
+   56 .md            
+    7 .py            
+    5 .pyc           
+    5 .tsx           
+    3 .txt           
+    3 .mjs           
+    1                
+    1 .lock          
+    1 .log           
+    1 .mp4           
+    1 .python-version
+    1 .bat           
+    1 .gitignore     
+    1 .nvmrc         
+    1 .css           
+    1 .dockerignore  
+    1 .html          
+    1 .example       
+
+

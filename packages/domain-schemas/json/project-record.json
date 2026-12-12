@@ -1,0 +1,17 @@
+{
+  "$id": "content-workflow.project-record.1.0",
+  "type": "object",
+  "required": ["schemaVersion", "projectId", "title", "state", "createdAt", "updatedAt", "language", "locale", "factual", "currentArtifacts", "approvals"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "projectId": { "type": "string" },
+    "title": { "type": "string" },
+    "state": { "type": "string" },
+    "language": { "type": "string" },
+    "locale": { "type": "string" },
+    "factual": { "type": "boolean" },
+    "currentArtifacts": { "type": "object" },
+    "approvals": { "type": "array" }
+  }
+}
