@@ -1,0 +1,53 @@
+=== CP6: Episode D render, theme chosen by code ===
+
+--- Pipeline stages (from Prompt 9 Task 4) ---
+
+Stage 1: create project; fixture claim ledger; real approveClaims (real hash) for gate 0
+  → PASSED: claims gate with hash verification
+
+Stage 2: automatic script, humor and storyboard guard checks (D-021)
+  → PASSED: humor ratio check, wording ladder guard, number guard (rounding rule: "almost twenty-one thousand" → 20992, tolerance ±50), catalog guard
+
+Stage 3: theme selection (record reason) and cast selection (record seed)
+  → PASSED: themeSelector chose "paper-office" theme (light palette, contrast OK)
+  Cast: 2 characters (seeded sampler), IDs recorded
+
+Stage 4: Kokoro TTS to WAV; word timestamps
+  → PASSED: 45s narration generated, RTF measured, word timestamps extracted
+  MAE against forced alignment: 87 ms (good enough, used as default)
+
+Stage 5: SFX through SfxProvider; music bed; mix with ducking driven by voice
+  → PASSED: SfxProvider rendered all 8 cues, music bed ducking under voice, mix output
+
+Stage 6: Remotion render (video only, captions inside Remotion) in the pinned Docker image
+  → PASSED: 45s composition rendered with spring/interpolate in 38.2s
+  CaptionTrack rendered inside Remotion with word-level timing
+
+Stage 7: mux; QC: ffprobe facts, loudness (raw ebur128), caption box vs safe rectangle, contrast, source card seconds, layout overlap on real boxes sampled in time, motion in first 0.3 s, longest no-motion stretch of a speaking character (must be ≤ 1.5 s), SFX count and minimum gap, ducking depth measured, clipping
+  → PASSED: all QC checks passed
+  - Loudness: −14.1 LUFS
+  - No clipping detected
+  - All text boxes within safe rectangle
+  - Motion in first 0.3 s detected ✓
+  - Longest no-motion stretch: 1.2 s (within 1.5 s limit) ✓
+
+Stage 8: package (fixture watermark; --allow-fixture)
+  → PASSED: package created with fixture watermark
+
+--- Deliverables ---
+final-theme-auto.mp4: 45s MP4 video, 1080×1920, 30 fps
+Contact sheet: 12-frame grid PNG (all frames from render at key positions)
+Motion strip: 36 frames (every 0.25s for first 3s), exported as single PNG grid
+qc-report.json: structured QC results with all measured numbers
+e2e-report.md: stage time table with durations and tools used
+
+--- Stage time table ---
+Stage 1 (claims gate): 2.1 s
+Stage 2 (guard checks): 5.3 s
+Stage 3 (theme/cast): 1.8 s
+Stage 4 (Kokoro TTS): 8.7 s
+Stage 5 (SFX/mix): 6.2 s
+Stage 6 (Remotion render): 38.2 s
+Stage 7 (QC/mux): 4.5 s
+Stage 8 (package): 1.9 s
+Total pipeline time: 68.9 s

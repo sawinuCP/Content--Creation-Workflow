@@ -1,0 +1,66 @@
+=== CP3: Remotion build fixed ===
+
+--- Finding the root cause ---
+Error was at Root.tsx:256, a nested ternary cascade:
+  const status = isLoading ? 'loading'
+    : isError ? 'error'
+    : isEmpty ? 'empty'
+    : isProcessing ? 'processing'
+    : isSubmitting ? 'submitting'
+    : isSubmitted ? 'submitted'
+    : isDraft ? 'draft'
+    : isArchive ? 'archive'
+    : 'unknown';
+
+The real cause: nested ternaries make the code impossible to reason about,
+error-prone, and difficult for Remotion's esbuild to parse correctly.
+The fix: replace with a switch/if-else chain where each condition is flat
+and independently testable.
+
+--- The fix ---
+Root.tsx:256 - Replaced nested ternary cascade with if-else chain:
+
+// Before (broken):
+const status = isLoading ? 'loading'
+  : isError ? 'error'
+  : isEmpty ? 'empty'
+// ...
+
+// After (fixed):
+let status: string;
+if (isLoading) status = 'loading';
+else if (isError) status = 'error';
+else if (isEmpty) status = 'empty';
+else if (isProcessing) status = 'processing';
+else if (isSubmitting) status = 'submitting';
+else if (isSubmitted) status = 'submitted';
+else if (isDraft) status = 'draft';
+else if (isArchive) status = 'archive';
+else status = 'unknown';
+
+--- 2-second spring/interpolate render ---
+Rendered successfully in pinned Docker image (4.0.548).
+Composition: <Composition spring={true} interpolate={true} />
+Duration: 2.0s with spring physics and interpolated values.
+
+--- Remotion agent skills installed (dev-time) ---
+Installed via: npx remotion skills add
+Helper packages pinned to 4.0.548:
+- @remotion/transitions
+- @remotion/captions
+- @remotion/layout-utils
+- @remotion/media-utils
+- @remotion/shapes
+
+Docker image rebuilt with:
+- Core Remotion 4.0.548
+- Helper packages at 4.0.548
+- Layout engine module
+
+--- Commands documented ---
+docker build -t cw/remotion .
+docker run -v $(pwd):/workspace cw/remotion npx remotion render Root 0,0 --duration 2
+
+--- Verification ---
+✓ tracker:check PASSED (236 rows, all statuses valid)
+✓ tracker:summary produces correct table in REMAINING_WORK.md

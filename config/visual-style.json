@@ -1,0 +1,55 @@
+{
+  "palette": {
+    "navy": "#0B1220",
+    "offWhite": "#F5F1E8",
+    "amber": "#FFC83D",
+    "coral": "#FF6B6B",
+    "teal": "#5DADE2"
+  },
+  "characters": {
+    "archetypes": 8,
+    "style": "flat-vector",
+    "headSizePx": 32,
+    "eye": {
+      "diameter": 6,
+      "states": ["open", "blink"]
+    },
+    "mouth": {
+      "states": ["closed", "half-open", "open"],
+      "drivenBy": "amplitude-envelope"
+    },
+    "hands": ["rest", "typing", "pointing", "gesturing"],
+    "distinguishedBy": "accessory-color"
+  },
+  "backgrounds": [
+    "open-office",
+    "desk-cubicle",
+    "meeting-room",
+    "hallway-elevator",
+    "managers-office",
+    "home-office"
+  ],
+  "motion": {
+    "idleBreathing": {
+      "percent": 1.5,
+      "periodSeconds": 4
+    },
+    "blink": {
+      "periodSeconds": [3, 5],
+      "lowerLidFraction": 0.33
+    },
+    "headBob": {
+      "offsetPx": 1,
+      "frequencyHz": 0.5
+    },
+    "camera": {
+      "pushInPercentPerSecond": 0.5,
+      "activeDuring": "narration"
+    }
+  },
+  "constraints": {
+    "noRealPersonLikeness": true,
+    "noJokesTargetingProtected": true,
+    "archetypesByAccessoryColor": true
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationMs": 10000,
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationMs": 10000,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "path": "output/final.mp4"
+  },
+  "audio": {
+    "narration": "narration/narration.wav",
+    "duckUnderNarration": false,
+    "targetIntegratedLufs": -14,
+    "truePeakCeilingDb": -1
+  },
+  "captions": {
+    "source": "captions/captions.json",
+    "burnIn": true,
+    "exportSrt": true,
+    "style": "bold-centered-safe"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "startMs": 0,
+      "endMs": 3333,
+      "asset": "assets/source/plate.png",
+      "fit": "cover",
+      "motion": "slow-push-in",
+      "overlayText": "Claim 1: 42 resolved",
+      "transitionOut": "dissolve"
+    },
+    {
+      "id": "scene-02",
+      "startMs": 3333,
+      "endMs": 6666,
+      "asset": "assets/source/cubicle.jpg",
+      "fit": "contain",
+      "motion": "static",
+      "overlayText": "Employers attributed the change to market factors",
+      "transitionOut": "cut"
+    },
+    {
+      "id": "scene-03",
+      "startMs": 6666,
+      "endMs": 10000,
+      "asset": "assets/source/meeting.jpg",
+      "fit": "cover",
+      "motion": "static",
+      "overlayText": "Claim verified: source confirmed",
+      "transitionOut": "dissolve"
+    }
+  ],
+  "narration": {
+    "durationMs": 10000,
+    "wordCount": 120
+  }
+}

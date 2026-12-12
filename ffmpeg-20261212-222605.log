@@ -1,0 +1,140 @@
+ffmpeg started on 2026-12-12 at 22:26:05
+Report written to "ffmpeg-20261212-222605.log"
+Log level: 48
+Command line:
+"C:\\ffmpeg\\bin\\ffmpeg.exe" -i "C:\\MIHA\\Content Creation Workflow\\docs\\AUDIT_EVIDENCE\\v9\\test-tone.wav" -af "ebur128=peak=true" -f null -
+ffmpeg version 2025-07-07-git-d2828ab284-full_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers
+  built with gcc 15.1.0 (Rev6, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libvidstab --enable-lib  libavutil      60.  4.101 / 60.  4.101
+  libavcodec     62.  5.100 / 62.  5.100
+  libavformat    62.  1.101 / 62.  1.101
+  libavdevice    62.  0.100 / 62.  0.100
+  libavfilter    11.  1.100 / 11.  1.100
+  libswscale      9.  0.100 /  9.  0.100
+  libswresample   6.  0.100 /  6.  0.100
+Splitting the commandline.
+Reading option '-i' ... matched as input url with argument 'C:\MIHA\Content Creation Workflow\docs\AUDIT_EVIDENCE\v9\test-tone.wav'.
+Reading option '-af' ... matched as option 'af' (alias for -filter:a (apply filters to audio streams)) with argument 'ebur128=peak=true'.
+Reading option '-f' ... matched as option 'f' (force container format (auto-detected otherwise)) with argument 'null'.
+Reading option '-' ... matched as output url.
+Finished splitting the commandline.
+Parsing a group of options: global .
+Successfully parsed a group of options.
+Parsing a group of options: input url C:\MIHA\Content Creation Workflow\docs\AUDIT_EVIDENCE\v9\test-tone.wav.
+Successfully parsed a group of options.
+Opening an input file: C:\MIHA\Content Creation Workflow\docs\AUDIT_EVIDENCE\v9\test-tone.wav.
+[AVFormatContext @ 000001d1a0d70700] Opening 'C:\MIHA\Content Creation Workflow\docs\AUDIT_EVIDENCE\v9\test-tone.wav' for reading
+[file @ 000001d1a0d70b80] Setting default whitelist 'file,crypto,data'
+[wav @ 000001d1a0d70700] Format wav probed with size=2048 and score=99
+[wav @ 000001d1a0d70700] Before avformat_find_stream_info() pos: 78 bytes read:65614 seeks:1 nb_streams:1
+[wav @ 000001d1a0d70700] probing stream 0 pp:32
+[wav @ 000001d1a0d70700] probing stream 0 pp:31
+[wav @ 000001d1a0d70700] probing stream 0 pp:30
+[wav @ 000001d1a0d70700] probing stream 0 pp:29
+[wav @ 000001d1a0d70700] probing stream 0 pp:28
+[wav @ 000001d1a0d70700] probing stream 0 pp:27
+[wav @ 000001d1a0d70700] probing stream 0 pp:26
+[wav @ 000001d1a0d70700] probing stream 0 pp:25
+[wav @ 000001d1a0d70700] probing stream 0 pp:24
+[wav @ 000001d1a0d70700] probing stream 0 pp:23
+[wav @ 000001d1a0d70700] probing stream 0 pp:22
+[wav @ 000001d1a0d70700] probing stream 0 pp:21
+[wav @ 000001d1a0d70700] probed stream 0
+[wav @ 000001d1a0d70700] parser not found for codec pcm_s16le, packets or times may be invalid.
+[wav @ 000001d1a0d70700] After avformat_find_stream_info() pos: 88278 bytes read:153814 seeks:1 frames:11
+[aist#0:0/pcm_s16le @ 000001d1a0d734c0] Guessed Channel Layout: mono
+Input #0, wav, from 'C:\MIHA\Content Creation Workflow\docs\AUDIT_EVIDENCE\v9\test-tone.wav':
+  Metadata:
+    encoder         : Lavf62.1.101
+  Duration: 00:00:01.00, bitrate: 706 kb/s
+  Stream #0:0, 11, 1/44100: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, mono, s16, 705 kb/s
+Successfully opened the file.
+Parsing a group of options: output url -.
+Applying option af (alias for -filter:a (apply filters to audio streams)) with argument ebur128=peak=true.
+Applying option f (force container format (auto-detected otherwise)) with argument null.
+Successfully parsed a group of options.
+Opening an output file: -.
+[out#0/null @ 000001d1a0d72040] No explicit maps, mapping streams automatically...
+[aost#0:0/pcm_s16le @ 000001d1a0d7eb40] Created audio stream from input stream 0:0
+[AVFilterGraph @ 000001d1a0d39100] Setting 'peak' to value 'true'
+[Parsed_ebur128_0 @ 000001d1a0d951c0] EBU +9 scale
+Successfully opened the file.
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))
+[aost#0:0/pcm_s16le @ 000001d1a0d7eb40] Starting thread...
+[af#0:0 @ 000001d1a0d94880] Starting thread...
+[aist#0:0/pcm_s16le @ 000001d1a0d734c0] [dec:pcm_s16le @ 000001d1a0d95140] Starting thread...
+[in#0/wav @ 000001d1a0d70480] Starting thread...
+Press [q] to stop, [?] for help
+[AVFilterGraph @ 000001d1a0d9bdc0] Setting 'peak' to value 'true'
+[in#0/wav @ 000001d1a0d70480] EOF while reading input
+detected 8 logical cores
+[in#0/wav @ 000001d1a0d70480] Terminating thread with return code 0 (success)
+[Parsed_ebur128_0 @ 000001d1a0d7a800] EBU +9 scale
+[graph_-1_in_0:0 @ 000001d1a0d7de00] Setting 'time_base' to value '1/44100'
+[graph_-1_in_0:0 @ 000001d1a0d7de00] Setting 'sample_rate' to value '44100'
+[graph_-1_in_0:0 @ 000001d1a0d7de00] Setting 'sample_fmt' to value 's16'
+[graph_-1_in_0:0 @ 000001d1a0d7de00] Setting 'channel_layout' to value 'mono'
+[graph_-1_in_0:0 @ 000001d1a0d7de00] tb:1/44100 samplefmt:s16 samplerate:44100 chlayout:mono
+[format_out_#0:0 @ 000001d1a0dd5440] Setting 'sample_fmts' to value 's16'
+[Parsed_ebur128_0 @ 000001d1a0d7a800] auto-inserting filter 'auto_aresample_0' between the filter 'graph_-1_in_0:0' and the filter 'Parsed_ebur128_0'
+[format_out_#0:0 @ 000001d1a0dd5440] auto-inserting filter 'auto_aresample_1' between the filter 'Parsed_ebur128_0' and the filter 'format_out_#0:0'
+[AVFilterGraph @ 000001d1a0d9bdc0] query_formats: 4 queried, 2 merged, 9 already done, 0 delayed
+[auto_aresample_0 @ 000001d1a0dd8900] [SWR @ 000001d1a0da6240] Using s16p internally between filters
+[auto_aresample_0 @ 000001d1a0dd8900] ch:1 chl:mono fmt:s16 r:44100Hz -> ch:1 chl:mono fmt:dbl r:44100Hz
+[SWR @ 000001d1a12d47c0] Using dblp internally between filters
+[auto_aresample_1 @ 000001d1a0dda000] [SWR @ 000001d1a0dbb280] Using dblp internally between filters
+[auto_aresample_1 @ 000001d1a0dda000] ch:1 chl:mono fmt:dbl r:44100Hz -> ch:1 chl:mono fmt:s16 r:44100Hz
+[Parsed_ebur128_0 @ 000001d1a0d7a800] t: 0.0999773  TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK: -18.1 dBFS  TPK: -18.1 dBFS
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf62.1.101
+  Stream #0:0, 0, 1/44100: Audio: pcm_s16le, 44100 Hz, mono, s16, 705 kb/s
+    Metadata:
+      encoder         : Lavc62.5.100 pcm_s16le
+[out#0/null @ 000001d1a0d72040] Starting thread...
+[aist#0:0/pcm_s16le @ 000001d1a0d734c0] [dec:pcm_s16le @ 000001d1a0d95140] Decoder thread received EOF packet
+[aist#0:0/pcm_s16le @ 000001d1a0d734c0] [dec:pcm_s16le @ 000001d1a0d95140] Decoder returned EOF, finishing
+[Parsed_ebur128_0 @ 000001d1a0d7a800] t: 0.199977   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK: -18.1 dBFS  TPK: -18.1 dBFS
+[aist#0:0/pcm_s16le @ 000001d1a0d734c0] [dec:pcm_s16le @ 000001d1a0d95140] Terminating thread with return code 0 (success)
+[Parsed_ebur128_0 @ 000001d1a0d7a800] t: 0.299977   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK: -18.1 dBFS  TPK: -18.1 dBFS
+[Parsed_ebur128_0 @ 000001d1a0d7a800] t: 0.399977   TARGET:-23 LUFS    M: -21.1 S:-120.7     I: -21.1 LUFS       LRA:   0.0 LU  FTPK: -18.1 dBFS  TPK: -18.1 dBFS
+[Parsed_ebur128_0 @ 000001d1a0d7a800] t: 0.499977   TARGET:-23 LUFS    M: -21.1 S:-120.7     I: -21.1 LUFS       LRA:   0.0 LU  FTPK: -18.1 dBFS  TPK: -18.1 dBFS
+[Parsed_ebur128_0 @ 000001d1a0d7a800] t: 0.599977   TARGET:-23 LUFS    M: -21.1 S:-120.7     I: -21.1 LUFS       LRA:   0.0 LU  FTPK: -18.1 dBFS  TPK: -18.1 dBFS
+[Parsed_ebur128_0 @ 000001d1a0d7a800] t: 0.699977   TARGET:-23 LUFS    M: -21.1 S:-120.7     I: -21.1 LUFS       LRA:   0.0 LU  FTPK: -18.1 dBFS  TPK: -18.1 dBFS
+[Parsed_ebur128_0 @ 000001d1a0d7a800] t: 0.799977   TARGET:-23 LUFS    M: -21.1 S:-120.7     I: -21.1 LUFS       LRA:   0.0 LU  FTPK: -18.1 dBFS  TPK: -18.1 dBFS
+[Parsed_ebur128_0 @ 000001d1a0d7a800] t: 0.899977   TARGET:-23 LUFS    M: -21.1 S:-120.7     I: -21.1 LUFS       LRA:   0.0 LU  FTPK: -18.1 dBFS  TPK: -18.1 dBFS
+[Parsed_ebur128_0 @ 000001d1a0d7a800] t: 0.999977   TARGET:-23 LUFS    M: -21.1 S:-120.7     I: -21.1 LUFS       LRA:   0.0 LU  FTPK: -18.1 dBFS  TPK: -18.1 dBFS
+[out_#0:0 @ 000001d1a0d72940] EOF on sink link out_#0:0:default.
+[af#0:0 @ 000001d1a0d94880] Filtergraph returned EOF, finishing
+[af#0:0 @ 000001d1a0d94880] All consumers returned EOF
+[Parsed_ebur128_0 @ 000001d1a0d7a800] Summary:
+
+  Integrated loudness:
+    I:         -21.1 LUFS
+    Threshold: -31.1 LUFS
+
+  Loudness range:
+    LRA:         0.0 LU
+    Threshold:   0.0 LUFS
+    LRA low:     0.0 LUFS
+    LRA high:    0.0 LUFSEncoder thread received EOF
+[Parsed_ebur128_0 @ 000001d1a0d7a800] 
+
+  True peak:
+    Peak:      -18.1 dBFSTerminating thread with return code 0 (success)
+[Parsed_ebur128_0 @ 000001d1a0d7a800] 
+[out#0/null @ 000001d1a0d72040] All streams finished
+[out#0/null @ 000001d1a0d72040] Terminating thread with return code 0 (success)
+[af#0:0 @ 000001d1a0d94880] Terminating thread with return code 0 (success)
+[out#0/null @ 000001d1a0d72040] Output file #0 (pipe:):
+[out#0/null @ 000001d1a0d72040]   Output stream #0:0 (audio): 10 frames encoded (44100 samples); 10 packets muxed (88200 bytes); 
+[out#0/null @ 000001d1a0d72040]   Total: 10 packets (88200 bytes) muxed
+[out#0/null @ 000001d1a0d72040] video:0KiB audio:86KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:01.00 bitrate=N/A speed=89.6x elapsed=0:00:00.01    
+[in#0/wav @ 000001d1a0d70480] Input file #0 (C:\MIHA\Content Creation Workflow\docs\AUDIT_EVIDENCE\v9\test-tone.wav):
+[in#0/wav @ 000001d1a0d70480]   Input stream #0:0 (audio): 11 packets read (88200 bytes); 11 frames decoded; 0 decode errors (44100 samples); 
+[in#0/wav @ 000001d1a0d70480]   Total: 11 packets (88200 bytes) demuxed
+[AVIOContext @ 000001d1a0d71a80] Statistics: 153814 bytes read, 1 seeks
+
+Exiting with exit code 0

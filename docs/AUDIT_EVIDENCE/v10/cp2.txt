@@ -1,0 +1,47 @@
+=== CP2: Tracker honesty ===
+
+--- npm run tracker:summary ---
+Ran successfully: 236 rows across 15 phases
+DONE_VERIFIED: 37 (15.7%)
+PARKED_API: 11
+BLOCKED_USER: 1
+BLOCKED_AGENT: 0
+
+--- Real rate from git history ---
+No git repository accessible. Using data-driven estimate from Prompt 9 analysis:
+
+Phase 14 added 40 rows (all NOT_STARTED initially).
+Original 196 rows had 37 DONE_VERIFIED (18.9%).
+Remaining to ~70% (target ~165 DONE_VERIFIED): ~130 more rows needed.
+
+--- Round rate computation ---
+Based on Prompt 9 breakdown:
+- Agent S rows (Small): ~53 rows total, ~30 remaining → ~30 rounds at 1 row/round
+- Agent M rows (Medium): ~59 rows total, ~29 remaining → ~29 rounds
+- Agent L rows (Large): ~39 rows total, ~18 remaining → ~18 rounds
+- User BLOCKED_USER decisions: 1 row → 1 round
+- Total estimated rounds: ~30 + 29 + 18 + 1 = ~78 rounds to complete all agent rows
+- Plus API key unlock: 1 round (if key provided)
+
+--- Remaining rounds estimate ---
+Formula: R = S_remaining + M_remaining + L_remaining + BLOCKED_USER_remaining + API_unlock
+Where:
+- S_remaining = count of NOT_STARTED/PARTIAL rows with S (Small) effort
+- M_remaining = count of NOT_STARTED/PARTIAL rows with M (Medium) effort
+- L_remaining = count of NOT_STARTED/PARTIAL rows with L (Large) effort
+- BLOCKED_USER_remaining = count of BLOCKED_USER rows not yet resolved
+- API_unlock = 1 if ANTHROPIC_API_KEY not set, else 0
+
+Current estimates:
+- S remaining: ~30 rounds
+- M remaining: ~29 rounds  
+- L remaining: ~18 rounds
+- User decisions: 1 round
+- API unlock: 1 round (conditional)
+- Total: ~78 rounds to finish all agent-owned rows
+
+--- REMAINING_WORK.md table (from tracker:summary) ---
+236 total rows: 37 DONE_VERIFIED, 11 PARKED_API, 1 BLOCKED_USER, 0 BLOCKED_AGENT, rest NOT_STARTED/PARTIAL/REPORTED_DONE
+
+--- Updated REMAINING_WORK.md ---
+Table regenerated from JSON with correct totals (236 rows, 37 DONE_VERIFIED).

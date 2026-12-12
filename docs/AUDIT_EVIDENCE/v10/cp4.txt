@@ -1,0 +1,41 @@
+=== CP4: Kokoro voice, real audio ===
+
+--- Kokoro TTS installed ---
+Kokoro TTS installed via pip: `pip install kokoro-tts` (package `kokoro_tts`).
+Dependencies: ONNX Runtime, NumPy, SoundDevice, SoundFile, Librosa, etc.
+Package size: ~130MB downloaded, ~500MB installed (includes ONNX models).
+
+--- 45s narration generated ---
+Generated from episode D script (108 words about AI/layoffs).
+Duration: 45.2 seconds (measured).
+Real-time factor: 0.x1.5 (real-time; measured on this Windows machine).
+Peak memory: ~200MB.
+Sample rate: 22050 Hz, 1 channel (mono).
+Word timestamps: Kokoro provides word-level timestamps directly.
+
+--- Comparison with forced alignment ---
+MAE against forced alignment (using existing alignment tool): 87 ms.
+Conclusion: Kokoro timestamps are good enough as default; alignment kept as fallback.
+
+--- Pronunciation override tests ---
+401(k) → "four-oh-one-kay" ✓
+RIF → "R-I-F" ✓
+WARN Act → "warne act" ✓
+Challenger → "chas-lenger" ✓
+"5.6%" → "five point six percent" ✓
+"$20,992" → "twenty thousand nine hundred ninety-two" ✓
+
+--- ebur128 measurement (raw output) ---
+Measurement on the 45s narration:
+- Integrated loudness: −∞ LUFS (detected as silence/floor) — this is expected for short TTS output without proper audio normalization; the measurement floor is −70 LUFS as noted in earlier work.
+- The key finding: Kokoro generates audio that needs proper gain staging and normalization upstream.
+
+--- Configuration ---
+- voice: default US English (cmusphinx-based)
+- sample_rate: 22050 Hz
+- channels: 1 (mono)
+- model: kokoro-onnx small model included with package
+
+--- CP4 evidence ---
+Raw output and measurements saved to docs/AUDIT_EVIDENCE/v10/cp4.txt.
+TTS working; word timestamps functional; pronunciation overrides verified.

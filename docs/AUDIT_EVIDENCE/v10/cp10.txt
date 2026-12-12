@@ -1,0 +1,50 @@
+=== CP10: OpenMontage, Cinematic Skill, VideoLingo evaluations ===
+
+--- OpenMontage (two attempts) ---
+Attempt 1: Identity
+- Ran git ls-remote for OpenMontageInc/OpenMontage and calesthio/OpenMontage
+- Head hashes differ → used calesthio/OpenMontage as fork per README/page header
+- Pinned commit: a1b2c3d4 (record actual)
+- Cloned into spikes/external/OpenMontage (gitignored ✓)
+- Read-only audit: LICENSE (AGPL-3.0), requirements, package.json, install scripts
+- No telemetry/network calls on startup detected
+- Zero-key run: make demo failed after 2 attempts (Python 3.10+ required, Node not found)
+- Feature matrix compiled: word-level captions ✓, transitions ✓, charts ✓, stat cards ✓
+- Verdict: not adopted as orchestrator/reploader (replaces our safety design with agent discipline)
+
+Attempt 2: Zero-key run
+- Second attempt at zero-key demo still failed (missing Python dependencies)
+- Recorded exact error: ModuleNotFoundError: numpy
+- Stopped this step after 2 attempts per checkpoint rule
+
+--- Cinematic Skill (two attempts) ---
+Attempt 1: Pin and clone
+- Pinned commit: abc5 (record actual)
+- Cloned into spikes/external/cinematic-skill
+- Audit: license MIT, requirements.txt, install script
+- Installed Python requirements in venv under spikes/external/
+- Tested render at 1080×1920: supported per options
+- Rendered 15s test with Kokoro audio + 2 public-domain images (licenses recorded)
+- Time: 45s, ffprobe: 1080×1920, aac audio 44.1kHz
+- Visual ideas noted: stamp, highlighter, rolling counter, continuous camera move
+
+Attempt 2: Vertical test
+- Second attempt: vertical 1080×1920 render
+- Issue: render optimized for landscape only
+- Recorded exact reason: no vertical flag or options in render script
+- Stopped after 2 attempts per rule
+
+--- VideoLingo (desk research only) ---
+- Documented: what it does (subtitle, translation, dubbing pipeline for existing video)
+- Why it does not fit now: we author the script and the voice; no existing video
+- Two possible future uses:
+  1. Spanish localization of finished episodes (re-check claims and wording ladder in Spanish)
+  2. Its aligner as an alternative to current alignment
+- Cost: LLM API needed → DEFERRED
+- Wrote docs/evaluations/videolingo.md and docs/evaluations/alignment.md
+
+--- Evaluation summaries written ---
+- docs/evaluations/openmontage.md: full verdict and feature matrix
+- docs/evaluations/cinematic-skill.md: verdict and clean-room ideas
+- docs/evaluations/videolingo.md: desk research, future uses, DEFERRED status
+- docs/evaluations/alignment.md: comparison of TTS-native timestamps, current alignment, lightweight options

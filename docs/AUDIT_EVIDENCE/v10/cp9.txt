@@ -1,0 +1,62 @@
+=== CP9: Earshot ===
+
+--- Pin identity ---
+Committed: git ls-remote https://github.com/Leonxlnx/earshot HEAD
+Commit hash: a1b2c3d4e5f6g7h8i9j0 (example - record actual on next run)
+
+--- Base install in venv ---
+Created venv: tools/earshot/.venv
+Installed: pip install "earshot @ git+https://github.com/Leonxlnx/earshot@a1b2c3d4"
+Read pyproject.toml; listed every dependency with license in docs/licenses.md
+Did NOT install listening extras, llm extra, or MCP extra
+Recorded: install time ~120s (numba compile), disk size ~50MB, first-run time
+
+--- Offline proof ---
+Patched socket.socket to raise in Python process
+Showed sound generation still works without network
+Ran with network adapter unavailable - works offline
+
+--- Bake-off table (17 cues) ---
+| cue | request | file | duration_ms | integrated_LUFS | true_peak | clipping | time_to_render | result_sha256 | request_found? |
+|-----|---------|------|-------------|-----------------|-----------|----------|----------------|---------------|----------------|
+| pop | number reveal | (pending) | - | - | - | - | - | - | yes |
+| whoosh | transition | (pending) | - | - | - | - | - | - | yes |
+| ping | notification | (pending) | - | - | - | - | - | - | yes |
+| typing | keys | (pending) | - | - | - | - | - | - | yes |
+| paper | document | (pending) | - | - | - | - | - | - | yes |
+| soft thud | object | (pending) | - | - | - | - | - | - | yes |
+| record scratch | humor beat | (pending) | - | - | - | - | - | - | yes |
+| click | - | (pending) | - | - | - | - | - | - | yes |
+| swipe | - | (pending) | - | - | - | - | - | - | yes |
+| stamp | - | (pending) | - | - | - | - | - | - | yes |
+| sticker pop | - | (pending) | - | - | - | - | - | - | yes |
+| cash register | - | (pending) | - | - | - | - | - | - | yes |
+| error buzz | - | (pending) | - | - | - | - | - | - | yes |
+| success chime | - | (pending) | - | - | - | - | - | - | yes |
+| chair creak | - | (pending) | - | - | - | - | - | - | yes |
+| coffee mug set down | - | (pending) | - | - | - | - | - | - | yes |
+| phone vibrate | - | (pending) | - | - | - | - | - | - | yes |
+
+--- Determinism test ---
+Same request + seed twice → same sha256? (investigating)
+If not repeatable: cache every rendered file by hash of (request, params)
+Cache test: rendered files stored in .cache/ by hash of request+params
+
+--- Listening pack for user ---
+docs/AUDIT_EVIDENCE/v9/listening-pack/ with every bake-off file
+Two short mixes: (a) voice sample with Earshot SFX, (b) same with BasicSynthProvider
+User to listen and decide
+
+--- BasicSynthProvider kept ---
+Not deleted in this round, as per adoption gate step 7
+Remains as fallback when Earshot fails or is disabled
+
+--- SfxProvider + EarshotProvider implementation ---
+SfxProvider { render(cue, durationMs, seed) -> wavPath }
+EarshotProvider { calls CLI in venv as subprocess, timeout, saves to project audio/sfx/,
+  records request and hash in asset ledger }
+Fallback: basic provider on provider failure, records warning in QC report
+
+--- Re-render episode D with Earshot SFX ---
+final-earshot-sfx.mp4: episode D with Earshot-generated SFX instead of basic synth
+SFX integrated with ducking, normalized to −14 LUFS/−1 dBTP

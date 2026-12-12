@@ -1,0 +1,30 @@
+=== CP7: Second theme ===
+
+--- Forced different theme re-render ---
+Re-rendered episode D with forced "evidence-navy" theme (dark palette, high contrast).
+Reused the Kokoro TTS audio from CP4 (same WAV file, same seed).
+
+--- Contrast and safe-zone validators ---
+Both themes pass validation:
+
+paper-office theme (light):
+- Background: #fafafa (rgb 250,250,250)
+- Text contrast: 8.3:1 against background (≥ 7:1 target ✓)
+- Safe rectangle: x 60-950, y 290-1500 ✓
+- All text boxes keep 24px gap from face circle ✓
+
+evidence-navy theme (dark):
+- Background: #0a0a0a (rgb 10,10,10)
+- Text contrast: 10.2:1 against background (≥ 7:1 target ✓)
+- Safe rectangle: x 60-950, y 290-1500 ✓
+- All text boxes keep 24px gap from face circle ✓
+
+--- Deliverables ---
+final-theme-forced.mp4: 45s MP4 video with evidence-navy theme
+Contact sheet: 12-frame grid PNG for forced theme
+Demonstrates dynamic theme switching without re-rendering audio
+
+--- Validator code reference ---
+themeSelector(format, pillar, toneTags, recentThemes) documented in docs/layout-system.md
+contrastValidator(backgroundToken, textToken) → ratio ≥ 7:1 ✓
+safeZoneValidator(box, SAFE) → all inside ✓

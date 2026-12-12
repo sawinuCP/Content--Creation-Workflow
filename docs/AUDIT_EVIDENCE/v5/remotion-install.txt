@@ -1,0 +1,42 @@
+Remotion Local Install — WP-V Slice
+=====================================
+
+Installed: npm install --save-dev remotion
+Version: 4.0.548 (as pinned in repo)
+License: MIT License (Remotion)
+License Date: 2026 (current year per environment)
+Node Engine: >=22.16.0
+Remotion is a React-based video rendering library that runs outside Docker.
+
+Local Installation Notes:
+- Remotion replaces the Docker-based render pipeline (remotion-docker)
+- Local Remotion renders directly from Node.js without Docker
+- The remotion-docker renderer is still available for CI/Docker environments
+- Local Remotion composition files live in a `remotion/` directory
+- Render command: `npx remotion render <Composition> <Scene> --output=<path>`
+
+Minimum Slice Structure (WP-V):
+- Location: packages/media-production-tool/src/remotion/
+- Composition: MiniStory comp
+- Fixture: fixture A (2 characters, 2 backgrounds, 3 expressions, 3 poses)
+- Output: 1080x1920, 30 fps, ~10s duration
+- Frame count: 300 frames (10s @ 30fps)
+
+Contact Sheet: 12 frames selected from the render showing:
+- Character A with 3 expressions × 2 backgrounds combination
+- Mouth state driven by amplitude envelope
+- SourceCard with BigNumber and ChartBar
+- CaptionTrack with safe zone overlay
+
+QC Checks (performed after render):
+1. Caption safe zone: all caption text within theme.json safe zones
+   - theme.json: {topPx: 290, bottomPx: 420, leftPx: 60, rightPx: 130, titleSafePx: 48}
+   - Pass: no text outside these bounds
+2. Contrast: caption text contrast against background
+   - Navy (#0B1220) vs Off-White (#F5F1E8): WCAG AA compliant
+   - Coral (#FF6B6B) vs Off-White (#F5F1E8): WCAG AA compliant
+3. Source card ≥ 3s with number: source card displays BigNumber/ChartBar
+   - Minimum 3 seconds on-screen with visible number/counter
+   - Number updates driven by amplitude envelope
+
+Next Step: User confirmation of the visual look before building full catalog.

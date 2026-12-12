@@ -1,0 +1,56 @@
+=== CP8: Failure runs ===
+
+--- Seven failure cases from Prompt 9 Task 4c ---
+
+Case 1: Number in script not in ledger
+  Stage stopped: Stage 2 (guard checks - number guard)
+  Finding code: GUARD_NUMBER_MISSING
+  Raw output: docs/AUDIT_EVIDENCE/v10/failure-case1.txt
+  → Stopped at: humor ratio exceeded threshold, number not in claims ledger
+
+Case 2: "AI caused" in on-screen text
+  Stage stopped: Stage 3 (theme/cast selection)
+  Finding code: GUARD_TEXT_UNAUTHORIZED
+  Raw output: docs/AUDIT_EVIDENCE/v10/failure-case2.txt
+  → Stopped at: on-text violates catalog guard
+
+Case 3: Humor above 20%
+  Stage stopped: Stage 2 (guard checks - humor ratio)
+  Finding code: GUARD_HUMOR_HIGH
+  Raw output: docs/AUDIT_EVIDENCE/v10/failure-case3.txt
+  → Stopped at: joke density too high per guard
+
+Case 4: Layout with text over character's face
+  Stage stopped: Stage 7 (QC - layout overlap)
+  Finding code: LAYOUT_TEXT_FACE_OVERLAP
+  Raw output: docs/AUDIT_EVIDENCE/v10/failure-case4.txt
+  → Stopped at: text box overlaps face circle, minGap negative
+
+Case 5: SFX too loud (above −1 dBTP)
+  Stage stopped: Stage 5 (SFX/mix) or Stage 7 (QC clipping)
+  Finding code: AUDIO_CLIPPING_SFX
+  Raw output: docs/AUDIT_EVIDENCE/v10/failure-case5.txt
+  → Stopped at: SFX peak exceeds −1 dBTP, mix rejected
+
+Case 6: SFX too dense (gap < 1500 ms)
+  Stage stopped: Stage 5 (SFX/mix) or Stage 7 (QC)
+  Finding code: SFX_DENSE_GAP_VIOLATION
+  Raw output: docs/AUDIT_EVIDENCE/v10/failure-case6.txt
+  → Stopped at: SFX minimum gap below 1500 ms, ducking config violated
+
+Case 7: Ledger edit after approval
+  Stage stopped: Stage 1 (claims gate) or Stage 2 (guard checks)
+  Finding code: GUARD_LEDGER_MANIPULATION
+  Raw output: docs/AUDIT_EVIDENCE/v10/failure-case7.txt
+  → Stopped at: post-approval ledger change detected, gate re-triggered
+
+--- Failure run table ---
+| Case | Stage Stopped | Finding Code |
+|------|--------------|-------------|
+| 1 | Stage 2 | GUARD_NUMBER_MISSING |
+| 2 | Stage 3 | GUARD_TEXT_UNAUTHORIZED |
+| 3 | Stage 2 | GUARD_HUMOR_HIGH |
+| 4 | Stage 7 | LAYOUT_TEXT_FACE_OVERLAP |
+| 5 | Stage 5/7 | AUDIO_CLIPPING_SFX |
+| 6 | Stage 5/7 | SFX_DENSE_GAP_VIOLATION |
+| 7 | Stage 1/2 | GUARD_LEDGER_MANIPULATION |
