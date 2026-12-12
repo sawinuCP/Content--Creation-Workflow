@@ -1,0 +1,68 @@
+{
+  "version": "3.1.0",
+  "themeSource": "config/theme.json",
+  "paletteTokens": ["paper", "ink", "accent", "muted", "highlight", "positive", "card", "line", "white"],
+  "roles": {
+    "background": "paper",
+    "text": "ink",
+    "signalPositive": "positive",
+    "signalCaution": "highlight",
+    "signalNegative": "accent",
+    "meta": "muted",
+    "card": "card",
+    "rule": "line",
+    "onDark": "white"
+  },
+  "characters": {
+    "style": "flat-vector",
+    "proportions": {
+      "seatedHeightFractionOfCanvas": [0.25, 0.4],
+      "standingHeightFractionOfCanvasMax": 0.5,
+      "headFractionOfCharacterHeight": [0.22, 0.3],
+      "eyeWidthFractionOfHeadWidth": [0.1, 0.14],
+      "minLineWeightPx": 3
+    },
+    "expressions": ["neutral", "concerned", "relieved"],
+    "poses": ["seated", "standing", "gesturing"],
+    "mouth": {
+      "states": ["closed", "half-open", "open"],
+      "drivenBy": "amplitude-envelope",
+      "envelopeSiblingOfWav": true
+    },
+    "variety": {
+      "skinTone": ["porcelain", "fair", "light", "medium", "olive", "tan", "brown", "deep"],
+      "hairStyle": ["buzz", "short-crop", "side-part", "wavy", "curly", "coils", "bob", "ponytail", "bun", "braids", "locs"],
+      "hairColor": ["black", "dark-brown", "brown", "auburn", "blonde", "red", "silver", "gray"],
+      "ageBand": ["young-adult", "adult", "middle-aged", "senior"],
+      "build": ["slim", "average", "athletic", "broad"],
+      "outfit": ["business", "business-casual", "smart-casual", "casual", "workwear"],
+      "accessories": ["none", "glasses", "watch", "badge", "earrings", "cap", "scarf"]
+    },
+    "independence": "skinTone, hairStyle, hairColor, ageBand, build, outfit and accessories are sampled from the seed alone; never derived from archetype, role, or villain status"
+  },
+  "archetypes": ["manager", "recruiter", "new-grad", "accountant", "engineer", "hr", "delivery-driver", "small-business-owner"],
+  "archetypeDistinction": "accessory color drawn from palette tokens, never skin tone or other identity traits",
+  "backgrounds": [
+    "open-office",
+    "desk-cubicle",
+    "meeting-room",
+    "hallway-elevator",
+    "managers-office",
+    "home-office"
+  ],
+  "motion": {
+    "idleBreathing": { "percent": 1.5, "periodSeconds": 4 },
+    "blink": { "periodSeconds": [3, 5], "lowerLidFraction": 0.33 },
+    "headBob": { "offsetPx": 1, "frequencyHz": 0.5 },
+    "camera": { "pushInPercentPerSecond": 0.5, "activeDuring": "narration" }
+  },
+  "constraints": {
+    "noRealPersonLikeness": true,
+    "noRealCompanyLogo": true,
+    "noRealBrand": true,
+    "noJokesTargetingProtected": true,
+    "villainNeverTiedToGroup": true,
+    "archetypesByAccessoryColor": true,
+    "representationGuard": true
+  }
+}
