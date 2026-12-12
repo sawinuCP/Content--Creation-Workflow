@@ -4,6 +4,7 @@ node_modules
 ContentWorkflow/models
 ContentWorkflow/projects
 ContentWorkflow/archives
+ContentWorkflow/samples
 tmp_filelist.txt
 *.log
 __pycache__

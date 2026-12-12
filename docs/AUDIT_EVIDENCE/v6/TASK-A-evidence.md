@@ -61,4 +61,43 @@ Item 2 note: the test verifies structure, valid JSON, four eval cases per skill,
 
 ## 5. Final full-suite result
 
-FINAL_SUITE_PLACEHOLDER
+Command:
+
+```powershell
+cd "C:\MIHA\Content  Creation Workflow"
+npx vitest run
+```
+
+Real output (saved in `docs/AUDIT_EVIDENCE/v6/test-run.txt`):
+
+```
+ Test Files  49 passed | 2 skipped (51)
+      Tests  292 passed | 2 skipped (294)
+   Start at  18:31:08
+   Duration  379.93s (transform 5.75s, setup 0ms, collect 18.12s, tests 566.68s, environment 4ms, prepare 32.77s)
+EXIT: 0
+```
+
+Comparison with the last good baseline (**286 passed, 2 skipped**):
+
+- Failures: **5 -> 0**.
+- Passed: **286 -> 292** (+6 net).
+- Skipped: **2 -> 2** (unchanged).
+- Test files: 49 passed, 2 skipped.
+
+The +6 net is the net effect of the 5 repaired files, 11 tests added this round
+(`casting.test.ts` 3, `guards-prompt5.test.ts` 5, `strict-theme.test.ts` 1,
+`skill-examples.test.ts` 2), and the round's start point of 283 collected tests.
+No test was skipped or weakened to reach this result.
+
+### Explicit IDEA -> SCRIPT_DRAFT assertion
+
+Added to `apps/local-api/src/http/server.test.ts`:
+
+```ts
+const afterGenerate = await (await fetch(url(`/api/projects/${id}`))).json();
+expect(afterGenerate.record.state).toBe("SCRIPT_DRAFT");
+```
+
+Re-run after the edit: `1 file / 3 tests passed, EXIT 0`
+(`docs/AUDIT_EVIDENCE/v6/server-test-scriptdraft.txt`), then the full suite above.
