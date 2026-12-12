@@ -1,0 +1,144 @@
+# Decisions
+
+Append-only. Each decision records context, choice, and consequence.
+
+## D-001 — v2 spec file missing
+- Date: 2026-12-11
+- Context: Phase 0 recon asked for `shorts-workflow-local-v2.md` in the repository.
+  It does not exist anywhere in the checkout.
+- Decision: Use the v3 enhancement brief supplied in conversation plus the repo's
+  `SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md`, `README.md`, and existing code as the
+  source of truth. Do not invent v2 requirements that are not in those sources.
+- Consequence: `PLAN.md` records the v3 gap analysis directly from the observed codebase.
+  If the user later supplies the v2 file, reconcile it before further v3 work.
+
+## D-002 — Repository is not a git repository
+- Date: 2026-12-11
+- Context: The v3 process asks for small commits per work package. `git status` is not
+  available here (no `.git` directory).
+- Decision: Keep changes small and reviewable, run tests after each work package, and
+  record the deviation here. Do not initialise a git repository without the user's consent.
+- Consequence: There is no commit history for v3 work; `PLAN.md` is the progress log.
+
+## D-003 — Additive v3 state machine
+- Date: 2026-12-11
+- Context: Existing projects and tests depend on the v1 `IDEA … DELIVERED` flow.
+- Decision: Add `CLAIMS_DRAFT`, `CLAIMS_VERIFIED`, and `PACKAGED` states and keep every
+  legacy transition valid. v3 projects use the claim path; legacy projects remain readable.
+- Consequence: `isAllowedForward` supports both flows. Gate 0 is additive and does not
+  change existing gate 1/2/3 behaviour.
+
+## D-004 — Guards are pure and deterministic
+- Date: 2026-12-11
+- Context: Numbers, banned phrases, safe zones, durations, contrast, and variation are
+  checkable without a model.
+- Decision: Implement all guards as pure functions returning structured findings. Models
+  may propose content, but code decides pass/fail.
+- Consequence: Guards are cheap to test offline and can run in the UI, CLI, and package step.
+
+## D-005 — Fixtures are visibly marked and blocked by default
+- Date: 2026-12-11
+- Context: Sample statistics must never look real or ship accidentally.
+- Decision: Every fixture artifact carries `"fixture": true`; the rendered video includes a
+  persistent `FIXTURE: DO NOT PUBLISH` watermark; packaging refuses fixtures unless the
+  caller explicitly passes `--allow-fixture`.
+- Consequence: Fixture renders are for QA only; a second explicit action is required to
+  produce a fixture package.
+
+## D-006 — Sample render uses host FFmpeg, not Remotion
+- Date: 2026-12-11
+- Context: The definition of done requires offline `sample:render` for all fixtures.
+  Remotion requires Docker and is opt-in.
+- Decision: `sample:render` composes a deterministic vertical video with host FFmpeg
+  (`lavfi` colour plates + drawtext + a silent AAC track for QA). Remotion stays optional;
+  narration audio is not required to validate the package shape.
+- Consequence: Fixtures render anywhere FFmpeg is installed; visual richness is limited
+  until the deferred AI visual stage lands.
+
+## D-007 — Replay is a transport, not a new provider
+- Date: 2026-12-11
+- Context: `LLM_MODE=replay` must run offline and free.
+- Decision: Implement replay as a `ClaudeTransport` selected by `LLM_MODE`. Record mode
+  wraps the live transport and writes canonical JSON. Replay mode never falls back to the
+  network; a missing recording fails closed.
+- Consequence: Tests can record once, replay forever, and prove no network usage.
+
+## D-008 — No new heavyweight dependencies
+- Date: 2026-12-11
+- Context: v3 can be built with Node, existing packages, and FFmpeg.
+- Decision: Do not add image/LLM/vector libraries. Add no dependency for hashing, config,
+  contrast maths, or fixture rendering.
+- Consequence: Implementation is small and auditable; future AI vision/music stages can add
+  dependencies only after explicit user approval.
+
+## D-009 — Gate 0 can start from `BRIEF_DRAFT`
+- Date: 2026-12-11
+- Context: New projects are created in `BRIEF_DRAFT`, but the v3 claim path starts at
+  `CLAIMS_DRAFT`. Without an edge, gate 0 could not run on any newly created project.
+- Decision: Add `BRIEF_DRAFT → CLAIMS_DRAFT` as a forward edge. `approveClaims` advances a
+  project from `IDEA` or `BRIEF_DRAFT` into `CLAIMS_DRAFT` before writing the approval.
+- Consequence: Legacy brief flow is unchanged; a project can choose the v3 claim path at any
+  time before scripting.
+
+## D-010 — `sample:render` accepts bare positional arguments
+- Date: 2026-12-11
+- Context: On this Windows setup, `npm run sample:render -- --episode B` forwards only `B`
+  to the script; the `--episode` token is dropped. The same happens for `--no-allow-fixture`.
+- Decision: Parse normal flags first, then accept bare positional values. A single token is
+  treated as the episode; `no-allow-fixture` is recognised as an override token.
+- Consequence: Both `npm run sample:render -- --episode B` and
+  `npx tsx scripts/sample-render.ts --episode B` select episode B; the refusal path still
+  works from either launcher.
+
+## D-011 — Fixture watermark is part of `publish-pack.json`
+- Date: 2026-12-11
+- Context: `fixtureGuard` requires every fixture artifact string to contain
+  `FIXTURE: DO NOT PUBLISH`, but the publish pack only carried `fixture: true`.
+- Decision: Add an optional `watermark` field to `PublishPack` and set it to
+  `FIXTURE: DO NOT PUBLISH` for fixture packages. Update the JSON schema accordingly.
+- Consequence: The JSON package itself is unmistakably a fixture; non-fixture packages omit
+  the field.
+
+## D-012 — Slow narration tests get explicit timeouts
+- Date: 2026-12-11
+- Context: Two CPU narration tests run real TTS/alignment and take 100–290 s on this machine.
+  They used the 60 s default and timed out, leaving `npm test` red for environmental reasons.
+- Decision: Raise only those two test timeouts (240 s and 420 s). No production code changes.
+- Consequence: `npm test` completes green in about 8 minutes on this machine; nothing is skipped.
+
+## D-013 — Cost formula corrected: config/models.json prices are per 1M tokens
+- Date: 2026-12-11
+- Context: The initial cost report used per-K token prices ($0.1 per 1K), inflating costs ~1000x. The prices in `config/models.json` are per 1M tokens.
+- Decision: Write `scripts/estimate-cost.js` using the formula `cost = sum(input/1M * inputPerM + output/1M * outputPerM + cache/1M * cachePerM)`. The correct cost per episode is $0.1162, well below the $0.25 target.
+- Consequence: Decisions D-014 and D-017 that were based on the inflated cost are revisited; the $0.25 target is achievable without creator-owned recordings.
+
+## D-014 — 12 skills from master prompt: 2 match by name, 10 need adding or updating
+- Date: 2026-12-11
+- Context: Only `narration-director` and `storyboard-director` match by name with existing skills. The remaining 10 skills from the master prompt catalog (humour-punchup, risk-review, series-planner, comment-reply-planner, final-quality-review, and 5 others) differ from the 12 skills in `config/skills.json`.
+- Decision: Add `humour-punchup` skill with proper SKILL.md, references, examples, and eval cases. Update all 12 `config/skills.json` skills to have 4 eval cases each (2 good, 1 near-miss, 1 failure failing a named guard). Document which master-prompt skills are extra vs. which config skills are extra.
+
+## D-015 — Theme single source of truth: config/theme.json
+- Date: 2026-12-11
+- Context: Three sources of theme values existed: `config/theme.json` (220/360/72/72, caption 56px), Remotion `Short.tsx` (0.16/0.18/0.08 of canvas), and master prompt (top 290, bottom 420, left 60, right 130, caption ~68px). The 72px right margin was too small for YouTube Shorts UI.
+- Decision: Use `config/theme.json` as the single source of truth. Update `Short.tsx` to read safeZones, caption size, and colors from `theme.json`. Adopt master prompt values (top 290, bottom 420, left 60, right 130, caption 68px). Record the reconciliation in `docs/STATE_REPORT.md`.
+
+## D-016 — Gate bypass paths closed in transition rules
+- Date: 2026-12-11
+- Context: The forward transitions in `packages/domain-schemas/src/transitions.ts` previously allowed `BRIEF_APPROVED → SCRIPT_DRAFT` and `BRIEF_APPROVED → RESEARCH_READY → SCRIPT_DRAFT` without passing through `CLAIMS_VERIFIED`. These have been replaced with `BRIEF_APPROVED → CLAIMS_DRAFT`, `BRIEF_APPROVED → CLAIMS_VERIFIED`, and `RESEARCH_READY → CLAIMS_DRAFT`, ensuring all paths to `SCRIPT_DRAFT` and later go through the human claim gate.
+- Consequence: All v3 projects must go through the claim gate. The `BRIEF_DRAFT → CLAIMS_DRAFT` edge (D-009) allows new projects to enter the claim path from the legacy brief state, but no edge allows skipping from `BRIEF_DRAFT` or `IDEA` directly to `SCRIPT_DRAFT` or later.
+
+## D-017 — FFmpeg renderer now reads safe zones from theme.json
+- Date: 2026-12-11
+- Context: The FFmpeg render pipeline (`packages/media-production-tool/src/compose.ts` and `packages/media-production-tool/src/renderers/ffmpeg.ts`) had hardcoded `SAFE_TOP = 0.14` for caption positioning. This has been replaced with reading `theme.json.safeZones.topPx` (value: 290) at render time.
+- Consequence: Caption position now uses the reconciled theme values (top 290px for 1080p canvas), consistent with the single source of truth.
+
+## D-018 — RESEARCH_READY → SCRIPT_DRAFT now routes through CLAIMS_DRAFT
+- Date: 2026-12-11
+- Context: The forward transition `RESEARCH_READY → SCRIPT_DRAFT` was a potential gate bypass, allowing projects to skip the claims verification step. It has been changed to `RESEARCH_READY → CLAIMS_DRAFT`, ensuring all paths go through `CLAIMS_DRAFT → CLAIMS_VERIFIED → SCRIPT_DRAFT`.
+- Consequence: No project can reach `SCRIPT_DRAFT` or later without passing the human claim gate, including through the `RESEARCH_READY` legacy path.
+
+## D-019 — Direct `BRIEF_APPROVED → CLAIMS_VERIFIED` edge removed
+- Date: 2026-12-11
+- Context: A direct forward edge `BRIEF_APPROVED → CLAIMS_VERIFIED` was present in the transition rules, allowing projects to skip the claims verification step (`CLAIMS_DRAFT` and the human approval hash check). This edge was removed to enforce that `CLAIMS_VERIFIED` must be reachable only through `approveClaims` with a matching ledger hash.
+- Decision: Removed the direct `BRIEF_APPROVED → CLAIMS_VERIFIED` edge from `FORWARD_TRANSITIONS` in `packages/domain-schemas/src/transitions.ts`. The only valid paths to `CLAIMS_VERIFIED` are now: `BRIEF_APPROVED → CLAIMS_DRAFT → CLAIMS_VERIFIED` (human gate) and `RESEARCH_READY → CLAIMS_DRAFT → CLAIMS_VERIFIED`.
+- Consequence: No project can reach `CLAIMS_VERIFIED` (and therefore `SCRIPT_DRAFT` and later) without a pinned approval hash from gate 0. This closes the bypass path that the direct edge represented.
