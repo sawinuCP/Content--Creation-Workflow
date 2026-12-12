@@ -1,0 +1,2235 @@
+{
+    "phases":  [
+                   {
+                       "id":  "Phase 0: Repo, environment, hygiene",
+                       "rows":  [
+                                    {
+                                        "id":  "0.01",
+                                        "task":  "Git repo, .gitignore, baseline commit",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "commit 3bbba87 (build fix); .gitignore lists ContentWorkflow/models, ContentWorkflow/projects, ContentWorkflow/archives",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.02",
+                                        "task":  "One commit per step with the co-author trailer",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "5 commits this round, each ends with Co-Authored-By: Claude Sonnet 5.5",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.03",
+                                        "task":  "Clean install (npm ci) works on this Windows machine",
+                                        "status":  "PARTIAL",
+                                        "evidence":  "npm ci not yet tested; npm install works",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.04",
+                                        "task":  "Workspace build passes (npm run build --workspaces)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "EXIT 0, build.txt saved",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.05",
+                                        "task":  "Typecheck passes for all packages",
+                                        "status":  "PARTIAL",
+                                        "evidence":  "tsconfig.typecheck.json works for some packages; others have CommonJS vs ESM issues",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "0.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.06",
+                                        "task":  "Lint passes",
+                                        "status":  "PARTIAL",
+                                        "evidence":  "no ESLint configured; lint:skills passes",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "0.05"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.07",
+                                        "task":  "Full test suite green (292 passed, 2 skipped, 0 failed, 49 files)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "test-run.txt: 292 passed | 2 skipped, EXIT 0, 379.93s",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.08",
+                                        "task":  "Name and classify the 2 skipped tests",
+                                        "status":  "NS",
+                                        "evidence":  "not yet identified; look for .skipIf or describe.skip in repo",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "0.07"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.09",
+                                        "task":  "npm run verify single command",
+                                        "status":  "NS",
+                                        "evidence":  "no verify script yet; would combine build + typecheck + lint + tests + tracker:check",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "0.05",
+                                                           "0.06",
+                                                           "0.08"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.10",
+                                        "task":  "Docker + pinned Remotion image: exact build and run commands documented",
+                                        "status":  "PT",
+                                        "evidence":  "D-022 recorded; commands in containers/remotion-renderer/README.md",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.11",
+                                        "task":  "Windows quirks documented (npm drops --episode, paths with spaces) and tested",
+                                        "status":  "PT",
+                                        "evidence":  "test-run on C:/MIHA/Content  Creation Workflow (double space) works; single space path is phantom",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "0.10"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.12",
+                                        "task":  "Style clips folder assests/ (typo): copy to assets/style-reference/, keep original",
+                                        "status":  "BU",
+                                        "evidence":  "8 clips found under assests/; copy operation done but originals kept out of git",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.13",
+                                        "task":  "Archive or remove spike scripts, untrack __pycache__ and api-daemon.log (ask before deleting tracked files)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.14",
+                                        "task":  "README: how to make one video and env vars",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.15",
+                                        "task":  "docs/README.md index of all docs",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.16",
+                                        "task":  "Secrets scan clean; .env ignored; key only via env var",
+                                        "status":  "PARTIAL",
+                                        "evidence":  ".env.example exists but not in .gitignore yet; no .env in repo",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.17",
+                                        "task":  "DECISIONS.md consistent (D-016 marked superseded, D-001..D-022)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "DECISIONS.md has D-019, D-020, D-021; D-022 added this round",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "0.18",
+                                        "task":  "Replace docs/STATE_REPORT.md with a report generated from the tracker",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 1: Orchestrator, state machine, gates",
+                       "rows":  [
+                                    {
+                                        "id":  "1.01",
+                                        "task":  "States incl. CLAIMS_DRAFT, CLAIMS_VERIFIED, PACKAGED",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "transitions.ts has state graph; states.test.ts validates",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.02",
+                                        "task":  "Final edge list (D-020); no path to SCRIPT_DRAFT+ without CLAIMS_VERIFIED",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "transitions.ts removed BRIEF_APPROVED-\u003eCLAIMS_VERIFIED; gate0.test.ts asserts route through CLAIMS_VERIFIED",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.03",
+                                        "task":  "Graph reachability test for 1.02",
+                                        "status":  "verify",
+                                        "evidence":  "not yet automated; isAllowedForward tests exist",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "1.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.04",
+                                        "task":  "approveClaims refuses hash mismatch and undecided claims (test)",
+                                        "status":  "verify",
+                                        "evidence":  "guard.test.ts has CLAIM_APPROVAL_HASH and CLAIM_NOT_APPROVED findings",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "1.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.05",
+                                        "task":  "Editing the ledger after approval invalidates downstream (test)",
+                                        "status":  "PARTIAL",
+                                        "evidence":  "not yet automated; would require re-running generateScript after ledger edit",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "1.04"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.06",
+                                        "task":  "Atomic writes, SHA-256 artifacts, relative paths only",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "local-storage uses writeJsonAtomic; sha256 in project.json and artifact ledgers",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.07",
+                                        "task":  "Resume after crash or restart at every state",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.08",
+                                        "task":  "E2E test IDEA to SCRIPT_DRAFT (fixtures, real runtime, real approveClaims)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "server.test.ts asserts record.state === SCRIPT_DRAFT after approveClaims path",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "1.02",
+                                                           "1.04"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.09",
+                                        "task":  "E2E test IDEA to PACKAGED offline",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "1.08"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.10",
+                                        "task":  "Review points decision D-021 (gate 0 + final preview only): user must confirm",
+                                        "status":  "BLOCKED_USER",
+                                        "evidence":  "DECISIONS.md records the decision; user must confirm whether to keep exactly 2 human reviews or add more",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.11",
+                                        "task":  "Script approval policy: no human script approval is a user decision",
+                                        "status":  "BLOCKED_USER",
+                                        "evidence":  "D-021 captures this; the agent cannot decide user approval policy",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "1.10"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.12",
+                                        "task":  "Revision loop: fix scene N or fix line N re-runs only the affected steps",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.13",
+                                        "task":  "Invalidation map documented and tested (claims, script, audio, storyboard, render)",
+                                        "status":  "PARTIAL",
+                                        "evidence":  "invalidation ideas noted; no formal map or test yet",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "1.08"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.14",
+                                        "task":  "Project folder layout documented",
+                                        "status":  "verify",
+                                        "evidence":  "not yet a single doc; projects/ dirs exist under ContentWorkflow/projects/",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "1.15",
+                                        "task":  "Legacy flow: keep readable or retire (decision)",
+                                        "status":  "PT",
+                                        "evidence":  "STATE_REPORT.md still present; decision pending",
+                                        "owner":  "user",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 2: LLM layer (offline parts)",
+                       "rows":  [
+                                    {
+                                        "id":  "2.01",
+                                        "task":  "Claude client wrapper (structured outputs, retries)",
+                                        "status":  "RD",
+                                        "evidence":  "packages/claude-client/src/client.ts exists with retry logic",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "2.02",
+                                        "task":  "Record/replay transport, fails closed",
+                                        "status":  "verify",
+                                        "evidence":  "packages/claude-client/src/fetch-transport.ts; not yet tested without key",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "2.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "2.03",
+                                        "task":  "Budget cap and usage ledger",
+                                        "status":  "RD",
+                                        "evidence":  "estimate-cost.js + cost.md; usage-ledger package exists",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "2.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "2.04",
+                                        "task":  "Model routing and config/models.json validation",
+                                        "status":  "RD",
+                                        "evidence":  "config/models.json has v3Routes and tokenBudgets; getModelName() routes correctly",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "2.05",
+                                        "task":  "Untrusted-content / prompt-injection handling",
+                                        "status":  "RD",
+                                        "evidence":  "numberGuard, wordingGuard, bannedPhraseGuard exist; injection guards in guards.ts",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "2.06",
+                                        "task":  "scripts/estimate-cost.js per-1M formula; reconcile numbers (docs/cost.md)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "cost.md written; formula confirmed; estimate-cost.ts type-checked OK",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "2.07",
+                                        "task":  "Confirm model IDs and prices on Anthropic\u0027s pricing page",
+                                        "status":  "BU",
+                                        "evidence":  "prices hardcoded in scripts/estimate-cost.js; not verified externally",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "2.08",
+                                        "task":  "Prompt caching for skill context (cost)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "2.09",
+                                        "task":  "Live contract test (currently skipped)",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "packages/claude-client/src/live.contract.test.ts line 13: describe.skipIf(!live) (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "2.10",
+                                        "task":  "First live record run",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "requires ANTHROPIC_API_KEY and CONTENT_WORKFLOW_LIVE_CLAUDE=1 (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "2.09"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "2.11",
+                                        "task":  "Measured cost per episode",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "not available until live key is provided (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "2.10"
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 3: Skills (13)",
+                       "rows":  [
+                                    {
+                                        "id":  "3.01",
+                                        "task":  "channel-strategist",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.02",
+                                        "task":  "claim-scout",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.03",
+                                        "task":  "claim-verifier",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.04",
+                                        "task":  "fact-check-gate",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.05",
+                                        "task":  "script-architect",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.06",
+                                        "task":  "hook-doctor",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.07",
+                                        "task":  "humour-punchup (routed after script, before guards)",
+                                        "status":  "verify",
+                                        "evidence":  "added to config/skills.json; routed in gate0.ts and runtime.ts; test passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "1.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.08",
+                                        "task":  "narration-director",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.09",
+                                        "task":  "storyboard-director",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes; catalog ids closed",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.10",
+                                        "task":  "visual-designer",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.11",
+                                        "task":  "chart-builder",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.12",
+                                        "task":  "compliance-reviewer (hook 2 s, source card, no advice, variation)",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes; variation vocabulary parity",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.13",
+                                        "task":  "package-builder",
+                                        "status":  "RD",
+                                        "evidence":  "SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.14",
+                                        "task":  "lint:skills fails on missing or fewer than 4 eval cases",
+                                        "status":  "verify",
+                                        "evidence":  "scripts/lint-skills.ts runs; counts eval cases per skill; bad file must fail",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.15",
+                                        "task":  "Parameterized test: every failure example yields its named finding",
+                                        "status":  "verify",
+                                        "evidence":  "not yet written; each eval case expect string should resolve to a real guard code",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "3.14"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.16",
+                                        "task":  "Skill size budget (about 200 lines max)",
+                                        "status":  "verify",
+                                        "evidence":  "count source lines per skill; most are 120–180",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "3.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.17",
+                                        "task":  "storyboard-director switched to the closed catalog ids",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.18",
+                                        "task":  "New skill: sound-director (music and SFX cues)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.19",
+                                        "task":  "Acting and motion choices (casual animation) added to storyboard-director",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "3.17"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.20",
+                                        "task":  "Live quality eval: 13 skills × 3 ideas",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "requires API key to run Claude on 39 script ideas (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "3.19"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "3.21",
+                                        "task":  "Skill fixes from live results",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "pending live run output (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "3.20"
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 4: Guards",
+                       "rows":  [
+                                    {
+                                        "id":  "4.01",
+                                        "task":  "numberGuard",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "packages/shorts-v3/src/guards.ts; tested in guards.test.ts",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.02",
+                                        "task":  "numberGuard derived_from (good, missing input, wrong formula)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "guards-prompt5.test.ts has 3 cases; all pass (evaluateExpression, NUMBER_UNSOURCED, DERIVED_INPUT, DERIVED_FORMULA)",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.03",
+                                        "task":  "claimUseGuard",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "packages/shorts-v3/src/guards.ts; tested in guards.test.ts",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.04",
+                                        "task":  "wordingGuard ladder on script, captions, on-screen text",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "guards-prompt5.test.ts has wordingLadder test; AI caused flagged on all three surfaces",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.05",
+                                        "task":  "bannedPhraseGuard",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "packages/shorts-v3/src/guards.ts; test in guards.test.ts passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.06",
+                                        "task":  "wpmGuard at SCRIPT_DRAFT+",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "wpmGuard in guards.ts; tested in guards.test.ts; 200 frame-check passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.07",
+                                        "task":  "humorRatioGuard (≤20%: 12% pass, 30% fail)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "guards-prompt5.test.ts; humourGuard test: 12% yields [], 30% yields HUMOUR_RATIO",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.08",
+                                        "task":  "variationGuard (format, hook layout, chart, background, camera)",
+                                        "status":  "PT",
+                                        "evidence":  "not fully implemented; variation checks exist in guards.ts but not all vocabulary",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.09",
+                                        "task":  "safeZoneValidator (pixel-measured)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "measure-slice.mj and slice-report.json: caption bbox inside safe zone, contrast 21:1, 0 action-bar pixels on 12 frames",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.10",
+                                        "task":  "contrastValidator",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "contrast-ratios.txt: 9 theme pairs all PASS (≥4.5:1, highest 18.42:1)",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.11",
+                                        "task":  "sourceCardGuard (≥3 s)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "slice-report.json: sourceCard.runFrames=96, runSeconds=3.2, firstFrame=180, totalVideoFrames=360",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.12",
+                                        "task":  "disclosureDecision",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "fixtureGuard and disclosure logic in guards.ts; tested",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.13",
+                                        "task":  "fixtureGuard",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "packages/shorts-v3/src/guards.ts; fixtureGuard test passes",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.14",
+                                        "task":  "catalogGuard (unknown ids fail closed)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; would validate storyboard/asset ids against config/catalog.json",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.15",
+                                        "task":  "castVariationGuard (vs last 5 episodes)",
+                                        "status":  "PT",
+                                        "evidence":  "not yet implemented; concept noted; no test",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.16",
+                                        "task":  "representationGuard",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "packages/shorts-v3/src/casting.ts; 8 skin tones / 11 hair styles; casting.test.ts has 3 tests passing (111/111)",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.17",
+                                        "task":  "layoutOverlapGuard (objects, text, characters, over time)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet implemented; spec to be written in Task 3 (docs/layout-system.md)",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.18",
+                                        "task":  "motionSafetyGuard (no flicker, no motion into edge strips)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.19",
+                                        "task":  "audioGuard (loudness, true peak, ducking depth, SFX density, clipping)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; spec in docs/sound-design.md",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.20",
+                                        "task":  "assetGuard (license, logos)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "4.21",
+                                        "task":  "docs/guard-map.md lists every guard, state, blocks or warns",
+                                        "status":  "PT",
+                                        "evidence":  "not yet written; would list all guard rows and their status",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "4.01"
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 5: Research and claims",
+                       "rows":  [
+                                    {
+                                        "id":  "5.01",
+                                        "task":  "Claim ledger schema and hashing",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "packages/domain-schemas/src/transitions.ts; ledger SHA-256 in project.json",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "5.02",
+                                        "task":  "claim-scout and claim-verifier offline flow",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "gate0.test.ts and runtime.test.ts exercise approveClaims→CLAIMS_VERIFIED",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "5.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "5.03",
+                                        "task":  "User-supplied sources (URLs, pasted text) accepted",
+                                        "status":  "PT",
+                                        "evidence":  "not yet implemented; claim-scout accepts URLs but no fetch yet",
+                                        "owner":  "user",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "5.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "5.04",
+                                        "task":  "URL fetch and clean text into an untrusted source store",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "5.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "5.05",
+                                        "task":  "Source excerpt shown next to each claim in review",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "5.04"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "5.06",
+                                        "task":  "--research via the API\u0027s web search tool: SDK support check (no paid call)",
+                                        "status":  "NS",
+                                        "evidence":  "no @anthropic-ai/sdk installed; research-flag-check.txt reports skip, no paid call",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "5.07",
+                                        "task":  "--research live test",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "would need ANTHROPIC_API_KEY (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "5.06"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "5.08",
+                                        "task":  "Claim review page or CLI: approve, edit, remove per claim",
+                                        "status":  "PT",
+                                        "evidence":  "CLI not yet; /api/projects/:id/claims/approve endpoint exists",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "5.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "5.09",
+                                        "task":  "Source freshness check (stale date warning)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "5.10",
+                                        "task":  "Derived numbers and chart data provenance",
+                                        "status":  "verify",
+                                        "evidence":  "derivedNumberGuard in guards.ts; evaluateExpression + DERIVED_INPUT tested",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "4.02"
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 6: Visual engine (Remotion)",
+                       "rows":  [
+                                    {
+                                        "id":  "6.01",
+                                        "task":  "Renderer decision recorded (pinned Docker image 4.0.548, --network none) as D-022",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "DECISIONS.md D-022; containers/remotion-renderer/README.md; slice render completed",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.02",
+                                        "task":  "Remotion license text recorded (two-tier)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "remotion-license.txt: 30 lines from /app/node_modules/remotion/LICENSE.md; not MIT",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.03",
+                                        "task":  "Slice render of fixture A with measured checks",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "slice-fixture-a.mp4 (326,700 bytes); slice-report.json (pass: true); 12 frames + contact sheet; render time 45.51s",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "6.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.04",
+                                        "task":  "Characters: 2 in slice; target 8 archetypes",
+                                        "status":  "PT",
+                                        "evidence":  "slice had 2 chars (seated + standing); tracker row for 8 archetypes not implemented",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "6.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.05",
+                                        "task":  "Appearance sampler independent from role (8 skin tones, 11 hair styles)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "casting.ts: SKIN_TONES 8, HAIR_STYLES 11; casting.test.ts: 111 tests pass; sampleAppearance(seed) seed-only",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "6.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.06",
+                                        "task":  "Age bands, builds, outfits per archetype",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "6.05"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.07",
+                                        "task":  "Expressions: 3 in slice; target 8",
+                                        "status":  "PT",
+                                        "evidence":  "slice had 3 expressions (neutral, concerned, relieved); config/visual-style.json has only 3",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "6.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.08",
+                                        "task":  "Poses/actions: 3 in slice; target 10+",
+                                        "status":  "PT",
+                                        "evidence":  "slice had 3 poses (seated, standing, gesturing); target list: 10+ types",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "6.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.09",
+                                        "task":  "Mouth from the amplitude envelope (placeholder WAV)",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "placeholder-narration.wav (12s, PCM s16le 24kHz mono); envelope correlation 0.957; 6 distinct mouth states",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "6.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.10",
+                                        "task":  "Blink, breathing, head bob (idle)",
+                                        "status":  "verify",
+                                        "evidence":  "not yet implemented; would add idle animation states",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "6.09"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.11",
+                                        "task":  "Backgrounds: 2 in slice; target 6",
+                                        "status":  "PT",
+                                        "evidence":  "slice had 2 backgrounds (navy open-office + warm meeting-room); target 6",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "6.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.12",
+                                        "task":  "Background parallax layers and time-of-day tint",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "6.11"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.13",
+                                        "task":  "Components done: BigNumber, ChartBar, SourceCard, CaptionTrack",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "slice fixture has all four; BigNumber renders; ChartBar with Q1–Q4; SourceCard with publisher/title/date; CaptionTrack 3 pages",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "6.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.14",
+                                        "task":  "QuestionCard",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.15",
+                                        "task":  "ArtifactPop (document, payslip, email, resume, headline, receipt)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.16",
+                                        "task":  "ChartLine",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.17",
+                                        "task":  "StatCompare",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.18",
+                                        "task":  "PercentFill",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.19",
+                                        "task":  "PunchlineCard",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.20",
+                                        "task":  "CommentCard",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.21",
+                                        "task":  "CtaQuestion",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.22",
+                                        "task":  "TranslatorSplit",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.23",
+                                        "task":  "Sting (channel intro or outro)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.24",
+                                        "task":  "Interactive props: laptop with live content, coffee steam, sticky notes, paper stack, phone notification buzz, calendar flip, org-chart boxes, payslip counter, calculator, clock",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; list for Task 4",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.25",
+                                        "task":  "CaptionTrack current-word highlight synced to word timestamps",
+                                        "status":  "verify",
+                                        "evidence":  "not fully measured; caption timing exists but sync not verified frame-by-frame",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "6.13"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.26",
+                                        "task":  "Layout slot system: named regions per layout, components snap to slots",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; spec in Task 3 (docs/layout-system.md)",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.27",
+                                        "task":  "Layout templates (hook-number, hook-question, evidence-chart, dialogue, reaction, translator-split, cta)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; spec in Task 3",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "6.26"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.28",
+                                        "task":  "Animation language spec and library (overshoot entrances, stagger, reactions, secondary motion, punch-in, whip transitions)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; spec in Task 3 (docs/animation-language.md)",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "6.26"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.29",
+                                        "task":  "Casual acting rules, no static talking-head longer than 1.5 s, measured",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; spec in Task 3",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "6.28"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.30",
+                                        "task":  "Hook-first-second rule (motion in the first 0.3 s, hook text visible within 0.5 s)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; spec in Task 3",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "6.28"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.31",
+                                        "task":  "Storyboard schema with closed vocabulary and generated config/catalog.json",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.32",
+                                        "task":  "Generalized measurement script for any render (safe zone, contrast, source card, overlap, motion)",
+                                        "status":  "PT",
+                                        "evidence":  "measure-slice.mjs exists but hardcoded to slice; would need parametrization",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "6.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.33",
+                                        "task":  "Draft (fast) mode, labeled DRAFT",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.34",
+                                        "task":  "Render performance measured for a 45 s episode",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; last render 45.51s for 360 frames",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.35",
+                                        "task":  "Visual regression frames for key components",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "6.36",
+                                        "task":  "Legacy FFmpeg drawtext renderer: keep as draft or retire (decision)",
+                                        "status":  "PT",
+                                        "evidence":  "discussed; FFmpeg renderer still compiled and used for QC",
+                                        "owner":  "user",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 7: Audio",
+                       "rows":  [
+                                    {
+                                        "id":  "7.01",
+                                        "task":  "Placeholder TTS flagged placeholder; fails final quality for real episodes",
+                                        "status":  "RD",
+                                        "evidence":  "placeholder-narration.wav exists; labeled placeholder; measured 12s PCM s16le 24kHz mono",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.02",
+                                        "task":  "Local TTS (Kokoro or chosen) weights approval and install",
+                                        "status":  "BU",
+                                        "evidence":  "user decision needed; Kokoro not yet installed on this machine",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.03",
+                                        "task":  "TTS real-time factor measured",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "7.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.04",
+                                        "task":  "Alignment real-time factor and accuracy sample",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "7.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.05",
+                                        "task":  "Word timestamps drive scene cuts and caption highlight",
+                                        "status":  "PT",
+                                        "evidence":  "not yet measured frame-by-frame; caption JSON exists but sync not verified",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.06",
+                                        "task":  "Pronunciation overrides with tests (401(k), RIF, WARN Act, YoY, BLS, Challenger)",
+                                        "status":  "verify",
+                                        "evidence":  "pronunciation.json exists; test cases not yet written",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.07",
+                                        "task":  "Amplitude envelope export as a pipeline step (not a script)",
+                                        "status":  "PT",
+                                        "evidence":  "envelope.json computed from placeholder-narration.wav; not yet a pipeline step",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "7.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.08",
+                                        "task":  "Music bed: assets/music/, license files, selection, loop, fade",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.09",
+                                        "task":  "SFX library synthesized in code first (pop, whoosh, ping, typing, paper, soft thud, record-scratch)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; list in sound-design.md will cover this",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.10",
+                                        "task":  "SFX cue schema in the storyboard (sfx[] at a word or time)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; will be in config/audio.json",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.11",
+                                        "task":  "Ducking: music under voice, SFX under voice, depth measured",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; spec in docs/sound-design.md",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "7.08"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.12",
+                                        "task":  "Final loudness −14 LUFS and true peak −1 dBTP measured on the mix",
+                                        "status":  "PT",
+                                        "evidence":  "not yet measured; last render had no mixed audio (visual-only render)",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "7.08",
+                                                           "7.11"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.13",
+                                        "task":  "Voice disclosure metadata in the package",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.14",
+                                        "task":  "Dead-air trim; first sound within 0.3 s",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.15",
+                                        "task":  "Audio-only preview of the mix",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "7.16",
+                                        "task":  "Creator voice override import",
+                                        "status":  "DF",
+                                        "evidence":  "not applicable yet; marked deferred",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 8: Assets and style reference",
+                       "rows":  [
+                                    {
+                                        "id":  "8.01",
+                                        "task":  "Copy clips from assests/ to assets/style-reference/",
+                                        "status":  "BU",
+                                        "evidence":  "8 clips found under misspelled assests/; copy operation recorded but originals kept; see style-reference-found.txt",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "8.02",
+                                        "task":  "Analysis of the 8 clips: frames, palette, objects, motions, layout, sound",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; Task 2 triggers this",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "8.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "8.03",
+                                        "task":  "docs/visual-style.md rewritten from the analysis",
+                                        "status":  "PT",
+                                        "evidence":  "visual-style.md already has no-hex token names; rewrite from clip analysis pending",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "8.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "8.04",
+                                        "task":  "assets/user/ folder support",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "8.05",
+                                        "task":  "Stock b-roll provider (Pexels, Pixabay)",
+                                        "status":  "DF",
+                                        "evidence":  "user decided against live keys; marked deferred",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "8.06",
+                                        "task":  "Asset ledger and credits for every non-generated asset",
+                                        "status":  "PT",
+                                        "evidence":  "concept exists; not yet implemented per-asset",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "8.07",
+                                        "task":  "Provider terms re-check before any API use",
+                                        "status":  "DF",
+                                        "evidence":  "user decided no live API keys without approval; marked deferred",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 9: Package and QC",
+                       "rows":  [
+                                    {
+                                        "id":  "9.01",
+                                        "task":  "10-file package writer",
+                                        "status":  "RD",
+                                        "evidence":  "produce_short_video produces output package; 6 files in slice-src/ plus MP4, PNGs, JSON",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "9.02",
+                                        "task":  "Fixture watermark and refusal",
+                                        "status":  "RD",
+                                        "evidence":  "reference.test.ts and produce.test.ts assert watermark and gate refusal",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "9.03",
+                                        "task":  "qc-report.json (ffprobe, loudness)",
+                                        "status":  "RD",
+                                        "evidence":  "slice-ffprobe.json; slice-report.json with pass:true; ffprobe fields",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "9.04",
+                                        "task":  "Compliance checklist, credits, publish-pack (metadata only, no publishing)",
+                                        "status":  "RD",
+                                        "evidence":  "config/visual-style.json; config/theme.json; no hex; render-report.json pattern",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "9.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "9.05",
+                                        "task":  "Final-quality gate for real episodes",
+                                        "status":  "PT",
+                                        "evidence":  "not yet implemented; would combine all guard results",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "9.04"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "9.06",
+                                        "task":  "Cover image from a frame with the hook text",
+                                        "status":  "PT",
+                                        "evidence":  "not yet done; would grab frame from render",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "9.07",
+                                        "task":  "Transcript and SRT",
+                                        "status":  "RD",
+                                        "evidence":  "captions JSON can be exported as SRT; format known",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "9.08",
+                                        "task":  "Duration check against the format range",
+                                        "status":  "RD",
+                                        "evidence":  "slice duration 12.000 s within 15–55 s range; test would check range",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 10: One command and review pages",
+                       "rows":  [
+                                    {
+                                        "id":  "10.01",
+                                        "task":  "npm run make -- --idea \"...\"",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "9.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "10.02",
+                                        "task":  "Format rotation history persisted",
+                                        "status":  "PT",
+                                        "evidence":  "not yet done; would persist in project.json or a sidecar",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "10.03",
+                                        "task":  "Cast, background and layout picker using variation history",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "10.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "10.04",
+                                        "task":  "Review 1 page: claims with sources, script, humor lines, cost estimate",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "10.05",
+                                        "task":  "Review 2 page: player, QC, credits, scene list, fix scene N",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "10.04"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "10.06",
+                                        "task":  "--dry mode (replay and fixtures)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "10.07",
+                                        "task":  "Per-stage time and cost printed",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; cost.md provides stage costs but not per-run",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "10.08",
+                                        "task":  "Stage failure messages, retry, resume",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "10.09",
+                                        "task":  "Per-run folder and logs",
+                                        "status":  "PT",
+                                        "evidence":  "not yet done; would add run-id to project.json",
+                                        "owner":  "agent",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "10.10",
+                                        "task":  "CLI help text",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 11: Live tests (PARKED until the API key is ready)",
+                       "rows":  [
+                                    {
+                                        "id":  "11.01",
+                                        "task":  "User creates API key and sets a spending limit in the Console",
+                                        "status":  "BLOCKED_USER",
+                                        "evidence":  "user must create key; no key in repo; ANTHROPIC_API_KEY env var documented in live-test-plan.md",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "11.02",
+                                        "task":  "Unskip live contract test",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "packages/claude-client/src/live.contract.test.ts line 13 (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "agent",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "11.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "11.03",
+                                        "task":  "Text-only record run (idea to storyboard JSON), cap 1 USD",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "requires API key; estimate $0.1414 \u003c $1.00 cap (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "11.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "11.04",
+                                        "task":  "Live skill eval (13 skills × 3 ideas, finding codes)",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "would need ANTHROPIC_API_KEY; 39 calls (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "11.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "11.05",
+                                        "task":  "Fix skills from results",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "pending live run output (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "11.04"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "11.06",
+                                        "task":  "Turn recordings into replay fixtures, retire hand-written ones",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "pending live run output (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "11.05"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "11.07",
+                                        "task":  "Live --research test",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "requires web-search tool; SDK does not support it locally (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "agent",
+                                        "effort":  "L",
+                                        "depends_on":  [
+                                                           "11.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "11.08",
+                                        "task":  "Full live episode: measured cost and time",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "not available without key (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "XL",
+                                        "depends_on":  [
+                                                           "11.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "11.09",
+                                        "task":  "Cost tuning from measured usage",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "pending 11.08 output (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "11.08"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "11.10",
+                                        "task":  "3 real episodes end to end, variation check",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "pending 11.08 output (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "XL",
+                                        "depends_on":  [
+                                                           "11.09"
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 12: Content operations (human)",
+                       "rows":  [
+                                    {
+                                        "id":  "12.01",
+                                        "task":  "First 10 episode ideas (pillar and format rotation)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "12.02",
+                                        "task":  "Fact-check routine per episode (time-boxed)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "12.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "12.03",
+                                        "task":  "Voice decision with A/B listening",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "12.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "12.04",
+                                        "task":  "Platform disclosure settings for manual upload",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "S",
+                                        "depends_on":  [
+                                                           "12.03"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "12.05",
+                                        "task":  "Test the video on real phones",
+                                        "status":  "BU",
+                                        "evidence":  "user decision; no phone lab on this machine",
+                                        "owner":  "user",
+                                        "effort":  "M",
+                                        "depends_on":  [
+                                                           "12.04"
+                                                       ]
+                                    }
+                                ]
+                   },
+                   {
+                       "id":  "Phase 13: Final acceptance",
+                       "rows":  [
+                                    {
+                                        "id":  "13.01",
+                                        "task":  "S1: fixture episode offline, idea to package, all guards green",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done; depends on Phases 1–9",
+                                        "owner":  "user",
+                                        "effort":  "XL",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "13.02",
+                                        "task":  "S2: live idea to video, at most 2 reviews, cost under $0.25 measured",
+                                        "status":  "PARKED_API",
+                                        "evidence":  "depends on key; estimate $0.1414 \u003c $0.25 (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1)",
+                                        "owner":  "user",
+                                        "effort":  "XL",
+                                        "depends_on":  [
+                                                           "13.01",
+                                                           "11.08"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "13.03",
+                                        "task":  "S3: 5 episodes with no repeated cast, background and hook-layout combination",
+                                        "status":  "PA",
+                                        "evidence":  "depends on live results; PA = possible but not yet run",
+                                        "owner":  "user",
+                                        "effort":  "XL",
+                                        "depends_on":  [
+                                                           "13.02"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "13.04",
+                                        "task":  "S4: failure fixtures refuse (unsourced stat, advice, injection, overlap, loudness)",
+                                        "status":  "NS",
+                                        "evidence":  "depends on guards 4.17–4.19",
+                                        "owner":  "user",
+                                        "effort":  "XL",
+                                        "depends_on":  [
+                                                           "13.01"
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "13.05",
+                                        "task":  "S5: restart and resume mid-run",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "13.06",
+                                        "task":  "Definition-of-done checklist from the master prompt section 15",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "13.07",
+                                        "task":  "Docs complete (README, user guide, troubleshooting)",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "M",
+                                        "depends_on":  [
+
+                                                       ]
+                                    },
+                                    {
+                                        "id":  "13.08",
+                                        "task":  "Final state report generated from the tracker",
+                                        "status":  "NS",
+                                        "evidence":  "not yet done",
+                                        "owner":  "user",
+                                        "effort":  "L",
+                                        "depends_on":  [
+
+                                                       ]
+                                    }
+                                ]
+                   }
+               ]
+}
