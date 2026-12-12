@@ -150,3 +150,13 @@ Append-only. Each decision records context, choice, and consequence.
 - Default path today: `IDEA -> BRIEF_DRAFT -> CLAIMS_DRAFT -> CLAIMS_VERIFIED -> SCRIPT_DRAFT -> ...`. This path never enters `BRIEF_APPROVED`. `BRIEF_APPROVED` is therefore skipped by both `IDEA -> CLAIMS_DRAFT` and `BRIEF_DRAFT -> CLAIMS_DRAFT`; it is only reached if a project explicitly takes `BRIEF_DRAFT -> BRIEF_APPROVED` first.
 - Decision: The default path keeps exactly two human reviews: (1) **gate 0**, the claim-ledger approval that is the only route into `CLAIMS_VERIFIED` and is hash-pinned; (2) **preview approval** (`PREVIEW_RENDERED -> PREVIEW_APPROVED`) before final render/delivery. Brief, script, and storyboard approvals become automated guard checks in the default path (their artifacts are still required), while explicit human approval remains available for any project that wants it. Gate 0 is never skipped, automated, or weakened.
 - Consequence: No more than two human reviews are needed in the default path, and no project can reach `SCRIPT_DRAFT` or later without gate 0. This decision records the policy only; no production code changes this round.
+
+## D-022 - Visual renderer is the pinned Dockerized Remotion worker (not local Remotion)
+
+- Date: 2026-12-12
+- Context: Prompt 3 preferred local Remotion. In practice the Windows host could not run the Remotion renderer reproducibly (Chromium/system libraries), so Prompt 6 rendered the slice with the pinned image `content-workflow/remotion-renderer:4.0.548` and `--network none`. The image bakes Chromium and the Remotion browser at build time.
+- Decision: The production visual renderer is the pinned Docker image. Local Remotion remains only an opt-in development spike (`RUN_REMOTION_SPIKE=1`); it is not the default path. Build and run are fixed as:
+  - Build (needs network once): `docker build -t content-workflow/remotion-renderer:4.0.548 containers/remotion-renderer`
+  - Run: `docker run --rm --network none --cpus 3 --memory 4g --shm-size 1g -v "<tmp>/slice:/app/slice:ro" -v "<tmp>/out:/out" --entrypoint node content-workflow/remotion-renderer:4.0.548 /app/slice/render.mjs /app/slice/job.json`
+  - The render is video-only; host FFmpeg burns captions, mixes audio, normalizes loudness, and runs QC.
+- Consequence: Renders are offline and reproducible on this machine; the image version is pinned in `containers/remotion-renderer/README.md` and the renderer options. Local Remotion is not a supported fallback and must not be presented as one.

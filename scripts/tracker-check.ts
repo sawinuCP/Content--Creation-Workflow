@@ -21,16 +21,10 @@ const VALID_STATUSES = new Set([
   "NOT_STARTED",
   "PARKED_API",
   "BLOCKED_USER",
+  "BLOCKED_AGENT",
   "DEFERRED",
   "DROPPED",
   "EXTRA",
-  "NS",
-  "PT",
-  "RD",
-  "verify",
-  "PA",
-  "BU",
-  "DF",
 ]);
 
 function loadTracker(): Row[] {

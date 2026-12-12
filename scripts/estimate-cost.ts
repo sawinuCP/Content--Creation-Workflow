@@ -125,7 +125,9 @@ async function main() {
     console.log(`  ${model}: $${cost.toFixed(4)}`);
   }
 
-  console.log(`\n$0.25 target: ${totalCost <= 0.25 ? "ACHIEVABLE" with creator-owned recordings` : "NOT met with default model routing; consider LLM_MODE=record or creator narration."});
+  console.log(
+    `\n$0.25 target: ${totalCost <= 0.25 ? "ACHIEVABLE with creator-owned recordings" : "NOT met with default model routing; consider LLM_MODE=record or creator narration."}`,
+  );
 
   console.log(`\n---\nNote: Previous report incorrectly used per-K token prices; ` +
     `config/models.json prices are per 1M tokens. ` +

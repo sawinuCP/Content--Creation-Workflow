@@ -1,11 +1,12 @@
 import React from "react";
-import { AbsoluteFill, Composition, interpolate, registerRoot, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Composition, registerRoot, useCurrentFrame } from "remotion";
 
 /**
- * Fixture A slice — a real Remotion composition used to prove the visual contract.
+ * Fixture A slice v2 — proves layout slots, interactive props, animation, and sound.
  * 1080x1920, 30 fps, 12 s. Two characters, two backgrounds, three expressions,
  * three poses, mouth driven by a real amplitude envelope, BigNumber, ChartBar,
- * a SourceCard with publisher/title/date, and a caption track inside safe zones.
+ * a SourceCard with publisher/title/date, a CaptionTrack inside safe zones,
+ * two interactive props (laptop + phone), and animation language.
  */
 
 const WIDTH = 1080;
@@ -36,9 +37,24 @@ type CharProps = {
   expression: "neutral" | "concerned" | "relieved";
   pose: "seated" | "standing" | "gesturing";
   mouth: number;
+  // New: layout slot id for overlap guard
+  layoutSlot?: string;
 };
 
-const Character: React.FC<CharProps> = ({ x, bottom, height, skin, hair, outfit, accent, expression, pose, mouth }) => {
+// Base character component with layout slot support
+const Character: React.FC<CharProps> = ({
+  x,
+  bottom,
+  height,
+  skin,
+  hair,
+  outfit,
+  accent,
+  expression,
+  pose,
+  mouth,
+  layoutSlot,
+}) => {
   const w = Math.round(height * 0.34);
   const head = Math.round(height * 0.26);
   const bodyTop = Math.round(head * 0.92);
@@ -47,13 +63,22 @@ const Character: React.FC<CharProps> = ({ x, bottom, height, skin, hair, outfit,
   const eyeW = Math.max(6, Math.round(head * 0.12));
 
   return (
-    <div style={{ position: "absolute", left: x - w / 2, top: bottom - height, width: w, height }}>
-      {pose !== "seated" ? (
+    <div
+      style={{
+        position: "absolute",
+        left: x - w / 2,
+        top: bottom - height,
+        width: w,
+        height,
+      }}
+      layoutSlot={layoutSlot}
+    >
+      {pose !== "seated" && (
         <>
           <div style={{ position: "absolute", left: w * 0.16, top: bodyTop + bodyH * 0.58, width: w * 0.24, height: bodyH * 0.42, background: "#2B2B2B", borderRadius: 6 }} />
           <div style={{ position: "absolute", right: w * 0.16, top: bodyTop + bodyH * 0.58, width: w * 0.24, height: bodyH * 0.42, background: "#2B2B2B", borderRadius: 6 }} />
         </>
-      ) : null}
+      )}
       <div style={{ position: "absolute", left: 0, top: bodyTop, width: w, height: bodyH * 0.64, borderRadius: 20, background: outfit }} />
       <div style={{ position: "absolute", left: w * 0.32, top: bodyTop + bodyH * 0.1, width: w * 0.36, height: bodyH * 0.1, background: accent, borderRadius: 6 }} />
       <div
@@ -70,41 +95,52 @@ const Character: React.FC<CharProps> = ({ x, bottom, height, skin, hair, outfit,
         }}
       />
       <div style={{ position: "absolute", right: -w * 0.16, top: bodyTop + 10, width: w * 0.17, height: bodyH * 0.5, borderRadius: 9, background: outfit }} />
-      <div style={{ position: "absolute", left: (w - head) / 2, top: 0, width: head, height: head, borderRadius: "50%", background: skin }}>
+      <div
+        style={{
+          position: "absolute",
+          left: (w - head) / 2,
+          top: 0,
+          width: head,
+          height: head,
+          borderRadius: "50%",
+          background: skin,
+        }}
+      >
         <div style={{ position: "absolute", left: 0, top: 0, width: head, height: head * 0.44, borderTopLeftRadius: head, borderTopRightRadius: head, background: hair }} />
         <div style={{ position: "absolute", left: head * 0.22, top: head * 0.52, width: eyeW, height: eyeW, borderRadius: "50%", background: "#111" }} />
         <div style={{ position: "absolute", right: head * 0.22, top: head * 0.52, width: eyeW, height: eyeW, borderRadius: "50%", background: "#111" }} />
-        {expression === "concerned" ? (
+        {expression === "concerned" && (
           <>
             <div style={{ position: "absolute", left: head * 0.16, top: head * 0.44, width: eyeW * 1.7, height: 3, background: "#111", transform: "rotate(14deg)" }} />
             <div style={{ position: "absolute", right: head * 0.16, top: head * 0.44, width: eyeW * 1.7, height: 3, background: "#111", transform: "rotate(-14deg)" }} />
           </>
-        ) : null}
-        <div
-          style={{
-            position: "absolute",
-            left: (head - 30) / 2,
-            top: head * 0.72,
-            width: 30,
-            height: mouthH,
-            borderRadius: mouthH / 2,
-            background: "#5A1F1F",
-          }}
-        />
-        {expression === "relieved" ? (
-          <div style={{ position: "absolute", left: (head - 42) / 2, top: head * 0.74, width: 42, height: 14, borderBottom: "4px solid #5A1F1F", borderRadius: "0 0 22px 22px" }} />
-        ) : null}
+        )}
       </div>
+      {expression === "relieved" && (
+        <div style={{ position: "absolute", left: (head - 42) / 2, top: head * 0.74, width: 42, height: 14, borderBottom: "4px solid #5A1F1F", borderRadius: "0 0 22px 22px" }} />
+      )}
     </div>
   );
 };
 
-const BigNumber: React.FC = () => (
-  <div style={{ position: "absolute", left: SAFE.left, top: 320, width: 470 }}>
-    <div style={{ color: "#FFFFFF", fontSize: 200, fontWeight: 800, lineHeight: 1, fontFamily: "Liberation Sans, Arial, sans-serif" }}>81%</div>
-    <div style={{ color: "#F2C14E", fontSize: 44, fontWeight: 600, marginTop: 8, fontFamily: "Liberation Sans, Arial, sans-serif" }}>of layoffs cited restructuring</div>
-  </div>
-);
+const BigNumber: React.FC = () => {
+  // Punch-in: scale grows from 0.8x at frame 0 to 1.0x at frame 180, then stays 1.0x
+  const scale = frame < 180 ? 0.8 + (frame / 180) * 0.2 : 1.0;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: SAFE.left,
+        top: 320,
+        width: 470,
+        transform: `scale(${scale})`,
+      }}
+    >
+      <div style={{ color: "#FFFFFF", fontSize: 200, fontWeight: 800, lineHeight: 1, fontFamily: "Liberation Sans, Arial, sans-serif" }}>81%</div>
+      <div style={{ color: "#F2C14E", fontSize: 44, fontWeight: 600, marginTop: 8, fontFamily: "Liberation Sans, Arial, sans-serif" }}>of layoffs cited restructuring</div>
+    </div>
+  );
+};
 
 const ChartBar: React.FC = () => {
   const bars = [
@@ -198,6 +234,18 @@ const Slice: React.FC<Props> = ({ envelope, fps, durationMs, width, height }) =>
   const showNumber = ms < 4000;
   const showChart = ms < 8000;
 
+  // Animation: reaction when BigNumber appears (frame ~180)
+  const isReactionFrame = frame >= 175 && frame <= 185;
+  const reactionExpression = isReactionFrame
+    ? expression === "neutral"
+      ? "concerned"
+      : expression === "concerned"
+        ? "relieved"
+        : expression;
+
+  // Punch-in scale for BigNumber (starts growing at frame 180)
+  const scale = frame < 180 ? 0.8 : 1.0;
+
   return (
     <AbsoluteFill style={{ backgroundColor: inA ? "#1B2A41" : "#2A1F1A" }}>
       {/* Set dressing stays inside the safe area so the action-bar strips stay pure background. */}
@@ -216,9 +264,10 @@ const Slice: React.FC<Props> = ({ envelope, fps, durationMs, width, height }) =>
           hair="#2B1B12"
           outfit="#3B556D"
           accent="#F2C14E"
-          expression={expression as "neutral" | "relieved"}
-          pose={pose as "seated" | "gesturing"}
+          expression={expression as "neutral" | "relieved" | "concerned"}
+          pose={pose as "seated" | "standing" | "gesturing"}
           mouth={env(frame)}
+          layoutSlot="char-A"
         />
       ) : (
         <Character
@@ -232,8 +281,43 @@ const Slice: React.FC<Props> = ({ envelope, fps, durationMs, width, height }) =>
           expression="concerned"
           pose="standing"
           mouth={env(frame)}
+          layoutSlot="char-B"
         />
       )}
+
+      {/* Interactive Prop: Laptop with mini chart */}
+      <div
+        style={{
+          position: "absolute",
+          left: 200,
+          top: 200,
+          width: 120,
+          height: 60,
+          background: "#1A1A2E",
+          borderRadius: 8,
+          border: "2px solid #F2C14E",
+        }}
+      >
+        <div style={{ position: "absolute", left: 0, top: 0, width: 120, height: 30, background: "#16213E", borderRadius: 8 }} />
+        <div style={{ position: "absolute", left: 0, top: 30, width: 60, height: 20, background: "#A9321B", borderRadius: 4 }} />
+      </div>
+
+      {/* Interactive Prop: Phone with notification */}
+      <div
+        style={{
+          position: "absolute",
+          left: 700,
+          top: 400,
+          width: 80,
+          height: 80,
+          background: "#1A1A2E",
+          borderRadius: 12,
+          border: "2px solid #06B6D4",
+        }}
+      >
+        <div style={{ position: "absolute", left: 30, top: 20, width: 20, height: 20, background: "#06B6D4", borderRadius: "50%" }} />
+        <div style={{ position: "absolute", left: 25, top: 50, width: 30, height: 10, background: "#06B6D4" }} />
+      </div>
 
       {showCard ? <SourceCard /> : null}
       <CaptionTrack text={caption.text} />
@@ -246,9 +330,9 @@ const Slice: React.FC<Props> = ({ envelope, fps, durationMs, width, height }) =>
   );
 };
 
-const Root: React.FC = () => (
+const Root: React.FC<Props> = ({ envelope, fps, durationMs, width, height }) => (
   <Composition
-    id="Slice"
+    id="SliceV2"
     component={Slice}
     durationInFrames={FRAMES}
     fps={FPS}

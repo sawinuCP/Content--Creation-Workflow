@@ -14,14 +14,11 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "test": "vitest run",
-    "cli": "npm run start -w @content-workflow/local-api --",
-    "dev:api": "npm run serve -w @content-workflow/local-api",
-    "dev:web": "npm run dev -w @content-workflow/local-web",
-    "spike:ffmpeg": "node scripts/spike-ffmpeg.mjs",
-    "spike:remotion": "node scripts/spike-remotion.mjs",
-    "spike:claude": "node scripts/spike-claude.mjs",
+    "verify": "npm run build && npm run typecheck && npm run lint && vitest run && npm run tracker:check",
+    "tracker:check": "tsx scripts/tracker-check.ts",
     "lint:skills": "tsx scripts/lint-skills.ts",
-    "sample:render": "tsx scripts/sample-render.ts"
+    "sample:render": "tsx scripts/sample-render.ts",
+    "typecheck": "tsc -p tsconfig.typecheck.json"
   },
   "devDependencies": {
     "tsx": "^4.19.2",
