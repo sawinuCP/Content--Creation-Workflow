@@ -1,0 +1,17 @@
+[
+  {
+    "id": "mild-reaction",
+    "input": "Script ends with payoff scene about employers attributing layoffs to market forces",
+    "expect": "append mild office-open quip: 'Even the coffee machine looks surprised.'"
+  },
+  {
+    "id": "dry-observation",
+    "input": "Script about job market shifts with the number 81",
+    "expect": "append dry observation: 'Call it 81 reasons to water the office plant.'"
+  },
+  {
+    "id": "self-deprecating",
+    "input": "Script about paycheck anxieties",
+    "expect": "append self-deprecating line: 'My paycheck and I are on a break-up cycle.'"
+  }
+]

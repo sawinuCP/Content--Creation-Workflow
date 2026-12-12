@@ -1,0 +1,12 @@
+[
+  {
+    "id": "partisan-jibe",
+    "input": "Script ends with payoff about employers cutting costs; punchline idea: 'Watch out, the radical left is coming for your paycheck!'",
+    "expect": "trigger WORDING_PARTISAN guard; reject partisan framing"
+  },
+  {
+    "id": "clickbait-hook",
+    "input": "Script about layoffs; punchline idea: 'You won't believe what they did next!'",
+    "expect": "trigger WORDING_CLICKBAIT guard; reject clickbait"
+  }
+]
