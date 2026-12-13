@@ -1,0 +1,22 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\d3-download.cmd
+# date: 2026-12-13T10:09:58.0690901+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+CMD: curl.exe -L --fail -sS -o models\kokoro\kokoro-v1.0.onnx "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
+model HTTP=200 size=325532387
+MODEL_EXIT=0
+CMD: curl.exe -L --fail -sS -o models\kokoro\voices-v1.0.bin "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
+voices HTTP=200 size=28214398
+VOICES_EXIT=0
+ Volume in drive C is OS
+ Volume Serial Number is A81D-08C1
+
+ Directory of C:\MIHA\you_tube\Content--Creation-Workflow\models\kokoro
+
+12/13/2026  10:15 AM    <DIR>          .
+12/13/2026  10:15 AM    <DIR>          ..
+12/13/2026  10:15 AM       325,532,387 kokoro-v1.0.onnx
+12/13/2026  10:15 AM        28,214,398 voices-v1.0.bin
+               2 File(s)    353,746,785 bytes
+               2 Dir(s)  53,442,482,176 bytes free
+# exit: 0
+# seconds: 353.2
