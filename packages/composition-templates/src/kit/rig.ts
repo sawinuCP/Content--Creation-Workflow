@@ -48,6 +48,8 @@ export interface CharacterParams {
   seated?: boolean;
   /** Optional hand targets in slot-coordinates; when present, arm() uses solveArm */
   handTargets?: { left?: [number, number]; right?: [number, number] };
+  /** Look target direction: "camera", "prop", or "other". Pupils shift up to 3 units. */
+  lookTarget?: "camera" | "prop" | "other";
 }
 
 export type RigPart =
@@ -251,6 +253,20 @@ export function characterParts(params: CharacterParams): RigPart[] {
   const breath = params.breathing ?? 0;
   const bob = params.headBob ?? 0;
   const blink = Math.max(0, Math.min(1, params.blink ?? 0));
+  // Look target: pupils shift up to 3 units toward the look direction
+  const lookTarget = params.lookTarget;
+  let lookOffsetX = 0;
+  let lookOffsetY = 0;
+  if (lookTarget === "camera") {
+    // Look up: shift pupils upward
+    lookOffsetY = -3;
+  } else if (lookTarget === "prop") {
+    // Look right/forward: shift pupils right
+    lookOffsetX = 3;
+  } else if (lookTarget === "other") {
+    // Look left: shift pupils left
+    lookOffsetX = -3;
+  }
   const eyeRy = Math.max(0.8, 5 * (1 - blink));
   const hairStyle = params.hairStyle ?? 0;
   const parts: RigPart[] = [
@@ -279,8 +295,10 @@ export function characterParts(params: CharacterParams): RigPart[] {
     { id: "hair", kind: "path", d: hairPath(hairStyle), fill: params.hair, transform: `translate(0 ${bob})` },
     { id: "eye-left", kind: "ellipse", cx: 88, cy: 58 + bob, rx: 5.5, ry: eyeRy, fill: "white" },
     { id: "eye-right", kind: "ellipse", cx: 112, cy: 58 + bob, rx: 5.5, ry: eyeRy, fill: "white" },
-    { id: "pupil-left", kind: "circle", cx: 88, cy: 58 + bob, r: Math.max(0.6, 2.6 * (1 - blink)), fill: params.hair },
-    { id: "pupil-right", kind: "circle", cx: 112, cy: 58 + bob, r: Math.max(0.6, 2.6 * (1 - blink)), fill: params.hair },
+    const lookCxOffset = lookOffsetX;
+    const lookCyOffset = lookOffsetY;
+    { id: "pupil-left", kind: "circle", cx: 88 + lookCxOffset, cy: 58 + bob + lookCyOffset, r: Math.max(0.6, 2.6 * (1 - blink)), fill: params.hair },
+    { id: "pupil-right", kind: "circle", cx: 112 + lookCxOffset, cy: 58 + bob + lookCyOffset, r: Math.max(0.6, 2.6 * (1 - blink)), fill: params.hair },
     { id: "brow-left", kind: "path", d: browPath("left", params.brow ?? "neutral"), fill: "none", stroke: params.hair, strokeWidth: 2.5, transform: `translate(0 ${bob})` },
     { id: "brow-right", kind: "path", d: browPath("right", params.brow ?? "neutral"), fill: "none", stroke: params.hair, strokeWidth: 2.5, transform: `translate(0 ${bob})` },
     { id: "nose", kind: "path", d: "M100 62 L96 70 L103 70", fill: "none", stroke: faceInk, strokeWidth: 1.5 },
