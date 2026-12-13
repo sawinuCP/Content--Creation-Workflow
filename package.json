@@ -15,6 +15,7 @@
     "build": "npm run build --workspaces --if-present",
     "test": "vitest run",
     "verify": "npm run build && npm run typecheck && npm run lint && vitest run && npm run tracker:check",
+    "lint": "npm run lint:skills",
     "tracker:check": "tsx scripts/tracker-check.ts",
     "lint:skills": "tsx scripts/lint-skills.ts",
     "sample:render": "tsx scripts/sample-render.ts",
