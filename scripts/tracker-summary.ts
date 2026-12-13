@@ -1,7 +1,7 @@
 /**
- * Computes the status × phase table from MASTER_TRACKER.json.
- * Fails (exits non-zero) if totals do not equal the row count.
- * Writes a fresh REMAINING_WORK.md from the JSON.
+ * Regenerates docs/REMAINING_WORK.md from docs/MASTER_TRACKER.json.
+ * Fails (exits non-zero) if a status is outside the approved vocabulary or
+ * if the per-status counts do not add up to the row count.
  */
 
 import * as fs from 'node:fs'
@@ -11,123 +11,127 @@ const REPO = fs.realpathSync('.')
 const JSON_PATH = path.join(REPO, 'docs', 'MASTER_TRACKER.json')
 const MD_PATH = path.join(REPO, 'docs', 'REMAINING_WORK.md')
 
+const ALL_STATUSES = [
+  'DONE_VERIFIED',
+  'REPORTED_DONE',
+  'PARTIAL',
+  'NOT_STARTED',
+  'PARKED_API',
+  'BLOCKED_USER',
+  'BLOCKED_AGENT',
+  'DEFERRED',
+  'DROPPED',
+  'EXTRA',
+]
+
 interface TrackerRow {
   id: string
+  task: string
   status: string
-  phase: number
   evidence?: string
+  owner?: string
+  effort?: string
 }
 
-interface PhaseRows {
-  phase: number
+interface Phase {
+  id: string
   rows: TrackerRow[]
 }
 
-const json = JSON.parse(fs.readFileSync(JSON_PATH, 'utf-8'))
+const json = JSON.parse(fs.readFileSync(JSON_PATH, 'utf-8')) as {
+  phases: Array<{ id: string; rows: TrackerRow[] }>
+}
+const phases: Phase[] = (json.phases || []).map((p) => ({ id: p.id, rows: p.rows || [] }))
+const TOTAL_ROWS = phases.reduce((sum, p) => sum + p.rows.length, 0)
 
-// Collect rows per phase
-const phases: PhaseRows[] = []
-for (const [key, phaseData] of Object.entries(json.phases) as [string, any][]) {
-  const p = parseInt(key, 10)
-  phases.push({
-    phase: p,
-    rows: (phaseData.rows || []).map((r: any) => ({
-      id: r.id,
-      status: r.status,
-      phase: p,
-      evidence: r.evidence,
-    })),
-  })
+// Validate the vocabulary before writing anything.
+const invalid: string[] = []
+for (const p of phases) {
+  for (const r of p.rows) {
+    if (!ALL_STATUSES.includes(r.status)) invalid.push(`${r.id} (${r.status})`)
+  }
+}
+if (invalid.length > 0) {
+  console.error(`Invalid status for ${invalid.length} row(s): ${invalid.join(', ')}`)
+  process.exit(1)
 }
 
-// All possible statuses (the approved vocabulary)
-const ALL_STATUSES = ['DONE_VERIFIED', 'REPORTED_DONE', 'PARTIAL', 'NOT_STARTED', 'PARKED_API', 'BLOCKED_USER', 'BLOCKED_AGENT', 'DEFERRED', 'DROPPED', 'EXTRA']
-
-// Count statuses in a row list
 function statusCounts(rows: TrackerRow[]): Record<string, number> {
   const c: Record<string, number> = {}
-  for (const r of rows) { c[r.status] = (c[r.status] || 0) + 1 }
+  for (const s of ALL_STATUSES) c[s] = 0
+  for (const r of rows) c[r.status] += 1
   return c
 }
 
-// Total rows
-const TOTAL_ROWS = phases.reduce((s, p) => s + p.rows.length, 0)
-
-// Compute global totals from JSON (source of truth)
 const GLOBAL_TOTALS: Record<string, number> = {}
 for (const s of ALL_STATUSES) GLOBAL_TOTALS[s] = 0
 for (const p of phases) {
   const s = statusCounts(p.rows)
-  for (const t of ALL_STATUSES) GLOBAL_TOTALS[t] += (s[t] || 0)
+  for (const t of ALL_STATUSES) GLOBAL_TOTALS[t] += s[t]
 }
 
-// Validate
-if (Object.values(GLOBAL_TOTALS).reduce((a, b) => a + b, 0) !== TOTAL_ROWS) {
-  console.error(`ROW COUNT MISMATCH: ${Object.values(GLOBAL_TOTALS).reduce((a, b) => a + b, 0)} vs ${TOTAL_ROWS}`)
+const counted = Object.values(GLOBAL_TOTALS).reduce((a, b) => a + b, 0)
+if (counted !== TOTAL_ROWS) {
+  console.error(`ROW COUNT MISMATCH: statuses total ${counted}, rows ${TOTAL_ROWS}`)
   process.exit(1)
 }
 
-// Build markdown table string
-function buildMarkdown(): string {
-  let lines: string[] = []
+function cell(text: string, max = 220): string {
+  let oneLine = text.replace(/\s+/g, ' ').trim()
+  if (oneLine.length > max) oneLine = oneLine.slice(0, max - 1) + '…'
+  return oneLine.replace(/\|/g, '\\|')
+}
 
-  // Header
-  lines.push('| Phase |')
-  for (const s of ALL_STATUSES) lines.push(` ${s} |`)
-  lines.push('|')
+const lines: string[] = []
+lines.push('# Remaining Work')
+lines.push('')
+lines.push('Generated from `docs/MASTER_TRACKER.json` by `npm run tracker:summary`. Do not edit by hand.')
+lines.push('')
+lines.push(`Rows: ${TOTAL_ROWS} across ${phases.length} phases.`)
+lines.push('')
+lines.push('## Status x Phase')
+lines.push('')
 
-  // Separator
-  lines.push('|-------|')
-  for (const s of ALL_STATUSES) lines.push('---:|')
-  lines.push('|')
+const header = ['Phase', ...ALL_STATUSES, 'Total']
+lines.push(`| ${header.join(' | ')} |`)
+lines.push(`|${header.map((h) => (h === 'Phase' ? '---' : '---:')).join('|')}|`)
 
-  // Per-phase rows
-  for (const p of phases) {
-    const s = statusCounts(p.rows)
-    lines.push(`| ${p.phase}: SAFE rect |`)
-    for (const t of ALL_STATUSES) lines.push(` ${s[t] || 0} |`)
-    lines.push('|')
+for (const p of phases) {
+  const s = statusCounts(p.rows)
+  const cells = [cell(p.id), ...ALL_STATUSES.map((t) => String(s[t])), String(p.rows.length)]
+  lines.push(`| ${cells.join(' | ')} |`)
+}
+
+lines.push(`| **Totals** | ${ALL_STATUSES.map((t) => GLOBAL_TOTALS[t]).join(' | ')} | ${TOTAL_ROWS} |`)
+lines.push('')
+lines.push('## Open work')
+lines.push('')
+lines.push('Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files under')
+lines.push('`docs/AUDIT_EVIDENCE/` where a measurement exists.')
+lines.push('')
+lines.push('| ID | Status | Task | Evidence |')
+lines.push('|---|---|---|---|')
+
+let open = 0
+for (const p of phases) {
+  for (const r of p.rows) {
+    if (r.status === 'DONE_VERIFIED' || r.status === 'DROPPED') continue
+    open += 1
+    lines.push(`| ${cell(r.id, 20)} | ${r.status} | ${cell(r.task)} | ${cell(r.evidence || '')} |`)
   }
-
-  // Totals row
-  lines.push('| **Totals** |')
-  for (const t of ALL_STATUSES) lines.push(` ${GLOBAL_TOTALS[t] || 0} |`)
-  lines.push('|')
-
-  return lines.join('\n') + '\n'
 }
 
-const mdGenerated = buildMarkdown()
+lines.push('')
+lines.push(`Open rows: ${open}.`)
+lines.push('')
 
-// Read existing REMAINING_WORK.md and replace the table section
-const existingMd = fs.readFileSync(MD_PATH, 'utf-8')
+fs.writeFileSync(MD_PATH, lines.join('\n'), 'utf-8')
 
-// Find and replace the table section
-const tableStart = existingMd.indexOf('| Phase |')
-if (tableStart === -1) {
-  console.error('Could not find table section in REMAINING_WORK.md')
-  process.exit(1)
-}
-
-const tableEnd = existingMd.lastIndexOf('|') + 1
-if (tableEnd <= tableStart) {
-  console.error('Could not find end of table in REMAINING_WORK.md')
-  process.exit(1)
-}
-
-const beforeTable = existingMd.slice(0, tableStart)
-const afterTable = existingMd.slice(tableEnd)
-
-const newMd = beforeTable + mdGenerated + '\n' + afterTable
-
-// Write the new markdown
-fs.writeFileSync(MD_PATH, newMd)
-
-console.log(`Tracker summary complete: ${TOTAL_ROWS} rows across ${phases.length} phases`)
-console.log(`DONE_VERIFIED: ${GLOBAL_TOTALS['DONE_VERIFIED'] || 0}`)
-console.log(`PARKED_API: ${GLOBAL_TOTALS['PARKED_API'] || 0}`)
-console.log(`BLOCKED_USER: ${GLOBAL_TOTALS['BLOCKED_USER'] || 0}`)
-console.log(`BLOCKED_AGENT: ${GLOBAL_TOTALS['BLOCKED_AGENT'] || 0}`)
-console.log('Generated first 15 lines of table:')
-const genLines = mdGenerated.split('\n')
-for (let i = 0; i < 15; i++) { console.log(genLines[i]) }
+console.log(`Wrote ${MD_PATH}`)
+console.log(`Rows: ${TOTAL_ROWS} across ${phases.length} phases (open: ${open})`)
+console.log(`DONE_VERIFIED: ${GLOBAL_TOTALS['DONE_VERIFIED']}`)
+console.log(`PARTIAL: ${GLOBAL_TOTALS['PARTIAL']}`)
+console.log(`NOT_STARTED: ${GLOBAL_TOTALS['NOT_STARTED']}`)
+console.log(`PARKED_API: ${GLOBAL_TOTALS['PARKED_API']}`)
+console.log(`BLOCKED_USER: ${GLOBAL_TOTALS['BLOCKED_USER']}`)
+console.log(`BLOCKED_AGENT: ${GLOBAL_TOTALS['BLOCKED_AGENT']}`)
