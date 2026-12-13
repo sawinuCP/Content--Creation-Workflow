@@ -1,0 +1,165 @@
+/**
+ * Step 3: build out/timing-episode-d.json from the per-sentence Kokoro
+ * manifest, then report plosive-onset error for 10 words.
+ *
+ * Word times: sentence-exact + character/syllable heuristic, refined to the
+ * nearest energy minimum within +/-60 ms. Method string is recorded in the
+ * output. Measurement is written to out/timing-report.txt.
+ */
+
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import {
+  buildSentenceTimings,
+  detectOnsetErrors,
+  energyEnvelope,
+  refineWordBoundaries,
+  summarizeOnsetErrors,
+} from "@content-workflow/narration";
+import { decodePcm16Wav } from "@content-workflow/media-production-tool";
+
+interface ManifestSentence {
+  index: number;
+  file: string;
+  text: string;
+  startSec: number;
+  seconds: number;
+  sha256: string;
+}
+
+interface Manifest {
+  engine: string;
+  engineVersion: string;
+  voice: string;
+  speed: number;
+  sampleRate: number;
+  gapMs: number;
+  sentences: ManifestSentence[];
+  output: string;
+  durationSec: number;
+  outputSha256: string;
+}
+
+const ROOT = process.cwd();
+const PLOSIVE_CANDIDATES = [
+  "cuts",
+  "but",
+  "total",
+  "dropped",
+  "percent",
+  "because",
+  "did",
+  "better",
+  "point",
+  "counting",
+];
+
+async function main(): Promise<void> {
+  const manifest = JSON.parse(
+    await readFile(path.join(ROOT, "out", "segments", "manifest.json"), "utf8"),
+  ) as Manifest;
+  const wav = decodePcm16Wav(await readFile(path.join(ROOT, manifest.output)));
+  if (Math.abs(wav.durationSec - manifest.durationSec) > 0.001) {
+    throw new Error(
+      `manifest duration ${manifest.durationSec} != wav duration ${wav.durationSec}`,
+    );
+  }
+
+  const timings = buildSentenceTimings(
+    manifest.sentences.map((sentence) => sentence.text),
+    manifest.sentences.map((sentence) => sentence.seconds),
+    { gapMs: manifest.gapMs },
+  );
+  if (Math.abs(timings.durationSec - manifest.durationSec) > 0.001) {
+    throw new Error(
+      `timing duration ${timings.durationSec} != narration duration ${manifest.durationSec}`,
+    );
+  }
+
+  for (const sentence of timings.sentences) {
+    const source = manifest.sentences[sentence.sentenceIndex];
+    if (Math.abs(sentence.startSec - source.startSec) > 0.002) {
+      throw new Error(
+        `sentence ${sentence.sentenceIndex} start ${sentence.startSec} != manifest ${source.startSec}`,
+      );
+    }
+  }
+
+  const envelope = energyEnvelope(wav.samples, wav.sampleRate, 0.025, 0.005);
+  const words = refineWordBoundaries(timings.words, envelope, 0.06);
+  const onsetErrors = detectOnsetErrors(words, envelope, PLOSIVE_CANDIDATES, 10);
+  const summary = summarizeOnsetErrors(onsetErrors);
+
+  const timing = {
+    method: "sentence-exact+heuristic-words",
+    engine: manifest.engine,
+    engineVersion: manifest.engineVersion,
+    voice: manifest.voice,
+    speed: manifest.speed,
+    sampleRate: manifest.sampleRate,
+    gapMs: manifest.gapMs,
+    durationSec: timings.durationSec,
+    narration: manifest.output,
+    narrationSha256: manifest.outputSha256,
+    sentences: manifest.sentences.map((sentence, index) => ({
+      ...sentence,
+      startSec: Number(timings.sentences[index].startSec.toFixed(6)),
+      endSec: Number(timings.sentences[index].endSec.toFixed(6)),
+    })),
+    words: words.map((word) => ({
+      word: word.word,
+      startSec: Number(word.startSec.toFixed(6)),
+      endSec: Number(word.endSec.toFixed(6)),
+      sentenceIndex: word.sentenceIndex,
+    })),
+  };
+  await writeFile(
+    path.join(ROOT, "out", "timing-episode-d.json"),
+    `${JSON.stringify(timing, null, 2)}\n`,
+    "utf8",
+  );
+
+  const lines = [
+    "Step 3 word timing — sentence-exact + heuristic words",
+    "",
+    `method=${timing.method}`,
+    `engine=${manifest.engine}@${manifest.engineVersion} voice=${manifest.voice} speed=${manifest.speed}`,
+    `sampleRate=${manifest.sampleRate} gapMs=${manifest.gapMs}`,
+    `sentences=${timing.sentences.length} words=${timing.words.length}`,
+    `durationSec=${timing.durationSec} narrationDurationSec=${manifest.durationSec}`,
+    "",
+    "Plosive-onset words (expected = shipped word start; detected = steepest",
+    "20 ms energy rise within +/-80 ms). Error = |detected - expected|.",
+    "",
+    "| word | sentence | expectedSec | detectedSec | errorMs |",
+    "| --- | ---: | ---: | ---: | ---: |",
+  ];
+  for (const error of onsetErrors) {
+    lines.push(
+      `| ${error.word} | ${words.find((w) => w.word === error.word && w.startSec === error.expectedStartSec)?.sentenceIndex ?? "?"} | ` +
+        `${error.expectedStartSec.toFixed(3)} | ` +
+        `${error.detectedOnsetSec === null ? "none" : error.detectedOnsetSec.toFixed(3)} | ` +
+        `${error.errorMs === null ? "n/a" : error.errorMs.toFixed(1)} |`,
+    );
+  }
+  lines.push("");
+  lines.push(`measuredWords=${summary.n} meanErrorMs=${summary.meanMs?.toFixed(1) ?? "n/a"}`);
+  lines.push(`maxErrorMs=${summary.maxMs?.toFixed(1) ?? "n/a"}`);
+  const pass =
+    summary.n >= 10 &&
+    summary.meanMs !== undefined &&
+    summary.meanMs <= 80 &&
+    summary.maxMs !== undefined &&
+    summary.maxMs <= 150;
+  lines.push(`required: n>=10 meanMs<=80 maxMs<=150`);
+  lines.push(`PASS=${pass}`);
+  const report = lines.join("\n") + "\n";
+  await writeFile(path.join(ROOT, "out", "timing-report.txt"), report, "utf8");
+  console.log(report);
+  process.exit(pass ? 0 : 1);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

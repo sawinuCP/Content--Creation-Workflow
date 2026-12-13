@@ -1,0 +1,28 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p13\s3-seg.cmd
+# date: 2026-12-13T10:52:44.1380314+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+sentence 01 seconds=4.621 (trimmed 0.093) text=Employers attributed almost twenty-one thousand jo
+sentence 01 seconds=4.621 text=Employers attributed almost twenty-one thousand job cuts to 
+sentence 02 seconds=1.629 (trimmed 0.099) text=Sounds like the robots are winning.
+sentence 02 seconds=1.629 text=Sounds like the robots are winning.
+sentence 03 seconds=3.691 (trimmed 0.085) text=But total layoffs actually dropped forty-one perce
+sentence 03 seconds=3.691 text=But total layoffs actually dropped forty-one percent from a 
+sentence 04 seconds=0.903 (trimmed 0.100) text=So what gives?
+sentence 04 seconds=0.903 text=So what gives?
+sentence 05 seconds=5.507 (trimmed 0.082) text=In one survey, fifty-nine percent of HR leaders ad
+sentence 05 seconds=5.507 text=In one survey, fifty-nine percent of HR leaders admitted the
+sentence 06 seconds=4.945 (trimmed 0.090) text=Because 'the algorithm did it' sounds better than 
+sentence 06 seconds=4.945 text=Because 'the algorithm did it' sounds better than 'we over-h
+sentence 07 seconds=5.319 (trimmed 0.057) text=Recent graduates face five-point-six percent unemp
+sentence 07 seconds=5.319 text=Recent graduates face five-point-six percent unemployment, v
+sentence 08 seconds=4.232 (trimmed 0.077) text=So AI may matter for hiring, but the label isn't t
+sentence 08 seconds=4.232 text=So AI may matter for hiring, but the label isn't the same as
+sentence 09 seconds=4.521 (trimmed 0.087) text=Next time you see an AI layoff number, ask who's c
+sentence 09 seconds=4.521 text=Next time you see an AI layoff number, ask who's counting, a
+sentence 10 seconds=1.985 (trimmed 0.106) text=What's the vaguest layoff reason you've heard?
+sentence 10 seconds=1.985 text=What's the vaguest layoff reason you've heard?
+sentences=10 sampleRate=24000 gapMs=180
+wrote C:\MIHA\you_tube\Content--Creation-Workflow\out\narration-seg.wav duration=38.972s
+wrote C:\MIHA\you_tube\Content--Creation-Workflow\out\segments\manifest.json
+# exit: 0
+# seconds: 47.2
