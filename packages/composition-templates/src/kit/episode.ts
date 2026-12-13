@@ -72,10 +72,25 @@ export interface EpisodeSceneDef {
   soundCues: SoundCue[];
 }
 
+/** One recurring on-screen person. Indexes pick colours from the theme's character palette. */
+export interface CastAppearance {
+  appearanceId: string;
+  seed: number;
+  skin: number;
+  hair: number;
+  hairStyle: number;
+  jacket: number;
+  glasses: boolean;
+}
+
+export type EpisodeCast = Record<string, CastAppearance>;
+
 export interface EpisodeStoryboard {
   fixture: true;
   schemaVersion: "1.0";
   themePreference: string;
+  /** Exactly two recurring people; every Character must name one by appearanceId. */
+  cast?: EpisodeCast;
   scenes: EpisodeSceneDef[];
 }
 
@@ -138,6 +153,7 @@ export interface EpisodeSpec {
   captionBand: typeof CAPTION_BAND;
   theme: KitTheme;
   scenes: ResolvedScene[];
+  cast: EpisodeCast;
   words: TimingWord[];
   /** Quantised mouth shape index per video frame (0..3). */
   mouthFrames?: number[];
@@ -179,8 +195,22 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
   assert(storyboard.fixture === true, "storyboard must set fixture=true");
   assert(storyboard.schemaVersion === "1.0", "storyboard schemaVersion must be 1.0");
   assert(storyboard.scenes.length === 7, `storyboard needs 7 scenes, got ${storyboard.scenes.length}`);
+  const cast = storyboard.cast ?? {};
+  const castList = Object.values(cast);
+  assert(castList.length === 2, `storyboard cast must have exactly 2 people, got ${castList.length}`);
+  const castIds = new Set(castList.map((member) => member.appearanceId));
+  assert(castIds.size === 2, "cast appearanceIds must be unique");
+  assert(
+    castList[0].skin !== castList[1].skin && castList[0].hair !== castList[1].hair,
+    "the two cast members must differ in skin and hair so viewers can tell them apart",
+  );
   const seen = new Set<string>();
   for (const scene of storyboard.scenes) {
+    for (const component of scene.components) {
+      if (component.type !== "Character") continue;
+      const id = component.props.appearanceId;
+      assert(typeof id === "string" && castIds.has(id), `scene ${scene.id} Character needs appearanceId from the cast, got ${String(id)}`);
+    }
     assert(!seen.has(scene.id), `duplicate scene id ${scene.id}`);
     seen.add(scene.id);
     const required = REQUIRED_COMPONENTS[scene.layout];
@@ -304,6 +334,7 @@ export function buildEpisodeSpec(
     captionBand: CAPTION_BAND,
     theme,
     scenes,
+    cast: storyboard.cast as EpisodeCast,
     words: timing.words,
     mouthFrames: options.mouthFrames,
   };
