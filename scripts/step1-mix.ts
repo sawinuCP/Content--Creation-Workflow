@@ -59,7 +59,10 @@ async function main(): Promise<void> {
     number
   >;
 
-  const narrationWav = path.join(ROOT, "out", "narration-episode-d.wav");
+  const segmented = path.join(ROOT, "out", "narration-seg.wav");
+  const narrationWav = (await readFile(segmented).then(() => true).catch(() => false))
+    ? segmented
+    : path.join(ROOT, "out", "narration-episode-d.wav");
   const stemsDir = path.join(ROOT, "out", "stems");
   await mkdir(stemsDir, { recursive: true });
 
@@ -260,7 +263,7 @@ async function main(): Promise<void> {
     "Step 1 audible mix — ducking measured per Prompt 13 definition",
     "",
     "Bed/SFX: out/music-bed.wav is a 220 Hz sine; out/sfx.wav is three 1200 Hz pings.",
-    "Narration: out/narration-episode-d.wav (Kokoro, Step D).",
+    `Narration: ${path.relative(ROOT, narrationWav)} (Kokoro, Step 3 segmented)`,
     "",
     `config/audio.json: ${JSON.stringify(cfg)}`,
     `VAD: ffmpeg silencedetect=noise=-35dB:d=0.25; speechIntervals=${detected.intervals.length}` +

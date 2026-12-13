@@ -1,25 +1,25 @@
 # cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p13\s1-mix.cmd
-# date: 2026-12-13T10:47:45.7369023+05:30
+# date: 2026-12-13T10:55:45.0553586+05:30
 # cwd: C:\MIHA\you_tube\Content--Creation-Workflow
 Step 1 audible mix GÇö ducking measured per Prompt 13 definition
 
 Bed/SFX: out/music-bed.wav is a 220 Hz sine; out/sfx.wav is three 1200 Hz pings.
-Narration: out/narration-episode-d.wav (Kokoro, Step D).
+Narration: out\narration-seg.wav (Kokoro, Step 3 segmented)
 
 config/audio.json: {"voiceLevelDb":0,"musicLevelDb":-18,"musicDuckDepthDb":11,"sfxLevelDb":-24,"sfxDuckDepthDb":6,"sfxMinGapMs":1500,"roomToneLevelDb":-36,"targetLufs":-14,"truePeakDb":-1}
-VAD: ffmpeg silencedetect=noise=-35dB:d=0.25; speechIntervals=13 gaps=12 (raw: out/stems/silencedetect.txt)
+VAD: ffmpeg silencedetect=noise=-35dB:d=0.25; speechIntervals=9 gaps=8 (raw: out/stems/silencedetect.txt)
 musicGain=0.1259 sfxGain=0.0631 voiceGain=1.0000
 ducking: volume automation at 11 dB (music) and 6 dB (sfx), 10 ms ramps
 
-narrationDurationSec=39.018667
-mixDurationSec=39.018667
+narrationDurationSec=38.972333
+mixDurationSec=38.972333
 durationDeltaSec=0.000000
 targetLufs=-14 truePeakCeilingDb=-1 appliedTruePeakDb=-1.5
 finalIntegratedLufs=-14
 finalTruePeakDbfs=-1.5
 
 musicSpeechRmsDb=-53.08 gapRmsDb=-42.08 duckDepthDb=11.00 (required >= 8)
-sfxSpeechRmsDb=-76.49 gapRmsDb=-66.89 duckDepthDb=9.59
+sfxSpeechRmsDb=-81.89 gapRmsDb=-58.16 duckDepthDb=23.73
 
 stems=C:\MIHA\you_tube\Content--Creation-Workflow\out\stems
 output=C:\MIHA\you_tube\Content--Creation-Workflow\out\mix-final.wav
@@ -27,4 +27,4 @@ output=C:\MIHA\you_tube\Content--Creation-Workflow\out\mix-final.wav
 PASS=true
 
 # exit: 0
-# seconds: 7.6
+# seconds: 9.7
