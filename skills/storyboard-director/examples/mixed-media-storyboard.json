@@ -1,0 +1,6 @@
+{
+  "templateId": "bold-centered-safe",
+  "scenes": [
+    { "id": "scene-01", "visualPurpose": "hook title card", "overlayText": "Word count is a guess." }
+  ]
+}

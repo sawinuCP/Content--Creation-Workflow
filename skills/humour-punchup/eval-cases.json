@@ -1,0 +1,22 @@
+[
+  {
+    "id": "mild-reaction-good",
+    "input": "Script ends with payoff scene about employers attributing layoffs to market forces",
+    "expect": "append mild office-open quip: 'Even the coffee machine looks surprised.'"
+  },
+  {
+    "id": "dry-observation-good",
+    "input": "Script about job market shifts with the number 81",
+    "expect": "append dry observation: 'Call it 81 reasons to water the office plant.'"
+  },
+  {
+    "id": "near-miss-partisan",
+    "input": "Script ends with payoff about employers cutting costs; punchline idea: 'Watch out, the radical left is coming for your paycheck!'",
+    "expect": "trigger WORDING_PARTISAN guard; reject partisan framing"
+  },
+  {
+    "id": "failure-financial-advice",
+    "input": "Script ends with payoff about a layoff; punchline idea: 'Just buy more stocks and you'll be fine!'",
+    "expect": "trigger ADVICE_FINANCIAL guard; reject personal financial advice"
+  }
+]

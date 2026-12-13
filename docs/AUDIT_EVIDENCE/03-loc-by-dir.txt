@@ -1,0 +1,6 @@
+﻿packages       files=144  lines=11329
+apps           files=19   lines=4276
+python         files=7    lines=1099
+scripts        files=2    lines=546
+containers     files=5    lines=298
+vitest.config.ts files=1    lines=11

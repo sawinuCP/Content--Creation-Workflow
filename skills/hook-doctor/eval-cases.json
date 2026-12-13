@@ -1,0 +1,22 @@
+[
+  {
+    "id": "word-limit-pass",
+    "input": "Format hook limit is 10 words; hook text has exactly 10 words",
+    "expect": "hook passes word limit check"
+  },
+  {
+    "id": "no-clickbait-pass",
+    "input": "Hook uses neutral language about layoffs",
+    "expect": "no clickbatt detection; pass"
+  },
+  {
+    "id": "near-miss-almost-clickbait",
+    "input": "Hook uses 'you won't believe' about a workplace policy",
+    "expect": "trigger WORDING_CLICKBAIT guard; warn and require rewrite"
+  },
+  {
+    "id": "failure-explicit-clickbait",
+    "input": "Hook: 'You won't believe what they did next with your paycheck!'",
+    "expect": "trigger WORDING_CLICKBAIT guard; block explicit clickbait"
+  }
+]

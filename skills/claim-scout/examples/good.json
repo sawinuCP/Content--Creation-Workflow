@@ -1,0 +1,23 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The company cut 400 jobs in the quarter.",
+      "kind": "statistic",
+      "numbers": [
+        400
+      ],
+      "sources": [
+        {
+          "sourceId": "s1",
+          "title": "Q3 filing",
+          "publisher": "Example Corp",
+          "excerpt": "quoted",
+          "untrusted": true
+        }
+      ],
+      "status": "unverified",
+      "risk": "low"
+    }
+  ]
+}

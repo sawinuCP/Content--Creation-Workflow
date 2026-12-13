@@ -1,0 +1,22 @@
+[
+  {
+    "id": "acronym-good",
+    "input": "Script says BLS",
+    "expect": "pronunciation override B L S"
+  },
+  {
+    "id": "duration-within-range",
+    "input": "Script estimates 55s for a decoder format",
+    "expect": "duration within 35-55s range; pass"
+  },
+  {
+    "id": "near-miss-too-long",
+    "input": "Script estimates 70s for a decoder format",
+    "expect": "trigger duration guard; exceeds format range"
+  },
+  {
+    "id": "failure-too-long",
+    "input": "Script estimates 80s for a decoder format",
+    "expect": "trigger WPM_DURATION guard; well outside format range; block"
+  }
+]

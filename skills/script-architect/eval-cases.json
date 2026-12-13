@@ -1,0 +1,22 @@
+[
+  {
+    "id": "approved-only-good",
+    "input": "Ledger has one approved and one removed claim; script uses only the approved",
+    "expect": "script uses only approved claim; pass"
+  },
+  {
+    "id": "no-new-number-good",
+    "input": "Ledger has 400; script draft says 400 (matching ledger number)",
+    "expect": "number matches ledger; pass"
+  },
+  {
+    "id": "near-miss-new-number",
+    "input": "Ledger has 400; script draft says 1,200 (not in ledger)",
+    "expect": "trigger NUMBER_UNSOURCED guard; reject unsourced number"
+  },
+  {
+    "id": "failure-unsourced-number",
+    "input": "Script draft introduces new number 7,500 with no ledger reference",
+    "expect": "trigger NUMBER_UNSOURCED guard; block and require source"
+  }
+]

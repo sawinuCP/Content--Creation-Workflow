@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "version": 1,
+  "treatmentTitle": "Measure the read, then lock the script",
+  "spokenText": "Word count is a guess. Synthesize a cheap local audition, measure the seconds, then cut until the voice actually fits one minute. Approve the text only after that number is real.",
+  "beats": [
+    { "id": "hook", "purpose": "hook", "text": "Word count is a guess." },
+    { "id": "context", "purpose": "context", "text": "A sixty-second short still overruns when the voice rushes names and numbers." },
+    { "id": "p1", "purpose": "progression", "text": "Generate a local audition before you buy footage." },
+    { "id": "p2", "purpose": "progression", "text": "Measure duration. Cut spoken sentences, not just adjectives." },
+    { "id": "payoff", "purpose": "payoff", "text": "Approve the script only when the WAV fits the target window." },
+    { "id": "cta", "purpose": "close", "text": "Run the audition on your next draft before you storyboard." }
+  ],
+  "claims": [],
+  "estimatedDurationMs": 28000
+}

@@ -1,0 +1,8 @@
+# cmd: npx remotion render MiniStory 1 --output out/test-scene.mp4 2>&1
+# date: 2026-12-13T00:08:45.4850223+05:30
+# cwd: C:\MIHA\Content Creation Workflow
+npm ERR! could not determine executable to run
+
+npm ERR! A complete log of this run can be found in: C:\Users\Lap.lk\AppData\Local\npm-cache\_logs\2026-12-12T18_38_46_165Z-debug-0.log
+# exit: 1
+# seconds: 2

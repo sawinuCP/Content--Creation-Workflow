@@ -1,0 +1,17 @@
+# cmd: npm run verify 2>&1 || echo 'verify script does not exist'
+# date: 2026-12-13T00:04:09.6750453+05:30
+# cwd: C:\MIHA\Content Creation Workflow
+
+> content-workflow@0.1.0 verify
+> npm run build && npm run typecheck && npm run lint && vitest run && npm run tracker:check
+
+
+> content-workflow@0.1.0 build
+> npm run build --workspaces --if-present
+
+npm ERR! No workspaces found!
+
+npm ERR! A complete log of this run can be found in: C:\Users\Lap.lk\AppData\Local\npm-cache\_logs\2026-12-12T18_34_12_135Z-debug-0.log
+'verify script does not exist' 
+# exit: 0
+# seconds: 2.7

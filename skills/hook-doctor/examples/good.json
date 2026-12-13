@@ -1,0 +1,14 @@
+{
+  "candidates": [
+    {
+      "layout": "contrast",
+      "text": "The memo says AI. The filing says hiring freeze.",
+      "words": 9
+    },
+    {
+      "layout": "number",
+      "text": "Four hundred jobs, one paragraph, no explanation.",
+      "words": 8
+    }
+  ]
+}

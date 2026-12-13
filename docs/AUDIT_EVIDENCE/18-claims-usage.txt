@@ -1,0 +1,26 @@
+﻿packages\domain-schemas\src\states.ts:3: "CLAIMS_DRAFT",
+packages\domain-schemas\src\states.ts:4: "CLAIMS_VERIFIED",
+packages\domain-schemas\src\states.ts:73: CLAIMS_DRAFT: "claim-verifier",
+packages\domain-schemas\src\states.ts:74: CLAIMS_VERIFIED: "script-architect",
+packages\domain-schemas\src\transitions.ts:23: { from: "IDEA", to: "CLAIMS_DRAFT", kind: "forward" },
+packages\domain-schemas\src\transitions.ts:24: { from: "BRIEF_DRAFT", to: "CLAIMS_DRAFT", kind: "forward" },
+packages\domain-schemas\src\transitions.ts:25: { from: "CLAIMS_DRAFT", to: "CLAIMS_VERIFIED", kind: "approval", humanGate: true },
+packages\domain-schemas\src\transitions.ts:26: { from: "CLAIMS_VERIFIED", to: "SCRIPT_DRAFT", kind: "forward" },
+packages\domain-schemas\src\v3.ts:179: CLAIMS_DRAFT: "claims",
+packages\domain-schemas\src\v3.ts:180: CLAIMS_VERIFIED: "claims",
+packages\shorts-v3\src\gate0.ts:50: // Gate 0 owns the claim phase: a new or brief-stage project enters CLAIMS_DRAFT first.
+packages\shorts-v3\src\gate0.ts:52: record = await transitionTo(projectRoot, "CLAIMS_DRAFT");
+packages\shorts-v3\src\gate0.ts:54: if (record.state !== "CLAIMS_DRAFT") {
+packages\shorts-v3\src\gate0.ts:55: throw new Gate0Error(`Gate 0 must run from CLAIMS_DRAFT, not ${record.state}.`, [
+packages\shorts-v3\src\gate0.ts:73: const updated = await transitionTo(projectRoot, "CLAIMS_VERIFIED");
+packages\shorts-v3\src\workflow.test.ts:140: expect(isAllowedForward("IDEA", "CLAIMS_DRAFT")).toBe(true);
+packages\shorts-v3\src\workflow.test.ts:141: expect(isAllowedForward("CLAIMS_DRAFT", "CLAIMS_VERIFIED")).toBe(true);
+packages\shorts-v3\src\workflow.test.ts:142: expect(isAllowedForward("CLAIMS_VERIFIED", "SCRIPT_DRAFT")).toBe(true);
+packages\shorts-v3\src\workflow.test.ts:148: expect(isAllowedForward("CLAIMS_DRAFT", "SCRIPT_DRAFT")).toBe(false);
+packages\shorts-v3\src\workflow.test.ts:169: async function projectAt(state: ProjectRecord["state"] = "CLAIMS_DRAFT", fixture = true): Promise<string> {
+packages\shorts-v3\src\workflow.test.ts:193: it("writes the approval and moves to CLAIMS_VERIFIED", async () => {
+packages\shorts-v3\src\workflow.test.ts:197: expect(result.record.state).toBe("CLAIMS_VERIFIED");
+packages\shorts-v3\src\workflow.test.ts:199: expect(state.state).toBe("CLAIMS_VERIFIED");
+packages\shorts-v3\src\workflow.test.ts:208: expect((await loadProject(temp)).state).toBe("CLAIMS_DRAFT");
+packages\shorts-v3\src\workflow.test.ts:215: expect((await loadProject(temp)).state).toBe("CLAIMS_DRAFT");
+scripts\sample-render.ts:302: state: "CLAIMS_DRAFT" as const,

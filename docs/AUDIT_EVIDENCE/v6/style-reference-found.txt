@@ -1,0 +1,39 @@
+Task B — style-reference clip discovery
+Date: 2026-12-12
+Repo: C:\MIHA\Content  Creation Workflow  (double space)
+
+Expected folder (empty):
+  ABS_PATH: C:\MIHA\Content  Creation Workflow\assets\style-reference
+  EXISTS: True
+  ITEMS: 0
+
+Real clips found (list only, NOT moved or deleted):
+  Folder: C:\MIHA\Content  Creation Workflow\assests\style-reference   <-- note misspelling "assests"
+  CONTENT_WORKFLOW_ROOT: (unset)
+
+  sample(1).mp4   50,484 bytes   h264 768x432   6.000000 s
+  sample(2).mp4  323,589 bytes   h264 768x432  14.147467 s
+  sample(3).mp4  107,378 bytes   h264 768x432  10.043367 s
+  sample(4).mp4  139,785 bytes   h264 768x432   6.016000 s   (has aac audio)
+  sample(5).mp4 1,304,262 bytes  h264 768x432  20.000000 s
+  sample(6).mp4  136,393 bytes   h264 768x432  11.050000 s   (has aac audio)
+  sample(7).mp4   98,352 bytes   h264 768x432  10.552208 s
+  sample.mp4     690,508 bytes   h264 3840x2160  7.300000 s
+
+Command used:
+  Get-ChildItem "C:\MIHA\Content  Creation Workflow" -Recurse -Force -Include *.mp4,*.mov,*.webm,*.gif |
+    Where-Object { $_.FullName -notmatch '\\node_modules\\' -and $_.FullName -notmatch '\\dist\\' }
+
+Playback verified with ffprobe (C:\ffmpeg\bin\ffprobe.exe); each file reports a duration and h264 stream.
+
+Discrepancy to resolve later (NOT fixed here per Task B instruction): clips live under
+"assests" (typo) while the spec/expected path is "assets/style-reference". No file was
+moved, copied, or deleted.
+
+Full media scan also matched (unrelated render outputs, listed for completeness):
+  ContentWorkflow\projects\fixture-v3-a-decoder\output\final.mp4
+  ContentWorkflow\projects\fixture-v3-b-job-check\output\final.mp4
+  ContentWorkflow\projects\fixture-v3-c-translator\output\final.mp4
+  ContentWorkflow\projects\remotion10\output\final.mp4
+  ContentWorkflow\projects\remotion10\previews\preview.mp4
+  tests\fixtures\reference-short\spike-10s.mp4

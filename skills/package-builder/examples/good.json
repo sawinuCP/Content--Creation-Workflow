@@ -1,0 +1,10 @@
+{
+  "title": "The layoff memo says AI. The filing says hiring freeze.",
+  "format": "decoder",
+  "fixture": true,
+  "doNotPublish": true,
+  "disclosures": [
+    "Written with AI assistance; verified by a human.",
+    "Sources on screen."
+  ]
+}

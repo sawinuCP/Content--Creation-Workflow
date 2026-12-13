@@ -1,0 +1,13 @@
+{
+  "$id": "content-workflow.creative-brief.1.0",
+  "type": "object",
+  "required": ["schemaVersion", "version", "idea", "message", "audience", "objective", "cta", "targetDurationMs", "language", "factual", "tone"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "version": { "type": "number" },
+    "idea": { "type": "string" },
+    "targetDurationMs": { "type": "number" },
+    "factual": { "type": "boolean" }
+  }
+}

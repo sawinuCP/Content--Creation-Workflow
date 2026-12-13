@@ -1,0 +1,12 @@
+{
+  "$id": "content-workflow.narration-result.1.0",
+  "type": "object",
+  "required": ["schemaVersion", "audioPath", "sampleRate", "durationMs", "chunks", "modelId", "modelVersion", "voice", "speed", "voiceKind"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "audioPath": { "type": "string" },
+    "durationMs": { "type": "number" },
+    "chunks": { "type": "array" }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$id": "brief-schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "version",
+    "idea",
+    "message",
+    "audience",
+    "objective",
+    "cta",
+    "targetDurationMs",
+    "language",
+    "factual",
+    "tone"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "version": { "type": "integer", "minimum": 1 },
+    "idea": { "type": "string", "minLength": 1 },
+    "message": { "type": "string" },
+    "audience": { "type": "string" },
+    "objective": { "type": "string" },
+    "cta": { "type": "string" },
+    "targetDurationMs": { "type": "integer", "minimum": 1000 },
+    "language": { "type": "string" },
+    "locale": { "type": "string" },
+    "factual": { "type": "boolean" },
+    "tone": { "type": "string" },
+    "pace": { "type": "string" },
+    "visualStyle": { "type": "string" },
+    "narrationVoice": { "type": "string" },
+    "sourceMaterial": { "type": "string" },
+    "availableLocalMedia": { "type": "array", "items": { "type": "string" } },
+    "exclusions": { "type": "array", "items": { "type": "string" } }
+  }
+}

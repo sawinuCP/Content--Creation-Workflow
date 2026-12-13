@@ -1,0 +1,6 @@
+# cmd: npx tsx scripts/tracker-check.ts 2>&1
+# date: 2026-12-13T00:04:29.7239431+05:30
+# cwd: C:\MIHA\Content Creation Workflow
+G£ô tracker:check PASSED: 236 rows validated; all IDs unique; statuses valid; evidence where required
+# exit: 0
+# seconds: 1.8

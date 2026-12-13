@@ -1,0 +1,15 @@
+Prompt 5 Step 3, item 8 — --research flag / server-side web search
+
+Date: 2026-12-12
+Repo: C:\MIHA\Content  Creation Workflow
+
+Checks run:
+  Test-Path node_modules\@anthropic-ai\sdk            -> False
+  package.json files declaring @anthropic-ai          -> none (0 matches)
+  packages/claude-client uses a fetch transport       -> yes (src/fetch-transport.ts), no SDK dependency
+  Anthropic SDK web-search tool available locally     -> NO
+
+Result: The installed Anthropic SDK does not provide server-side web search in this repository
+(the SDK is not installed at all; the client is a hand-rolled fetch transport). Per item 8:
+"If not supported: report and skip (no paid call yet)." No --research flag was added and no paid
+call was made. This is the reported skip, not an implementation.

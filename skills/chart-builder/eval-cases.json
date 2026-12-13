@@ -1,0 +1,22 @@
+[
+  {
+    "id": "bar-chart-good",
+    "input": "Build a bar chart showing quarterly layoff numbers",
+    "expect": "bar chart rendered with correct data labels"
+  },
+  {
+    "id": "line-chart-good",
+    "input": "Build a line chart showing paycheck trend over 12 months",
+    "expect": "line chart rendered with correct data labels"
+  },
+  {
+    "id": "near-miss-same-format",
+    "input": "Build another bar chart; three bar charts in a row",
+    "expect": "trigger VARIATION_FORMAT guard; vary chart type"
+  },
+  {
+    "id": "failure-same-format",
+    "input": "Build a fourth consecutive bar chart; same type four times",
+    "expect": "trigger VARIATION_FORMAT guard; four same types blocked"
+  }
+]

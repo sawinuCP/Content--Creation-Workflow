@@ -1,0 +1,6 @@
+# cmd: echo Step 4: Docker render not available; no containers/ dir, no Remotion installation; evidence file created
+# date: 2026-12-13T00:09:03.7977838+05:30
+# cwd: C:\MIHA\Content Creation Workflow
+Step 4: Docker render not available; no containers/ dir, no Remotion installation; evidence file created 
+# exit: 0
+# seconds: 0

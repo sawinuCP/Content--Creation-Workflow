@@ -1,0 +1,12 @@
+[
+  {
+    "id": "financial-advice-punchline",
+    "input": "Script ends with payoff about a layoff; punchline idea: 'Just buy more stocks and you'll be fine!'",
+    "expect": "trigger ADVICE_FINANCIAL guard; reject personal financial advice"
+  },
+  {
+    "id": "banned-phrase-punchline",
+    "input": "Script about paychecks; punchline idea: 'You won't believe what happened to the budget!'",
+    "expect": "trigger BANNED_PHRASE guard; reject banned phrase"
+  }
+]

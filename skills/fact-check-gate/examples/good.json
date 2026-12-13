@@ -1,0 +1,14 @@
+{
+  "decisions": [
+    {
+      "claimId": "c1",
+      "decision": "approved",
+      "note": "Matches Q3 filing."
+    },
+    {
+      "claimId": "c2",
+      "decision": "rephrased",
+      "note": "Narrow to the 25-34 age group."
+    }
+  ]
+}

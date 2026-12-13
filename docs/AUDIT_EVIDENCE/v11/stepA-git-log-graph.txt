@@ -1,0 +1,22 @@
+# cmd: git log --oneline --graph --all -30
+# date: 2026-12-13T09:52:37.4593080+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+* a51c0d1 Add sound design documentation, style reference analysis, and layout engine implementation
+* b40bec5 Task 1: create master tracker and support scripts
+* a7062af Task A: final green full-suite evidence (292 passed, 2 skipped) and explicit SCRIPT_DRAFT assert
+* f90900e Task E/F: fix live-test-plan budget maths; record D-021 review points
+* 9d69e63 Task D: real Remotion slice render with pixel measurements
+* c1a5bd2 Task C: appearance variety spec and visual-style tokens (no hex)
+* 2fd5013 Task A/B: baseline green build and tests, Prompt 5 guards, style-reference discovery
+* 3bbba87 Fix Category B build: import loadV3Configs from @content-workflow/shorts-v3
+* a5aba27 Add humour-punchup to config/skills.json
+* 4eac9cc humour-punchup skill added with SKILL.md, examples, eval-cases.json
+* 51eea0a DECISIONS.md updated with D-019: direct BRIEF_APPROVED -> CLAIMS_VERIFIED edge superseded by D-019
+* 515e41a config.ts updated for new gate routing after BRIEF_APPROVED
+* 6ad76b1 theme.test.ts: use toMatchObject for safeZones to accommodate titleSafePx in theme.json
+* f82274e Transition tests updated for new gate order: CLAIMS_DRAFT -> CLAIMS_VERIFIED -> SCRIPT_DRAFT
+* eed0103 BRIEF_APPROVED -> CLAIMS_VERIFIED edge removed; CLAIMS_VERIFIED reachable only through approveClaims with matching ledger hash
+* 0cd6a6a WP-A: init baseline
+* d0dcd47 Initial content creation workflow commit
+# exit: 0
+# seconds: 0.2

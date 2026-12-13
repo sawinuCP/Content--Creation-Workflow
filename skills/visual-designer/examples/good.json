@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "type": "document",
+      "title": "Q3 filing",
+      "lines": [
+        "Roles eliminated: 400"
+      ]
+    },
+    {
+      "type": "email",
+      "title": "Team note",
+      "lines": [
+        "We are restructuring some roles."
+      ]
+    }
+  ]
+}

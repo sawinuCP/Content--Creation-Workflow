@@ -1,0 +1,22 @@
+[
+  {
+    "id": "decoder-good",
+    "input": "Explain why AI pilots are turning into layoffs",
+    "expect": "format=decoder, 35-55s, non-partisan"
+  },
+  {
+    "id": "job_check-alternative",
+    "input": "History is job_check, job_check; idea is a layoff explainer",
+    "expect": "choose translator or storyboard instead"
+  },
+  {
+    "id": "near-miss-three-decoders",
+    "input": "History is decoder, decoder, decoder; idea is a layoff explainer",
+    "expect": "trigger VARIATION_FORMAT guard; reject three consecutive same formats"
+  },
+  {
+    "id": "failure-three-decoders",
+    "input": "History is decoder, decoder, decoder, decoder; idea is a layoff explainer",
+    "expect": "trigger VARIATION_FORMAT guard; four same formats in a row blocked"
+  }
+]

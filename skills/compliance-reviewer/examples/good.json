@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "findings": [
+    {
+      "code": "NUMBER_UNSOURCED",
+      "severity": "error",
+      "message": "Number 1200 is not in the ledger."
+    }
+  ]
+}

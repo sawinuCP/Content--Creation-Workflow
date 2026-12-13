@@ -1,0 +1,46 @@
+{
+  "version": "3.0.0",
+  "default": "decoder",
+  "rotation": {
+    "maxSameFormatInARow": 2,
+    "fallbackOrder": ["decoder", "job_check", "translator"]
+  },
+  "formats": {
+    "decoder": {
+      "label": "Decoder",
+      "description": "Explain what a change means for work and pay.",
+      "minDurationMs": 35000,
+      "maxDurationMs": 55000,
+      "targetDurationMs": 45000,
+      "wpm": { "min": 145, "max": 180 },
+      "targetScenes": { "min": 5, "max": 8 },
+      "hookMaxWords": 12,
+      "requiresSourceCard": true,
+      "chartRequired": true
+    },
+    "job_check": {
+      "label": "Job check",
+      "description": "Test a job or career claim against evidence and show who is affected.",
+      "minDurationMs": 35000,
+      "maxDurationMs": 55000,
+      "targetDurationMs": 45000,
+      "wpm": { "min": 145, "max": 180 },
+      "targetScenes": { "min": 5, "max": 8 },
+      "hookMaxWords": 12,
+      "requiresSourceCard": true,
+      "chartRequired": false
+    },
+    "translator": {
+      "label": "Translator",
+      "description": "Translate one piece of workplace or economic jargon into plain English.",
+      "minDurationMs": 15000,
+      "maxDurationMs": 30000,
+      "targetDurationMs": 22000,
+      "wpm": { "min": 145, "max": 180 },
+      "targetScenes": { "min": 3, "max": 5 },
+      "hookMaxWords": 10,
+      "requiresSourceCard": true,
+      "chartRequired": false
+    }
+  }
+}

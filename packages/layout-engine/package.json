@@ -1,0 +1,19 @@
+{
+  "name": "@content-workflow/layout-engine",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/layoutEngine.ts",
+  "types": "./src/layoutEngine.ts",
+  "exports": {
+    ".": "./src/layoutEngine.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

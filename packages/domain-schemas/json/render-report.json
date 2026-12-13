@@ -1,0 +1,24 @@
+{
+  "$id": "content-workflow.render-report.1.0",
+  "type": "object",
+  "required": ["schemaVersion", "mode", "compositor", "ffmpegVersion", "width", "height", "fps", "durationMs", "stages"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "compositor": { "enum": ["ffmpeg-filtergraph", "remotion-docker"] },
+    "mode": { "enum": ["validate-only", "preview", "final"] },
+    "renderer": {
+      "type": "object",
+      "required": ["id", "version"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "enum": ["ffmpeg", "remotion-docker"] },
+        "version": { "type": "string" },
+        "image": { "type": "string" },
+        "imageDigest": { "type": "string" },
+        "renderMs": { "type": "number" },
+        "chromiumVersion": { "type": "string" }
+      }
+    }
+  }
+}

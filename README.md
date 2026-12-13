@@ -1,0 +1,124 @@
+# Content Workflow
+
+Local-first automation for **~60 second, 1080×1920 vertical shorts**. The workflow ends at a local delivery package (`DELIVERED`). Publishing to YouTube/TikTok/Instagram is manual and out of scope.
+
+Source of truth: `SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md`.
+
+## Workflow
+
+```text
+idea → brief → (research if factual) → script + TTS audition
+  → human gate 1 → final local narration → captions
+  → storyboard timed to real words → local assets
+  → code-compiled manifest → preview (gate 3) → final MP4 + compliance package
+```
+
+The application state machine is authoritative. Claude Skills are stage context, not the orchestrator. One media tool (`produce_short_video`) renders from a code-compiled manifest.
+
+## v3 channel workflow (Evidence + Office)
+
+The v3 layer adds a channel-specific path for US work/paycheck topics:
+
+```text
+idea → claims draft → human gate 0 (claim ledger approved)
+  → script v2 → narration plan → captions → storyboard v2
+  → preview gate → final render → QC → local PACKAGED folder
+```
+
+- Three formats: `decoder` (35–55 s), `job_check` (35–55 s), `translator` (15–30 s).
+  The same format never runs three episodes in a row.
+- Claim ledger + gate 0: every number is a claim with a source, and a human records
+  approve / rephrase / remove before scripting. Editing the ledger invalidates the gate.
+- 11 deterministic guards cover numbers, claim use, wording, banned phrases, pace,
+  variation, safe zones, contrast, source cards, disclosures, and fixture state.
+- Fixtures A/B/C are offline QA samples. They always display `FIXTURE: DO NOT PUBLISH`
+  and cannot be packaged without the explicit `--allow-fixture` override.
+- No publishing, upload, MCP, cloud storage, or authentication.
+
+See `docs/v3-workflow.md` and `docs/v3-skills.md`.
+
+## Implementation phases
+
+| Phase | Status in this repo |
+|---|---|
+| 0 Baseline, pins, spikes, ADRs | Implemented (pins in `docs/machine-baseline.md`; ADRs in `docs/adr`) |
+| 1 Repo, schemas, storage, workflow engine, CLI | Implemented (versioned JSON schemas under `packages/domain-schemas/json`) |
+| 2 Claude client, skill loader, cost controls | Implemented with mocks; live smoke opt-in |
+| 3 Brief/script UI and gate 1 | Implemented (mock + measured audition; SAPI when placeholder flag is off) |
+| 4 Local TTS, alignment, captions | Implemented (Windows SAPI default; sine only when `CONTENT_WORKFLOW_FORCE_PLACEHOLDER=1`; silence-aware captions) |
+| 5 Storyboard, asset ledger, manifest compiler | Implemented (`assets/normalized` on render) |
+| 6 Media tool, preview/final, QC | Implemented (`produce_short_video` / `media produce`; FFmpeg compositor; zoompan + duration-preserving dissolves; dual-decoder QC) |
+| 7 Compliance package, E2E UI, release | Implemented |
+| 8 Optional post-MVP | Flagged off by default (`config/feature-flags.json`) |
+| 9 Docker render workers | Implemented: MFA `auto` + optional Remotion Docker renderer; FFmpeg stays default. Plan: `docs/implementation-plan.md`; decision: ADR 0008 |
+| 10 v3 Evidence + Office | Implemented: claims/gate 0, `LLM_MODE=replay`, 12 skills, theme, guards, fixtures A/B/C, `sample:render` |
+
+## Docker render workers (optional)
+
+The host app owns workflow state. Two heavy workers can run in Docker:
+
+```text
+Host app (Node/TS)
+  ├─ MFA container        → word-level alignment
+  ├─ Remotion container   → video-only MP4 (scenes, motion, overlays)
+  └─ Host FFmpeg          → captions, audio, loudnorm, final encode, QC, package
+```
+
+- **MFA** defaults to `mode: "auto"`. When Docker/image/models are ready it aligns with MFA;
+  otherwise the energy aligner runs. Download models once:
+
+  ```bash
+  npm run cli -- project doctor --download-models
+  npm run cli -- project doctor
+  ```
+
+- **Remotion** is opt-in (`renderer=remotion` or `CONTENT_WORKFLOW_REMOTION=1`). Build the pinned
+  image with `docker build -t content-workflow/remotion-renderer:4.0.548 containers/remotion-renderer`.
+  Remotion renders the visual layer only; host FFmpeg still burns ASS captions, mixes audio,
+  normalizes loudness, encodes the final file, and runs QC.
+
+Rollback: `renderer.default = "ffmpeg"` or `CONTENT_WORKFLOW_REMOTION=0`. No project migration.
+See `docs/user-guide.md`, `docs/benchmarks.md`, and `docs/release-checklist.md`.
+
+## Prerequisites
+
+- Node.js 22.16+ (see `.nvmrc`)
+- Python 3.11 for TTS workers
+- FFmpeg/ffprobe on PATH (gyan.dev full build verified on the development machine)
+- Docker Desktop (optional, only for MFA/Remotion workers)
+- `ANTHROPIC_API_KEY` only when running live Claude spikes (Phase 2+)
+
+## Commands
+
+```bash
+npm install
+npm test
+npm run spike:ffmpeg
+npm run spike:remotion
+npm run spike:claude
+npm run cli -- project create --id 2026-12-03-demo --title "Demo short"
+npm run cli -- project status --id 2026-12-03-demo
+npm run cli -- project validate --id 2026-12-03-demo
+npm run cli -- media produce --id 2026-12-03-demo --mode validate-only
+npm run cli -- project generate-brief --id 2026-12-03-demo --idea "Measure TTS before you lock the script" --mock
+npm run cli -- project workflow-help --id 2026-12-03-demo --question "what next?" --mock
+npm run cli -- project doctor
+npm run cli -- project doctor --download-models
+npm run cli -- project produce --id 2026-12-03-demo --mode preview --renderer ffmpeg --wait
+npm run cli -- project produce --id 2026-12-03-demo --mode preview --renderer remotion --no-wait
+```
+
+Phase 3 local UI (loopback only):
+
+```bash
+npm run dev:api
+npm run dev:web
+```
+
+Open `http://127.0.0.1:5173`. After final QC, open **package**, confirm the inventory, then Deliver (`DELIVERED`). Guides: `docs/user-guide.md`, `docs/release-checklist.md`.
+
+Live Claude calls stay off until you set `ANTHROPIC_API_KEY` and `CONTENT_WORKFLOW_LIVE_CLAUDE=1`. Without a key, generate commands fail closed unless `--mock` is passed. The UI uses mock generation until a key exists.
+
+Set `CONTENT_WORKFLOW_ROOT` to override the default `./ContentWorkflow` directory. Bind any future UI to `127.0.0.1` only.
+
+Do not commit API keys, model weights, generated projects, or voice samples.

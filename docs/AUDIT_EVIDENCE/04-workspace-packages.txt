@@ -1,0 +1,28 @@
+﻿
+Path                                                        Name                                    Scripts            
+----                                                        ----                                    -------            
+packages\asset-catalog\package.json                         @content-workflow/asset-catalog         build,test         
+packages\claude-client\package.json                         @content-workflow/claude-client         build,test         
+packages\composition-templates\package.json                 @content-workflow/composition-templates build              
+packages\delivery\package.json                              @content-workflow/delivery              build,test         
+packages\domain-schemas\package.json                        @content-workflow/domain-schemas        build,test         
+packages\local-storage\package.json                         @content-workflow/local-storage         build,test         
+packages\media-production-tool\package.json                 @content-workflow/media-production-tool build,test         
+packages\narration\package.json                             @content-workflow/narration             build,test         
+packages\script-workflow\package.json                       @content-workflow/script-workflow       build,test         
+packages\shorts-v3\package.json                             @content-workflow/shorts-v3             build,test         
+packages\skill-loader\package.json                          @content-workflow/skill-loader          build,test         
+packages\stage-runtime\package.json                         @content-workflow/stage-runtime         build,test         
+packages\storyboard\package.json                            @content-workflow/storyboard            build,test         
+packages\usage-ledger\package.json                          @content-workflow/usage-ledger          build,test         
+packages\workflow-engine\package.json                       @content-workflow/workflow-engine       build,test         
+apps\local-api\package.json                                 @content-workflow/local-api             start,serve,buil...
+apps\local-web\package.json                                 @content-workflow/local-web             dev,build,preview  
+apps\local-web\node_modules\.vite\deps\package.json                                                                    
+apps\local-web\node_modules\@esbuild\win32-x64\package.json @esbuild/win32-x64                                         
+apps\local-web\node_modules\esbuild\package.json            esbuild                                 postinstall        
+apps\local-web\node_modules\vite\package.json               vite                                    dev,build,build-...
+apps\local-web\node_modules\vite\types\package.json                                                                    
+containers\remotion-renderer\package.json                   content-workflow-remotion-renderer      build              
+
+

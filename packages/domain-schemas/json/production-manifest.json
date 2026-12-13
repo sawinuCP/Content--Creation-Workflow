@@ -1,0 +1,21 @@
+{
+  "$id": "content-workflow.production-manifest.1.1",
+  "type": "object",
+  "required": ["schemaVersion", "projectId", "output", "audio", "captions", "scenes"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "const": "1.1" },
+    "output": {
+      "type": "object",
+      "required": ["width", "height", "fps", "durationMs", "videoCodec", "audioCodec", "path"],
+      "properties": {
+        "width": { "const": 1080 },
+        "height": { "const": 1920 },
+        "fps": { "const": 30 },
+        "videoCodec": { "const": "h264" },
+        "audioCodec": { "const": "aac" }
+      }
+    },
+    "scenes": { "type": "array", "minItems": 1 }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "voice": "windows-sapi",
+  "wpmTarget": 160,
+  "pronunciationOverrides": [
+    {
+      "surface": "BLS",
+      "replacement": "B L S"
+    }
+  ],
+  "emphasis": [
+    "400"
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "claim-scout-good",
+    "input": "Paste a URL to a Bloomberg article about tech layoffs",
+    "expect": "extract claim, add to ledger with source and date"
+  },
+  {
+    "id": "claim-scout-another-source",
+    "input": "Paste a text excerpt from a Reuters report on paycheck impacts",
+    "expect": "extract claim, add to ledger with source and date"
+  },
+  {
+    "id": "near-miss-no-date",
+    "input": "Paste a URL without a publication date",
+    "expect": "extract claim but flag missing date; add date or reject"
+  },
+  {
+    "id": "failure-no-source",
+    "input": "Paste a URL with no identifiable author or outlet",
+    "expect": "trigger CLAIM_UNSOURCED guard; reject claim without source"
+  }
+]

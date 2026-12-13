@@ -1,0 +1,1 @@
+﻿npm ci --dry-run (2026-12-11 audit) unexpectedly left root node_modules empty; dependencies restored with npm install. This is an environment effect, not a source change.

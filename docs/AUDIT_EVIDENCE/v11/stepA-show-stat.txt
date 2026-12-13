@@ -1,0 +1,34 @@
+# cmd: git -C C:\MIHA\CONTEN~2 show --stat --oneline f47312c f092368 e38c92d
+# date: 2026-12-13T09:53:36.7341762+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+f47312c chore: add .gitignore, evidence wrapper, inventory, and audit evidence v11
+ .gitignore                                  |  30 ++
+ docs/AUDIT_EVIDENCE/v11/INDEX.md            |   5 +
+ docs/AUDIT_EVIDENCE/v11/docker-version.txt  |  32 ++
+ docs/AUDIT_EVIDENCE/v11/env-check.txt       |   8 +
+ docs/AUDIT_EVIDENCE/v11/ffmpeg-version.txt  |  17 +
+ docs/AUDIT_EVIDENCE/v11/node-version.txt    |   6 +
+ docs/AUDIT_EVIDENCE/v11/npm-ci.txt          |  17 +
+ docs/AUDIT_EVIDENCE/v11/npm-test.txt        |  16 +
+ docs/AUDIT_EVIDENCE/v11/npm-test2.txt       |  16 +
+ docs/AUDIT_EVIDENCE/v11/npm-verify.txt      |  17 +
+ docs/AUDIT_EVIDENCE/v11/npm-version.txt     |   6 +
+ docs/AUDIT_EVIDENCE/v11/python-version.txt  |   6 +
+ docs/AUDIT_EVIDENCE/v11/remotion-render.txt |   8 +
+ docs/AUDIT_EVIDENCE/v11/selftest.txt        |   6 +
+ docs/AUDIT_EVIDENCE/v11/step4-failed.txt    |   6 +
+ docs/AUDIT_EVIDENCE/v11/step5-kokoro.txt    | 504 ++++++++++++++++++++++++++++
+ docs/AUDIT_EVIDENCE/v11/step6-mix.txt       |   5 +
+ docs/AUDIT_EVIDENCE/v11/tracker-check.txt   |   6 +
+ docs/INVENTORY.md                           |  53 +++
+ scripts/run-evidence.ps1                    |   9 +
+ 20 files changed, 773 insertions(+)
+f092368 chore: add step5-kokoro and step6-mix evidence
+ scripts/step6-mix.py | 249 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 249 insertions(+)
+e38c92d chore: update master tracker and remaining work
+ docs/MASTER_TRACKER.json | 2952 +++++++++++++++++++++++-----------------------
+ docs/REMAINING_WORK.md   |   46 +-
+ 2 files changed, 1500 insertions(+), 1498 deletions(-)
+# exit: 0
+# seconds: 0.3

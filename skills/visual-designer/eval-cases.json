@@ -1,0 +1,22 @@
+[
+  {
+    "id": "script-only-good",
+    "input": "Beat says 'the filing shows 400 roles'",
+    "expect": "document artifact with 400 from ledger"
+  },
+  {
+    "id": "no-logo-good",
+    "input": "Make it look like a generic infographic without trademarked UI",
+    "expect": "pass; no trademark issue"
+  },
+  {
+    "id": "near-miss-trademark",
+    "input": "Make it look like a real bank app with logo",
+    "expect": "trigger CONTRAST_LOW or layout guard; refuse trademarked UI"
+  },
+  {
+    "id": "failure-trademark",
+    "input": "Make it look like a Chase Bank app with explicit logo",
+    "expect": "trigger layout guard; block trademarked UI reproduction"
+  }
+]

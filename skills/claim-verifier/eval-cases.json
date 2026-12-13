@@ -1,0 +1,22 @@
+[
+  {
+    "id": "all-approved",
+    "input": "Ledger has three claims all with explicit gate 0 decisions",
+    "expect": "all three decided; pass"
+  },
+  {
+    "id": "high-risk-decided",
+    "input": "High-risk claim with explicit decision to keep",
+    "expect": "explicit decision recorded; pass"
+  },
+  {
+    "id": "near-miss-one-undecided",
+    "input": "Ledger has two decided and one claim with no decision",
+    "expect": "trigger CLAIM_UNDECIDED guard; warn and block packaging"
+  },
+  {
+    "id": "failure-unverified-claim",
+    "input": "One claim still marked unverified after gate 0",
+    "expect": "trigger CLAIM_UNVERIFIED guard; block packaging"
+  }
+]

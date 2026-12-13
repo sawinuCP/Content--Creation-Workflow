@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": ["templateId", "scenes"],
+  "properties": {
+    "templateId": { "type": "string" },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "visualPurpose", "overlayText"],
+        "properties": {
+          "id": { "type": "string" },
+          "visualPurpose": { "type": "string" },
+          "overlayText": { "type": "string" }
+        }
+      }
+    }
+  }
+}
