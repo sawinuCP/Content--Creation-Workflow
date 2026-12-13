@@ -1,0 +1,36 @@
+# cmd: npx tsx scripts/step3-timing.ts
+# date: 2026-12-13T13:31:22.1808355+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+Step 3 word timing GÇö sentence-exact + heuristic words
+
+method=sentence-exact+heuristic-words
+accuracyBasis=self-measured (same energy signal)
+NOTE: words are snapped to energy minima and then checked against energy onsets; the
+engine=kokoro-onnx@0.3.9 voice=af_sarah speed=1
+sampleRate=24000 gapMs=180
+sentences=10 words=105
+durationSec=38.972334 narrationDurationSec=38.972333
+
+Plosive-onset words (expected = shipped word start; detected = steepest
+20 ms energy rise within +/-80 ms). Error = |detected - expected|.
+
+| word | sentence | expectedSec | detectedSec | errorMs |
+| --- | ---: | ---: | ---: | ---: |
+| cuts | 0 | 3.415 | 3.485 | 70.0 |
+| But | 2 | 6.610 | 6.625 | 15.0 |
+| total | 2 | 6.780 | 6.805 | 25.0 |
+| dropped | 2 | 8.080 | 8.090 | 10.0 |
+| percent | 2 | 8.985 | 9.015 | 30.0 |
+| percent | 4 | 13.275 | 13.220 | 55.0 |
+| Because | 5 | 17.251 | 17.265 | 13.9 |
+| did | 5 | 18.505 | 18.510 | 5.0 |
+| better | 5 | 19.375 | 19.385 | 10.0 |
+| percent | 6 | 24.535 | 24.555 | 20.0 |
+
+measuredWords=10 meanErrorMs=25.4
+maxErrorMs=70.0
+required: n>=10 meanMs<=80 maxMs<=150
+PASS=true
+
+# exit: 0
+# seconds: 7.1

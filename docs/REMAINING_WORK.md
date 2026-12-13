@@ -22,8 +22,8 @@ Rows: 206 across 15 phases.
 | Phase 11: Live tests (PARKED until the API key is ready) | 0 | 0 | 0 | 0 | 9 | 1 | 0 | 0 | 0 | 0 | 10 |
 | Phase 12: Content operations (human) | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | Phase 13: Final acceptance | 0 | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
-| Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
-| **Totals** | 55 | 1 | 17 | 116 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
+| Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| **Totals** | 54 | 1 | 18 | 116 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
 
 ## Open work
 
@@ -181,7 +181,8 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 13.06 | NOT_STARTED | Definition-of-done checklist from the master prompt section 15 | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 13.07 | NOT_STARTED | Docs complete (README, user guide, troubleshooting) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 13.08 | NOT_STARTED | Final state report generated from the tracker | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
+| 14.08 | PARTIAL | Docker build and render with the pinned Remotion image | step7-build.txt: docker build tagged content-workflow/remotion-renderer:4.0.548. step7-run.txt: --network none render reached done with totalFrames=90. step7-probe.txt: h264, 1080x1920, 30/1 fps, 3.000 s, video-only, 20… |
 | 14.09 | PARTIAL | Word timings drive scene cuts and caption highlight | step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open. |
 | 14.10 | PARTIAL | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
 
-Open rows: 151.
+Open rows: 152.
