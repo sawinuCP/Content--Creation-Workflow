@@ -1,0 +1,106 @@
+# cmd: npx vitest run
+# date: 2026-12-13T11:28:27.9475764+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/MIHA/you_tube/Content--Creation-Workflow[39m
+
+ [32mG£ô[39m packages/shorts-v3/src/guards.test.ts [2m([22m[2m92 tests[22m[2m)[22m[90m 93[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/workflow.test.ts [2m([22m[2m26 tests[22m[2m)[22m[90m 259[2mms[22m[39m
+ [2m[90mGåô[39m[22m packages/media-production-tool/src/remotion.spike.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32mG£ô[39m packages/stage-runtime/src/runtime.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1345[2mms[22m[39m
+   [33m[2mG£ô[22m[39m stage runtime[2m > [22mpersists a mocked Sonnet script after brief approval [33m655[2mms[22m[39m
+ [32mG£ô[39m packages/workflow-engine/src/engine.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 766[2mms[22m[39m
+ [32mG£ô[39m packages/storyboard/src/storyboard.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3380[2mms[22m[39m
+   [33m[2mG£ô[22m[39m storyboard pipeline[2m > [22mlocks an asset across regenerate and compiles a deterministic manifest [33m1679[2mms[22m[39m
+   [33m[2mG£ô[22m[39m storyboard pipeline[2m > [22msupports three visual templates [33m718[2mms[22m[39m
+   [33m[2mG£ô[22m[39m storyboard pipeline[2m > [22mrejects path traversal and missing licenses at compile time [33m769[2mms[22m[39m
+ [32mG£ô[39m packages/delivery/src/delivery.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 5001[2mms[22m[39m
+   [33m[2mG£ô[22m[39m archive restore deliver[2m > [22marchives, restores checksums, and delivers only after QC_PASSED with a complete package [33m1003[2mms[22m[39m
+   [33m[2mG£ô[22m[39m archive restore deliver[2m > [22msoaks ten lightweight projects through archive without leftover temp [33m3802[2mms[22m[39m
+ [32mG£ô[39m packages/script-workflow/src/gate1.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1519[2mms[22m[39m
+   [33m[2mG£ô[22m[39m gate 1[2m > [22mblocks script approval without a measured audition [33m324[2mms[22m[39m
+   [33m[2mG£ô[22m[39m gate 1[2m > [22mblocks approval when measured duration is too long [33m1044[2mms[22m[39m
+ [32mG£ô[39m apps/local-api/src/http/server.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 5525[2mms[22m[39m
+   [33m[2mG£ô[22m[39m local HTTP API (loopback)[2m > [22mrejects incomplete idea with focused questions, then completes gate 1 [33m3776[2mms[22m[39m
+   [33m[2mG£ô[22m[39m local HTTP API (loopback)[2m > [22mruns gate 0 over the claim ledger and refuses unverified claims [33m1003[2mms[22m[39m
+   [33m[2mG£ô[22m[39m local HTTP API (loopback)[2m > [22maccepts an async render job and exposes polling [33m698[2mms[22m[39m
+ [32mG£ô[39m packages/claude-client/src/client.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 463[2mms[22m[39m
+   [33m[2mG£ô[22m[39m createClaudeClient[2m > [22mmaps timeout from abort [33m373[2mms[22m[39m
+ [32mG£ô[39m packages/media-production-tool/src/mix.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 4426[2mms[22m[39m
+   [33m[2mG£ô[22m[39m music mix[2m > [22mmeasures >= 8 dB of ducking on a 6 s synthetic voice [33m1108[2mms[22m[39m
+   [33m[2mG£ô[22m[39m music mix[2m > [22mrenders a capped mix that is quieter than unducked music-only [33m3300[2mms[22m[39m
+ [32mG£ô[39m packages/layout-engine/src/layoutEngine.test.ts [2m([22m[2m13 tests[22m[2m)[22m[90m 34[2mms[22m[39m
+ [32mG£ô[39m packages/narration/src/timing.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 67[2mms[22m[39m
+ [32mG£ô[39m packages/composition-templates/src/kit/kit.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[90m 104[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/fixtures.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 84[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/casting.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/skill-examples.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 188[2mms[22m[39m
+ [32mG£ô[39m apps/local-api/src/jobs/jobs.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2971[2mms[22m[39m
+   [33m[2mG£ô[22m[39m render job store[2m > [22mserializes concurrent updates without corrupting the record [33m2249[2mms[22m[39m
+ [32mG£ô[39m packages/claude-client/src/replay-transport.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 306[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/package.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 344[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/themeSelector.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 87[2mms[22m[39m
+ [32mG£ô[39m apps/local-api/src/eval-gate1.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 9415[2mms[22m[39m
+   [33m[2mG£ô[22m[39m five representative gate-1 ideas[2m > [22mcompletes gate 1 without manual JSON edits and blocks unsupported claims [33m9411[2mms[22m[39m
+ [32mG£ô[39m packages/narration/src/text.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 40[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/config.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 69[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/guards-prompt5.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 32[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/voice.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32mG£ô[39m packages/media-production-tool/src/renderers/renderers.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1320[2mms[22m[39m
+   [33m[2mG£ô[22m[39m renderer selection[2m > [22mreports the Remotion renderer availability without throwing [33m1292[2mms[22m[39m
+ [32mG£ô[39m packages/domain-schemas/src/json-schema.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 36[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/failure-fixtures.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32mG£ô[39m packages/domain-schemas/src/states.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 29[2mms[22m[39m
+ [32mG£ô[39m packages/claude-client/src/fetch-transport.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 33[2mms[22m[39m
+ [32mG£ô[39m packages/media-production-tool/src/strict-theme.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 116[2mms[22m[39m
+ [32mG£ô[39m packages/claude-client/src/phase8.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32mG£ô[39m packages/media-production-tool/src/no-hex-literals.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 23[2mms[22m[39m
+ [32mG£ô[39m packages/narration/src/clone.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 2614[2mms[22m[39m
+   [33m[2mG£ô[22m[39m openvoice clone stub[2m > [22mrequires consent, writes a placeholder speaker, then deletes local refs [33m2596[2mms[22m[39m
+ [2m[90mGåô[39m[22m packages/claude-client/src/live.contract.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32mG£ô[39m packages/asset-catalog/src/catalog.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1449[2mms[22m[39m
+   [33m[2mG£ô[22m[39m asset catalog[2m > [22mimports a file, tags it, and detects exact duplicates [33m1430[2mms[22m[39m
+ [32mG£ô[39m packages/skill-loader/src/loader.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 177[2mms[22m[39m
+ [32mG£ô[39m packages/media-production-tool/src/compose.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 25[2mms[22m[39m
+ [32mG£ô[39m packages/local-storage/src/config.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 40[2mms[22m[39m
+ [32mG£ô[39m packages/media-production-tool/src/audioConfig.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/theme.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 51[2mms[22m[39m
+ [32mG£ô[39m packages/local-storage/src/paths.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32mG£ô[39m packages/storyboard/src/phase8.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 54[2mms[22m[39m
+ [32mG£ô[39m packages/local-storage/src/flags.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 44[2mms[22m[39m
+ [32mG£ô[39m packages/local-storage/src/atomic.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 691[2mms[22m[39m
+   [33m[2mG£ô[22m[39m atomic writes[2m > [22mkeeps the destination valid under concurrent writers [33m582[2mms[22m[39m
+ [32mG£ô[39m packages/domain-schemas/src/all-transitions.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 64[2mms[22m[39m
+ [32mG£ô[39m packages/local-storage/src/lock.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 177[2mms[22m[39m
+ [32mG£ô[39m packages/media-production-tool/src/runner.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32mG£ô[39m packages/narration/src/workers.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 24658[2mms[22m[39m
+   [33m[2mG£ô[22m[39m python workers[2m > [22mhealth checks without GPU [33m5414[2mms[22m[39m
+   [33m[2mG£ô[22m[39m python workers[2m > [22mreports MFA preflight without requiring MFA to be enabled [33m5162[2mms[22m[39m
+   [33m[2mG£ô[22m[39m python workers[2m > [22mplaces words on speech windows from a real wav [33m12181[2mms[22m[39m
+   [33m[2mG£ô[22m[39m python workers[2m > [22mrejects empty text with a structured code [33m1896[2mms[22m[39m
+ [32mG£ô[39m packages/shorts-v3/src/skills.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 114[2mms[22m[39m
+ [32mG£ô[39m packages/script-workflow/src/pdf.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 13[2mms[22m[39m
+ [32mG£ô[39m apps/local-api/src/cli.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 22484[2mms[22m[39m
+   [33m[2mG£ô[22m[39m CLI acceptance[2m > [22mcreate -> status -> validate stays BRIEF_DRAFT across a second status (restart) [33m22445[2mms[22m[39m
+ [32mG£ô[39m packages/usage-ledger/src/index.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32mG£ô[39m packages/media-production-tool/src/reference.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 44715[2mms[22m[39m
+   [33m[2mG£ô[22m[39m 10s reference short[2m > [22mrenders a 10 second 540x960 preview that QC accepts [33m44711[2mms[22m[39m
+ [32mG£ô[39m packages/narration/src/pipeline.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 41385[2mms[22m[39m
+   [33m[2mG£ô[22m[39m narration pipeline[2m > [22mreaches CAPTIONS_READY on CPU without GPU and does not allow storyboard before captions [33m12179[2mms[22m[39m
+   [33m[2mG£ô[22m[39m narration pipeline[2m > [22mreuses a cached chunk when only the second sentence changes [33m28403[2mms[22m[39m
+   [33m[2mG£ô[22m[39m narration pipeline[2m > [22mwrites cache files so a retry can skip completed chunks [33m799[2mms[22m[39m
+ [32mG£ô[39m packages/media-production-tool/src/produce.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 62625[2mms[22m[39m
+   [33m[2mG£ô[22m[39m produce_short_video[2m > [22mvalidate-only lists manifest problems without rendering [33m1100[2mms[22m[39m
+   [33m[2mG£ô[22m[39m produce_short_video[2m > [22mrejects path traversal and does not preview before gate 3 for final [33m1259[2mms[22m[39m
+   [33m[2mG£ô[22m[39m produce_short_video[2m > [22mblocks render when free disk is below the preflight [33m1498[2mms[22m[39m
+   [33m[2mG£ô[22m[39m produce_short_video[2m > [22mrenders preview 540x960 then final 1080x1920 after gate 3 for three visual styles [33m57151[2mms[22m[39m
+   [33m[2mG£ô[22m[39m produce_short_video[2m > [22mfails QC on silent narration and records NEEDS_REVISION [33m1613[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m55 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (57)[39m
+[2m      Tests [22m [1m[32m336 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (338)[39m
+[2m   Start at [22m 11:28:30
+[2m   Duration [22m 65.75s[2m (transform 5.74s, setup 0ms, collect 19.93s, tests 239.64s, environment 89ms, prepare 39.07s)[22m
+
+# exit: 0
+# seconds: 68.1
