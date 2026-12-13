@@ -1,0 +1,6 @@
+# cmd: npm -v
+# date: 2026-12-13T00:03:46.5332607+05:30
+# cwd: C:\MIHA\Content Creation Workflow
+9.8.1
+# exit: 0
+# seconds: 0.8

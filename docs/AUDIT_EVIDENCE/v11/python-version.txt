@@ -1,0 +1,6 @@
+# cmd: python --version
+# date: 2026-12-13T00:03:50.1468240+05:30
+# cwd: C:\MIHA\Content Creation Workflow
+Python 3.11.9
+# exit: 0
+# seconds: 0.4

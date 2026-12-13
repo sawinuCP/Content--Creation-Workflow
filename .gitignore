@@ -6,6 +6,23 @@ ContentWorkflow/projects
 ContentWorkflow/archives
 ContentWorkflow/samples
 tmp_filelist.txt
+# Model/asset files
+models/**/*.onnx
+models/**/*.bin
+models/**/*.wav
+models/**/*.mp4
+models/**/*.mp3
+venv
+.spikes
+external
+# Project outputs
+out
+# Audio/Video renders
+*.wav
+*.mp4
+*.mp3
+*.raw
+# Logs
 *.log
 __pycache__
 *.env

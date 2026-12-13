@@ -1,0 +1,7 @@
+# cmd: git status --short
+# date: 2026-12-13T09:52:38.0404333+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+?? docs/AUDIT_EVIDENCE/v11/
+?? scripts/run-evidence.ps1
+# exit: 0
+# seconds: 0.1

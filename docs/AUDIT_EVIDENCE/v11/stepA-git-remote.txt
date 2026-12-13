@@ -1,0 +1,7 @@
+# cmd: git remote -v
+# date: 2026-12-13T09:52:32.7373630+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+origin	https://github.com/sawinuCP/Content--Creation-Workflow.git (fetch)
+origin	https://github.com/sawinuCP/Content--Creation-Workflow.git (push)
+# exit: 0
+# seconds: 0.1

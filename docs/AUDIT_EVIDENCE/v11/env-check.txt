@@ -1,0 +1,8 @@
+# cmd: node -v && npm -v && python --version && ffmpeg -version 2>&1 | head -3 && docker version 2>&1 | head -3
+# date: 2026-12-13T00:03:37.2922021+05:30
+# cwd: C:\MIHA\Content Creation Workflow
+v22.16.0
+9.8.1
+Python 3.11.9
+# exit: 255
+# seconds: 3.6
