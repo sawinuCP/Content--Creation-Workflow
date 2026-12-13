@@ -1,0 +1,14 @@
+# cmd: npx tsx scripts/step7-probe.ts
+# date: 2026-12-13T14:40:58.1663744+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+PASS out/final-episode-d.mp4 3526239 bytes
+PASS out/contact-sheet.png 137832 bytes
+PASS out/motion-strip.png 57517 bytes
+PASS paper-office video=h264 audio=aac 1080x1920 30/1 duration=38.966 expected=38.972 delta=0.0063
+PASS out/final-episode-d-evidence-navy.mp4 3620832 bytes
+PASS out/contact-sheet-evidence-navy.png 138160 bytes
+PASS out/motion-strip-evidence-navy.png 57851 bytes
+PASS evidence-navy video=h264 audio=aac 1080x1920 30/1 duration=38.966 expected=38.972 delta=0.0063
+RESULT: PASS
+# exit: 0
+# seconds: 2

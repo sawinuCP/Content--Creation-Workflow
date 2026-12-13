@@ -1,0 +1,266 @@
+{
+  "fixture": true,
+  "schemaVersion": "1.0",
+  "themePreference": "paper-office",
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "layout": "hook-number",
+      "beatId": "hook",
+      "components": [
+        {
+          "type": "BigNumber",
+          "slot": "number",
+          "props": {
+            "value": "≈21K",
+            "label": "job cuts attributed to AI",
+            "sub": "last month"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "surprised",
+            "skin": 1,
+            "hair": 0,
+            "hairStyle": 2,
+            "shirt": 0,
+            "jacket": 1,
+            "glasses": false
+          }
+        }
+      ],
+      "soundCues": [
+        { "cue": "pop", "wordIndex": 3 },
+        { "cue": "record-scratch", "wordIndex": 14 }
+      ]
+    },
+    {
+      "id": "s2-context",
+      "layout": "context-chart",
+      "beatId": "context",
+      "components": [
+        {
+          "type": "ChartBar",
+          "slot": "chart",
+          "props": {
+            "title": "Layoffs, indexed",
+            "unit": "index",
+            "points": [
+              { "label": "AI-blamed", "value": 100 },
+              { "label": "Total", "value": 59 }
+            ],
+            "delta": "−41%"
+          }
+        },
+        {
+          "type": "SourceCard",
+          "slot": "source",
+          "props": {
+            "label": "SOURCE",
+            "publisher": "Challenger, Gray & Christmas",
+            "title": "Job Cut Report (TO VERIFY)"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "explain",
+            "skin": 1,
+            "hair": 0,
+            "hairStyle": 2,
+            "shirt": 0,
+            "jacket": 1,
+            "glasses": true
+          }
+        }
+      ],
+      "soundCues": [{ "cue": "whoosh", "wordIndex": 17 }]
+    },
+    {
+      "id": "s3-percent",
+      "layout": "percent-phone",
+      "beatId": "percent",
+      "components": [
+        {
+          "type": "PercentFill",
+          "slot": "percent",
+          "props": {
+            "percent": 59,
+            "label": "of HR leaders said they overstated AI's role",
+            "source": "Survey (TO VERIFY)"
+          }
+        },
+        {
+          "type": "Phone",
+          "slot": "phone",
+          "props": {
+            "notification": "Role overstated",
+            "buzz": true
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "shrug",
+            "skin": 2,
+            "hair": 1,
+            "hairStyle": 1,
+            "shirt": 1,
+            "jacket": 0,
+            "glasses": false
+          }
+        }
+      ],
+      "soundCues": [{ "cue": "ping", "wordIndex": 34 }]
+    },
+    {
+      "id": "s4-punchline",
+      "layout": "punchline-laptop",
+      "beatId": "punchline",
+      "components": [
+        {
+          "type": "PunchlineCard",
+          "slot": "punchline",
+          "props": {
+            "label": "WHICH STORY?",
+            "left": "the algorithm did it",
+            "right": "we over-hired"
+          }
+        },
+        {
+          "type": "Laptop",
+          "slot": "laptop",
+          "props": {
+            "title": "Hiring dashboard",
+            "bars": [
+              { "label": "AI", "value": 100 },
+              { "label": "Total", "value": 59 },
+              { "label": "Grads", "value": 74 }
+            ]
+          }
+        },
+        {
+          "type": "CoffeeMug",
+          "slot": "mug",
+          "props": { "label": "HIRING" }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "smug",
+            "skin": 3,
+            "hair": 2,
+            "hairStyle": 0,
+            "shirt": 2,
+            "jacket": 1,
+            "glasses": false
+          }
+        }
+      ],
+      "soundCues": [{ "cue": "record-scratch", "wordIndex": 46 }]
+    },
+    {
+      "id": "s5-stat",
+      "layout": "stat-compare",
+      "beatId": "stat",
+      "components": [
+        {
+          "type": "StatCompare",
+          "slot": "stat",
+          "props": {
+            "a": { "label": "New grads", "value": "5.6%" },
+            "b": { "label": "Overall", "value": "4.1%" },
+            "delta": "+1.5 pts",
+            "caption": "unemployment rate"
+          }
+        },
+        {
+          "type": "SourceCard",
+          "slot": "source",
+          "props": {
+            "label": "SOURCE",
+            "publisher": "BLS (TO VERIFY)",
+            "title": "Unemployment rate"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "explain",
+            "skin": 2,
+            "hair": 3,
+            "hairStyle": 4,
+            "shirt": 3,
+            "jacket": 2,
+            "glasses": false
+          }
+        }
+      ],
+      "soundCues": [{ "cue": "pop", "wordIndex": 62 }]
+    },
+    {
+      "id": "s6-callout",
+      "layout": "callout",
+      "beatId": "callout",
+      "components": [
+        {
+          "type": "Callout",
+          "slot": "callout",
+          "props": {
+            "text": "label ≠ cause",
+            "sub": "The number can be true and the story still wrong."
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "thinking",
+            "skin": 4,
+            "hair": 4,
+            "hairStyle": 3,
+            "shirt": 4,
+            "jacket": 0,
+            "glasses": true
+          }
+        }
+      ],
+      "soundCues": [{ "cue": "paper", "wordIndex": 76 }]
+    },
+    {
+      "id": "s7-cta",
+      "layout": "cta-question",
+      "beatId": "cta",
+      "components": [
+        {
+          "type": "CtaQuestion",
+          "slot": "question",
+          "props": {
+            "question": "What's the vaguest layoff reason you've heard?",
+            "cta": "Comment below"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "point",
+            "skin": 5,
+            "hair": 5,
+            "hairStyle": 5,
+            "shirt": 5,
+            "jacket": 3,
+            "glasses": false
+          }
+        }
+      ],
+      "soundCues": [{ "cue": "pop", "wordIndex": 100 }]
+    }
+  ]
+}

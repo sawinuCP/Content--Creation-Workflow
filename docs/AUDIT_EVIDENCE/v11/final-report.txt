@@ -1,0 +1,5 @@
+# cmd: Write-Output '=== FINAL STATUS ==='; git log --oneline -3; Write-Out '=== TRACKER SUMMARY ==='; npx tsx scripts/tracker-summary.ts | Out-String; Write-Output '=== VERIFY ==='; npm run verify 2>&1 | Select-String 'passed\|failed\|pass'; Write-Output '=== EPISODE D ==='; ls -la out/final-episode-d.mp4 out/contact-sheet.png out/motion-strip.png
+# date: 2026-12-13T14:43:36.7111325+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+# exit: 255
+# seconds: 0

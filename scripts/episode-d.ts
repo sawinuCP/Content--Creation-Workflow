@@ -1,0 +1,233 @@
+/**
+ * Episode D pipeline: fixtures -> timing -> lip sync -> Docker render -> mux ->
+ * contact sheet -> motion strip -> decoded-frame checks.
+ *
+ * Usage:
+ *   npm run episode-d                     # paper-office -> out/final-episode-d.mp4
+ *   npm run episode-d -- --theme evidence-navy
+ *   npm run episode-d -- --skip-build     # reuse the pinned image
+ */
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { decodePcm16Wav } from "@content-workflow/media-production-tool";
+import { buildEpisodeSpec, type EpisodeSpec } from "../packages/composition-templates/src/kit/episode.js";
+import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
+import { makeEnvelope, mouthFramesFromEnvelope } from "../packages/composition-templates/src/kit/rig.js";
+import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
+
+const FFMPEG = process.env.FFMPEG_PATH ?? "ffmpeg";
+const IMAGE = "content-workflow/remotion-renderer:4.0.548";
+const CONTRACT = "4.0.548";
+const root = process.cwd();
+const out = path.join(root, "out");
+
+type ThemeId = "paper-office" | "evidence-navy";
+
+interface Options {
+  theme: ThemeId;
+  skipBuild: boolean;
+  skipPrep: boolean;
+}
+
+function parseArgs(): Options {
+  const args = process.argv.slice(2);
+  const themeIndex = args.indexOf("--theme");
+  const theme = (themeIndex >= 0 ? args[themeIndex + 1] : "paper-office") as ThemeId;
+  if (theme !== "paper-office" && theme !== "evidence-navy") {
+    throw new Error(`Unknown theme "${theme}" (expected paper-office or evidence-navy)`);
+  }
+  return { theme, skipBuild: args.includes("--skip-build"), skipPrep: args.includes("--skip-prep") };
+}
+
+function log(stage: string, message: string): void {
+  console.log(`[${new Date().toISOString()}] ${stage}: ${message}`);
+}
+
+function run(cmd: string, args: string[], label: string): string {
+  log(label, `${cmd} ${args.join(" ")}`);
+  const result = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  if (result.status !== 0) {
+    throw new Error(`${label} failed with exit ${result.status}: ${(result.stderr ?? "").slice(-2000)}`);
+  }
+  return result.stdout ?? "";
+}
+
+function dockerPath(p: string): string {
+  return p.replace(/\\/g, "/");
+}
+
+function buildSpec(options: Options): { spec: EpisodeSpec; timingSource: string } {
+  const { script, storyboard, timing, timingSource } = loadEpisodeFixtures(root);
+  if (!timing.accuracyBasis) throw new Error("timing.json is missing accuracyBasis");
+  const themeJson = JSON.parse(
+    readFileSync(path.join(root, "config", "themes", `${options.theme}.json`), "utf8"),
+  ) as KitTheme;
+  const narration = path.join(out, "narration-seg.wav");
+  if (!existsSync(narration)) throw new Error(`Missing ${narration}; regenerate segmented narration first.`);
+  const wav = decodePcm16Wav(readFileSync(narration));
+  const envelope = makeEnvelope(wav.samples, wav.sampleRate, script.fps);
+  const mouthFrames = mouthFramesFromEnvelope(envelope, script.fps);
+  const spec = buildEpisodeSpec(script, storyboard, timing, themeJson, { mouthFrames });
+  return { spec, timingSource };
+}
+
+function writeJob(spec: EpisodeSpec, theme: ThemeId): { jobPath: string; renderDir: string } {
+  const renderDir = path.join(out, `docker-render-${theme}`);
+  mkdirSync(renderDir, { recursive: true });
+  const jobPath = path.join(renderDir, "remotion-job.json");
+  const job = {
+    schemaVersion: "1.0",
+    contractVersion: CONTRACT,
+    projectRoot: "/work",
+    outputPath: "/render/visual.mp4",
+    mode: "final",
+    width: spec.width,
+    height: spec.height,
+    fps: spec.fps,
+    durationMs: Math.round(spec.durationSec * 1000),
+    captionStyle: "kit-caption",
+    scenes: [],
+    episodeSpec: spec,
+  };
+  writeFileSync(jobPath, JSON.stringify(job, null, 2));
+  return { jobPath, renderDir };
+}
+
+function mux(theme: ThemeId, visual: string): string {
+  const finalPath = path.join(out, theme === "paper-office" ? "final-episode-d.mp4" : `final-episode-d-${theme}.mp4`);
+  const mix = path.join(out, "mix-final.wav");
+  if (!existsSync(mix)) throw new Error(`Missing ${mix}; run the Step 1 mixer first.`);
+  run(
+    FFMPEG,
+    [
+      "-y",
+      "-i", visual,
+      "-i", mix,
+      "-map", "0:v:0",
+      "-map", "1:a:0",
+      "-c:v", "copy",
+      "-c:a", "aac",
+      "-b:a", "192k",
+      "-shortest",
+      "-movflags", "+faststart",
+      finalPath,
+    ],
+    "mux",
+  );
+  return finalPath;
+}
+
+function contactSheet(theme: ThemeId, spec: EpisodeSpec, finalPath: string): void {
+  const frameNumbers = spec.scenes.map((scene) => Math.round(((scene.startSec + scene.endSec) / 2) * spec.fps));
+  const select = frameNumbers.map((frame) => `eq(n\\,${frame})`).join("+");
+  const output = path.join(out, theme === "paper-office" ? "contact-sheet.png" : `contact-sheet-${theme}.png`);
+  run(
+    FFMPEG,
+    [
+      "-y",
+      "-i", finalPath,
+      "-vf", `select='${select}',scale=240:426:flags=area,tile=7x1:padding=8:margin=8`,
+      "-frames:v", "1",
+      "-vsync", "0",
+      output,
+    ],
+    "contact-sheet",
+  );
+  if (!existsSync(output)) throw new Error("Contact sheet was not written");
+}
+
+function motionStrip(theme: ThemeId, spec: EpisodeSpec, finalPath: string): void {
+  const scene = spec.scenes[Math.min(3, spec.scenes.length - 1)];
+  const start = Math.round((scene.startSec + (scene.endSec - scene.startSec) * 0.2) * spec.fps);
+  const frames = Array.from({ length: 12 }, (_, index) => start + index * 2);
+  const select = frames.map((frame) => `eq(n\\,${frame})`).join("+");
+  const output = path.join(out, theme === "paper-office" ? "motion-strip.png" : `motion-strip-${theme}.png`);
+  run(
+    FFMPEG,
+    [
+      "-y",
+      "-i", finalPath,
+      "-vf", `select='${select}',scale=180:320:flags=area,tile=6x2:padding=4:margin=4`,
+      "-frames:v", "1",
+      "-vsync", "0",
+      output,
+    ],
+    "motion-strip",
+  );
+}
+
+function main(): void {
+  const options = parseArgs();
+  mkdirSync(out, { recursive: true });
+  log("stage", `episode-d theme=${options.theme}`);
+  const tsx = path.join(root, "node_modules", "tsx", "dist", "cli.mjs");
+  if (!options.skipPrep) {
+    run(process.execPath, [tsx, "scripts/step3-timing.ts"], "timing");
+    run(process.execPath, [tsx, "scripts/step1-mix.ts"], "mix");
+  }
+
+  const { spec, timingSource } = buildSpec(options);
+  log("fixtures", `timing=${timingSource} scenes=${spec.scenes.length} frames=${spec.durationFrames} mouthFrames=${spec.mouthFrames?.length ?? 0}`);
+  log("captions", "rendered inside the composition (55-75% band)");
+
+  const specPath = path.join(out, `episode-spec-${options.theme}.json`);
+  writeFileSync(specPath, JSON.stringify(spec, null, 2));
+  log("spec", path.relative(root, specPath));
+
+  if (!options.skipBuild) {
+    run("docker", ["build", "-f", "containers/remotion-renderer/Dockerfile", "-t", IMAGE, "."], "docker-build");
+  }
+
+  const { jobPath, renderDir } = writeJob(spec, options.theme);
+  const workDir = path.join(out, "docker-work");
+  mkdirSync(workDir, { recursive: true });
+  const visual = path.join(renderDir, "visual.mp4");
+  run(
+    "docker",
+    [
+      "run", "--rm", "--network", "none",
+      "--cpus", "3", "--memory", "4g", "--shm-size", "1g",
+      "-v", `${dockerPath(workDir)}:/work:ro`,
+      "-v", `${dockerPath(renderDir)}:/render`,
+      IMAGE,
+      "/render/remotion-job.json",
+    ],
+    "docker-render",
+  );
+  if (!existsSync(visual)) throw new Error(`Docker render did not produce ${visual}`);
+  log("docker-render", `visual.mp4 ready (job ${path.relative(root, jobPath)})`);
+
+  const finalPath = mux(options.theme, visual);
+  log("mux", path.relative(root, finalPath));
+
+  contactSheet(options.theme, spec, finalPath);
+  motionStrip(options.theme, spec, finalPath);
+  log("stills", "contact sheet + motion strip written");
+
+  run(
+    process.execPath,
+    [path.join(root, "node_modules", "tsx", "dist", "cli.mjs"), "scripts/check-frames.ts", "--video", finalPath, "--spec", specPath],
+    "check-frames",
+  );
+
+  const report = {
+    theme: options.theme,
+    finalPath: path.relative(root, finalPath),
+    spec: path.relative(root, specPath),
+    durationSec: spec.durationSec,
+    durationFrames: spec.durationFrames,
+    scenes: spec.scenes.map((scene) => ({ id: scene.id, startSec: scene.startSec, endSec: scene.endSec })),
+  };
+  writeFileSync(path.join(out, `episode-d-report-${options.theme}.json`), JSON.stringify(report, null, 2));
+  log("done", `out/${path.basename(finalPath)}`);
+}
+
+try {
+  main();
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+}

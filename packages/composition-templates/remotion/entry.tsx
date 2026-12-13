@@ -1,34 +1,50 @@
 import React from "react";
 import { Composition, registerRoot } from "remotion";
 import paperOffice from "../../../config/themes/paper-office.json";
-import { KitFixture, type KitFixtureProps } from "../src/kit/KitFixture.js";
-import { FIXTURE_TOTAL_FRAMES, FIXTURE_FPS } from "../src/kit/fixture.js";
+import scriptJson from "../../../tests/fixtures/episode-d/script.json";
+import storyboardJson from "../../../tests/fixtures/episode-d/storyboard.json";
+import timingJson from "../../../tests/fixtures/episode-d/timing.json";
+import { CharacterSheet } from "../src/kit/components.js";
+import { buildEpisodeSpec, type EpisodeScript, type EpisodeStoryboard, type TimingData } from "../src/kit/episode.js";
+import { EpisodePlayer } from "../src/kit/EpisodePlayer.js";
 import type { KitTheme } from "../src/kit/theme.js";
 
-const defaultProps: KitFixtureProps = {
-  theme: paperOffice as KitTheme,
-  debug: false,
-};
+const theme = paperOffice as KitTheme;
+const spec = buildEpisodeSpec(
+  scriptJson as EpisodeScript,
+  storyboardJson as EpisodeStoryboard,
+  timingJson as TimingData,
+  theme,
+);
 
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition
-      id="KitFixture"
-      component={KitFixture}
-      durationInFrames={FIXTURE_TOTAL_FRAMES}
-      fps={FIXTURE_FPS}
-      width={1080}
-      height={1920}
-      defaultProps={defaultProps}
+      id="Episode"
+      component={EpisodePlayer}
+      durationInFrames={spec.durationFrames}
+      fps={spec.fps}
+      width={spec.width}
+      height={spec.height}
+      defaultProps={{ spec }}
     />
     <Composition
-      id="KitFixtureDebug"
-      component={KitFixture}
-      durationInFrames={FIXTURE_TOTAL_FRAMES}
-      fps={FIXTURE_FPS}
+      id="EpisodeDebug"
+      component={EpisodePlayer}
+      durationInFrames={spec.durationFrames}
+      fps={spec.fps}
+      width={spec.width}
+      height={spec.height}
+      defaultProps={{ spec, debug: true }}
+    />
+    <Composition
+      id="CharacterSheet"
+      component={CharacterSheet}
+      durationInFrames={1}
+      fps={30}
       width={1080}
       height={1920}
-      defaultProps={{ ...defaultProps, debug: true }}
+      defaultProps={{ theme }}
     />
   </>
 );

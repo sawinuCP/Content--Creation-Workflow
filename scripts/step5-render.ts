@@ -6,14 +6,13 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
-import { FIXTURE_SCENES } from "../packages/composition-templates/src/kit/fixture.js";
+import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
 
 async function main(): Promise<void> {
   const root = process.cwd();
   const outDir = path.join(root, "out/stills");
   const entryPoint = path.join(root, "packages/composition-templates/remotion/entry.tsx");
-  const localFrames = [5, 45, 90];
-  const sceneFrames = 120;
+  const { script, storyboard, timing } = loadEpisodeFixtures(root);
 
   await mkdir(outDir, { recursive: true });
   console.log(`bundling ${entryPoint}`);
@@ -27,37 +26,41 @@ async function main(): Promise<void> {
       },
     }),
   });
-  const composition = await selectComposition({ serveUrl, id: "KitFixture" });
+  const composition = await selectComposition({ serveUrl, id: "Episode" });
   console.log(`composition ${composition.id} ${composition.width}x${composition.height}@${composition.fps} frames=${composition.durationInFrames}`);
 
-  const manifest: Array<{ scene: string; kind: string; localFrame: number; globalFrame: number; file: string }> = [];
-  for (const [index, scene] of FIXTURE_SCENES.entries()) {
-    for (const localFrame of localFrames) {
-      const globalFrame = index * sceneFrames + localFrame;
+  // Reconstruct scene boundaries from the same timing data the composition uses.
+  const specModule = await import("../packages/composition-templates/src/kit/episode.js");
+  const paperOffice = JSON.parse(
+    await (await import("node:fs/promises")).readFile(path.join(root, "config/themes/paper-office.json"), "utf8"),
+  );
+  const episode = specModule.buildEpisodeSpec(script, storyboard, timing, paperOffice);
+
+  const manifest: Array<{ scene: string; layout: string; localFrame: number; globalFrame: number; file: string }> = [];
+  for (const scene of episode.scenes) {
+    const span = scene.endFrame - scene.startFrame;
+    for (const fraction of [0.1, 0.5, 0.9]) {
+      const localFrame = Math.min(span - 1, Math.round(span * fraction));
+      const globalFrame = scene.startFrame + localFrame;
       const file = path.join(outDir, `${scene.id}-f${localFrame}.png`);
       await renderStill({ composition, serveUrl, output: file, frame: globalFrame, imageFormat: "png" });
-      manifest.push({ scene: scene.id, kind: scene.kind, localFrame, globalFrame, file: path.relative(root, file) });
+      manifest.push({ scene: scene.id, layout: scene.layout, localFrame, globalFrame, file: path.relative(root, file) });
       console.log(`rendered ${path.relative(root, file)} (global frame ${globalFrame})`);
     }
   }
 
-  const repeat = path.join(outDir, "determinism-repeat.png");
-  await renderStill({ composition, serveUrl, output: repeat, frame: localFrames[0], imageFormat: "png" });
-  manifest.push({ scene: FIXTURE_SCENES[0].id, kind: FIXTURE_SCENES[0].kind, localFrame: localFrames[0], globalFrame: localFrames[0], file: path.relative(root, repeat) });
-
-  const debugComposition = await selectComposition({ serveUrl, id: "KitFixtureDebug" });
+  const debugComposition = await selectComposition({ serveUrl, id: "EpisodeDebug" });
   const debug = path.join(outDir, "debug-label.png");
-  await renderStill({
-    composition: debugComposition,
-    serveUrl,
-    output: debug,
-    frame: localFrames[0],
-    imageFormat: "png",
-  });
-  manifest.push({ scene: `${FIXTURE_SCENES[0].id}-debug`, kind: FIXTURE_SCENES[0].kind, localFrame: localFrames[0], globalFrame: localFrames[0], file: path.relative(root, debug) });
+  await renderStill({ composition: debugComposition, serveUrl, output: debug, frame: 10, imageFormat: "png" });
+  manifest.push({ scene: "s1-hook-debug", layout: "hook-number", localFrame: 10, globalFrame: 10, file: path.relative(root, debug) });
+
+  const sheetComposition = await selectComposition({ serveUrl, id: "CharacterSheet" });
+  const sheet = path.join(root, "out/character-sheet.png");
+  await renderStill({ composition: sheetComposition, serveUrl, output: sheet, frame: 0, imageFormat: "png" });
+  console.log(`rendered ${path.relative(root, sheet)}`);
 
   await writeFile(path.join(outDir, "manifest.json"), JSON.stringify(manifest, null, 2), "utf8");
-  console.log(`RESULT: rendered ${manifest.length} stills into out/stills`);
+  console.log(`RESULT: rendered ${manifest.length} stills into out/stills plus out/character-sheet.png`);
 }
 
 main().catch((error) => {

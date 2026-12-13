@@ -17,6 +17,40 @@ function fail(code: string, message: string): never {
   process.exit(1);
 }
 
+async function renderEpisode(job: RenderJobContract): Promise<void> {
+  const inputProps = { spec: job.episodeSpec };
+  emit({ type: "progress", progress: 0, message: "bundling", totalFrames: Math.round((job.durationMs / 1000) * job.fps) });
+  const serveUrl = await bundle({
+    entryPoint: path.join(here, "EpisodeRoot.js"),
+    onProgress: (progress: number) => {
+      emit({ type: "progress", progress: Math.min(0.15, progress * 0.15), message: "bundling" });
+    },
+  });
+  const composition = await selectComposition({ serveUrl, id: "Episode", inputProps });
+  const totalFrames = composition.durationInFrames;
+  emit({ type: "progress", progress: 0.15, message: "rendering", totalFrames });
+  const concurrency = Number.parseInt(process.env.REMOTION_CONCURRENCY ?? "", 10);
+  await renderMedia({
+    composition,
+    serveUrl,
+    codec: "h264",
+    pixelFormat: "yuv420p",
+    outputLocation: job.outputPath,
+    inputProps,
+    ...(Number.isFinite(concurrency) && concurrency > 0 ? { concurrency } : {}),
+    onProgress: ({ progress, renderedFrames }) => {
+      emit({
+        type: "progress",
+        progress: 0.15 + Math.max(0, Math.min(1, progress)) * 0.85,
+        frame: renderedFrames,
+        totalFrames,
+        message: "rendering",
+      });
+    },
+  });
+  emit({ type: "done", outputPath: job.outputPath, totalFrames });
+}
+
 async function main(): Promise<void> {
   const jobPath = process.argv[2];
   if (!jobPath) fail("JOB_MISSING", "Usage: node dist/render.js <job.json>");
@@ -29,7 +63,13 @@ async function main(): Promise<void> {
   if (job.contractVersion !== CONTRACT_VERSION) {
     fail("CONTRACT_VERSION_MISMATCH", `Expected ${CONTRACT_VERSION}, got ${job.contractVersion}`);
   }
-  if (!job.scenes.length) fail("SCENES_EMPTY", "Job has no scenes");
+  const isEpisode = job.episodeSpec !== undefined && job.episodeSpec !== null;
+  if (!isEpisode && !job.scenes.length) fail("SCENES_EMPTY", "Job has no scenes");
+
+  if (isEpisode) {
+    await renderEpisode(job);
+    return;
+  }
 
   const renderRoot = path.dirname(job.outputPath);
   const publicDir = path.join(renderRoot, "public");
