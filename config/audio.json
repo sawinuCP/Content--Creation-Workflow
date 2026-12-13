@@ -1,55 +1,11 @@
-# Audio Configuration
-
-## Layers (in order of priority)
-
-1. **Voice master** — the synthetic or recorded speech; always at 0 dB reference.
-2. **Music bed** — ambient soundtrack, looped if needed; ducked under the voice.
-3. **SFX** — short sound effects (pop, whoosh, ping, typing, paper rustle, soft thud, record scratch); ducked under the voice.
-4. **Room tone** — 0.5 s of ambient noise at the start; fills gaps to avoid digital silence.
-
-## Config Values (`config/audio.json`)
-
-| Parameter | Default | Description |
-| --- | --- | --- |
-| `voiceLevelDb` | 0 | Voice master level (reference) |
-| `musicLevelDb` | −18 | Music bed level, relative to voice |
-| `musicDuckDepthDb` | 11 | How much music is ducked under voice (10–12 dB typical) |
-| `sfxLevelDb` | −24 | SFX level, relative to voice |
-| `sfxDuckDepthDb` | 6 | How much SFX are ducked under voice (6 dB typical) |
-| `sfxMaxPer1s` | 1 | Max average SFX per second across the episode |
-| `roomToneLevelDb` | −36 | Ambient noise floor level |
-| `targetLufs` | −14 | Integrated loudness target for the final mix |
-| `truePeakCeilingDb` | −1 | True peak ceiling (inter-sample) |
-
-## SFX Definitions
-
-| Cue | Trigger | Duration | Description |
-| --- | --- | --- | --- |
-| `pop` | Number reveal, chart bar finish | 100–200 ms | Sharp pop sound |
-| `whoosh` | Scene transition, format switch | 200–400 ms | Broadband whoosh |
-| `ping` | Notification, alert | 50–100 ms | High-ping sound |
-| `typing` | Typing scene | per-key | Rhythmic typing sound |
-| `paper` | Document handoff, page turn | 200–500 ms | Paper rustle sound |
-| `soft-thud` | Object drop, impact | 100–200 ms | Low thud sound |
-| `record-scratch` | Humor beat, sudden stop | 300–500 ms | Record scratch sound |
-
-All durations are in milliseconds. SFX are synthesized in code; no external license is required at this stage. User-provided CC0 files may be substituted later via the `sfxFile` field per cue.
-
-## Mix Rules
-
-- **Music ducking**: music level is reduced by `musicDuckDepthDb` (default 11 dB) whenever the voice master is active.
-- **SFX ducking**: SFX level is reduced by `sfxDuckDepthDb` (default 6 dB) whenever the voice master is active.
-- **SFX density**: at most `sfxMaxPer1s` (default 1) SFX on average per second. If multiple SFX fire within 1.5 s, the earliest takes full volume and subsequent ones are attenuated by 6 dB.
-- **First sound within 0.3 s**: the first non-room-tone sound must begin within 0.3 s of scene start. If the voice starts first, the first syllable must be audible by 0.3 s. If music starts first, a brief SFX (pop or whoosh) must trigger by 0.3 s.
-- **Final loudness**: the integrated loudness of the full mix must be **−14 LUFS** (±0.5 LU). True peak must be **−1 dBTP** (±0.2 dB).
-
-## Room Tone
-
-- 0.5 s of ambient noise at the very start of the episode (before the first word or SFX).
-- Level set to `roomToneLevelDb` (−36 dB typical).
-- Prevents digital silence and provides a smooth audio fade-in.
-
----
-
-Generated from `docs/animation-language.md` and `docs/layout-system.md`.
-Last updated: 2026-12-12
+{
+  "voiceLevelDb": 0,
+  "musicLevelDb": -18,
+  "musicDuckDepthDb": 11,
+  "sfxLevelDb": -24,
+  "sfxDuckDepthDb": 6,
+  "sfxMinGapMs": 1500,
+  "roomToneLevelDb": -36,
+  "targetLufs": -14,
+  "truePeakDb": -1
+}

@@ -2,6 +2,15 @@ import path from "node:path";
 import { resolveContained } from "@content-workflow/local-storage";
 import type { ProductionManifest } from "@content-workflow/domain-schemas";
 import { runProcess } from "./runner.js";
+import { loadAudioConfig, type AudioConfig } from "./audioConfig.js";
+
+let cachedAudioConfig: AudioConfig | undefined;
+
+/** Lazily load and cache `config/audio.json` so the mixer has one source of levels. */
+function audioConfig(): AudioConfig {
+  cachedAudioConfig ??= loadAudioConfig();
+  return cachedAudioConfig;
+}
 
 export function musicMixFilter(opts: { duckUnderNarration: boolean; musicGainDb?: number }): string {
   return audioMixFilter({
@@ -19,8 +28,12 @@ export function audioMixFilter(opts: {
   musicGainDb?: number;
   sfxGainDb?: number;
 }): string {
-  const musicGain = Math.pow(10, (opts.musicGainDb ?? -12) / 20).toFixed(4);
-  const sfxGain = Math.pow(10, (opts.sfxGainDb ?? -18) / 20).toFixed(4);
+  const cfg = audioConfig();
+  const musicGain = Math.pow(10, (opts.musicGainDb ?? cfg.musicLevelDb) / 20).toFixed(4);
+  const sfxGain = Math.pow(10, (opts.sfxGainDb ?? cfg.sfxLevelDb) / 20).toFixed(4);
+  // Map the configured music duck depth (dB) to a sidechain gain ratio.
+  // 11 dB -> ~3.55. This is an approximation; the exact depth depends on program level.
+  const duckRatio = Math.max(1.5, Math.pow(10, cfg.musicDuckDepthDb / 20)).toFixed(2);
   const parts: string[] = [];
   if (opts.hasMusic) parts.push(`[2:a]volume=${musicGain}[mus]`);
   if (opts.hasSfx) {
@@ -33,7 +46,7 @@ export function audioMixFilter(opts: {
   else bed = "[sfx]aformat=sample_fmts=fltp[bed]";
   parts.push(bed);
   if (opts.duckUnderNarration) {
-    parts.push("[bed][1:a]sidechaincompress=threshold=0.08:ratio=8:attack=20:release=250[ducked]");
+    parts.push(`[bed][1:a]sidechaincompress=threshold=0.08:ratio=${duckRatio}:attack=20:release=250[ducked]`);
     parts.push("[1:a][ducked]amix=inputs=2:duration=first[a]");
   } else {
     parts.push("[1:a][bed]amix=inputs=2:duration=first[a]");

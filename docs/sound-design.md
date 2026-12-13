@@ -18,7 +18,7 @@
   "musicDuckDepthDb": 11,
   "sfxLevelDb": -24,
   "sfxDuckDepthDb": 6,
-  "sfxMaxPer1s": 1,
+  "sfxMinGapMs": 1500,
   "roomToneLevelDb": -36,
   "targetLufs": -14,
   "truePeakCeilingDb": -1,
@@ -38,7 +38,7 @@
 
 - Music is ducked 10–12 dB under the voice; default `musicDuckDepthDb` = 11 dB.
 - SFX are ducked 6 dB under the voice; default `sfxDuckDepthDb` = 6 dB.
-- At most 1 SFX per 1.5 s on average (`sfxMaxPer1s` = 1).
+- At most 1 SFX per 1.5 s on average (`sfxMinGapMs` = 1500).
 - First sound must begin within 0.3 s of scene start.
 - Final mix: −14 LUFS integrated loudness, −1 dBTP true peak.
 
@@ -52,4 +52,4 @@
 
 - Integrated loudness: −14 LUFS (±0.5 LU).
 - True peak: −1 dBTP (±0.2 dB).
-- SFX density: count / duration; ≤ `sfxMaxPer1s`.
+- SFX density: count / duration; ≤ `sfxMinGapMs`.

@@ -3,11 +3,21 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { audioMixFilter, musicMixFilter, mixAndEncode } from "./mix.js";
+import { loadAudioConfig } from "./audioConfig.js";
 import { runProcess } from "./runner.js";
 
 const ffmpeg = process.env.FFMPEG_PATH ?? "ffmpeg";
 
 describe("music mix", () => {
+  it("uses config/audio.json for the default music and sfx gain", () => {
+    const cfg = loadAudioConfig();
+    const musicGain = Math.pow(10, cfg.musicLevelDb / 20).toFixed(4);
+    const sfxGain = Math.pow(10, cfg.sfxLevelDb / 20).toFixed(4);
+    const filter = audioMixFilter({ hasMusic: true, hasSfx: true, duckUnderNarration: false });
+    expect(filter).toContain(`volume=${musicGain}`);
+    expect(filter).toContain(`volume=${sfxGain}`);
+  });
+
   it("ducks music under narration via sidechaincompress", () => {
     expect(musicMixFilter({ duckUnderNarration: true })).toMatch(/sidechaincompress/);
     expect(musicMixFilter({ duckUnderNarration: false })).not.toMatch(/sidechaincompress/);
