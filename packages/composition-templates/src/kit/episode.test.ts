@@ -112,3 +112,15 @@ describe("episode D fixtures", () => {
     expect(() => buildEpisodeSpec(script, storyboard, copy, paperOffice as KitTheme)).not.toThrow();
   });
 });
+
+import storyboardFixture from "../../../../tests/fixtures/episode-d/storyboard.json";
+
+describe("episode D fixture text encoding", () => {
+  it("keeps the special characters intact (no mojibake such as %^ or %')", () => {
+    const text = JSON.stringify(storyboardFixture);
+    expect(text).toContain("≈21K");
+    expect(text).toContain("−41%");
+    expect(text).toContain("label ≠ cause");
+    expect(text).not.toMatch(/%\^|%'|�/);
+  });
+});

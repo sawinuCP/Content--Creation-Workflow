@@ -105,7 +105,7 @@ for (const finding of artifactResult.findings) rows.push(`  ${finding.code}: ${f
 
 console.log("Step 5 episode layout guard (paper-office)");
 console.log(`safe=${JSON.stringify(safe)}`);
-console.log(`canvas=${CANVAS_WIDTH}x${CANVAS_HEIGHT} captionBand=${CANVAS_HEIGHT * 0.55}-${CANVAS_HEIGHT * 0.75}`);
+console.log(`canvas=${CANVAS_WIDTH}x${CANVAS_HEIGHT} captionBand=${CANVAS_HEIGHT * 0.62}-${CANVAS_HEIGHT * 0.78}`);
 console.log(`frames=${frames.join(",")}`);
 console.log(rows.join("\n"));
 console.log(
@@ -115,6 +115,6 @@ console.log(
 );
 writeFileSync(
   path.join(root, "out/layout-report.json"),
-  JSON.stringify({ safe, captionBand: { top: CANVAS_HEIGHT * 0.55, bottom: CANVAS_HEIGHT * 0.75 }, frames, scenes: report, artifact: { codes: [...artifactCodes], findings: artifactResult.findings } }, null, 2),
+  JSON.stringify({ safe, captionBand: { top: CANVAS_HEIGHT * 0.62, bottom: CANVAS_HEIGHT * 0.78 }, frames, scenes: report, artifact: { codes: [...artifactCodes], findings: artifactResult.findings } }, null, 2),
 );
 process.exit(failures === 0 ? 0 : 1);

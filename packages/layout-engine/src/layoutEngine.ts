@@ -138,6 +138,8 @@ export type LayoutFindingCode =
   | "LAYOUT_FACE_OCCLUDED"
   | "LAYOUT_OVERLAP_TOO_LARGE"
   | "LAYOUT_CAPTION_OUTSIDE_BAND"
+  | "LAYOUT_CAPTION_COLLISION"
+  | "LAYOUT_CAPTION_COVERS_CHARACTER"
   | "LAYOUT_UNDERUSED";
 
 export interface LayoutFinding {
@@ -227,7 +229,9 @@ export function layoutOverlapGuard(
 export default { SAFE, slotBbox, componentBbox, minGap, insideSafe, textGapFromFace, textBoxesGapOk, overlapGuard, layoutOverlapGuard, episodeLayoutGuard };
 
 /** Captions live only in this band of the 1080x1920 canvas. */
-export const CAPTION_BAND = { top: 0.55, bottom: 0.75 } as const;
+export const CAPTION_BAND = { top: 0.62, bottom: 0.78 } as const;
+/** Non-caption boxes must stay at least this far above the caption band. */
+export const CAPTION_CLEARANCE_PX = 24;
 /** A declared overlap may cover at most this fraction of the smaller box. */
 export const DECLARED_OVERLAP_MAX_FRACTION = 0.08;
 /** Non-caption content must span at least this fraction of the safe height. */
@@ -244,6 +248,8 @@ export interface EpisodeLayoutBox {
   faceBox?: { left: number; right: number; top: number; bottom: number };
   /** Captions are an overlay layer; they are band-checked and excluded from overlap pairs. */
   caption?: boolean;
+  /** Background decoration: excluded from content, overlap and collision rules. */
+  layer?: "bg";
 }
 
 export interface EpisodeLayoutResult extends LayoutGuardResult {
@@ -277,14 +283,19 @@ export function episodeLayoutGuard(
     declaredOverlaps?: Array<[string, string]>;
     safe?: { left: number; right: number; top: number; bottom: number };
     canvasHeight?: number;
+    /** Override the caption band (fractions of the canvas height); used by failing fixtures. */
+    captionBand?: { top: number; bottom: number };
   } = {},
 ): EpisodeLayoutResult {
   const declared = new Set((options.declaredOverlaps ?? []).map(([a, b]) => pairKey(a, b)));
   const safe = options.safe ?? SAFE;
   const canvasHeight = options.canvasHeight ?? 1920;
-  const safeHeight = safe.bottom - safe.top;
-  const bandTop = canvasHeight * CAPTION_BAND.top;
-  const bandBottom = canvasHeight * CAPTION_BAND.bottom;
+  const band = options.captionBand ?? CAPTION_BAND;
+  const bandTop = canvasHeight * band.top;
+  const bandBottom = canvasHeight * band.bottom;
+  // Content lives between the safe top and the caption band (minus clearance).
+  const contentBottomLimit = bandTop - CAPTION_CLEARANCE_PX;
+  const safeHeight = contentBottomLimit - safe.top;
   const frames = frameIndices.length > 0 ? frameIndices : [0];
   const findings: LayoutFinding[] = [];
   let worstSmaller = 0;
@@ -311,6 +322,18 @@ export function episodeLayoutGuard(
           overlapPx: 0,
         });
       }
+      if (!entry.caption && entry.layer !== "bg") {
+        const intrudes = entry.box.bottom > contentBottomLimit && entry.box.top < bandBottom + CAPTION_CLEARANCE_PX;
+        if (intrudes) {
+          findings.push({
+            code: "LAYOUT_CAPTION_COLLISION",
+            message: `Box "${entry.id}" (${Math.round(entry.box.top)}-${Math.round(entry.box.bottom)}px) is closer than ${CAPTION_CLEARANCE_PX}px to the caption band (${Math.round(bandTop)}-${Math.round(bandBottom)}px) at frame ${frame}.`,
+            frame,
+            ids: [entry.id],
+            overlapPx: Math.max(0, entry.box.bottom - contentBottomLimit),
+          });
+        }
+      }
       if (entry.caption && (entry.box.top < bandTop - 1 || entry.box.bottom > bandBottom + 1)) {
         findings.push({
           code: "LAYOUT_CAPTION_OUTSIDE_BAND",
@@ -322,6 +345,20 @@ export function episodeLayoutGuard(
       }
     }
 
+    for (const cap of boxes.filter((entry) => entry.caption)) {
+      for (const other of boxes.filter((entry) => entry.face)) {
+        if (intersection(cap.box, other.box).area > 0) {
+          findings.push({
+            code: "LAYOUT_CAPTION_COVERS_CHARACTER",
+            message: `Caption "${cap.id}" overlaps character "${other.id}" at frame ${frame}.`,
+            frame,
+            ids: [cap.id, other.id],
+            overlapPx: Math.min(intersection(cap.box, other.box).width, intersection(cap.box, other.box).height),
+          });
+        }
+      }
+    }
+
     const content = boxes.filter((entry) => entry.caption !== true);
     if (content.length > 0) {
       const top = Math.min(...content.map((entry) => entry.box.top));
@@ -330,7 +367,7 @@ export function episodeLayoutGuard(
       const percent = (span / safeHeight) * 100;
       worstContentPercent = Math.max(worstContentPercent, percent);
       const topSpace = top - safe.top;
-      const bottomSpace = safe.bottom - bottom;
+      const bottomSpace = contentBottomLimit - bottom;
       topBandPx = topSpace;
       bottomBandPx = bottomSpace;
       const imbalance = Math.abs(topSpace - bottomSpace);

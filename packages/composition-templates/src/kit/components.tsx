@@ -1,5 +1,6 @@
 import React from "react";
 import { spring } from "remotion";
+import { measureText } from "@remotion/layout-utils";
 import {
   blinkAt,
   characterParts,
@@ -11,7 +12,14 @@ import {
 } from "./rig.js";
 import { barGrow, enterMotion, seedFrom, type EnterMotion } from "./motion.js";
 import { characterPalette, color, type KitTheme } from "./theme.js";
-import type { EpisodeBox } from "./episodeLayout.js";
+import { CAPTION_BAND, type EpisodeBox } from "./episodeLayout.js";
+import {
+  buildCaptionPages,
+  captionStateAtFrame,
+  DEFAULT_LEAD_FRAMES,
+  pageTransitions,
+  type Measure,
+} from "./captionPages.js";
 import type { EpisodeSpec, ResolvedComponent, ResolvedScene, TimingWord } from "./episode.js";
 import { sceneAtFrame } from "./episodeTimeline.js";
 
@@ -497,52 +505,105 @@ export function Character(props: {
   );
 }
 
-export function CaptionTrack(props: { theme: KitTheme; words: TimingWord[]; globalFrame: number; fps: number; fallback: string }) {
-  const time = props.globalFrame / props.fps;
-  const active = props.words.findIndex((word) => time >= word.startSec && time < word.endSec);
-  const anchor = active >= 0 ? active : Math.max(0, props.words.filter((word) => word.startSec <= time).length - 1);
-  const pageSize = 7;
-  const start = Math.max(0, Math.min(Math.max(0, props.words.length - pageSize), anchor - 2));
-  const page = props.words.slice(start, start + pageSize);
+export const CAPTION_FONT_SIZE = 44;
+export const CAPTION_FONT_WEIGHT = 800;
+const CAPTION_PAD_X = 22;
+const CAPTION_PAD_Y = 12;
+
+/** Real font metrics in the browser; a conservative estimate in Node tests. */
+export function makeCaptionMeasure(fontSize: number = CAPTION_FONT_SIZE): Measure {
+  return (text: string) => {
+    try {
+      if (typeof document !== "undefined") {
+        return measureText({ text, fontFamily: FONT, fontSize, fontWeight: String(CAPTION_FONT_WEIGHT) }).width;
+      }
+    } catch {
+      /* fall through to the estimate */
+    }
+    return text.length * fontSize * 0.6;
+  };
+}
+
+/**
+ * Pages are computed once per spec (useMemo); a page never reflows. Only the
+ * active word changes colour and scale (transform), so the yellow box keeps the
+ * same size and every word keeps the same x/y while the voice moves along it.
+ */
+export function CaptionTrack(props: {
+  theme: KitTheme;
+  words: TimingWord[];
+  globalFrame: number;
+  fps: number;
+  fallback: string;
+  leadFrames?: number;
+  band?: { top: number; bottom: number; left: number; right: number };
+}) {
+  const band = props.band ?? { top: CAPTION_BAND.top, bottom: CAPTION_BAND.bottom, left: 60, right: 950 };
+  const innerWidth = band.right - band.left - 2 * CAPTION_PAD_X - 24;
+  const pages = React.useMemo(
+    () => buildCaptionPages(props.words, makeCaptionMeasure(), { maxWidthPx: innerWidth }),
+    [props.words, innerWidth],
+  );
+  const transitions = React.useMemo(() => pageTransitions(pages, props.fps), [pages, props.fps]);
+  const states = captionStateAtFrame(pages, transitions, props.globalFrame, props.fps, props.leadFrames ?? DEFAULT_LEAD_FRAMES);
+  const centerX = (band.left + band.right) / 2;
+  const centerY = (band.top + band.bottom) / 2;
+  const lineHeightPx = CAPTION_FONT_SIZE * 1.12;
   return (
-    <div
-      data-slot="caption"
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "0 10px",
-        boxSizing: "border-box",
-      }}
-    >
-      <div
-        style={{
-          backgroundColor: color(props.theme, "highlight"),
-          color: color(props.theme, "ink"),
-          fontFamily: FONT,
-          fontSize: 44,
-          fontWeight: 800,
-          lineHeight: 1.12,
-          padding: "12px 22px",
-          borderRadius: 12,
-          textAlign: "center",
-          maxWidth: "100%",
-        }}
-      >
-        {page.length === 0 ? props.fallback : page.map((word, index) => {
-          const isActive = start + index === anchor;
-          return (
-            <span
-              key={`${word.word}-${start + index}`}
-              style={{ color: isActive ? color(props.theme, "accent") : color(props.theme, "ink"), marginRight: 10, textDecoration: isActive ? "underline" : "none" }}
-            >
-              {word.word}
-            </span>
-          );
-        })}
-      </div>
+    <div data-slot="caption-layer" style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
+      {states.map((state) => {
+        const page = state.page;
+        const boxWidth = Math.ceil(page.widthPx) + 2 * CAPTION_PAD_X;
+        const boxHeight = Math.ceil(page.heightPx) + 2 * CAPTION_PAD_Y;
+        return (
+          <div
+            key={`${page.sentenceIndex}-${page.words[0].index}`}
+            data-caption-page={page.words[0].index}
+            data-caption-box={`${Math.round(centerX - boxWidth / 2)},${Math.round(centerY - boxHeight / 2)},${boxWidth},${boxHeight}`}
+            style={{
+              position: "absolute",
+              left: Math.round(centerX - boxWidth / 2),
+              top: Math.round(centerY - boxHeight / 2),
+              width: boxWidth,
+              height: boxHeight,
+              backgroundColor: color(props.theme, "highlight"),
+              borderRadius: 12,
+              opacity: state.opacity,
+              transform: `translateY(${state.translateY}px)`,
+            }}
+          >
+            {page.words.map((word, index) => {
+              const active = index === state.activeWord;
+              return (
+                <span
+                  key={word.index}
+                  data-word={word.index}
+                  style={{
+                    position: "absolute",
+                    left: CAPTION_PAD_X + word.x,
+                    top: CAPTION_PAD_Y + word.y,
+                    width: Math.ceil(word.width) + 2,
+                    height: lineHeightPx,
+                    lineHeight: `${lineHeightPx}px`,
+                    whiteSpace: "nowrap",
+                    textAlign: "left",
+                    fontFamily: FONT,
+                    fontSize: CAPTION_FONT_SIZE,
+                    fontWeight: CAPTION_FONT_WEIGHT,
+                    color: active ? color(props.theme, "accent") : color(props.theme, "ink"),
+                    transform: `scale(${active ? 1.06 : 1})`,
+                    transformOrigin: "50% 60%",
+                    display: "inline-block",
+                  }}
+                >
+                  {word.text}
+                </span>
+              );
+            })}
+          </div>
+        );
+      })}
+      {states.length === 0 ? <span data-caption-empty="true" style={{ display: "none" }}>{props.fallback}</span> : null}
     </div>
   );
 }
@@ -731,9 +792,7 @@ export function EpisodeSceneView(props: {
           {renderComponent({ component, theme, scene, spec, localFrame, globalFrame, fps })}
         </Slot>
       ))}
-      <Slot box={{ left: spec.captionBand.top > 0 ? 60 : 60, right: 950, top: spec.captionBand.top, bottom: spec.captionBand.bottom }} slot="caption" motion={motionFor({ theme, frame: localFrame, fps, index: 0, seed: `${scene.id}:caption` })}>
-        <CaptionTrack theme={theme} words={scene.words} globalFrame={globalFrame} fps={fps} fallback={scene.caption} />
-      </Slot>
+      <CaptionTrack theme={theme} words={spec.words} globalFrame={globalFrame} fps={fps} fallback={scene.caption} />
       <FixtureWatermark theme={theme} text={spec.watermark} />
       <DebugLabel debug={props.debug === true} theme={theme} label={`${scene.id} f${localFrame}`} />
     </div>

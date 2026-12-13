@@ -35,8 +35,9 @@ export const EPISODE_LAYOUT_IDS: EpisodeLayoutId[] = [
 ];
 
 /**
- * Non-caption content spans 14%-86% of the safe rectangle, so the union covers
- * 72% of the safe height with balanced 14% empty bands top and bottom. The
+ * Non-caption content spans 14%-86% of the content area (safe top down to the
+ * caption band minus 24 px), so the union covers 72% of it with balanced 14%
+ * empty bands top and bottom. The
  * character occupies the right column; content keeps to the left so it never
  * touches the face region (top 30% of the character box). Captions are an
  * overlay in the 55-75% canvas band and are not part of these slots.
@@ -95,11 +96,14 @@ export interface EpisodeSlotBox extends EpisodeBox {
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 
-/** 55-75% of the canvas height, per docs/layout-system.md. */
+/** 62-78% of the canvas height (D-024): content lives above it, captions never cover it. */
 export const CAPTION_BAND = {
-  top: Math.round(CANVAS_HEIGHT * 0.55),
-  bottom: Math.round(CANVAS_HEIGHT * 0.75),
+  top: Math.round(CANVAS_HEIGHT * 0.62),
+  bottom: Math.round(CANVAS_HEIGHT * 0.78),
 } as const;
+
+/** Non-caption boxes keep this distance from the caption band. */
+export const CAPTION_CLEARANCE = 24;
 
 export function captionBox(): EpisodeBox {
   return { left: 60, right: CANVAS_WIDTH - 130, top: CAPTION_BAND.top, bottom: CAPTION_BAND.bottom };
@@ -109,7 +113,8 @@ export function episodeSlotBoxes(layout: EpisodeLayoutId, zones: KitSafeZones): 
   const defs = EPISODE_LAYOUTS[layout];
   if (!defs) throw new Error(`Unknown episode layout "${layout}"`);
   const width = CANVAS_WIDTH - zones.leftPx - zones.rightPx;
-  const height = CANVAS_HEIGHT - zones.topPx - zones.bottomPx;
+  // Slot fractions are relative to the content area: safe top down to the caption band minus clearance.
+  const height = CAPTION_BAND.top - CAPTION_CLEARANCE - zones.topPx;
   return Object.entries(defs).map(([id, def]) => {
     const left = Math.round(zones.leftPx + def.x * width);
     const top = Math.round(zones.topPx + def.y * height);
