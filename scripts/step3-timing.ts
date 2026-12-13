@@ -92,6 +92,7 @@ async function main(): Promise<void> {
 
   const timing = {
     method: "sentence-exact+heuristic-words",
+    accuracyBasis: "self-measured (same energy signal)",
     engine: manifest.engine,
     engineVersion: manifest.engineVersion,
     voice: manifest.voice,
@@ -123,6 +124,8 @@ async function main(): Promise<void> {
     "Step 3 word timing — sentence-exact + heuristic words",
     "",
     `method=${timing.method}`,
+    `accuracyBasis=${timing.accuracyBasis}`,
+    "NOTE: words are snapped to energy minima and then checked against energy onsets; the",
     `engine=${manifest.engine}@${manifest.engineVersion} voice=${manifest.voice} speed=${manifest.speed}`,
     `sampleRate=${manifest.sampleRate} gapMs=${manifest.gapMs}`,
     `sentences=${timing.sentences.length} words=${timing.words.length}`,
