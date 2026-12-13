@@ -1,0 +1,29 @@
+# cmd: npx tsx scripts/step5-render.ts
+# date: 2026-12-13T11:23:52.5719583+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+bundling C:\MIHA\you_tube\Content--Creation-Workflow\packages\composition-templates\remotion\entry.tsx
+composition KitFixture 1080x1920@30 frames=840
+rendered out\stills\hook-f5.png (global frame 5)
+rendered out\stills\hook-f45.png (global frame 45)
+rendered out\stills\hook-f90.png (global frame 90)
+rendered out\stills\context-f5.png (global frame 125)
+rendered out\stills\context-f45.png (global frame 165)
+rendered out\stills\context-f90.png (global frame 210)
+rendered out\stills\chart-f5.png (global frame 245)
+rendered out\stills\chart-f45.png (global frame 285)
+rendered out\stills\chart-f90.png (global frame 330)
+rendered out\stills\quote-f5.png (global frame 365)
+rendered out\stills\quote-f45.png (global frame 405)
+rendered out\stills\quote-f90.png (global frame 450)
+rendered out\stills\artifact-f5.png (global frame 485)
+rendered out\stills\artifact-f45.png (global frame 525)
+rendered out\stills\artifact-f90.png (global frame 570)
+rendered out\stills\source-card-f5.png (global frame 605)
+rendered out\stills\source-card-f45.png (global frame 645)
+rendered out\stills\source-card-f90.png (global frame 690)
+rendered out\stills\payoff-f5.png (global frame 725)
+rendered out\stills\payoff-f45.png (global frame 765)
+rendered out\stills\payoff-f90.png (global frame 810)
+RESULT: rendered 23 stills into out/stills
+# exit: 0
+# seconds: 29.7

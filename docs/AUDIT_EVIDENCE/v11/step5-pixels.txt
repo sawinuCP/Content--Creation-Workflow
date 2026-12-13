@@ -1,0 +1,38 @@
+# cmd: node scripts/step5-pixels.mjs
+# date: 2026-12-13T11:24:30.7841594+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+Step 5 pixel and motion checks (local Chromium stills, DEV-ONLY)
+stills=21 manifest=23 canvas=1080x1920
+hook f5                 1080x1920  mean=235.0  paperDelta=0  PASS
+hook f45                1080x1920  mean=225.0  paperDelta=0  PASS
+hook f90                1080x1920  mean=225.0  paperDelta=0  PASS
+context f5              1080x1920  mean=237.0  paperDelta=0  PASS
+context f45             1080x1920  mean=228.7  paperDelta=0  PASS
+context f90             1080x1920  mean=228.3  paperDelta=0  PASS
+chart f5                1080x1920  mean=237.3  paperDelta=0  PASS
+chart f45               1080x1920  mean=221.3  paperDelta=0  PASS
+chart f90               1080x1920  mean=221.3  paperDelta=0  PASS
+quote f5                1080x1920  mean=237.0  paperDelta=0  PASS
+quote f45               1080x1920  mean=232.7  paperDelta=0  PASS
+quote f90               1080x1920  mean=232.7  paperDelta=0  PASS
+artifact f5             1080x1920  mean=234.7  paperDelta=0  PASS
+artifact f45            1080x1920  mean=232.7  paperDelta=0  PASS
+artifact f90            1080x1920  mean=232.7  paperDelta=0  PASS
+source-card f5          1080x1920  mean=239.3  paperDelta=0  PASS
+source-card f45         1080x1920  mean=236.0  paperDelta=0  PASS
+source-card f90         1080x1920  mean=236.0  paperDelta=0  PASS
+payoff f5               1080x1920  mean=236.7  paperDelta=0  PASS
+payoff f45              1080x1920  mean=229.0  paperDelta=0  PASS
+payoff f90              1080x1920  mean=229.0  paperDelta=0  PASS
+determinism            PASS (sha256 match)
+debug-label            PASS (mean abs diff 15.82 in top-left 320x120)
+motion hook           f5->f45=11.47  f45->f90=1.50  PASS
+motion context        f5->f45=9.26  f45->f90=1.46  PASS
+motion chart          f5->f45=18.81  f45->f90=0.00  PASS
+motion quote          f5->f45=7.65  f45->f90=0.00  PASS
+motion artifact       f5->f45=9.35  f45->f90=0.30  PASS
+motion source-card    f5->f45=6.24  f45->f90=0.00  PASS
+motion payoff         f5->f45=9.21  f45->f90=0.89  PASS
+RESULT: PASS - all stills are 1080x1920, non-blank, paper-margined, deterministic, debug-gated and animated.
+# exit: 0
+# seconds: 6.5

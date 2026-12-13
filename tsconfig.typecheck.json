@@ -4,8 +4,9 @@
     "noEmit": true,
     "declaration": false,
     "declarationMap": false,
+    "jsx": "react-jsx",
     "types": ["node"]
   },
-  "include": ["packages/*/src/**/*.ts", "apps/local-api/src/**/*.ts"],
-  "exclude": ["node_modules", "**/dist/**", "**/*.test.ts", "scripts/tracker-check.test.ts"]
+  "include": ["packages/*/src/**/*.ts", "packages/*/src/**/*.tsx", "apps/local-api/src/**/*.ts"],
+  "exclude": ["node_modules", "**/dist/**", "**/*.test.ts", "**/*.test.tsx", "scripts/tracker-check.test.ts"]
 }

@@ -1,0 +1,16 @@
+# cmd: npx tsx scripts/step5-layout.ts
+# date: 2026-12-13T11:23:43.8937640+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+Step 5 layout guard (paper-office)
+safe={"left":60,"right":950,"top":290,"bottom":1500}
+frames=0,15,30,45,60,90,119
+hook           4  frames=7  undeclared=0  outside=0  worstOverlap=0.00%  minGap=18.0px  PASS
+context        4  frames=7  undeclared=0  outside=0  worstOverlap=0.00%  minGap=36.0px  PASS
+chart          4  frames=7  undeclared=0  outside=0  worstOverlap=0.00%  minGap=24.0px  PASS
+quote          4  frames=7  undeclared=0  outside=0  worstOverlap=0.00%  minGap=24.0px  PASS
+artifact       5  frames=7  undeclared=0  outside=0  worstOverlap=42.02%  minGap=-374.0px  PASS
+source-card    4  frames=7  undeclared=0  outside=0  worstOverlap=0.00%  minGap=48.0px  PASS
+payoff         3  frames=7  undeclared=0  outside=0  worstOverlap=0.00%  minGap=24.0px  PASS
+RESULT: PASS - every slot is inside the safe area and no undeclared overlap exists.
+# exit: 0
+# seconds: 2
