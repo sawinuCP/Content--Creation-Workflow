@@ -33,3 +33,7 @@ reconciliation on branch `reconcile/on-origin-master`.
   `step1-mix.txt` (volume-automation ducking, 11.00 dB, PASS). `scripts/stepE-mix.py`
   was moved to `docs/archive/stepE-mix-p12.py`; `scripts/step1-mix.ts` is the caller
   for the TypeScript mixer in `packages/media-production-tool/src/`.
+- Step 2: `step2-voices.txt` (four US-English samples, `out/voice-samples/index.md`).
+- Step 3: `step3-segment.txt` (10 sentences, 180 ms gaps, `out/narration-seg.wav`,
+  38.972 s), `step3-timing.txt` (`out/timing-episode-d.json`, 105 words,
+  mean onset error 25.4 ms, max 70.0 ms, PASS).
