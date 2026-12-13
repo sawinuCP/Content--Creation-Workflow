@@ -1,0 +1,17 @@
+# cmd: node scripts/step5-table.mjs
+# date: 2026-12-13T11:24:30.8011590+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+Step 5 scene table (stills are local Chromium renders, DEV-ONLY)
+safe rectangle: {"left":60,"right":950,"top":290,"bottom":1500}; sampled frames: 0,15,30,45,60,90,119
+| Scene | Slots | Undeclared | Outside | f5 | f45 | f90 | Layout |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| hook | 4 | 0 | 0 | 1080,1920 | 1080,1920 | 1080,1920 | PASS |
+| context | 4 | 0 | 0 | 1080,1920 | 1080,1920 | 1080,1920 | PASS |
+| chart | 4 | 0 | 0 | 1080,1920 | 1080,1920 | 1080,1920 | PASS |
+| quote | 4 | 0 | 0 | 1080,1920 | 1080,1920 | 1080,1920 | PASS |
+| artifact | 5 | 0 | 0 | 1080,1920 | 1080,1920 | 1080,1920 | PASS |
+| source-card | 4 | 0 | 0 | 1080,1920 | 1080,1920 | 1080,1920 | PASS |
+| payoff | 3 | 0 | 0 | 1080,1920 | 1080,1920 | 1080,1920 | PASS |
+RESULT: PASS - 7 scenes x 3 timestamps at 1080x1920 with no undeclared overlaps.
+# exit: 0
+# seconds: 1.9

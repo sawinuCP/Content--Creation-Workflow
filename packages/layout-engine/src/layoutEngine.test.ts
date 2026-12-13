@@ -1,6 +1,6 @@
 // Layout Engine tests
 import { describe, it, expect } from 'vitest';
-import { SAFE, slotBbox, componentBbox, minGap, insideSafe, textBoxesGapOk, overlapGuard } from './layoutEngine';
+import { SAFE, slotBbox, componentBbox, minGap, insideSafe, textBoxesGapOk, overlapGuard, layoutOverlapGuard } from './layoutEngine';
 
 describe('layoutEngine', () => {
   describe('SAFE rectangle', () => {
@@ -92,6 +92,47 @@ describe('layoutEngine', () => {
       const report = overlapGuard(['a', 'b'], getBox, [0]);
       expect(report.worstOverlapPercent).toBe(0);
       expect(report.smallestGapPx).toBe(50);
+    });
+  });
+
+  describe('layoutOverlapGuard', () => {
+    const title = { left: 60, right: 500, top: 290, bottom: 600 };
+    const body = { left: 600, right: 900, top: 290, bottom: 600 };
+    const overlapping = { left: 400, right: 800, top: 290, bottom: 600 };
+
+    it('flags an undeclared overlap that only appears after frame 0', () => {
+      const result = layoutOverlapGuard(
+        (frame) => [
+          { id: 'title', box: title },
+          { id: 'body', box: frame === 0 ? body : overlapping }
+        ],
+        [0, 45, 90]
+      );
+      expect(result.findings.map((finding) => finding.code)).toContain('LAYOUT_UNDECLARED_OVERLAP');
+      expect(result.findings.every((finding) => finding.frame > 0)).toBe(true);
+      expect(result.framesSampled).toBe(3);
+      expect(result.worstOverlapPercent).toBeGreaterThan(0);
+    });
+
+    it('allows a pair the scene declares', () => {
+      const result = layoutOverlapGuard(
+        () => [
+          { id: 'character', box: title },
+          { id: 'prop', box: overlapping }
+        ],
+        [10, 60],
+        { declaredOverlaps: [['character', 'prop']] }
+      );
+      expect(result.findings).toHaveLength(0);
+    });
+
+    it('flags boxes outside the safe rectangle', () => {
+      const result = layoutOverlapGuard(
+        () => [{ id: 'caption', box: { left: 0, right: 1080, top: 1700, bottom: 1880 } }],
+        [0]
+      );
+      expect(result.allInsideSafe).toBe(false);
+      expect(result.findings[0].code).toBe('LAYOUT_OUTSIDE_SAFE');
     });
   });
 });

@@ -1,0 +1,70 @@
+import { interpolate, spring } from "remotion";
+
+/** Deterministic 32-bit string hash (FNV-1a). */
+export function seedFrom(text: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return hash >>> 0;
+}
+
+/** mulberry32 — the same seed always gives the same stream. */
+export function seededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state += 0x6d2b79f5;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export interface EnterMotion {
+  progress: number;
+  opacity: number;
+  translateY: number;
+  scale: number;
+}
+
+/**
+ * Entrance motion: a seeded 0-3 frame stagger, then a spring. No Math.random,
+ * so a frame renders identically every time.
+ */
+export function enterMotion(frame: number, fps: number, seed: number): EnterMotion {
+  const random = seededRandom(seed);
+  const delay = Math.floor(random() * 4);
+  const progress = spring({
+    frame: Math.max(0, frame - delay),
+    fps,
+    config: { damping: 200, mass: 0.6, stiffness: 120 },
+    durationInFrames: Math.max(1, Math.round(fps * 0.6)),
+  });
+  return {
+    progress,
+    opacity: progress,
+    translateY: interpolate(progress, [0, 1], [28, 0]),
+    scale: interpolate(progress, [0, 1], [0.94, 1]),
+  };
+}
+
+/** Gentle push-in used on the character layer. */
+export function pushIn(frame: number, durationFrames: number, amount = 0.035): number {
+  return interpolate(frame, [0, Math.max(1, durationFrames)], [1, 1 + amount], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+}
+
+/** Bar grow-in for charts. */
+export function barGrow(frame: number, fps: number, index: number): number {
+  const start = Math.round(fps * (0.08 + index * 0.06));
+  return spring({
+    frame: Math.max(0, frame - start),
+    fps,
+    config: { damping: 200, mass: 0.5 },
+    durationInFrames: Math.max(1, Math.round(fps * 0.5)),
+  });
+}

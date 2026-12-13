@@ -94,8 +94,9 @@ export function textBoxesGapOk(texts: { left: number; right: number; top: number
 export interface OverlapReport {
   worstOverlapPercent: number;   // 0–100, 0 = no overlap
   smallestGapPx: number;         // minimum gap across all sampled pairs; negative = overlap
-  offendingPairs: Array<{ aId: string; bId: string; gapPx: number }>;
+  offendingPairs: Array<{ aId: string; bId: string; gapPx: number; frame: number }>;
   allInsideSafe: boolean;
+  framesSampled: number;
 }
 
 /** Sampled boxes from a list of component ids at given frame indices.
@@ -105,19 +106,17 @@ export function overlapGuard(
   getBox: (id: string, frame: number) => { left: number; right: number; top: number; bottom: number },
   frameIndices: number[]   // e.g. every 3rd frame during animation, every 15th at rest
 ): OverlapReport {
-  const boxes: { id: string; box: { left: number; right: number; top: number; bottom: number } }[] = [];
-  const pairs: Array<{ aId: string; bId: string; gapPx: number }> = [];
+  const frames = frameIndices.length > 0 ? frameIndices : [0];
+  const pairs: Array<{ aId: string; bId: string; gapPx: number; frame: number }> = [];
+  let allInsideSafe = true;
 
-  for (const id of ids) {
-    const box = getBox(id, /* frame */ 0); // simplified: use frame 0; real impl iterates frameIndices
-    boxes.push({ id, box });
-  }
-
-  // Compute all pairs
-  for (let i = 0; i < boxes.length; i++) {
-    for (let j = i + 1; j < boxes.length; j++) {
-      const g = minGap(boxes[i].box, boxes[j].box);
-      pairs.push({ aId: boxes[i].id, bId: boxes[j].id, gapPx: g });
+  for (const frame of frames) {
+    const boxes = ids.map((id) => ({ id, box: getBox(id, frame) }));
+    for (let i = 0; i < boxes.length; i++) {
+      if (!insideSafe(boxes[i].box)) allInsideSafe = false;
+      for (let j = i + 1; j < boxes.length; j++) {
+        pairs.push({ aId: boxes[i].id, bId: boxes[j].id, gapPx: minGap(boxes[i].box, boxes[j].box), frame });
+      }
     }
   }
 
@@ -129,9 +128,94 @@ export function overlapGuard(
     ? Math.min(...pairs.map(p => p.gapPx))
     : 0;
 
-  const allInsideSafe = boxes.every(b => insideSafe(b.box));
-
-  return { worstOverlapPercent, smallestGapPx, offendingPairs: pairs, allInsideSafe };
+  return { worstOverlapPercent, smallestGapPx, offendingPairs: pairs, allInsideSafe, framesSampled: frames.length };
 }
 
-export default { SAFE, slotBbox, componentBbox, minGap, insideSafe, textGapFromFace, textBoxesGapOk, overlapGuard };
+/** Declarative-slot layout guard. Overlaps are errors unless the scene declares them. */
+export type LayoutFindingCode = "LAYOUT_UNDECLARED_OVERLAP" | "LAYOUT_OUTSIDE_SAFE";
+
+export interface LayoutFinding {
+  code: LayoutFindingCode;
+  message: string;
+  frame: number;
+  ids: string[];
+  overlapPx: number;
+}
+
+export interface LayoutGuardResult {
+  findings: LayoutFinding[];
+  worstOverlapPercent: number;
+  smallestGapPx: number;
+  allInsideSafe: boolean;
+  framesSampled: number;
+}
+
+function pairKey(a: string, b: string): string {
+  return a < b ? `${a}|${b}` : `${b}|${a}`;
+}
+
+/**
+ * Sample scene boxes over time and report undeclared overlaps. Sampling every
+ * frame index in `frameIndices` fixes the old guard's frame-0-only bug.
+ */
+export function layoutOverlapGuard(
+  boxesAtFrame: (frame: number) => Array<{ id: string; box: { left: number; right: number; top: number; bottom: number } }>,
+  frameIndices: number[],
+  options: {
+    declaredOverlaps?: Array<[string, string]>;
+    safe?: { left: number; right: number; top: number; bottom: number };
+  } = {}
+): LayoutGuardResult {
+  const declared = new Set((options.declaredOverlaps ?? []).map(([a, b]) => pairKey(a, b)));
+  const safe = options.safe ?? SAFE;
+  const frames = frameIndices.length > 0 ? frameIndices : [0];
+  const findings: LayoutFinding[] = [];
+  let worstOverlap = 0;
+  let smallestGap = Number.POSITIVE_INFINITY;
+  let allInsideSafe = true;
+
+  for (const frame of frames) {
+    const boxes = boxesAtFrame(frame);
+    for (const entry of boxes) {
+      const inside =
+        entry.box.left >= safe.left && entry.box.right <= safe.right &&
+        entry.box.top >= safe.top && entry.box.bottom <= safe.bottom;
+      if (!inside) {
+        allInsideSafe = false;
+        findings.push({
+          code: "LAYOUT_OUTSIDE_SAFE",
+          message: `Box "${entry.id}" leaves the safe area at frame ${frame}.`,
+          frame,
+          ids: [entry.id],
+          overlapPx: 0,
+        });
+      }
+    }
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const gap = minGap(boxes[i].box, boxes[j].box);
+        smallestGap = Math.min(smallestGap, gap);
+        if (gap >= 0) continue;
+        worstOverlap = Math.max(worstOverlap, -gap);
+        if (declared.has(pairKey(boxes[i].id, boxes[j].id))) continue;
+        findings.push({
+          code: "LAYOUT_UNDECLARED_OVERLAP",
+          message: `Boxes "${boxes[i].id}" and "${boxes[j].id}" overlap by ${(-gap).toFixed(1)} px at frame ${frame} and the scene does not declare it.`,
+          frame,
+          ids: [boxes[i].id, boxes[j].id],
+          overlapPx: -gap,
+        });
+      }
+    }
+  }
+
+  return {
+    findings,
+    worstOverlapPercent: (worstOverlap / SAFE.width) * 100,
+    smallestGapPx: Number.isFinite(smallestGap) ? smallestGap : 0,
+    allInsideSafe,
+    framesSampled: frames.length,
+  };
+}
+
+export default { SAFE, slotBbox, componentBbox, minGap, insideSafe, textGapFromFace, textBoxesGapOk, overlapGuard, layoutOverlapGuard };
