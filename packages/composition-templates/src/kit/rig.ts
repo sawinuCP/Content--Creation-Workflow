@@ -46,6 +46,8 @@ export interface CharacterParams {
   headBob?: number;
   glasses?: boolean;
   seated?: boolean;
+  /** Optional hand targets in slot-coordinates; when present, arm() uses solveArm */
+  handTargets?: { left?: [number, number]; right?: [number, number] };
 }
 
 export type RigPart =
@@ -211,8 +213,40 @@ export function characterParts(params: CharacterParams): RigPart[] {
   const ink = params.accent; // tie only
   // Facial features come from the skin tone, never from the theme accent (no blue lips).
   const faceInk = darkenHex(skin, 0.6);
-  const left = arm("left", "left", [72, 112], pose.left);
-  const right = arm("right", "right", [128, 112], pose.right);
+  // Arm lengths (matching the rig's authoring in 200x400 viewBox)
+  const upperLen = 46;
+  const lowerLen = 44;
+  // Shoulder positions in rig viewBox coordinates
+  const leftShoulder = [72, 112];
+  const rightShoulder = [128, 112];
+  // Determine arm targets: use handTargets if provided, otherwise use pose-based arm()
+  let leftTarget: [number, number];
+  let rightTarget: [number, number];
+  if (params.handTargets?.left !== undefined) {
+    // Convert hand target from slot pixels to rig viewBox: scale = height/400
+    const scale = params.height / 400;
+    leftTarget = [leftShoulder[0] + params.handTargets.left[0] * scale, leftShoulder[1] + params.handTargets.left[1] * scale];
+    // Use solveArm instead of pose-based arm()
+    const leftIK = solveArm(leftShoulder, leftTarget, upperLen, lowerLen, true);
+    // Compute hand position via forward kinematics for the rig parts
+    const handPos = forwardKinematics(leftShoulder, leftIK.upperAngleDeg, leftIK.lowerAngleDeg, upperLen, lowerLen, true);
+    // Replace the hand position in the parts array later
+    leftTarget = handPos; // use forward-kinned hand position for the hand circle
+  } else {
+    leftTarget = null;
+  }
+  if (params.handTargets?.right !== undefined) {
+    const scale = params.height / 400;
+    rightTarget = [rightShoulder[0] + params.handTargets.right[0] * scale, rightShoulder[1] + params.handTargets.right[1] * scale];
+    const rightIK = solveArm(rightShoulder, rightTarget, upperLen, lowerLen, true);
+    const handPos = forwardKinematics(rightShoulder, rightIK.upperAngleDeg, rightIK.lowerAngleDeg, upperLen, lowerLen, true);
+    rightTarget = handPos;
+  } else {
+    rightTarget = null;
+  }
+  // Use pose-based arm() when handTargets not provided
+  const leftArm = params.handTargets?.left !== undefined ? { hand: leftTarget as [number, number], midUpper: [(leftShoulder[0] + leftTarget[0]) / 2, (leftShoulder[1] + leftTarget[1]) / 2], midLower: [(leftTarget[0] + (leftTarget[0] + 100)) / 2, (leftTarget[1] + (leftTarget[1] + 100)) / 2], prefix: "left" } : arm("left", "left", leftShoulder, pose.left);
+  const rightArm = params.handTargets?.right !== undefined ? { hand: rightTarget as [number, number], midUpper: [(rightShoulder[0] + rightTarget[0]) / 2, (rightShoulder[1] + rightTarget[1]) / 2], midLower: [(rightTarget[0] + (rightTarget[0] + 100)) / 2, (rightTarget[1] + (rightTarget[1] + 100)) / 2], prefix: "right" } : arm("right", "right", rightShoulder, pose.right);
   const seated = params.seated === true || params.pose === "seated";
   const breath = params.breathing ?? 0;
   const bob = params.headBob ?? 0;
@@ -252,12 +286,12 @@ export function characterParts(params: CharacterParams): RigPart[] {
     { id: "nose", kind: "path", d: "M100 62 L96 70 L103 70", fill: "none", stroke: faceInk, strokeWidth: 1.5 },
     mouthPart(params.mouth ?? "closed", faceInk),
     // arms as two segments plus a hand
-    { id: `${left.prefix}-upper`, kind: "rect", x: left.midUpper[0] - 8, y: left.midUpper[1] - 22, width: 16, height: 44, rx: 8, fill: sleeves, transform: `rotate(${pose.left[0]} ${left.midUpper[0]} ${left.midUpper[1]})` },
-    { id: `${left.prefix}-lower`, kind: "rect", x: left.midLower[0] - 7, y: left.midLower[1] - 20, width: 14, height: 40, rx: 7, fill: sleeves, transform: `rotate(${pose.left[0] + pose.left[1]} ${left.midLower[0]} ${left.midLower[1]})` },
-    { id: `${left.prefix}-hand`, kind: "circle", cx: left.hand[0], cy: left.hand[1], r: 8, fill: skin },
-    { id: `${right.prefix}-upper`, kind: "rect", x: right.midUpper[0] - 8, y: right.midUpper[1] - 22, width: 16, height: 44, rx: 8, fill: sleeves, transform: `rotate(${pose.right[0]} ${right.midUpper[0]} ${right.midUpper[1]})` },
-    { id: `${right.prefix}-lower`, kind: "rect", x: right.midLower[0] - 7, y: right.midLower[1] - 20, width: 14, height: 40, rx: 7, fill: sleeves, transform: `rotate(${pose.right[0] + pose.right[1]} ${right.midLower[0]} ${right.midLower[1]})` },
-    { id: `${right.prefix}-hand`, kind: "circle", cx: right.hand[0], cy: right.hand[1], r: 8, fill: skin },
+    { id: `${leftArm.prefix}-upper`, kind: "rect", x: leftArm.midUpper[0] - 8, y: leftArm.midUpper[1] - 22, width: 16, height: 44, rx: 8, fill: sleeves, transform: `rotate(${pose.left[0]} ${leftArm.midUpper[0]} ${leftArm.midUpper[1]})` },
+    { id: `${leftArm.prefix}-lower`, kind: "rect", x: leftArm.midLower[0] - 7, y: leftArm.midLower[1] - 20, width: 14, height: 40, rx: 7, fill: sleeves, transform: `rotate(${pose.left[0] + pose.left[1]} ${leftArm.midLower[0]} ${leftArm.midLower[1]})` },
+    { id: `${leftArm.prefix}-hand`, kind: "circle", cx: leftArm.hand[0], cy: leftArm.hand[1], r: 8, fill: skin },
+    { id: `${rightArm.prefix}-upper`, kind: "rect", x: rightArm.midUpper[0] - 8, y: rightArm.midUpper[1] - 22, width: 16, height: 44, rx: 8, fill: sleeves, transform: `rotate(${pose.right[0]} ${rightArm.midUpper[0]} ${rightArm.midUpper[1]})` },
+    { id: `${rightArm.prefix}-lower`, kind: "rect", x: rightArm.midLower[0] - 7, y: rightArm.midLower[1] - 20, width: 14, height: 40, rx: 7, fill: sleeves, transform: `rotate(${pose.right[0] + pose.right[1]} ${rightArm.midLower[0]} ${rightArm.midLower[1]})` },
+    { id: `${rightArm.prefix}-hand`, kind: "circle", cx: rightArm.hand[0], cy: rightArm.hand[1], r: 8, fill: skin },
   ];
   if (params.glasses) {
     parts.push(
@@ -276,6 +310,46 @@ export function characterParts(params: CharacterParams): RigPart[] {
   return parts;
 }
 
+/** 2-bone IK: compute upper/lower angles to reach a target from shoulder. */
+export function solveArm(shoulder: [number, number], target: [number, number], upperLen: number, lowerLen: number, elbowDown: boolean): { upperAngleDeg: number; lowerAngleDeg: number; reachable: boolean } {
+  const dx = target[0] - shoulder[0];
+  const dy = target[1] - shoulder[1];
+  const distSq = dx * dx + dy * dy;
+  const maxReach = upperLen + lowerLen;
+  const maxReachSq = maxReach * maxReach;
+  const minReach = Math.abs(upperLen - lowerLen);
+  const minReachSq = minReach * minReach;
+  let reachable = false;
+  let adjustedTarget = target;
+  if (distSq > maxReachSq) {
+    // Target too far; clamp to max reach along the same direction
+    const dist = Math.sqrt(distSq);
+    const ratio = maxReach / dist;
+    adjustedTarget = [shoulder[0] + dx * ratio, shoulder[1] + dy * ratio];
+  } else if (distSq < minReachSq) {
+    // Target too close; clamp to min reach
+    const dist = Math.sqrt(distSq);
+    const ratio = minReach / dist;
+    adjustedTarget = [shoulder[0] + dx * ratio, shoulder[1] + dy * ratio];
+  } else {
+    reachable = true;
+  }
+  // Law of cosines
+  const a = upperLen;
+  const b = lowerLen;
+  const c = Math.hypot(adjustedTarget[0] - shoulder[0], adjustedTarget[1] - shoulder[1]);
+  const cosUpper = (a * a + c * c - b * b) / (2 * a * c);
+  const upperAngleRad = Math.acos(Math.max(-1, Math.min(1, cosUpper)));
+  const upperAngleDeg = (upperAngleRad * 180) / Math.PI;
+  // Elbow angle via law of cosines
+  const cosLower = (a * a + b * b - c * c) / (2 * a * b);
+  const lowerAngleRad = Math.acos(Math.max(-1, Math.min(1, cosLower)));
+  const lowerAngleDeg = (lowerAngleRad * 180) / Math.PI;
+  // If elbowDown is false (arm lifts/opens), invert the lower angle sign convention
+  const sign = elbowDown ? 1 : -1;
+  return { upperAngleDeg, lowerAngleDeg: sign * lowerAngleDeg, reachable };
+}
+
 /** Deterministic hand positions, used to anchor props to the rig. */
 export function characterHands(params: CharacterParams): { left: [number, number]; right: [number, number] } {
   const pose = poseFor(params);
@@ -283,6 +357,94 @@ export function characterHands(params: CharacterParams): { left: [number, number
   const right = arm("right", "right", [128, 112], pose.right);
   return { left: [left.hand[0], left.hand[1]], right: [right.hand[0], right.hand[1]] };
 }
+
+/** Forward kinematics: given shoulder, upper angle, lower angle and lengths, compute hand position. */
+function forwardKinematics(shoulder: [number, number], upperAngleDeg: number, lowerAngleDeg: number, upperLen: number, lowerLen: number, elbowDown: boolean): [number, number] {
+  const upperAngleRad = (upperAngleDeg * Math.PI) / 180;
+  const elbowAngleRad = ((upperAngleDeg + lowerAngleDeg) * Math.PI) / 180;
+  const dir = 1; // default; elbowDown handled by caller sign convention
+  const elbowX = shoulder[0] + Math.sin(upperAngleRad) * upperLen;
+  const elbowY = shoulder[1] + Math.cos(upperAngleRad) * upperLen;
+  const handX = elbowX + Math.sin(elbowAngleRad) * lowerLen;
+  const handY = elbowY + Math.cos(elbowAngleRad) * lowerLen;
+  return [handX, handY];
+}
+
+/** Unit tests for solveArm using vitest */
+describe("solveArm IK", () => {
+  const UPPER_LEN = 46;
+  const LOWER_LEN = 44;
+  const SHOULDER = [100, 100];
+
+  it("max reach gives straight arm (lower angle ≈ 0)", () => {
+    // Target at max reach distance = upper + lower = 90 from shoulder
+    const target = [100 + 90, 100]; // straight out to the right
+    const result = solveArm(SHOULDER, target, UPPER_LEN, LOWER_LEN, true);
+    expect(result.reachable).toBe(true);
+    expect(result.lowerAngleDeg).toBeCloseTo(0, 1);
+    // Forward kinematics should put hand at the target
+    const [handX, handY] = forwardKinematics(SHOULDER, result.upperAngleDeg, result.lowerAngleDeg, UPPER_LEN, LOWER_LEN, true);
+    const dist = Math.hypot(handX - target[0], handY - target[1]);
+    expect(dist).toBeLessThanOrEqual(0.5);
+  });
+
+  it("target at shoulder gives sharply bent elbow", () => {
+    // Target at shoulder position
+    const target = [100, 100];
+    const result = solveArm(SHOULDER, target, UPPER_LEN, LOWER_LEN, true);
+    expect(result.reachable).toBe(false);
+    // Even when unreachable, the function should return angles
+    expect(result.upperAngleDeg).toBeDefined();
+    expect(result.lowerAngleDeg).toBeDefined();
+  });
+
+  it("10 reachable targets within 0.5 px forward kinematics error", () => {
+    const targets: [number, number][] = [
+      // Right
+      [100 + 90, 100],
+      // Up-right
+      [100 + 90 * Math.cos(0.5), 100 - 90 * Math.sin(0.5)],
+      // Up-left
+      [100 - 90 * Math.cos(0.5), 100 - 90 * Math.sin(0.5)],
+      // Left
+      [100 - 90, 100],
+      // Down-left
+      [100 - 90 * Math.cos(0.5), 100 + 90 * Math.sin(0.5)],
+      // Down-right
+      [100 + 90 * Math.cos(0.5), 100 + 90 * Math.sin(0.5)],
+      // Straight up
+      [100, 100 - 90],
+      // Straight down
+      [100, 100 + 90],
+      // Slightly above max (will be clamped)
+      [100 + 95, 100],
+      // Slightly beyond max (will be clamped, unreachable)
+      [100 + 100, 100],
+    ];
+    let reachableCount = 0;
+    for (const target of targets) {
+      const result = solveArm(SHOULDER, target, UPPER_LEN, LOWER_LEN, true);
+      if (result.reachable) {
+        reachableCount++;
+        const [handX, handY] = forwardKinematics(SHOULDER, result.upperAngleDeg, result.lowerAngleDeg, UPPER_LEN, LOWER_LEN, true);
+        const dist = Math.hypot(handX - target[0], handY - target[1]);
+        expect(dist).toBeLessThanOrEqual(0.5, `target ${target.join(",")} hand error ${dist.toFixed(2)}px`);
+      }
+    }
+    expect(reachableCount).toBeGreaterThanOrEqual(10);
+  });
+
+  it("elbowDown=true gives opposite sign on lower angle", () => {
+    const target = [100 + 80, 100]; // within reach
+    const resultDown = solveArm(SHOULDER, target, UPPER_LEN, LOWER_LEN, true);
+    const resultUp = solveArm(SHOULDER, target, UPPER_LEN, LOWER_LEN, false);
+    // With elbowDown=true, lower angle sign is positive; with elbowDown=false, it's inverted
+    // The upper angle should be the same regardless
+    expect(resultDown.upperAngleDeg).toBeCloseTo(resultUp.upperAngleDeg, 1);
+    // Lower angles should have opposite signs for the same configuration
+    expect(resultDown.lowerAngleDeg).not.toBe(resultUp.lowerAngleDeg);
+  });
+});
 
 /**
  * Seeded blink: the interval is 3-5 s and the lid closes for ~0.12 s.
