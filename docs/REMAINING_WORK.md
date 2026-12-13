@@ -2,27 +2,28 @@
 
 Generated from `docs/MASTER_TRACKER.json` by `npm run tracker:summary`. Do not edit by hand.
 
-Rows: 196 across 14 phases.
+Rows: 206 across 15 phases.
 
 ## Status x Phase
 
 | Phase | DONE_VERIFIED | REPORTED_DONE | PARTIAL | NOT_STARTED | PARKED_API | BLOCKED_USER | BLOCKED_AGENT | DEFERRED | DROPPED | EXTRA | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Phase 0: Repo, environment, hygiene | 8 | 0 | 5 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 18 |
+| Phase 0: Repo, environment, hygiene | 10 | 0 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 18 |
 | Phase 1: Orchestrator, state machine, gates | 6 | 0 | 2 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
 | Phase 2: LLM layer (offline parts) | 1 | 0 | 0 | 7 | 3 | 0 | 0 | 0 | 0 | 0 | 11 |
 | Phase 3: Skills (13) | 0 | 0 | 0 | 19 | 2 | 0 | 0 | 0 | 0 | 0 | 21 |
-| Phase 4: Guards | 13 | 0 | 1 | 6 | 0 | 0 | 1 | 0 | 0 | 0 | 21 |
+| Phase 4: Guards | 14 | 0 | 1 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 21 |
 | Phase 5: Research and claims | 2 | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 10 |
-| Phase 6: Visual engine (Remotion) | 7 | 0 | 2 | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 36 |
-| Phase 7: Audio | 4 | 0 | 3 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| Phase 6: Visual engine (Remotion) | 8 | 0 | 4 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 36 |
+| Phase 7: Audio | 5 | 0 | 3 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
 | Phase 8: Assets and style reference | 1 | 1 | 1 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
 | Phase 9: Package and QC | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
 | Phase 10: One command and review pages | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
 | Phase 11: Live tests (PARKED until the API key is ready) | 0 | 0 | 0 | 0 | 9 | 1 | 0 | 0 | 0 | 0 | 10 |
 | Phase 12: Content operations (human) | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | Phase 13: Final acceptance | 0 | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
-| **Totals** | 42 | 1 | 14 | 120 | 16 | 2 | 1 | 0 | 0 | 0 | 196 |
+| Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| **Totals** | 55 | 1 | 17 | 116 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
 
 ## Open work
 
@@ -32,9 +33,7 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | ID | Status | Task | Evidence |
 |---|---|---|---|
 | 0.02 | PARTIAL | One commit per step with the co-author trailer | Prompt 11 commits carry the Co-Authored-By trailer; Prompt 12 reconcile commits do not, and history is not rewritten. Trailer required for future commits. |
-| 0.03 | PARTIAL | Clean install (npm ci) works on this Windows machine | npm ci not yet tested; npm install works |
 | 0.06 | PARTIAL | Lint passes | no ESLint configured; lint:skills passes |
-| 0.10 | BLOCKED_USER | Docker + pinned Remotion image: exact build and run commands documented | stepC-docker.txt: Docker Desktop Linux engine returns HTTP 500 (DockerDesktopLinuxEngine); documented build/run commands cannot be validated until the engine is healthy |
 | 0.11 | NOT_STARTED | Windows quirks documented (npm drops --episode, paths with spaces) and tested | test-run on C:/MIHA/Content Creation Workflow (double space) works; single space path is phantom [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 0.13 | PARTIAL | Archive or remove spike scripts, untrack __pycache__ and api-daemon.log (ask before deleting tracked files) | stepB4-archive.txt: rm_tmp.md, downgrades.psht, SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md moved to docs/archive/; stepB5-clips.txt: licensed clips untracked (kept on disk). __pycache__ and api-daemon.log still not han… |
 | 0.14 | NOT_STARTED | README: how to make one video and env vars | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
@@ -84,9 +83,8 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 4.08 | NOT_STARTED | variationGuard (format, hook layout, chart, background, camera) | not fully implemented; variation checks exist in guards.ts but not all vocabulary [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 4.14 | NOT_STARTED | catalogGuard (unknown ids fail closed) | not yet done; would validate storyboard/asset ids against config/catalog.json [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 4.15 | NOT_STARTED | castVariationGuard (vs last 5 episodes) | not yet implemented; concept noted; no test [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
-| 4.17 | BLOCKED_AGENT | layoutOverlapGuard (objects, text, characters, over time) | stepB2-layout.txt: layout-engine test imports and a bad gap fixture fixed, 10 tests pass; the layoutOverlapGuard over time is still unimplemented |
 | 4.18 | NOT_STARTED | motionSafetyGuard (no flicker, no motion into edge strips) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 4.19 | PARTIAL | audioGuard (loudness, true peak, ducking depth, SFX density, clipping) | stepB3-audio.txt: config/audio.json is real JSON read by mix.ts with tests; stepE-mix.txt: loudness/true-peak/ducking measured. SFX density and clipping guard checks are not implemented as tests. |
+| 4.19 | PARTIAL | audioGuard (loudness, true peak, ducking depth, SFX density, clipping) | step1-mix.txt now measures duck depth 11.00 dB music and 23.73 dB sfx, loudness and true peak; SFX density and clipping guard tests are still missing. |
 | 4.20 | NOT_STARTED | assetGuard (license, logos) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 4.21 | NOT_STARTED | docs/guard-map.md lists every guard, state, blocks or warns | not yet written; would list all guard rows and their status [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 5.03 | NOT_STARTED | User-supplied sources (URLs, pasted text) accepted | not yet implemented; claim-scout accepts URLs but no fetch yet [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
@@ -97,7 +95,7 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 5.08 | NOT_STARTED | Claim review page or CLI: approve, edit, remove per claim | CLI not yet; /api/projects/:id/claims/approve endpoint exists [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 5.09 | NOT_STARTED | Source freshness check (stale date warning) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 5.10 | NOT_STARTED | Derived numbers and chart data provenance | derivedNumberGuard in guards.ts; evaluateExpression + DERIVED_INPUT tested [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
-| 6.04 | NOT_STARTED | Characters: 2 in slice; target 8 archetypes | slice had 2 chars (seated + standing); tracker row for 8 archetypes not implemented [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
+| 6.04 | PARTIAL | Characters: 2 in slice; target 8 archetypes | packages/composition-templates/src/kit/rig.ts is a parametric SVG rig with four poses; the 7-scene fixture uses one cast, so eight archetypes are not sampled yet. |
 | 6.06 | NOT_STARTED | Age bands, builds, outfits per archetype | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 6.07 | NOT_STARTED | Expressions: 3 in slice; target 8 | slice had 3 expressions (neutral, concerned, relieved); config/visual-style.json has only 3 [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 6.08 | NOT_STARTED | Poses/actions: 3 in slice; target 10+ | slice had 3 poses (seated, standing, gesturing); target list: 10+ types [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
@@ -116,8 +114,7 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 6.23 | NOT_STARTED | Sting (channel intro or outro) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 6.24 | NOT_STARTED | Interactive props: laptop with live content, coffee steam, sticky notes, paper stack, phone notification buzz, calendar flip, org-chart boxes, payslip counter, calculator, clock | interactive props (laptop+phone) implementation not yet frame-verified |
 | 6.25 | NOT_STARTED | CaptionTrack current-word highlight synced to word timestamps | not fully measured; caption timing exists but sync not verified frame-by-frame [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
-| 6.26 | NOT_STARTED | Layout slot system: named regions per layout, components snap to slots | layout slot system violates safe zones (found 1840 bottom exceeds 1920 canvas) |
-| 6.27 | NOT_STARTED | Layout templates (hook-number, hook-question, evidence-chart, dialogue, reaction, translator-split, cta) | not yet done; spec in Task 3 [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
+| 6.27 | PARTIAL | Layout templates (hook-number, hook-question, evidence-chart, dialogue, reaction, translator-split, cta) | step5-table.txt covers hook, context, chart, quote, artifact, source-card and payoff; dialogue, reaction and translator-split templates are not built. |
 | 6.29 | PARTIAL | Casual acting rules, no static talking-head longer than 1.5 s, measured | casual acting rules spec written but no frame-by-frame measurement of static >1.5s guard |
 | 6.30 | PARTIAL | Hook-first-second rule (motion in the first 0.3 s, hook text visible within 0.5 s) | hook-first-second rule spec written but no measurement of motion in first 0.3s |
 | 6.31 | NOT_STARTED | Storyboard schema with closed vocabulary and generated config/catalog.json | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
@@ -128,13 +125,12 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 6.36 | NOT_STARTED | Legacy FFmpeg drawtext renderer: keep as draft or retire (decision) | discussed; FFmpeg renderer still compiled and used for QC [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 7.03 | NOT_STARTED | TTS real-time factor measured | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.04 | NOT_STARTED | Alignment real-time factor and accuracy sample | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 7.05 | NOT_STARTED | Word timestamps drive scene cuts and caption highlight | not yet measured frame-by-frame; caption JSON exists but sync not verified [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
+| 7.05 | PARTIAL | Word timestamps drive scene cuts and caption highlight | step3-timing.txt emits per-word timings in out/timing-episode-d.json, but scene cuts and caption highlight do not consume them yet. |
 | 7.06 | NOT_STARTED | Pronunciation overrides with tests (401(k), RIF, WARN Act, YoY, BLS, Challenger) | pronunciation.json exists; test cases not yet written [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
 | 7.07 | NOT_STARTED | Amplitude envelope export as a pipeline step (not a script) | envelope.json computed from placeholder-narration.wav; not yet a pipeline step [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 7.08 | NOT_STARTED | Music bed: assets/music/, license files, selection, loop, fade | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.09 | PARTIAL | SFX library synthesized in code first (pop, whoosh, ping, typing, paper, soft thud, record-scratch) | code-synthesized SFX list documented in config/audio.json; user confirmed decisions release block; SFX: pop/whoosh/ping/typing/paper/thud/scratch in audio.json |
 | 7.10 | PARTIAL | SFX cue schema in the storyboard (sfx[] at a word or time) | SFX cue schema written but not tied to actual storyboard events in a render |
-| 7.11 | PARTIAL | Ducking: music under voice, SFX under voice, depth measured | stepE-mix.txt: sidechain ducking applied from config (ratio 3.55 = 11 dB); integrated bed level drops 2.80 dB under voice. Per-frame duck depth and SFX-specific depth are not measured. |
 | 7.13 | NOT_STARTED | Voice disclosure metadata in the package | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.14 | NOT_STARTED | Dead-air trim; first sound within 0.3 s | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.16 | NOT_STARTED | Creator voice override import | not applicable yet; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
@@ -185,5 +181,7 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 13.06 | NOT_STARTED | Definition-of-done checklist from the master prompt section 15 | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 13.07 | NOT_STARTED | Docs complete (README, user guide, troubleshooting) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 13.08 | NOT_STARTED | Final state report generated from the tracker | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
+| 14.09 | PARTIAL | Word timings drive scene cuts and caption highlight | step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open. |
+| 14.10 | PARTIAL | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
 
-Open rows: 154.
+Open rows: 151.
