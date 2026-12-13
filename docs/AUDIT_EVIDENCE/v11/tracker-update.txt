@@ -1,0 +1,13 @@
+# cmd: npx tsx scripts/tracker-summary.ts
+# date: 2026-12-13T14:41:04.1422539+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+Wrote C:\MIHA\you_tube\Content--Creation-Workflow\docs\REMAINING_WORK.md
+Rows: 206 across 15 phases (open: 152)
+DONE_VERIFIED: 54
+PARTIAL: 18
+NOT_STARTED: 116
+PARKED_API: 16
+BLOCKED_USER: 1
+BLOCKED_AGENT: 0
+# exit: 0
+# seconds: 1.9

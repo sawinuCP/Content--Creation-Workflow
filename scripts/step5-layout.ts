@@ -1,64 +1,120 @@
 /**
- * Step 5 layout check. Validates every declarative scene layout against the
- * safe rectangle and the declared-overlap table over a full scene timeline.
+ * Step 5 layout check. Validates every Episode D layout against the safe
+ * rectangle, the declared-overlap area limit, face occlusion, the caption band
+ * and content height/balance. It also proves the old artifact scene fails the
+ * new rules.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import path from "node:path";import { layoutOverlapGuard, type LayoutFinding } from "../packages/layout-engine/src/layoutEngine.js";
-import { DECLARED_OVERLAPS, SCENE_KINDS, SCENE_SLOTS, slotBoxes } from "../packages/composition-templates/src/kit/slots.js";
+import path from "node:path";
+import { episodeLayoutGuard, type EpisodeLayoutBox } from "../packages/layout-engine/src/layoutEngine.js";
+import {
+  CANVAS_HEIGHT,
+  CANVAS_WIDTH,
+  EPISODE_LAYOUT_IDS,
+  captionBox,
+  episodeSlotBoxes,
+  faceRegion,
+} from "../packages/composition-templates/src/kit/episodeLayout.js";
+import { DECLARED_OVERLAPS, SCENE_SLOTS, slotBoxes } from "../packages/composition-templates/src/kit/slots.js";
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
 
 const root = process.cwd();
 const theme = JSON.parse(readFileSync(path.join(root, "config/themes/paper-office.json"), "utf8")) as KitTheme;
+const safe = {
+  left: theme.safeZones.leftPx,
+  right: CANVAS_WIDTH - theme.safeZones.rightPx,
+  top: theme.safeZones.topPx,
+  bottom: CANVAS_HEIGHT - theme.safeZones.bottomPx,
+};
 const frames = [0, 15, 30, 45, 60, 90, 119];
 
 let failures = 0;
 const rows: string[] = [];
 const report: Array<Record<string, unknown>> = [];
-for (const kind of SCENE_KINDS) {
-  const result = layoutOverlapGuard(
-    () => slotBoxes(kind, theme.safeZones).map((box) => ({ id: box.id, box })),
-    frames,
-    { declaredOverlaps: DECLARED_OVERLAPS[kind] ?? [], safe: {
-      left: theme.safeZones.leftPx,
-      right: 1080 - theme.safeZones.rightPx,
-      top: theme.safeZones.topPx,
-      bottom: 1920 - theme.safeZones.bottomPx,
-    } },
+
+function boxesForLayout(layoutId: (typeof EPISODE_LAYOUT_IDS)[number]): EpisodeLayoutBox[] {
+  const boxes = episodeSlotBoxes(layoutId, theme.safeZones);
+  return [
+    ...boxes.map((box) => ({
+      id: box.id,
+      box,
+      face: box.id === "character",
+      caption: false,
+    })),
+    { id: "caption", box: captionBox(), caption: true },
+  ];
+}
+
+for (const layoutId of EPISODE_LAYOUT_IDS) {
+  const boxes = boxesForLayout(layoutId);
+  const withFaceRegion = boxes.map((entry) =>
+    entry.face ? { ...entry, faceBox: faceRegion(entry.box) } : entry,
   );
-  const undeclared = result.findings.filter((finding) => finding.code === "LAYOUT_UNDECLARED_OVERLAP");
-  const outside = result.findings.filter((finding) => finding.code === "LAYOUT_OUTSIDE_SAFE");
-  if (undeclared.length > 0 || outside.length > 0) failures += 1;
+  const result = episodeLayoutGuard(() => withFaceRegion, frames, {
+    declaredOverlaps: [],
+    safe,
+    canvasHeight: CANVAS_HEIGHT,
+  });
+  const bad = result.findings;
+  if (bad.length > 0) failures += 1;
   rows.push(
     [
-      kind.padEnd(12),
-      String(Object.keys(SCENE_SLOTS[kind]).length).padStart(2),
-      `frames=${result.framesSampled}`,
-      `undeclared=${undeclared.length}`,
-      `outside=${outside.length}`,
-      `worstOverlap=${result.worstOverlapPercent.toFixed(2)}%`,
-      `minGap=${result.smallestGapPx.toFixed(1)}px`,
-      undeclared.length === 0 && outside.length === 0 ? "PASS" : "FAIL",
+      layoutId.padEnd(16),
+      `slots=${withFaceRegion.length - 1}`,
+      `content=${result.contentHeightPercent.toFixed(1)}%`,
+      `bands=${result.topBandPx.toFixed(0)}/${result.bottomBandPx.toFixed(0)}`,
+      `worstOverlap=${result.worstOverlapOfSmallerBoxPercent.toFixed(2)}%`,
+      `findings=${bad.length}`,
+      bad.length === 0 ? "PASS" : "FAIL",
     ].join("  "),
   );
   report.push({
-    kind,
-    slots: Object.keys(SCENE_SLOTS[kind]),
-    frames: result.framesSampled,
-    undeclared: undeclared.length,
-    outside: outside.length,
-    worstOverlapPercent: result.worstOverlapPercent,
-    smallestGapPx: result.smallestGapPx,
-    status: undeclared.length === 0 && outside.length === 0 ? "PASS" : "FAIL",
+    layout: layoutId,
+    contentHeightPercent: result.contentHeightPercent,
+    topBandPx: result.topBandPx,
+    bottomBandPx: result.bottomBandPx,
+    worstOverlapOfSmallerBoxPercent: result.worstOverlapOfSmallerBoxPercent,
+    findings: bad.map((finding) => ({ code: finding.code, message: finding.message })),
+    status: bad.length === 0 ? "PASS" : "FAIL",
   });
-  for (const finding of result.findings as LayoutFinding[]) {
-    rows.push(`  ${finding.code}: ${finding.message}`);
-  }
+  for (const finding of bad) rows.push(`  ${finding.code}: ${finding.message}`);
 }
 
-console.log("Step 5 layout guard (paper-office)");
-console.log(`safe=${JSON.stringify({ left: theme.safeZones.leftPx, right: 1080 - theme.safeZones.rightPx, top: theme.safeZones.topPx, bottom: 1920 - theme.safeZones.bottomPx })}`);
+// The old artifact scene is the regression case: it declared a character/prop
+// overlap and is expected to fail the new face and overlap-area rules.
+const artifactBoxes = slotBoxes("artifact", theme.safeZones, { width: CANVAS_WIDTH, height: CANVAS_HEIGHT });
+const artifactGuard: EpisodeLayoutBox[] = artifactBoxes.map((box) => ({
+  id: box.id,
+  box,
+  face: box.id === "character",
+  caption: box.id === "caption",
+}));
+const artifactResult = episodeLayoutGuard(() => artifactGuard, [0], {
+  declaredOverlaps: DECLARED_OVERLAPS.artifact ?? [],
+  safe,
+  canvasHeight: CANVAS_HEIGHT,
+});
+const artifactCodes = new Set(artifactResult.findings.map((finding) => finding.code));
+const artifactPass =
+  artifactCodes.has("LAYOUT_FACE_OCCLUDED") && artifactCodes.has("LAYOUT_OVERLAP_TOO_LARGE");
+if (!artifactPass) failures += 1;
+rows.push(
+  `old-artifact      expected FACE_OCCLUDED+OVERLAP_TOO_LARGE  got=${[...artifactCodes].join(",") || "none"}  ${artifactPass ? "PASS" : "FAIL"}`,
+);
+for (const finding of artifactResult.findings) rows.push(`  ${finding.code}: ${finding.message}`);
+
+console.log("Step 5 episode layout guard (paper-office)");
+console.log(`safe=${JSON.stringify(safe)}`);
+console.log(`canvas=${CANVAS_WIDTH}x${CANVAS_HEIGHT} captionBand=${CANVAS_HEIGHT * 0.55}-${CANVAS_HEIGHT * 0.75}`);
 console.log(`frames=${frames.join(",")}`);
 console.log(rows.join("\n"));
-console.log(failures === 0 ? "RESULT: PASS - every slot is inside the safe area and no undeclared overlap exists." : `RESULT: FAIL - ${failures} scene layout(s) have findings.`);
-writeFileSync(path.join(root, "out/layout-report.json"), JSON.stringify({ safe: { left: theme.safeZones.leftPx, right: 1080 - theme.safeZones.rightPx, top: theme.safeZones.topPx, bottom: 1920 - theme.safeZones.bottomPx }, frames, scenes: report }, null, 2));
+console.log(
+  failures === 0
+    ? "RESULT: PASS - every episode layout meets the safe/face/overlap/caption/content rules and the old artifact scene fails them."
+    : `RESULT: FAIL - ${failures} layout check(s) failed.`,
+);
+writeFileSync(
+  path.join(root, "out/layout-report.json"),
+  JSON.stringify({ safe, captionBand: { top: CANVAS_HEIGHT * 0.55, bottom: CANVAS_HEIGHT * 0.75 }, frames, scenes: report, artifact: { codes: [...artifactCodes], findings: artifactResult.findings } }, null, 2),
+);
 process.exit(failures === 0 ? 0 : 1);

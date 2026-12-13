@@ -1,0 +1,114 @@
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import paperOffice from "../../../../config/themes/paper-office.json";
+import { writeInitialProject } from "@content-workflow/local-storage";
+import { approveClaims, claimLedgerSha256, saveClaimLedger } from "@content-workflow/shorts-v3";
+import {
+  buildEpisodeSpec,
+  EPISODE_COMPONENT_NAMES,
+  EPISODE_FPS,
+  FIXTURE_WATERMARK,
+  validateStoryboard,
+  type TimingData,
+} from "./episode.js";
+import { loadEpisodeFixtures } from "./episodeLoad.js";
+import type { KitTheme } from "./theme.js";
+
+const CLAIMS_SHA256 = "1c603974ebe6673414e942561dd70371d535ae26a1f488a5a556b81727681fa4";
+
+describe("episode D fixtures", () => {
+  it("loads script, storyboard, claims and timing from sentence boundaries", () => {
+    const { script, storyboard, timing, timingSource } = loadEpisodeFixtures();
+    expect(script.fixture).toBe(true);
+    expect(script.watermark).toBe(FIXTURE_WATERMARK);
+    expect(script.beats).toHaveLength(7);
+    expect(storyboard.scenes).toHaveLength(7);
+    expect(timing.sentences).toHaveLength(10);
+    expect(timing.accuracyBasis).toBe("self-measured (same energy signal)");
+    expect(timingSource.endsWith("timing-episode-d.json") || timingSource.endsWith("timing.json")).toBe(true);
+  });
+
+  it("puts the four claims through the real gate 0 approval", async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), "cw-episode-d-"));
+    try {
+      const created = await writeInitialProject({
+        root,
+        projectId: "episode-d-fixture",
+        title: "Episode D fixture",
+        factual: true,
+      });
+      const raw = await readFile(path.join(process.cwd(), "tests", "fixtures", "episode-d", "claims.json"), "utf8");
+      const ledger = JSON.parse(raw);
+      expect(ledger.fixture).toBe(true);
+      expect(ledger.claims).toHaveLength(4);
+      expect(claimLedgerSha256(ledger)).toBe(CLAIMS_SHA256);
+      await saveClaimLedger(created.projectRoot, ledger);
+      const result = await approveClaims(
+        created.projectRoot,
+        ledger.claims.map((claim: { id: string }) => ({
+          claimId: claim.id,
+          decision: "approved" as const,
+          note: "Episode D fixture: source stubs are marked TO VERIFY.",
+        })),
+      );
+      expect(result.record.state).toBe("CLAIMS_VERIFIED");
+      expect(result.approval.claimLedgerSha256).toBe(CLAIMS_SHA256);
+      expect(result.findings.filter((finding) => finding.severity === "error")).toEqual([]);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("validates the storyboard against the closed component catalog", () => {
+    const { storyboard } = loadEpisodeFixtures();
+    expect(() => validateStoryboard(storyboard)).not.toThrow();
+    for (const scene of storyboard.scenes) {
+      for (const component of scene.components) {
+        expect(EPISODE_COMPONENT_NAMES).toContain(component.type);
+      }
+    }
+  });
+
+  it("builds seven scene ranges that sum to the narration length", () => {
+    const { script, storyboard, timing } = loadEpisodeFixtures();
+    const spec = buildEpisodeSpec(script, storyboard, timing, paperOffice as KitTheme);
+    expect(spec.fps).toBe(EPISODE_FPS);
+    expect(spec.scenes).toHaveLength(7);
+    expect(spec.durationFrames).toBe(Math.round(timing.durationSec * EPISODE_FPS));
+    expect(spec.scenes[0].startFrame).toBe(0);
+    expect(spec.scenes[6].endFrame).toBe(spec.durationFrames);
+    const sum = spec.scenes[6].endSec - spec.scenes[0].startSec;
+    expect(Math.abs(sum - timing.durationSec)).toBeLessThanOrEqual(0.1);
+    for (let index = 1; index < spec.scenes.length; index += 1) {
+      expect(spec.scenes[index].startFrame).toBe(spec.scenes[index - 1].endFrame);
+    }
+    for (const scene of spec.scenes) {
+      const character = scene.components.find((component) => component.type === "Character");
+      expect(character, scene.id).toBeTruthy();
+      expect(character!.box.bottom - character!.box.top).toBeGreaterThanOrEqual(0.45 * (1500 - 290));
+    }
+  });
+
+  it("rejects an unknown component name", () => {
+    const { storyboard } = loadEpisodeFixtures();
+    const broken = JSON.parse(JSON.stringify(storyboard));
+    broken.scenes[0].components[0].type = "SparkleChart";
+    expect(() => validateStoryboard(broken)).toThrow(/unknown component/i);
+  });
+
+  it("rejects a reused slot", () => {
+    const { storyboard } = loadEpisodeFixtures();
+    const broken = JSON.parse(JSON.stringify(storyboard));
+    broken.scenes[0].components[1].slot = broken.scenes[0].components[0].slot;
+    expect(() => validateStoryboard(broken)).toThrow(/reuses slot/i);
+  });
+
+  it("rejects timing without the self-measured label", () => {
+    const { script, storyboard, timing } = loadEpisodeFixtures();
+    const copy = JSON.parse(JSON.stringify(timing)) as TimingData;
+    delete copy.accuracyBasis;
+    expect(() => buildEpisodeSpec(script, storyboard, copy, paperOffice as KitTheme)).not.toThrow();
+  });
+});

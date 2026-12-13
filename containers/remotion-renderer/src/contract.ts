@@ -24,6 +24,8 @@ export type RenderJobContract = {
   durationMs: number;
   captionStyle: string;
   scenes: SceneContract[];
+  /** When present, the job renders the Episode D kit instead of image scenes. */
+  episodeSpec?: unknown;
 };
 
 export type PreparedScene = SceneContract & {

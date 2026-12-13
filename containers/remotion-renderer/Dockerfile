@@ -31,11 +31,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY package.json ./
+# Build context is the repository root so the kit source can be baked in.
+COPY containers/remotion-renderer/package.json ./package.json
 RUN npm install --no-audit --no-fund
-COPY tsconfig.json ./
-COPY src ./src
-COPY public ./public
+COPY containers/remotion-renderer/tsconfig.json ./
+COPY containers/remotion-renderer/src ./src
+COPY packages/composition-templates/src/kit ./src/kit
 RUN npm run build
 # Bake Chrome Headless Shell into the image so renders can run with --network none.
 RUN node -e "import('@remotion/renderer').then(({ensureBrowser}) => ensureBrowser()).then(() => console.log('remotion browser ready'))"

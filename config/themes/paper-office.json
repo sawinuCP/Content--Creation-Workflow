@@ -4,7 +4,11 @@
   "font": {
     "family": "Inter",
     "fallback": "Arial, Helvetica, sans-serif",
-    "weights": [400, 600, 800],
+    "weights": [
+      400,
+      600,
+      800
+    ],
     "license": "SIL Open Font License 1.1",
     "source": "bundled"
   },
@@ -20,11 +24,36 @@
     "white": "#FFFFFF"
   },
   "typography": {
-    "hook": { "sizePx": 104, "weight": 800, "lineHeight": 1.02, "maxLines": 4 },
-    "body": { "sizePx": 54, "weight": 600, "lineHeight": 1.18, "maxLines": 5 },
-    "caption": { "sizePx": 68, "weight": 600, "lineHeight": 1.15, "maxLines": 2 },
-    "source": { "sizePx": 30, "weight": 400, "lineHeight": 1.2, "maxLines": 3 },
-    "label": { "sizePx": 28, "weight": 600, "lineHeight": 1.1, "maxLines": 1 }
+    "hook": {
+      "sizePx": 104,
+      "weight": 800,
+      "lineHeight": 1.02,
+      "maxLines": 4
+    },
+    "body": {
+      "sizePx": 54,
+      "weight": 600,
+      "lineHeight": 1.18,
+      "maxLines": 5
+    },
+    "caption": {
+      "sizePx": 68,
+      "weight": 600,
+      "lineHeight": 1.15,
+      "maxLines": 2
+    },
+    "source": {
+      "sizePx": 30,
+      "weight": 400,
+      "lineHeight": 1.2,
+      "maxLines": 3
+    },
+    "label": {
+      "sizePx": 28,
+      "weight": 600,
+      "lineHeight": 1.1,
+      "maxLines": 1
+    }
   },
   "captions": {
     "style": "bold-centered-safe",
@@ -57,21 +86,128 @@
     "titleSafePx": 48
   },
   "components": {
-    "hookLayouts": ["statement", "question", "number", "contrast"],
-    "chartTypes": ["bar", "line", "dot", "slope"],
-    "artifactTypes": ["document", "receipt", "email", "resume", "headline", "payslip"],
-    "sceneTypes": ["hook", "context", "chart", "quote", "artifact", "source-card", "payoff"],
-    "transitions": ["cut", "paper-wipe"]
+    "hookLayouts": [
+      "statement",
+      "question",
+      "number",
+      "contrast"
+    ],
+    "chartTypes": [
+      "bar",
+      "line",
+      "dot",
+      "slope"
+    ],
+    "artifactTypes": [
+      "document",
+      "receipt",
+      "email",
+      "resume",
+      "headline",
+      "payslip"
+    ],
+    "sceneTypes": [
+      "hook",
+      "context",
+      "chart",
+      "quote",
+      "artifact",
+      "source-card",
+      "payoff"
+    ],
+    "transitions": [
+      "cut",
+      "paper-wipe"
+    ]
   },
   "contrastPairs": [
-    { "id": "body", "fg": "ink", "bg": "paper", "min": 4.5 },
-    { "id": "inverse-body", "fg": "paper", "bg": "ink", "min": 4.5 },
-    { "id": "accent-label", "fg": "accent", "bg": "paper", "min": 4.5 },
-    { "id": "accent-inverse", "fg": "white", "bg": "accent", "min": 4.5 },
-    { "id": "muted-meta", "fg": "muted", "bg": "paper", "min": 4.5 },
-    { "id": "highlight-marker", "fg": "ink", "bg": "highlight", "min": 4.5 },
-    { "id": "positive-signal", "fg": "positive", "bg": "paper", "min": 4.5 },
-    { "id": "source-card", "fg": "ink", "bg": "card", "min": 4.5 },
-    { "id": "caption-stroke", "fg": "paper", "bg": "ink", "min": 4.5 }
-  ]
+    {
+      "id": "body",
+      "fg": "ink",
+      "bg": "paper",
+      "min": 4.5
+    },
+    {
+      "id": "inverse-body",
+      "fg": "paper",
+      "bg": "ink",
+      "min": 4.5
+    },
+    {
+      "id": "accent-label",
+      "fg": "accent",
+      "bg": "paper",
+      "min": 4.5
+    },
+    {
+      "id": "accent-inverse",
+      "fg": "white",
+      "bg": "accent",
+      "min": 4.5
+    },
+    {
+      "id": "muted-meta",
+      "fg": "muted",
+      "bg": "paper",
+      "min": 4.5
+    },
+    {
+      "id": "highlight-marker",
+      "fg": "ink",
+      "bg": "highlight",
+      "min": 4.5
+    },
+    {
+      "id": "positive-signal",
+      "fg": "positive",
+      "bg": "paper",
+      "min": 4.5
+    },
+    {
+      "id": "source-card",
+      "fg": "ink",
+      "bg": "card",
+      "min": 4.5
+    },
+    {
+      "id": "caption-stroke",
+      "fg": "paper",
+      "bg": "ink",
+      "min": 4.5
+    }
+  ],
+  "characters": {
+    "skins": [
+      "#8A5A36",
+      "#6E4428",
+      "#A9744F",
+      "#5C3820",
+      "#B07E57",
+      "#7E4E2E"
+    ],
+    "hairs": [
+      "#1A1A1A",
+      "#2E2118",
+      "#4A321F",
+      "#6B4A2B",
+      "#3A3A3A",
+      "#5B2A5E"
+    ],
+    "shirts": [
+      "#1F5C3D",
+      "#A9321B",
+      "#1D4ED8",
+      "#3B556D",
+      "#6B4A2B",
+      "#44546A"
+    ],
+    "jackets": [
+      "#121212",
+      "#3B556D",
+      "#A9321B",
+      "#1F5C3D",
+      "#6B4A2B",
+      "#0E1626"
+    ]
+  }
 }

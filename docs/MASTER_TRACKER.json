@@ -1912,7 +1912,7 @@
         {
           "id": "14.09",
           "task": "Word timings drive scene cuts and caption highlight",
-          "status": "PARTIAL",
+          "status": "NOT_STARTED",
           "evidence": "step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open.",
           "owner": "agent",
           "effort": "M",
@@ -1921,7 +1921,7 @@
         {
           "id": "14.10",
           "task": "Eight character archetypes and the full layout-template list",
-          "status": "PARTIAL",
+          "status": "NOT_STARTED",
           "evidence": "step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial.",
           "owner": "agent",
           "effort": "L",

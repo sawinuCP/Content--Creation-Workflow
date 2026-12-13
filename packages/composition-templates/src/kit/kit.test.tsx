@@ -1,124 +1,111 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { DebugLabel, InfoPanel, SceneView } from "./components.js";
-import { FIXTURE_SCENES, SCENE_FRAMES } from "./fixture.js";
+import paperOffice from "../../../../config/themes/paper-office.json";
+import { EpisodeSceneView } from "./components.js";
+import { buildEpisodeSpec } from "./episode.js";
+import { loadEpisodeFixtures } from "./episodeLoad.js";
 import { enterMotion, pushIn, seedFrom, seededRandom } from "./motion.js";
-import { characterHands, characterParts } from "./rig.js";
-import { SCENE_KINDS, slotBoxes, type SceneKind } from "./slots.js";
-import type { KitTheme } from "./theme.js";
+import {
+  BROW_STATES,
+  MOUTH_SHAPES,
+  POSES,
+  characterParts,
+  envelopeToMouth,
+  mouthFramesFromEnvelope,
+} from "./rig.js";
+import { characterContrastReport, type KitTheme } from "./theme.js";
 
-const theme: KitTheme = {
-  palette: {
-    paper: "#F5F1E8",
-    ink: "#121212",
-    accent: "#A9321B",
-    muted: "#3B556D",
-    highlight: "#F2C14E",
-    positive: "#1F5C3D",
-    card: "#FFFDF7",
-    line: "#C9C2B2",
-    white: "#FFFFFF",
-  },
-  safeZones: { topPx: 290, bottomPx: 420, leftPx: 60, rightPx: 130, titleSafePx: 48 },
-};
+const theme = paperOffice as KitTheme;
+
+function spec() {
+  const { script, storyboard, timing } = loadEpisodeFixtures();
+  return buildEpisodeSpec(script, storyboard, timing, theme);
+}
 
 describe("visual kit", () => {
-  it("ships a 7-scene fixture covering every layout", () => {
-    expect(FIXTURE_SCENES).toHaveLength(7);
-    expect(new Set(FIXTURE_SCENES.map((scene) => scene.kind))).toEqual(new Set(SCENE_KINDS));
-    expect(SCENE_FRAMES * FIXTURE_SCENES.length).toBe(840);
-  });
-
-  it("keeps every slot inside the safe rectangle", () => {
-    const safe = theme.safeZones;
-    for (const kind of SCENE_KINDS) {
-      for (const box of slotBoxes(kind, safe, { width: 1080, height: 1920 })) {
-        expect(box.left, `${kind}:${box.id}`).toBeGreaterThanOrEqual(safe.leftPx);
-        expect(box.top, `${kind}:${box.id}`).toBeGreaterThanOrEqual(safe.topPx);
-        expect(box.right, `${kind}:${box.id}`).toBeLessThanOrEqual(1080 - safe.rightPx);
-        expect(box.bottom, `${kind}:${box.id}`).toBeLessThanOrEqual(1920 - safe.bottomPx);
-      }
-    }
-  });
-
-  it("parameterises the character rig deterministically", () => {
-    const parts = characterParts({
-      pose: "point",
+  it("draws a face with eyes, four brows, four mouths and six-plus poses", () => {
+    expect(POSES.length).toBeGreaterThanOrEqual(6);
+    expect(BROW_STATES).toHaveLength(4);
+    expect(MOUTH_SHAPES).toHaveLength(4);
+    const base = characterParts({
+      pose: "standing",
       height: 600,
-      skin: theme.palette.highlight,
+      skin: theme.palette.muted,
       hair: theme.palette.ink,
       shirt: theme.palette.card,
       jacket: theme.palette.muted,
       accent: theme.palette.accent,
       trousers: theme.palette.ink,
     });
-    expect(parts.length).toBeGreaterThan(10);
-    expect(parts.filter((part) => part.id.endsWith("hand"))).toHaveLength(2);
-    const again = characterParts({
-      pose: "point",
+    const ids = base.map((part) => part.id);
+    expect(ids).toEqual(expect.arrayContaining(["eye-left", "eye-right", "pupil-left", "pupil-right", "brow-left", "brow-right", "mouth"]));
+    const closed = characterParts({
+      pose: "standing",
       height: 600,
-      skin: theme.palette.highlight,
+      skin: theme.palette.muted,
       hair: theme.palette.ink,
       shirt: theme.palette.card,
       jacket: theme.palette.muted,
       accent: theme.palette.accent,
       trousers: theme.palette.ink,
+      blink: 1,
     });
-    expect(again).toEqual(parts);
-    expect(characterHands({
-      pose: "shrug",
-      height: 600,
-      skin: "",
-      hair: "",
-      shirt: "",
-      jacket: "",
-      accent: "",
-      trousers: "",
-    }).left[0]).toBeLessThan(72);
+    const openEye = base.find((part) => part.id === "eye-left");
+    const shutEye = closed.find((part) => part.id === "eye-left");
+    expect(openEye && "ry" in openEye ? openEye.ry : 0).toBeGreaterThan(
+      shutEye && "ry" in shutEye ? shutEye.ry : 0,
+    );
+  });
+
+  it("uses theme palette colours with enough contrast on paper and card", () => {
+    const report = characterContrastReport(theme);
+    expect(report.length).toBeGreaterThanOrEqual(48);
+    expect(report.filter((row) => !row.pass)).toEqual([]);
   });
 
   it("is deterministic across seeds and frames", () => {
     const a = seededRandom(seedFrom("hook:title"));
     const b = seededRandom(seedFrom("hook:title"));
-    const streamA = [a(), a(), a()];
-    const streamB = [b(), b(), b()];
-    expect(streamA).toEqual(streamB);
-    expect(streamA).not.toEqual([b(), b(), b()]);
-
-    const m1 = enterMotion(12, 30, 1234);
-    const m2 = enterMotion(12, 30, 1234);
-    expect(m1).toEqual(m2);
-    expect(m1.opacity).toBeGreaterThanOrEqual(0);
-    expect(m1.opacity).toBeLessThanOrEqual(1);
+    expect([a(), a(), a()]).toEqual([b(), b(), b()]);
+    expect(enterMotion(12, 30, 1234)).toEqual(enterMotion(12, 30, 1234));
     expect(pushIn(0, 120)).toBe(1);
     expect(pushIn(120, 120)).toBeGreaterThan(1);
   });
 
-  it("renders the debug label only when debug is true", () => {
-    const silent = renderToStaticMarkup(<DebugLabel debug={false} theme={theme} label="hook f0" />);
-    const loud = renderToStaticMarkup(<DebugLabel debug theme={theme} label="hook f0" />);
-    expect(silent).toBe("");
-    expect(loud).toContain("data-debug");
-    expect(loud).toContain("hook f0");
+  it("maps an audio envelope to the four mouth shapes", () => {
+    expect(envelopeToMouth(0)).toBe(0);
+    expect(envelopeToMouth(0.2)).toBe(1);
+    expect(envelopeToMouth(0.5)).toBe(2);
+    expect(envelopeToMouth(0.95)).toBe(3);
+    const frames = mouthFramesFromEnvelope([0, 0.2, 0.5, 0.95], 30);
+    expect(frames).toEqual([0, 1, 2, 3]);
   });
 
-  it("renders info panels and scene slots without debug chrome", () => {
-    const panel = renderToStaticMarkup(
-      <InfoPanel theme={theme} kicker="THE DECODER" title="AI got blamed for 21,000 cuts." body="Body" />,
+  it("renders one scene with named slots and no debug chrome", () => {
+    const episode = spec();
+    const markup = renderToStaticMarkup(
+      <EpisodeSceneView spec={episode} scene={episode.scenes[0]} localFrame={10} globalFrame={10} fps={30} />,
     );
-    expect(panel).toContain("THE DECODER");
-
-    const scene = FIXTURE_SCENES[0];
-    const markup = renderToStaticMarkup(<SceneView scene={scene} frame={10} fps={30} theme={theme} />);
-    expect(markup).toContain(`data-slot="title"`);
+    expect(markup).toContain('data-slot="number"');
+    expect(markup).toContain('data-slot="character"');
+    expect(markup).toContain('data-slot="caption"');
+    expect(markup).toContain("FIXTURE: DO NOT PUBLISH");
     expect(markup).not.toContain("data-debug");
+
+    const loud = renderToStaticMarkup(
+      <EpisodeSceneView spec={episode} scene={episode.scenes[0]} localFrame={10} globalFrame={10} fps={30} debug />,
+    );
+    expect(loud).toContain("data-debug");
   });
 
-  it("maps every scene kind to a known set of slot ids", () => {
-    for (const kind of SCENE_KINDS) {
-      const ids = slotBoxes(kind as SceneKind, theme.safeZones).map((box) => box.id);
-      expect(ids).toContain("caption");
-      expect(new Set(ids).size).toBe(ids.length);
+  it("renders every new component without placeholder text", () => {
+    const episode = spec();
+    for (const scene of episode.scenes) {
+      const markup = renderToStaticMarkup(
+        <EpisodeSceneView spec={episode} scene={scene} localFrame={30} globalFrame={scene.startFrame + 30} fps={30} />,
+      );
+      expect(markup).toContain('data-slot="character"');
+      expect(markup.length).toBeGreaterThan(500);
     }
   });
 });

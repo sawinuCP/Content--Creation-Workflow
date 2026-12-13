@@ -1,0 +1,737 @@
+{
+  "method": "sentence-exact+heuristic-words",
+  "accuracyBasis": "self-measured (same energy signal)",
+  "engine": "kokoro-onnx",
+  "engineVersion": "0.3.9",
+  "voice": "af_sarah",
+  "speed": 1,
+  "sampleRate": 24000,
+  "gapMs": 180,
+  "durationSec": 38.972334,
+  "narration": "out/narration-seg.wav",
+  "narrationSha256": "77f54c60efb209944c028518cace61e93695c56ae75146ad8cf222789cf9db2f",
+  "sentences": [
+    {
+      "index": 0,
+      "file": "out/segments/sentence-01.wav",
+      "text": "Employers attributed almost twenty-one thousand job cuts to AI last month.",
+      "startSec": 0,
+      "seconds": 4.62125,
+      "sha256": "b31edeb5b87d16eefa5f3f33fd61d1b105806a2e03d21f5440a8431f99ad276c",
+      "endSec": 4.62125
+    },
+    {
+      "index": 1,
+      "file": "out/segments/sentence-02.wav",
+      "text": "Sounds like the robots are winning.",
+      "startSec": 4.80125,
+      "seconds": 1.628792,
+      "sha256": "4c7f1b1be00bc048b5fd9f85032adc829fc1174a3c8b3bec8d96606ebcdc8673",
+      "endSec": 6.430042
+    },
+    {
+      "index": 2,
+      "file": "out/segments/sentence-03.wav",
+      "text": "But total layoffs actually dropped forty-one percent from a year ago.",
+      "startSec": 6.610042,
+      "seconds": 3.69125,
+      "sha256": "ed99f3a219a835bc596831cd228b399a6051e9479c3bc55f34011f9e3b88b5b5",
+      "endSec": 10.301292
+    },
+    {
+      "index": 3,
+      "file": "out/segments/sentence-04.wav",
+      "text": "So what gives?",
+      "startSec": 10.481292,
+      "seconds": 0.902792,
+      "sha256": "e260728cdfeefe5f32860a2f3e82fc8f9478deb75a6bc02a412a8d055eb6cf65",
+      "endSec": 11.384084
+    },
+    {
+      "index": 4,
+      "file": "out/segments/sentence-05.wav",
+      "text": "In one survey, fifty-nine percent of HR leaders admitted they overstated AI's role.",
+      "startSec": 11.564084,
+      "seconds": 5.507,
+      "sha256": "1aa462bcfa3a60ae75ba22205c3a6449539c67ca4562fbcbd296556c224d858b",
+      "endSec": 17.071084
+    },
+    {
+      "index": 5,
+      "file": "out/segments/sentence-06.wav",
+      "text": "Because 'the algorithm did it' sounds better than 'we over-hired.' Still, new grads feel it.",
+      "startSec": 17.251084,
+      "seconds": 4.94475,
+      "sha256": "14070b07aa04d0b66fd3761d63157eb49e18588337e35656ac354573ff7ceb06",
+      "endSec": 22.195834
+    },
+    {
+      "index": 6,
+      "file": "out/segments/sentence-07.wav",
+      "text": "Recent graduates face five-point-six percent unemployment, versus four-point-one overall.",
+      "startSec": 22.375834,
+      "seconds": 5.318917,
+      "sha256": "9e034b2d98d09a5101811b2e3206a46258d5621898d6d15444744b35665ae933",
+      "endSec": 27.694751
+    },
+    {
+      "index": 7,
+      "file": "out/segments/sentence-08.wav",
+      "text": "So AI may matter for hiring, but the label isn't the same as the cause.",
+      "startSec": 27.874751,
+      "seconds": 4.231833,
+      "sha256": "8fcdd7077deb67d3f36fac6dcaf125d3e7637d1e954cfeb00b6503d8e20ce9b6",
+      "endSec": 32.106584
+    },
+    {
+      "index": 8,
+      "file": "out/segments/sentence-09.wav",
+      "text": "Next time you see an AI layoff number, ask who's counting, and what they're selling.",
+      "startSec": 32.286584,
+      "seconds": 4.520875,
+      "sha256": "545efd9fb9fae38539a26434ac57a080e31a95681e99579cbbe92b33b4c0e341",
+      "endSec": 36.807459
+    },
+    {
+      "index": 9,
+      "file": "out/segments/sentence-10.wav",
+      "text": "What's the vaguest layoff reason you've heard?",
+      "startSec": 36.987459,
+      "seconds": 1.984875,
+      "sha256": "b271d30629f8c89889c7aecbe4ddbc56b63eca598183502ef7263f1b39406999",
+      "endSec": 38.972334
+    }
+  ],
+  "words": [
+    {
+      "word": "Employers",
+      "startSec": 0,
+      "endSec": 0.615,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "attributed",
+      "startSec": 0.615,
+      "endSec": 1.49,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "almost",
+      "startSec": 1.49,
+      "endSec": 1.95,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "twenty-one",
+      "startSec": 1.95,
+      "endSec": 2.535,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "thousand",
+      "startSec": 2.535,
+      "endSec": 3.145,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "job",
+      "startSec": 3.145,
+      "endSec": 3.415,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "cuts",
+      "startSec": 3.415,
+      "endSec": 3.705,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "to",
+      "startSec": 3.705,
+      "endSec": 3.775,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "AI",
+      "startSec": 3.775,
+      "endSec": 3.985,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "last",
+      "startSec": 3.985,
+      "endSec": 4.28,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "month",
+      "startSec": 4.28,
+      "endSec": 4.62125,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "Sounds",
+      "startSec": 4.80125,
+      "endSec": 5.16,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "like",
+      "startSec": 5.16,
+      "endSec": 5.31,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "the",
+      "startSec": 5.31,
+      "endSec": 5.44,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "robots",
+      "startSec": 5.44,
+      "endSec": 5.81,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "are",
+      "startSec": 5.81,
+      "endSec": 6.05,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "winning",
+      "startSec": 6.05,
+      "endSec": 6.430042,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "But",
+      "startSec": 6.610042,
+      "endSec": 6.78,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "total",
+      "startSec": 6.78,
+      "endSec": 7.21,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "layoffs",
+      "startSec": 7.21,
+      "endSec": 7.59,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "actually",
+      "startSec": 7.59,
+      "endSec": 8.08,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "dropped",
+      "startSec": 8.08,
+      "endSec": 8.53,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "forty-one",
+      "startSec": 8.53,
+      "endSec": 8.985,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "percent",
+      "startSec": 8.985,
+      "endSec": 9.41,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "from",
+      "startSec": 9.41,
+      "endSec": 9.65,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "a",
+      "startSec": 9.65,
+      "endSec": 9.815,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "year",
+      "startSec": 9.815,
+      "endSec": 10.02,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "ago",
+      "startSec": 10.02,
+      "endSec": 10.301292,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "So",
+      "startSec": 10.481292,
+      "endSec": 10.72,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "what",
+      "startSec": 10.72,
+      "endSec": 10.925,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "gives",
+      "startSec": 10.925,
+      "endSec": 11.384084,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "In",
+      "startSec": 11.564084,
+      "endSec": 11.73,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "one",
+      "startSec": 11.73,
+      "endSec": 12,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "survey",
+      "startSec": 12,
+      "endSec": 12.48,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "fifty-nine",
+      "startSec": 12.48,
+      "endSec": 13.275,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "percent",
+      "startSec": 13.275,
+      "endSec": 13.81,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "of",
+      "startSec": 13.81,
+      "endSec": 13.87,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "HR",
+      "startSec": 13.87,
+      "endSec": 14.14,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "leaders",
+      "startSec": 14.14,
+      "endSec": 14.65,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "admitted",
+      "startSec": 14.65,
+      "endSec": 15.31,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "they",
+      "startSec": 15.31,
+      "endSec": 15.645,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "overstated",
+      "startSec": 15.645,
+      "endSec": 16.435,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "AI's",
+      "startSec": 16.435,
+      "endSec": 16.75,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "role",
+      "startSec": 16.75,
+      "endSec": 17.071084,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "Because",
+      "startSec": 17.251084,
+      "endSec": 17.765,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "'the",
+      "startSec": 17.765,
+      "endSec": 17.99,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "algorithm",
+      "startSec": 17.99,
+      "endSec": 18.505,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "did",
+      "startSec": 18.505,
+      "endSec": 18.78,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "it'",
+      "startSec": 18.78,
+      "endSec": 19.03,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "sounds",
+      "startSec": 19.03,
+      "endSec": 19.375,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "better",
+      "startSec": 19.375,
+      "endSec": 19.785,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "than",
+      "startSec": 19.785,
+      "endSec": 19.995,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "'we",
+      "startSec": 19.995,
+      "endSec": 20.235,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "over-hired.'",
+      "startSec": 20.235,
+      "endSec": 21.05,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "Still",
+      "startSec": 21.05,
+      "endSec": 21.35,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "new",
+      "startSec": 21.35,
+      "endSec": 21.55,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "grads",
+      "startSec": 21.55,
+      "endSec": 21.77,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "feel",
+      "startSec": 21.77,
+      "endSec": 22.1,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "it",
+      "startSec": 22.1,
+      "endSec": 22.195834,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "Recent",
+      "startSec": 22.375834,
+      "endSec": 22.79,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "graduates",
+      "startSec": 22.79,
+      "endSec": 23.355,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "face",
+      "startSec": 23.355,
+      "endSec": 23.68,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "five-point-six",
+      "startSec": 23.68,
+      "endSec": 24.535,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "percent",
+      "startSec": 24.535,
+      "endSec": 25.12,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "unemployment",
+      "startSec": 25.12,
+      "endSec": 25.95,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "versus",
+      "startSec": 25.95,
+      "endSec": 26.25,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "four-point-one",
+      "startSec": 26.25,
+      "endSec": 27.13,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "overall",
+      "startSec": 27.13,
+      "endSec": 27.694751,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "So",
+      "startSec": 27.874751,
+      "endSec": 28.095,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "AI",
+      "startSec": 28.095,
+      "endSec": 28.255,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "may",
+      "startSec": 28.255,
+      "endSec": 28.505,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "matter",
+      "startSec": 28.505,
+      "endSec": 28.96,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "for",
+      "startSec": 28.96,
+      "endSec": 29.105,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "hiring",
+      "startSec": 29.105,
+      "endSec": 29.68,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "but",
+      "startSec": 29.68,
+      "endSec": 29.915,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "the",
+      "startSec": 29.915,
+      "endSec": 30.045,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "label",
+      "startSec": 30.045,
+      "endSec": 30.5,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "isn't",
+      "startSec": 30.5,
+      "endSec": 30.895,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "the",
+      "startSec": 30.895,
+      "endSec": 31.115,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "same",
+      "startSec": 31.115,
+      "endSec": 31.35,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "as",
+      "startSec": 31.35,
+      "endSec": 31.5,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "the",
+      "startSec": 31.5,
+      "endSec": 31.825,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "cause",
+      "startSec": 31.825,
+      "endSec": 32.106584,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "Next",
+      "startSec": 32.286584,
+      "endSec": 32.535,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "time",
+      "startSec": 32.535,
+      "endSec": 32.865,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "you",
+      "startSec": 32.865,
+      "endSec": 32.97,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "see",
+      "startSec": 32.97,
+      "endSec": 33.195,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "an",
+      "startSec": 33.195,
+      "endSec": 33.42,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "AI",
+      "startSec": 33.42,
+      "endSec": 33.62,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "layoff",
+      "startSec": 33.62,
+      "endSec": 33.96,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "number",
+      "startSec": 33.96,
+      "endSec": 34.36,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "ask",
+      "startSec": 34.36,
+      "endSec": 34.61,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "who's",
+      "startSec": 34.61,
+      "endSec": 34.92,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "counting",
+      "startSec": 34.92,
+      "endSec": 35.38,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "and",
+      "startSec": 35.38,
+      "endSec": 35.705,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "what",
+      "startSec": 35.705,
+      "endSec": 35.85,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "they're",
+      "startSec": 35.85,
+      "endSec": 36.335,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "selling",
+      "startSec": 36.335,
+      "endSec": 36.807459,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "What's",
+      "startSec": 36.987459,
+      "endSec": 37.3,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "the",
+      "startSec": 37.3,
+      "endSec": 37.485,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "vaguest",
+      "startSec": 37.485,
+      "endSec": 37.825,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "layoff",
+      "startSec": 37.825,
+      "endSec": 38.125,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "reason",
+      "startSec": 38.125,
+      "endSec": 38.465,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "you've",
+      "startSec": 38.465,
+      "endSec": 38.68,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "heard",
+      "startSec": 38.68,
+      "endSec": 38.972334,
+      "sentenceIndex": 9
+    }
+  ]
+}

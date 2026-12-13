@@ -132,7 +132,13 @@ export function overlapGuard(
 }
 
 /** Declarative-slot layout guard. Overlaps are errors unless the scene declares them. */
-export type LayoutFindingCode = "LAYOUT_UNDECLARED_OVERLAP" | "LAYOUT_OUTSIDE_SAFE";
+export type LayoutFindingCode =
+  | "LAYOUT_UNDECLARED_OVERLAP"
+  | "LAYOUT_OUTSIDE_SAFE"
+  | "LAYOUT_FACE_OCCLUDED"
+  | "LAYOUT_OVERLAP_TOO_LARGE"
+  | "LAYOUT_CAPTION_OUTSIDE_BAND"
+  | "LAYOUT_UNDERUSED";
 
 export interface LayoutFinding {
   code: LayoutFindingCode;
@@ -218,4 +224,195 @@ export function layoutOverlapGuard(
   };
 }
 
-export default { SAFE, slotBbox, componentBbox, minGap, insideSafe, textGapFromFace, textBoxesGapOk, overlapGuard, layoutOverlapGuard };
+export default { SAFE, slotBbox, componentBbox, minGap, insideSafe, textGapFromFace, textBoxesGapOk, overlapGuard, layoutOverlapGuard, episodeLayoutGuard };
+
+/** Captions live only in this band of the 1080x1920 canvas. */
+export const CAPTION_BAND = { top: 0.55, bottom: 0.75 } as const;
+/** A declared overlap may cover at most this fraction of the smaller box. */
+export const DECLARED_OVERLAP_MAX_FRACTION = 0.08;
+/** Non-caption content must span at least this fraction of the safe height. */
+export const CONTENT_MIN_SAFE_HEIGHT_FRACTION = 0.7;
+/** Empty bands above and below content may differ by at most this fraction of safe height. */
+export const CONTENT_BAND_BALANCE_TOLERANCE = 0.15;
+
+export interface EpisodeLayoutBox {
+  id: string;
+  box: { left: number; right: number; top: number; bottom: number };
+  /** True for the character box: its face region must stay clear. */
+  face?: boolean;
+  /** Explicit face region (usually the top 30% of the character box). */
+  faceBox?: { left: number; right: number; top: number; bottom: number };
+  /** Captions are an overlay layer; they are band-checked and excluded from overlap pairs. */
+  caption?: boolean;
+}
+
+export interface EpisodeLayoutResult extends LayoutGuardResult {
+  contentHeightPercent: number;
+  topBandPx: number;
+  bottomBandPx: number;
+  worstOverlapOfSmallerBoxPercent: number;
+}
+
+function area(box: { left: number; right: number; top: number; bottom: number }): number {
+  return Math.max(0, box.right - box.left) * Math.max(0, box.bottom - box.top);
+}
+
+function intersection(
+  a: { left: number; right: number; top: number; bottom: number },
+  b: { left: number; right: number; top: number; bottom: number },
+): { width: number; height: number; area: number } {
+  const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+  const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+  return { width, height, area: width > 0 && height > 0 ? width * height : 0 };
+}
+
+/**
+ * Episode layout guard: checks the safe area, declared-overlap area limits,
+ * face occlusion, content height/balance and the caption band.
+ */
+export function episodeLayoutGuard(
+  boxesAtFrame: (frame: number) => EpisodeLayoutBox[],
+  frameIndices: number[],
+  options: {
+    declaredOverlaps?: Array<[string, string]>;
+    safe?: { left: number; right: number; top: number; bottom: number };
+    canvasHeight?: number;
+  } = {},
+): EpisodeLayoutResult {
+  const declared = new Set((options.declaredOverlaps ?? []).map(([a, b]) => pairKey(a, b)));
+  const safe = options.safe ?? SAFE;
+  const canvasHeight = options.canvasHeight ?? 1920;
+  const safeHeight = safe.bottom - safe.top;
+  const bandTop = canvasHeight * CAPTION_BAND.top;
+  const bandBottom = canvasHeight * CAPTION_BAND.bottom;
+  const frames = frameIndices.length > 0 ? frameIndices : [0];
+  const findings: LayoutFinding[] = [];
+  let worstSmaller = 0;
+  let smallestGap = Number.POSITIVE_INFINITY;
+  let allInsideSafe = true;
+  let worstContentPercent = 0;
+  let worstImbalancePx = 0;
+  let topBandPx = 0;
+  let bottomBandPx = 0;
+
+  for (const frame of frames) {
+    const boxes = boxesAtFrame(frame);
+    for (const entry of boxes) {
+      const inside =
+        entry.box.left >= safe.left && entry.box.right <= safe.right &&
+        entry.box.top >= safe.top && entry.box.bottom <= safe.bottom;
+      if (!inside) {
+        allInsideSafe = false;
+        findings.push({
+          code: "LAYOUT_OUTSIDE_SAFE",
+          message: `Box "${entry.id}" leaves the safe area at frame ${frame}.`,
+          frame,
+          ids: [entry.id],
+          overlapPx: 0,
+        });
+      }
+      if (entry.caption && (entry.box.top < bandTop - 1 || entry.box.bottom > bandBottom + 1)) {
+        findings.push({
+          code: "LAYOUT_CAPTION_OUTSIDE_BAND",
+          message: `Caption "${entry.id}" spans ${entry.box.top}-${entry.box.bottom}px; captions must stay inside ${Math.round(bandTop)}-${Math.round(bandBottom)}px.`,
+          frame,
+          ids: [entry.id],
+          overlapPx: 0,
+        });
+      }
+    }
+
+    const content = boxes.filter((entry) => entry.caption !== true);
+    if (content.length > 0) {
+      const top = Math.min(...content.map((entry) => entry.box.top));
+      const bottom = Math.max(...content.map((entry) => entry.box.bottom));
+      const span = Math.max(0, bottom - top);
+      const percent = (span / safeHeight) * 100;
+      worstContentPercent = Math.max(worstContentPercent, percent);
+      const topSpace = top - safe.top;
+      const bottomSpace = safe.bottom - bottom;
+      topBandPx = topSpace;
+      bottomBandPx = bottomSpace;
+      const imbalance = Math.abs(topSpace - bottomSpace);
+      worstImbalancePx = Math.max(worstImbalancePx, imbalance);
+      if (percent < CONTENT_MIN_SAFE_HEIGHT_FRACTION * 100) {
+        findings.push({
+          code: "LAYOUT_UNDERUSED",
+          message: `Content covers ${percent.toFixed(1)}% of the safe height (need ${(CONTENT_MIN_SAFE_HEIGHT_FRACTION * 100).toFixed(0)}%) at frame ${frame}.`,
+          frame,
+          ids: content.map((entry) => entry.id),
+          overlapPx: 0,
+        });
+      } else if (imbalance > CONTENT_BAND_BALANCE_TOLERANCE * safeHeight) {
+        findings.push({
+          code: "LAYOUT_UNDERUSED",
+          message: `Empty bands are unbalanced at frame ${frame}: ${topSpace.toFixed(0)}px above vs ${bottomSpace.toFixed(0)}px below (limit ${Math.round(CONTENT_BAND_BALANCE_TOLERANCE * safeHeight)}px).`,
+          frame,
+          ids: content.map((entry) => entry.id),
+          overlapPx: 0,
+        });
+      }
+    }
+
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        if (boxes[i].caption || boxes[j].caption) continue;
+        const gap = minGap(boxes[i].box, boxes[j].box);
+        smallestGap = Math.min(smallestGap, gap);
+        const hit = intersection(boxes[i].box, boxes[j].box);
+        if (hit.area > 0) {
+          const smaller = Math.min(area(boxes[i].box), area(boxes[j].box)) || 1;
+          const ratio = hit.area / smaller;
+          worstSmaller = Math.max(worstSmaller, ratio);
+          const declaredPair = declared.has(pairKey(boxes[i].id, boxes[j].id));
+          if (declaredPair) {
+            if (ratio > DECLARED_OVERLAP_MAX_FRACTION) {
+              findings.push({
+                code: "LAYOUT_OVERLAP_TOO_LARGE",
+                message: `Declared overlap "${boxes[i].id}"+"${boxes[j].id}" covers ${(ratio * 100).toFixed(1)}% of the smaller box (max ${(DECLARED_OVERLAP_MAX_FRACTION * 100).toFixed(0)}%).`,
+                frame,
+                ids: [boxes[i].id, boxes[j].id],
+                overlapPx: Math.min(hit.width, hit.height),
+              });
+            }
+          } else {
+            findings.push({
+              code: "LAYOUT_UNDECLARED_OVERLAP",
+              message: `Boxes "${boxes[i].id}" and "${boxes[j].id}" overlap by ${(-gap).toFixed(1)} px at frame ${frame} and the scene does not declare it.`,
+              frame,
+              ids: [boxes[i].id, boxes[j].id],
+              overlapPx: -gap,
+            });
+          }
+          const iFace = boxes[i].face ? boxes[i].faceBox ?? boxes[i].box : null;
+          const jFace = boxes[j].face ? boxes[j].faceBox ?? boxes[j].box : null;
+          const iOccluded = iFace ? intersection(iFace, boxes[j].box).area > 0 : false;
+          const jOccluded = jFace ? intersection(jFace, boxes[i].box).area > 0 : false;
+          if (iOccluded || jOccluded) {
+            const occluder = iOccluded ? boxes[j] : boxes[i];
+            const owner = iOccluded ? boxes[i] : boxes[j];
+            findings.push({
+              code: "LAYOUT_FACE_OCCLUDED",
+              message: `The face region of "${owner.id}" is occluded by "${occluder.id}" at frame ${frame}.`,
+              frame,
+              ids: [boxes[i].id, boxes[j].id],
+              overlapPx: Math.min(hit.width, hit.height),
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return {
+    findings,
+    worstOverlapPercent: worstSmaller * 100,
+    smallestGapPx: Number.isFinite(smallestGap) ? smallestGap : 0,
+    allInsideSafe,
+    framesSampled: frames.length,
+    contentHeightPercent: worstContentPercent,
+    topBandPx,
+    bottomBandPx,
+    worstOverlapOfSmallerBoxPercent: worstSmaller * 100,
+  };
+}

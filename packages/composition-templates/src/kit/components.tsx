@@ -1,21 +1,46 @@
 import React from "react";
-import type { FixtureChartPoint, FixtureScene } from "./fixture.js";
-import { barGrow, enterMotion, pushIn, seedFrom, type EnterMotion } from "./motion.js";
-import { characterParts, type Pose } from "./rig.js";
-import { DECLARED_OVERLAPS, slotBoxes, type SceneKind, type SlotBox } from "./slots.js";
-import { color, type KitTheme } from "./theme.js";
+import { spring } from "remotion";
+import {
+  blinkAt,
+  characterParts,
+  makeEnvelope,
+  mouthAt,
+  type BrowState,
+  type MouthShape,
+  type Pose,
+} from "./rig.js";
+import { barGrow, enterMotion, seedFrom, type EnterMotion } from "./motion.js";
+import { characterPalette, color, type KitTheme } from "./theme.js";
+import type { EpisodeBox } from "./episodeLayout.js";
+import type { EpisodeSpec, ResolvedComponent, ResolvedScene, TimingWord } from "./episode.js";
+import { sceneAtFrame } from "./episodeTimeline.js";
 
-const FONT = 'Inter, "Helvetica Neue", Arial, sans-serif';
+const FONT = 'Arial, "Liberation Sans", "Helvetica Neue", sans-serif';
 
-function Slot(props: {
-  box: SlotBox;
-  motion: EnterMotion;
-  children: React.ReactNode;
-}) {
+function str(props: Record<string, unknown>, key: string, fallback = ""): string {
+  const value = props[key];
+  return typeof value === "string" ? value : fallback;
+}
+
+function numProp(props: Record<string, unknown>, key: string, fallback = 0): number {
+  const value = props[key];
+  return typeof value === "number" && Number.isFinite(value) ? value : fallback;
+}
+
+function boolProp(props: Record<string, unknown>, key: string): boolean {
+  return props[key] === true;
+}
+
+function motionFor(props: { theme: KitTheme; frame: number; fps: number; index: number; seed: string }): EnterMotion {
+  const start = Math.min(0.3, props.index * 0.1) * props.fps;
+  return enterMotion(Math.max(0, props.frame - start), props.fps, seedFrom(props.seed));
+}
+
+function Slot(props: { box: EpisodeBox; motion: EnterMotion; children: React.ReactNode; slot?: string }) {
   const { box, motion } = props;
   return (
     <div
-      data-slot={box.id}
+      data-slot={props.slot}
       style={{
         position: "absolute",
         left: box.left,
@@ -32,274 +57,492 @@ function Slot(props: {
   );
 }
 
-export function Character(props: { theme: KitTheme; pose: Pose; height: number; seed: number; drift?: number }) {
-  const { theme } = props;
-  const parts = characterParts({
-    pose: props.pose,
-    height: props.height,
-    skin: color(theme, "highlight"),
-    hair: color(theme, "ink"),
-    shirt: color(theme, "card"),
-    jacket: color(theme, "muted"),
-    accent: color(theme, "accent"),
-    trousers: color(theme, "ink"),
-  });
+function Kicker(props: { theme: KitTheme; text: string }) {
   return (
-    <svg
-      viewBox="0 0 200 400"
-      width={props.height * 0.5}
-      height={props.height}
-      style={{ transform: `translateX(${props.drift ?? 0}px)` }}
-      aria-hidden
-    >
-      {parts.map((part) =>
-        part.kind === "circle" ? (
-          <circle key={part.id} cx={part.cx} cy={part.cy} r={part.r} fill={part.fill} transform={part.transform} />
-        ) : part.kind === "rect" ? (
-          <rect
-            key={part.id}
-            x={part.x}
-            y={part.y}
-            width={part.width}
-            height={part.height}
-            rx={part.rx}
-            fill={part.fill}
-            transform={part.transform}
-          />
-        ) : (
-          <path key={part.id} d={part.d} fill={part.fill} transform={part.transform} />
-        ),
-      )}
-    </svg>
-  );
-}
-
-function Lines(props: { theme: KitTheme; count: number; width?: string }) {
-  return (
-    <div style={{ display: "grid", gap: 12 }}>
-      {Array.from({ length: props.count }, (_, index) => (
-        <div
-          key={index}
-          style={{
-            height: 10,
-            width: index === props.count - 1 ? "62%" : (props.width ?? "100%"),
-            borderRadius: 5,
-            backgroundColor: color(props.theme, "line"),
-          }}
-        />
-      ))}
+    <div style={{ fontFamily: FONT, fontSize: 24, fontWeight: 800, letterSpacing: 3, color: color(props.theme, "accent") }}>
+      {props.text}
     </div>
   );
 }
 
-export function DocumentProp(props: { theme: KitTheme; title: string; body: string }) {
-  const { theme } = props;
+function Panel(props: { theme: KitTheme; children: React.ReactNode; dashed?: boolean }) {
   return (
     <div
-      data-prop="document"
       style={{
         width: "100%",
         height: "100%",
-        backgroundColor: color(theme, "card"),
-        border: `4px solid ${color(theme, "line")}`,
-        borderRadius: 18,
-        padding: 28,
         boxSizing: "border-box",
-        boxShadow: "0 24px 60px rgba(0,0,0,0.18)",
+        backgroundColor: color(props.theme, "card"),
+        border: `${props.dashed ? 3 : 4}px ${props.dashed ? "dashed" : "solid"} ${color(props.theme, "line")}`,
+        borderRadius: 20,
+        padding: 24,
+        boxShadow: "0 18px 44px rgba(0,0,0,0.16)",
         display: "flex",
         flexDirection: "column",
-        gap: 18,
       }}
     >
-      <div style={{ fontSize: 26, letterSpacing: 2, fontWeight: 700, color: color(theme, "accent") }}>SEPARATION NOTICE</div>
-      <div style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.1, color: color(theme, "ink") }}>{props.title}</div>
-      <div style={{ fontSize: 24, lineHeight: 1.3, color: color(theme, "muted") }}>{props.body}</div>
-      <Lines theme={theme} count={4} />
+      {props.children}
     </div>
   );
 }
 
-export function ReceiptProp(props: { theme: KitTheme; rows: string[] }) {
-  const { theme } = props;
+export function BigNumber(props: { theme: KitTheme; value: string; label: string; sub?: string; frame: number; fps: number }) {
   return (
-    <div
-      data-prop="receipt"
-      style={{
-        width: "100%",
-        height: "100%",
-        backgroundColor: color(theme, "card"),
-        border: `3px dashed ${color(theme, "line")}`,
-        padding: 26,
-        boxSizing: "border-box",
-        display: "flex",
-        flexDirection: "column",
-        gap: 14,
-      }}
-    >
-      <div style={{ fontSize: 24, fontWeight: 800, color: color(theme, "ink") }}>HEADCOUNT CHANGE</div>
-      {props.rows.map((row) => (
-        <div key={row} style={{ fontSize: 22, color: color(theme, "muted"), borderBottom: `2px dotted ${color(theme, "line")}` }}>
-          {row}
-        </div>
-      ))}
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 10, fontFamily: FONT }}>
+      <div style={{ fontSize: 178, fontWeight: 800, lineHeight: 0.96, color: color(props.theme, "accent"), letterSpacing: -4 }}>
+        {props.value}
+      </div>
+      <div style={{ fontSize: 44, fontWeight: 800, lineHeight: 1.08, color: color(props.theme, "ink") }}>{props.label}</div>
+      {props.sub ? <div style={{ fontSize: 32, fontWeight: 600, color: color(props.theme, "muted") }}>{props.sub}</div> : null}
     </div>
   );
 }
 
-export function ChartProp(props: {
+export function ChartBar(props: {
   theme: KitTheme;
-  points: FixtureChartPoint[];
+  title: string;
+  points: Array<{ label: string; value: number }>;
+  delta?: string;
+  unit?: string;
   frame: number;
   fps: number;
 }) {
-  const { theme, points } = props;
-  const max = Math.max(...points.map((point) => point.value), 1);
+  const max = Math.max(...props.points.map((point) => point.value), 1);
   return (
-    <div
-      data-prop="chart"
-      style={{
-        width: "100%",
-        height: "100%",
-        backgroundColor: color(theme, "card"),
-        border: `3px solid ${color(theme, "line")}`,
-        borderRadius: 20,
-        padding: 32,
-        boxSizing: "border-box",
-        display: "flex",
-        alignItems: "flex-end",
-        gap: 32,
-      }}
-    >
-      {points.map((point, index) => {
-        const grow = barGrow(props.frame, props.fps, index);
-        const height = Math.max(6, (point.value / max) * 320) * grow;
-        return (
-          <div key={point.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
-            <div style={{ fontSize: 26, fontWeight: 800, color: color(theme, "ink") }}>{point.value}</div>
-            <div
-              style={{
-                width: "100%",
-                height,
-                minHeight: 6,
-                borderRadius: 10,
-                backgroundColor: index === 0 ? color(theme, "accent") : color(theme, "muted"),
-              }}
-            />
-            <div style={{ fontSize: 22, color: color(theme, "muted"), textAlign: "center" }}>{point.label}</div>
+    <Panel theme={props.theme}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+        <div style={{ fontSize: 34, fontWeight: 800, color: color(props.theme, "ink") }}>{props.title}</div>
+        {props.delta ? (
+          <div style={{ fontSize: 28, fontWeight: 800, color: color(props.theme, "white"), backgroundColor: color(props.theme, "accent"), borderRadius: 8, padding: "4px 12px" }}>
+            {props.delta}
           </div>
-        );
-      })}
+        ) : null}
+      </div>
+      <div style={{ flex: 1, display: "flex", alignItems: "flex-end", gap: 30, paddingTop: 8 }}>
+        {props.points.map((point, index) => {
+          const grow = barGrow(props.frame, props.fps, index);
+          return (
+            <div key={point.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+              <div style={{ fontSize: 26, fontWeight: 800, color: color(props.theme, "ink") }}>{point.value}</div>
+              <div
+                style={{
+                  width: "100%",
+                  height: Math.max(8, (point.value / max) * 190) * grow,
+                  borderRadius: 10,
+                  backgroundColor: index === 0 ? color(props.theme, "accent") : color(props.theme, "muted"),
+                }}
+              />
+              <div style={{ fontSize: 24, fontWeight: 600, color: color(props.theme, "muted") }}>{point.label}</div>
+            </div>
+          );
+        })}
+      </div>
+    </Panel>
+  );
+}
+
+export function SourceCard(props: { theme: KitTheme; label?: string; publisher: string; title: string }) {
+  return (
+    <Panel theme={props.theme} dashed>
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 6 }}>
+        <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 2, color: color(props.theme, "accent") }}>{props.label ?? "SOURCE"}</div>
+        <div style={{ fontSize: 34, fontWeight: 800, color: color(props.theme, "ink") }}>{props.publisher}</div>
+        <div style={{ fontSize: 26, fontWeight: 600, color: color(props.theme, "muted") }}>{props.title}</div>
+      </div>
+    </Panel>
+  );
+}
+
+export function PercentFill(props: { theme: KitTheme; percent: number; label: string; source?: string; frame: number; fps: number }) {
+  const grow = spring({ frame: props.frame, fps: props.fps, config: { damping: 18, mass: 0.7, stiffness: 110 }, durationInFrames: Math.round(props.fps * 0.5) });
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 8, fontFamily: FONT }}>
+      <div style={{ fontSize: 184, fontWeight: 800, lineHeight: 0.95, color: color(props.theme, "accent") }}>{props.percent}%</div>
+      <div style={{ height: 26, borderRadius: 13, backgroundColor: color(props.theme, "line"), overflow: "hidden" }}>
+        <div style={{ width: `${props.percent * grow}%`, height: "100%", backgroundColor: color(props.theme, "accent") }} />
+      </div>
+      <div style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.12, color: color(props.theme, "ink") }}>{props.label}</div>
+      {props.source ? <div style={{ fontSize: 24, color: color(props.theme, "muted") }}>{props.source}</div> : null}
     </div>
   );
 }
 
-export function SourceCard(props: { theme: KitTheme; publisher: string; title: string }) {
-  const { theme } = props;
+export function Phone(props: { theme: KitTheme; notification: string; buzz?: boolean; frame: number; fps: number }) {
+  const phase = Math.min(1, props.frame / Math.max(1, props.fps * 0.45));
+  const wobble = props.buzz ? Math.sin(phase * Math.PI * 8) * (1 - phase) * 7 : 0;
   return (
-    <div
-      data-prop="source-card"
-      style={{
-        width: "100%",
-        height: "100%",
-        backgroundColor: color(theme, "card"),
-        border: `4px solid ${color(theme, "line")}`,
-        borderRadius: 16,
-        padding: 26,
-        boxSizing: "border-box",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        gap: 10,
-      }}
-    >
-      <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 2, color: color(theme, "accent") }}>SOURCE</div>
-      <div style={{ fontSize: 32, fontWeight: 700, color: color(theme, "ink") }}>{props.publisher}</div>
-      <div style={{ fontSize: 24, color: color(theme, "muted") }}>{props.title}</div>
-    </div>
-  );
-}
-
-export function QuoteMark(props: { theme: KitTheme }) {
-  return (
-    <div
-      aria-hidden
-      style={{
-        fontSize: 220,
-        lineHeight: 0.8,
-        fontWeight: 800,
-        color: color(props.theme, "highlight"),
-        fontFamily: "Georgia, serif",
-      }}
-    >
-      &ldquo;
-    </div>
-  );
-}
-
-export function CaptionBar(props: { theme: KitTheme; text: string }) {
-  const { theme } = props;
-  return (
-    <div
-      data-slot="caption"
-      style={{
-        position: "absolute",
-        left: 0,
-        right: 0,
-        bottom: 0,
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
+    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div
+        data-prop="phone"
         style={{
-          backgroundColor: color(theme, "highlight"),
-          color: color(theme, "ink"),
-          fontFamily: FONT,
-          fontSize: 40,
-          fontWeight: 700,
-          padding: "16px 28px",
-          borderRadius: 10,
-          maxWidth: "92%",
-          textAlign: "center",
+          width: "86%",
+          height: "100%",
+          boxSizing: "border-box",
+          backgroundColor: color(props.theme, "ink"),
+          borderRadius: 22,
+          padding: 8,
+          transform: `translateX(${wobble}px) rotate(${wobble * 0.4}deg)`,
+          boxShadow: "0 14px 30px rgba(0,0,0,0.22)",
         }}
       >
-        {props.text}
+        <div style={{ width: "100%", height: "100%", boxSizing: "border-box", backgroundColor: color(props.theme, "card"), borderRadius: 16, padding: 10, display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ fontSize: 15, fontWeight: 800, color: color(props.theme, "accent") }}>NOTIFICATION</div>
+          <div style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.1, color: color(props.theme, "ink") }}>{props.notification}</div>
+          <div style={{ flex: 1, borderRadius: 8, backgroundColor: color(props.theme, "highlight") }} />
+        </div>
       </div>
     </div>
   );
 }
 
-export function InfoPanel(props: {
-  theme: KitTheme;
-  kicker: string;
-  title: string;
-  body?: string;
-  size?: "hook" | "body";
-  accentWord?: string;
-}) {
-  const { theme } = props;
-  const hook = props.size === "hook";
-  const title = props.accentWord
-    ? props.title.split(props.accentWord).flatMap((part, index, all) =>
-        index === all.length - 1
-          ? [<span key={index}>{part}</span>]
-          : [
-              <span key={`part-${index}`}>{part}</span>,
-              <span key={`accent-${index}`} style={{ color: color(theme, "accent") }}>
-                {props.accentWord}
-              </span>,
-            ],
-      )
-    : props.title;
+export function PunchlineCard(props: { theme: KitTheme; label: string; left: string; right: string; frame: number; fps: number }) {
+  const tilt = -2.5;
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16, fontFamily: FONT }}>
-      <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: 3, color: color(theme, "accent") }}>{props.kicker}</div>
-      <div style={{ fontSize: hook ? 92 : 60, fontWeight: 800, lineHeight: 1.05, color: color(theme, "ink") }}>{title}</div>
-      {props.body ? (
-        <div style={{ fontSize: hook ? 42 : 40, fontWeight: 600, lineHeight: 1.25, color: color(theme, "muted") }}>{props.body}</div>
-      ) : null}
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        boxSizing: "border-box",
+        backgroundColor: color(props.theme, "highlight"),
+        border: `5px solid ${color(props.theme, "ink")}`,
+        borderRadius: 18,
+        padding: 20,
+        transform: `rotate(${tilt}deg)`,
+        boxShadow: "0 20px 36px rgba(0,0,0,0.2)",
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+        fontFamily: FONT,
+      }}
+    >
+      <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 2, color: color(props.theme, "ink") }}>{props.label}</div>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 8 }}>
+        <div style={{ fontSize: 44, fontWeight: 800, lineHeight: 1.05, color: color(props.theme, "ink") }}>“{props.left}”</div>
+        <div style={{ fontSize: 26, fontWeight: 800, color: color(props.theme, "accent") }}>vs</div>
+        <div style={{ fontSize: 44, fontWeight: 800, lineHeight: 1.05, color: color(props.theme, "ink") }}>“{props.right}”</div>
+      </div>
+    </div>
+  );
+}
+
+export function Laptop(props: {
+  theme: KitTheme;
+  title: string;
+  bars: Array<{ label: string; value: number }>;
+  frame: number;
+  fps: number;
+}) {
+  const max = Math.max(...props.bars.map((bar) => bar.value), 1);
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+      <div
+        data-prop="laptop"
+        style={{
+          width: "100%",
+          height: "82%",
+          boxSizing: "border-box",
+          backgroundColor: color(props.theme, "ink"),
+          borderRadius: 12,
+          padding: 8,
+          boxShadow: "0 12px 26px rgba(0,0,0,0.22)",
+        }}
+      >
+        <div style={{ width: "100%", height: "100%", boxSizing: "border-box", backgroundColor: color(props.theme, "card"), borderRadius: 6, padding: 10, display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ fontSize: 16, fontWeight: 800, color: color(props.theme, "accent") }}>{props.title}</div>
+          <div style={{ flex: 1, display: "flex", alignItems: "flex-end", gap: 8 }}>
+            {props.bars.map((bar, index) => (
+              <div key={bar.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+                <div
+                  style={{
+                    width: "100%",
+                    height: Math.max(4, (bar.value / max) * 70) * barGrow(props.frame, props.fps, index),
+                    backgroundColor: index === 0 ? color(props.theme, "accent") : color(props.theme, "muted"),
+                    borderRadius: 3,
+                  }}
+                />
+                <div style={{ fontSize: 11, fontWeight: 700, color: color(props.theme, "muted") }}>{bar.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div style={{ width: "118%", marginLeft: "-9%", height: 12, borderRadius: 4, backgroundColor: color(props.theme, "line") }} />
+    </div>
+  );
+}
+
+export function CoffeeMug(props: { theme: KitTheme; label?: string; frame: number; fps: number }) {
+  const t = props.frame / props.fps;
+  return (
+    <div style={{ width: "100%", height: "100%", position: "relative", display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
+      {[0, 1, 2].map((index) => {
+        const rise = ((t * 26 + index * 15) % 44);
+        return (
+          <div
+            key={index}
+            style={{
+              position: "absolute",
+              bottom: 66 + rise,
+              left: 20 + index * 12,
+              width: 8,
+              height: 22,
+              borderRadius: 4,
+              backgroundColor: color(props.theme, "line"),
+              opacity: Math.max(0.1, 0.55 - rise / 80),
+            }}
+          />
+        );
+      })}
+      <div
+        data-prop="mug"
+        style={{
+          width: 62,
+          height: 64,
+          border: `5px solid ${color(props.theme, "ink")}`,
+          borderTop: "none",
+          borderRadius: "0 0 14px 14px",
+          backgroundColor: color(props.theme, "white"),
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: 12,
+          fontWeight: 800,
+          color: color(props.theme, "accent"),
+        }}
+      >
+        {props.label ?? ""}
+      </div>
+    </div>
+  );
+}
+
+export function StatCompare(props: {
+  theme: KitTheme;
+  a: { label: string; value: string };
+  b: { label: string; value: string };
+  delta?: string;
+  caption?: string;
+  frame: number;
+  fps: number;
+}) {
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", gap: 8, fontFamily: FONT }}>
+      <div style={{ display: "flex", gap: 14, alignItems: "stretch", flex: 1 }}>
+        {[props.a, props.b].map((item, index) => (
+          <div
+            key={item.label}
+            style={{
+              flex: 1,
+              backgroundColor: index === 0 ? color(props.theme, "accent") : color(props.theme, "card"),
+              border: `3px solid ${color(props.theme, index === 0 ? "accent" : "line")}`,
+              borderRadius: 16,
+              padding: 14,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              gap: 4,
+            }}
+          >
+            <div style={{ fontSize: 20, fontWeight: 800, color: color(props.theme, index === 0 ? "white" : "muted") }}>{item.label}</div>
+            <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1, color: color(props.theme, index === 0 ? "white" : "ink") }}>{item.value}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ fontSize: 26, fontWeight: 600, color: color(props.theme, "muted") }}>{props.caption ?? ""}</div>
+        {props.delta ? <div style={{ fontSize: 26, fontWeight: 800, color: color(props.theme, "accent") }}>{props.delta}</div> : null}
+      </div>
+    </div>
+  );
+}
+
+export function Callout(props: { theme: KitTheme; text: string; sub?: string; frame: number; fps: number }) {
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 10, fontFamily: FONT }}>
+      <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 2, color: color(props.theme, "accent") }}>THE POINT</div>
+      <div
+        style={{
+          alignSelf: "flex-start",
+          backgroundColor: color(props.theme, "highlight"),
+          border: `4px solid ${color(props.theme, "ink")}`,
+          borderRadius: 12,
+          padding: "10px 18px",
+          fontSize: 58,
+          fontWeight: 800,
+          lineHeight: 1.02,
+          color: color(props.theme, "ink"),
+          transform: "rotate(-2deg)",
+          boxShadow: "0 12px 26px rgba(0,0,0,0.18)",
+        }}
+      >
+        {props.text}
+      </div>
+      {props.sub ? <div style={{ fontSize: 30, fontWeight: 600, lineHeight: 1.18, color: color(props.theme, "muted") }}>{props.sub}</div> : null}
+    </div>
+  );
+}
+
+export function CtaQuestion(props: { theme: KitTheme; question: string; cta: string; frame: number; fps: number }) {
+  const pulse = 1 + Math.sin((props.frame / props.fps) * Math.PI * 2) * 0.02;
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 18, fontFamily: FONT }}>
+      <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: 3, color: color(props.theme, "accent") }}>YOUR TURN</div>
+      <div style={{ fontSize: 66, fontWeight: 800, lineHeight: 1.04, color: color(props.theme, "ink") }}>{props.question}</div>
+      <div
+        style={{
+          alignSelf: "flex-start",
+          backgroundColor: color(props.theme, "accent"),
+          color: color(props.theme, "white"),
+          borderRadius: 999,
+          padding: "12px 24px",
+          fontSize: 30,
+          fontWeight: 800,
+          transform: `scale(${pulse})`,
+          transformOrigin: "left center",
+        }}
+      >
+        {props.cta}
+      </div>
+    </div>
+  );
+}
+
+function RigPartView(props: { part: ReturnType<typeof characterParts>[number] }) {
+  const { part } = props;
+  if (part.kind === "circle") {
+    return <circle cx={part.cx} cy={part.cy} r={part.r} fill={part.fill} transform={part.transform} />;
+  }
+  if (part.kind === "ellipse") {
+    return <ellipse cx={part.cx} cy={part.cy} rx={part.rx} ry={part.ry} fill={part.fill} stroke={part.stroke} strokeWidth={part.strokeWidth} transform={part.transform} />;
+  }
+  if (part.kind === "rect") {
+    return (
+      <rect
+        x={part.x}
+        y={part.y}
+        width={part.width}
+        height={part.height}
+        rx={part.rx}
+        fill={part.fill}
+        stroke={part.stroke}
+        strokeWidth={part.strokeWidth}
+        transform={part.transform}
+      />
+    );
+  }
+  return <path d={part.d} fill={part.fill} stroke={part.stroke} strokeWidth={part.strokeWidth} strokeLinecap="round" transform={part.transform} />;
+}
+
+export function Character(props: {
+  theme: KitTheme;
+  pose: Pose;
+  box: EpisodeBox;
+  seed: number;
+  localFrame: number;
+  globalFrame: number;
+  fps: number;
+  skin?: number;
+  hair?: number;
+  hairStyle?: number;
+  glasses?: boolean;
+  mouthFrames?: number[];
+}) {
+  const palette = characterPalette(props.theme);
+  const skin = palette.skins[(props.skin ?? 0) % palette.skins.length];
+  const hair = palette.hairs[(props.hair ?? 0) % palette.hairs.length];
+  const shirt = palette.shirts[(props.skin ?? 0) % palette.shirts.length];
+  const jacket = palette.jackets[(props.hair ?? 0) % palette.jackets.length];
+  const boxWidth = props.box.right - props.box.left;
+  const boxHeight = props.box.bottom - props.box.top;
+  const height = Math.min(boxHeight, boxWidth * 2);
+  const blend = spring({
+    frame: props.localFrame,
+    fps: props.fps,
+    config: { damping: 12, mass: 0.7, stiffness: 120 },
+    durationInFrames: Math.max(1, Math.round(props.fps * 0.4)),
+  });
+  const breathing = Math.sin((props.localFrame / props.fps) * (Math.PI * 2) / 4.5) * 2;
+  const headBob = Math.sin((props.localFrame / props.fps) * (Math.PI * 2) / 3.2) * 1.6;
+  const blink = blinkAt(props.globalFrame, props.fps, props.seed);
+  const mouth: MouthShape = mouthAt(props.globalFrame, props.mouthFrames);
+  const brow: BrowState =
+    props.pose === "surprised" ? "raised" : props.pose === "thinking" ? "worried" : props.pose === "smug" ? "smug" : "neutral";
+  const parts = characterParts({
+    pose: props.pose,
+    fromPose: "standing",
+    poseProgress: Math.max(0, Math.min(1.15, blend)),
+    height,
+    skin,
+    hair,
+    shirt,
+    jacket,
+    accent: color(props.theme, "accent"),
+    trousers: color(props.theme, "ink"),
+    hairStyle: props.hairStyle,
+    brow,
+    mouth,
+    blink,
+    breathing,
+    headBob,
+    glasses: props.glasses,
+  });
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "visible" }}>
+      <svg viewBox="0 0 200 400" width={height * 0.5} height={height} aria-hidden style={{ overflow: "visible" }}>
+        {parts.map((part) => (
+          <RigPartView key={part.id} part={part} />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+export function CaptionTrack(props: { theme: KitTheme; words: TimingWord[]; globalFrame: number; fps: number; fallback: string }) {
+  const time = props.globalFrame / props.fps;
+  const active = props.words.findIndex((word) => time >= word.startSec && time < word.endSec);
+  const anchor = active >= 0 ? active : Math.max(0, props.words.filter((word) => word.startSec <= time).length - 1);
+  const pageSize = 7;
+  const start = Math.max(0, Math.min(Math.max(0, props.words.length - pageSize), anchor - 2));
+  const page = props.words.slice(start, start + pageSize);
+  return (
+    <div
+      data-slot="caption"
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "0 10px",
+        boxSizing: "border-box",
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: color(props.theme, "highlight"),
+          color: color(props.theme, "ink"),
+          fontFamily: FONT,
+          fontSize: 44,
+          fontWeight: 800,
+          lineHeight: 1.12,
+          padding: "12px 22px",
+          borderRadius: 12,
+          textAlign: "center",
+          maxWidth: "100%",
+        }}
+      >
+        {page.length === 0 ? props.fallback : page.map((word, index) => {
+          const isActive = start + index === anchor;
+          return (
+            <span
+              key={`${word.word}-${start + index}`}
+              style={{ color: isActive ? color(props.theme, "accent") : color(props.theme, "ink"), marginRight: 10, textDecoration: isActive ? "underline" : "none" }}
+            >
+              {word.word}
+            </span>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -326,129 +569,175 @@ export function DebugLabel(props: { debug: boolean; theme: KitTheme; label: stri
   );
 }
 
-function slotMotion(scene: FixtureScene, id: string, frame: number, fps: number): EnterMotion {
-  return enterMotion(frame, fps, seedFrom(`${scene.id}:${id}`));
-}
-
-export function SceneView(props: {
-  scene: FixtureScene;
-  frame: number;
-  fps: number;
-  theme: KitTheme;
-  debug?: boolean;
-}) {
-  const { scene, frame, fps, theme } = props;
-  const boxes = new Map(slotBoxes(scene.kind, theme.safeZones).map((box) => [box.id, box]));
-  const box = (id: string): SlotBox => {
-    const found = boxes.get(id);
-    if (!found) throw new Error(`Scene ${scene.id} has no slot ${id}`);
-    return found;
-  };
-  const hasCharacter = boxes.has("character");
-  const characterBox = hasCharacter ? box("character") : undefined;
-  const characterHeight = characterBox
-    ? Math.round(Math.min((characterBox.bottom - characterBox.top) * 0.92, (characterBox.right - characterBox.left) * 2))
-    : 0;
-  const drift = Math.sin((frame / fps) * 1.2) * 4;
-  const push = pushIn(frame, 120, 0.02);
-
+export function CharacterSheet(props: { theme: KitTheme }) {
+  const poses: Pose[] = ["standing", "explain", "point", "shrug", "thinking", "surprised", "smug", "seated"];
+  const cellWidth = 270;
+  const cellHeight = 360;
   return (
-    <div
-      style={{
-        position: "absolute",
-        inset: 0,
-        overflow: "hidden",
-        backgroundColor: color(theme, "paper"),
-        fontFamily: FONT,
-      }}
-    >
-      {scene.kind === "hook" ? (
-        <Slot box={box("title")} motion={slotMotion(scene, "title", frame, fps)}>
-          <InfoPanel theme={theme} kicker={scene.kicker} title={scene.title} body={scene.body} size="hook" accentWord={scene.accentWord} />
-        </Slot>
-      ) : null}
-
-      {scene.kind === "payoff" ? (
-        <Slot box={box("title")} motion={slotMotion(scene, "title", frame, fps)}>
-          <InfoPanel theme={theme} kicker={scene.kicker} title={scene.title} body={scene.body} size="body" accentWord={scene.accentWord} />
-        </Slot>
-      ) : null}
-
-      {scene.kind === "context" || scene.kind === "artifact" ? (
-        <>
-          <Slot box={box("title")} motion={slotMotion(scene, "title", frame, fps)}>
-            <InfoPanel theme={theme} kicker={scene.kicker} title={scene.title} accentWord={scene.accentWord} />
-          </Slot>
-          <Slot box={box("body")} motion={slotMotion(scene, "body", frame, fps)}>
-            <div style={{ fontSize: 40, lineHeight: 1.3, color: color(theme, "muted") }}>{scene.body}</div>
-          </Slot>
-        </>
-      ) : null}
-
-      {scene.kind === "chart" ? (
-        <>
-          <Slot box={box("title")} motion={slotMotion(scene, "title", frame, fps)}>
-            <InfoPanel theme={theme} kicker={scene.kicker} title={scene.title} size="body" />
-          </Slot>
-          <Slot box={box("chart")} motion={slotMotion(scene, "chart", frame, fps)}>
-            <ChartProp theme={theme} points={scene.chart ?? []} frame={frame} fps={fps} />
-          </Slot>
-          <Slot box={box("note")} motion={slotMotion(scene, "note", frame, fps)}>
-            <div style={{ fontSize: 32, color: color(theme, "muted") }}>{scene.body}</div>
-          </Slot>
-        </>
-      ) : null}
-
-      {scene.kind === "quote" ? (
-        <>
-          <Slot box={box("mark")} motion={slotMotion(scene, "mark", frame, fps)}>
-            <QuoteMark theme={theme} />
-          </Slot>
-          <Slot box={box("quote")} motion={slotMotion(scene, "quote", frame, fps)}>
-            <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.12, color: color(theme, "ink") }}>{scene.title}</div>
-          </Slot>
-          <Slot box={box("attribution")} motion={slotMotion(scene, "attribution", frame, fps)}>
-            <div style={{ fontSize: 36, color: color(theme, "muted") }}>{scene.body}</div>
-          </Slot>
-        </>
-      ) : null}
-
-      {scene.kind === "source-card" ? (
-        <>
-          <Slot box={box("title")} motion={slotMotion(scene, "title", frame, fps)}>
-            <InfoPanel theme={theme} kicker={scene.kicker} title={scene.title} size="body" />
-          </Slot>
-          <Slot box={box("body")} motion={slotMotion(scene, "body", frame, fps)}>
-            <div style={{ fontSize: 40, color: color(theme, "muted") }}>{scene.body}</div>
-          </Slot>
-          <Slot box={box("source")} motion={slotMotion(scene, "source", frame, fps)}>
-            <SourceCard theme={theme} publisher={scene.source?.publisher ?? ""} title={scene.source?.title ?? ""} />
-          </Slot>
-        </>
-      ) : null}
-
-      {hasCharacter ? (
-        <Slot box={box("character")} motion={slotMotion(scene, "character", frame, fps)}>
-          <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "flex-end", justifyContent: "center", transform: `scale(${push})` }}>
-            <Character theme={theme} pose={scene.pose} height={characterHeight} seed={seedFrom(scene.id)} drift={drift} />
-          </div>
-        </Slot>
-      ) : null}
-
-      {scene.kind === "artifact" ? (
-        <Slot box={box("prop")} motion={slotMotion(scene, "prop", frame, fps)}>
-          <DocumentProp theme={theme} title={scene.title} body="The reason code says automation." />
-        </Slot>
-      ) : null}
-
-      <Slot box={box("caption")} motion={slotMotion(scene, "caption", frame, fps)}>
-        <CaptionBar theme={theme} text={scene.caption} />
-      </Slot>
-
-      <DebugLabel debug={props.debug === true} theme={theme} label={`${scene.kind} f${frame}`} />
+    <div style={{ position: "absolute", inset: 0, backgroundColor: color(props.theme, "paper"), fontFamily: FONT }}>
+      <div style={{ position: "absolute", left: 60, top: 60, fontSize: 36, fontWeight: 800, color: color(props.theme, "ink") }}>
+        CHARACTER SHEET — 8 poses, 4 brows, 4 mouths, blink
+      </div>
+      {poses.map((pose, index) => (
+        <div
+          key={pose}
+          data-pose={pose}
+          style={{
+            position: "absolute",
+            left: 30 + (index % 4) * cellWidth,
+            top: 150 + Math.floor(index / 4) * cellHeight,
+            width: cellWidth,
+            height: cellHeight,
+          }}
+        >
+          <Character
+            theme={props.theme}
+            pose={pose}
+            box={{ left: 0, right: cellWidth, top: 0, bottom: cellHeight - 34 }}
+            seed={index + 1}
+            localFrame={30}
+            globalFrame={30}
+            fps={30}
+            skin={index % 6}
+            hair={index % 6}
+            hairStyle={index % 6}
+            glasses={index % 3 === 0}
+          />
+          <div style={{ textAlign: "center", fontSize: 22, fontWeight: 700, color: color(props.theme, "muted") }}>{pose}</div>
+        </div>
+      ))}
     </div>
   );
 }
 
-export { DECLARED_OVERLAPS };
-export type { SceneKind };
+export function FixtureWatermark(props: { theme: KitTheme; text: string }) {
+  return (
+    <div
+      data-fixture-watermark="true"
+      style={{
+        position: "absolute",
+        left: 60,
+        top: 60,
+        fontFamily: FONT,
+        fontSize: 20,
+        fontWeight: 800,
+        letterSpacing: 1,
+        color: color(props.theme, "muted"),
+        opacity: 0.8,
+      }}
+    >
+      {props.text}
+    </div>
+  );
+}
+
+function renderComponent(props: {
+  component: ResolvedComponent;
+  theme: KitTheme;
+  scene: ResolvedScene;
+  spec: EpisodeSpec;
+  localFrame: number;
+  globalFrame: number;
+  fps: number;
+}): React.ReactNode {
+  const { component, theme, localFrame, globalFrame, fps, spec } = props;
+  const p = component.props;
+  switch (component.type) {
+    case "BigNumber":
+      return <BigNumber theme={theme} value={str(p, "value")} label={str(p, "label")} sub={str(p, "sub") || undefined} frame={localFrame} fps={fps} />;
+    case "ChartBar":
+      return (
+        <ChartBar
+          theme={theme}
+          title={str(p, "title")}
+          points={(Array.isArray(p.points) ? p.points : []) as Array<{ label: string; value: number }>}
+          delta={str(p, "delta") || undefined}
+          unit={str(p, "unit") || undefined}
+          frame={localFrame}
+          fps={fps}
+        />
+      );
+    case "SourceCard":
+      return <SourceCard theme={theme} label={str(p, "label") || undefined} publisher={str(p, "publisher")} title={str(p, "title")} />;
+    case "PercentFill":
+      return <PercentFill theme={theme} percent={numProp(p, "percent")} label={str(p, "label")} source={str(p, "source") || undefined} frame={localFrame} fps={fps} />;
+    case "Phone":
+      return <Phone theme={theme} notification={str(p, "notification")} buzz={boolProp(p, "buzz")} frame={localFrame} fps={fps} />;
+    case "PunchlineCard":
+      return <PunchlineCard theme={theme} label={str(p, "label")} left={str(p, "left")} right={str(p, "right")} frame={localFrame} fps={fps} />;
+    case "Laptop":
+      return (
+        <Laptop
+          theme={theme}
+          title={str(p, "title")}
+          bars={(Array.isArray(p.bars) ? p.bars : []) as Array<{ label: string; value: number }>}
+          frame={localFrame}
+          fps={fps}
+        />
+      );
+    case "CoffeeMug":
+      return <CoffeeMug theme={theme} label={str(p, "label") || undefined} frame={localFrame} fps={fps} />;
+    case "StatCompare":
+      return (
+        <StatCompare
+          theme={theme}
+          a={(p.a ?? { label: "", value: "" }) as { label: string; value: string }}
+          b={(p.b ?? { label: "", value: "" }) as { label: string; value: string }}
+          delta={str(p, "delta") || undefined}
+          caption={str(p, "caption") || undefined}
+          frame={localFrame}
+          fps={fps}
+        />
+      );
+    case "Callout":
+      return <Callout theme={theme} text={str(p, "text")} sub={str(p, "sub") || undefined} frame={localFrame} fps={fps} />;
+    case "CtaQuestion":
+      return <CtaQuestion theme={theme} question={str(p, "question")} cta={str(p, "cta")} frame={localFrame} fps={fps} />;
+    case "Character":
+      return (
+        <Character
+          theme={theme}
+          pose={(str(p, "pose", "standing") as Pose)}
+          box={component.box}
+          seed={seedFrom(`${props.scene.id}:character`)}
+          localFrame={localFrame}
+          globalFrame={globalFrame}
+          fps={fps}
+          skin={numProp(p, "skin")}
+          hair={numProp(p, "hair")}
+          hairStyle={numProp(p, "hairStyle")}
+          glasses={boolProp(p, "glasses")}
+          mouthFrames={spec.mouthFrames}
+        />
+      );
+    default:
+      return null;
+  }
+}
+
+export function EpisodeSceneView(props: {
+  spec: EpisodeSpec;
+  scene: ResolvedScene;
+  localFrame: number;
+  globalFrame: number;
+  fps: number;
+  debug?: boolean;
+}) {
+  const { spec, scene, localFrame, globalFrame, fps, theme } = { ...props, theme: props.spec.theme };
+  return (
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", backgroundColor: color(theme, "paper"), fontFamily: FONT }}>
+      {scene.components.map((component, index) => (
+        <Slot key={`${scene.id}:${component.type}:${component.slot}`} box={component.box} slot={component.slot} motion={motionFor({ theme, frame: localFrame, fps, index, seed: `${scene.id}:${component.slot}` })}>
+          {renderComponent({ component, theme, scene, spec, localFrame, globalFrame, fps })}
+        </Slot>
+      ))}
+      <Slot box={{ left: spec.captionBand.top > 0 ? 60 : 60, right: 950, top: spec.captionBand.top, bottom: spec.captionBand.bottom }} slot="caption" motion={motionFor({ theme, frame: localFrame, fps, index: 0, seed: `${scene.id}:caption` })}>
+        <CaptionTrack theme={theme} words={scene.words} globalFrame={globalFrame} fps={fps} fallback={scene.caption} />
+      </Slot>
+      <FixtureWatermark theme={theme} text={spec.watermark} />
+      <DebugLabel debug={props.debug === true} theme={theme} label={`${scene.id} f${localFrame}`} />
+    </div>
+  );
+}
+
+export { makeEnvelope };

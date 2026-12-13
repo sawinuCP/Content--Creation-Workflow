@@ -1,0 +1,58 @@
+{
+  "fixture": true,
+  "watermark": "FIXTURE: DO NOT PUBLISH",
+  "episodeId": "episode-d-fixture",
+  "title": "AI didn't cut 21,000 jobs",
+  "fps": 30,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "sentenceIndexes": [0, 1],
+      "spokenText": "Employers attributed almost twenty-one thousand job cuts to AI last month. Sounds like the robots are winning.",
+      "onScreenText": "≈21K job cuts blamed on AI"
+    },
+    {
+      "id": "context",
+      "kind": "context",
+      "sentenceIndexes": [2],
+      "spokenText": "But total layoffs actually dropped forty-one percent from a year ago.",
+      "onScreenText": "Total layoffs fell 41%"
+    },
+    {
+      "id": "percent",
+      "kind": "percent",
+      "sentenceIndexes": [3, 4],
+      "spokenText": "So what gives? In one survey, fifty-nine percent of HR leaders admitted they overstated AI's role.",
+      "onScreenText": "59% of HR leaders overstated AI's role"
+    },
+    {
+      "id": "punchline",
+      "kind": "punchline",
+      "sentenceIndexes": [5],
+      "spokenText": "Because 'the algorithm did it' sounds better than 'we over-hired.' Still, new grads feel it.",
+      "onScreenText": "'The algorithm did it' vs 'we over-hired'"
+    },
+    {
+      "id": "stat",
+      "kind": "stat",
+      "sentenceIndexes": [6],
+      "spokenText": "Recent graduates face five-point-six percent unemployment, versus four-point-one overall.",
+      "onScreenText": "New grads 5.6% vs 4.1% overall"
+    },
+    {
+      "id": "callout",
+      "kind": "callout",
+      "sentenceIndexes": [7],
+      "spokenText": "So AI may matter for hiring, but the label isn't the same as the cause.",
+      "onScreenText": "Label ≠ cause"
+    },
+    {
+      "id": "cta",
+      "kind": "cta",
+      "sentenceIndexes": [8, 9],
+      "spokenText": "Next time you see an AI layoff number, ask who's counting, and what they're selling. What's the vaguest layoff reason you've heard?",
+      "onScreenText": "What's the vaguest layoff reason you've heard?"
+    }
+  ]
+}

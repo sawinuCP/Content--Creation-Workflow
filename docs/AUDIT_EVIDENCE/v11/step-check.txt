@@ -1,0 +1,7 @@
+# cmd: npx tsx scripts/tracker-check.ts
+# date: 2026-12-13T14:41:12.1740170+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+G£ô tracker:check PASSED
+  206 rows validated; all IDs unique; statuses valid; evidence where required.
+# exit: 0
+# seconds: 1.8

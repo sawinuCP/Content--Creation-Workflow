@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "episode-d-fixture",
+  "title": "AI didn't cut 21,000 jobs",
+  "fixture": true,
+  "createdAt": "2026-12-13T00:00:00.000Z",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Employers attributed almost 21,000 job cuts to AI last month.",
+      "kind": "statistic",
+      "numbers": [21000],
+      "sources": [
+        {
+          "sourceId": "src-challenger",
+          "title": "Job Cut Report",
+          "publisher": "Challenger, Gray & Christmas",
+          "excerpt": "TO VERIFY — fixture source stub; the Episode D fixture does not re-verify the publisher excerpt.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Fixture claim from the Episode D script. Source excerpt is a TO VERIFY stub."
+    },
+    {
+      "id": "c2",
+      "text": "Total layoffs actually dropped 41 percent from a year ago.",
+      "kind": "statistic",
+      "numbers": [41],
+      "sources": [
+        {
+          "sourceId": "src-challenger",
+          "title": "Job Cut Report",
+          "publisher": "Challenger, Gray & Christmas",
+          "excerpt": "TO VERIFY — fixture source stub; year-over-year change is not independently re-checked here.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Fixture claim from the Episode D script. Source excerpt is a TO VERIFY stub."
+    },
+    {
+      "id": "c3",
+      "text": "In one survey, 59 percent of HR leaders admitted they overstated AI's role.",
+      "kind": "statistic",
+      "numbers": [59],
+      "sources": [
+        {
+          "sourceId": "src-survey-stub",
+          "title": "HR survey (publisher TO VERIFY)",
+          "publisher": "Survey publisher TO VERIFY",
+          "excerpt": "TO VERIFY — fixture source stub; the survey publisher and sample are not confirmed in this fixture.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "high",
+      "usedInScript": true,
+      "notes": "Fixture claim from the Episode D script. Source excerpt is a TO VERIFY stub."
+    },
+    {
+      "id": "c4",
+      "text": "Recent graduates face 5.6 percent unemployment, versus 4.1 percent overall.",
+      "kind": "statistic",
+      "numbers": [5.6, 4.1],
+      "sources": [
+        {
+          "sourceId": "src-bls-stub",
+          "title": "Unemployment rate (TO VERIFY)",
+          "publisher": "BLS (TO VERIFY)",
+          "excerpt": "TO VERIFY — fixture source stub; the exact BLS table and release date are not confirmed in this fixture.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "high",
+      "usedInScript": true,
+      "notes": "Fixture claim from the Episode D script. Source excerpt is a TO VERIFY stub."
+    }
+  ]
+}
