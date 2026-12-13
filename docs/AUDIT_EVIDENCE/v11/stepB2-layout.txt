@@ -1,0 +1,22 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\b2.cmd
+# date: 2026-12-13T09:59:29.1120934+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/MIHA/you_tube/Content--Creation-Workflow[39m
+
+ [32mG£ô[39m packages/layout-engine/src/layoutEngine.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 09:59:31
+[2m   Duration [22m 804ms[2m (transform 60ms, setup 0ms, collect 57ms, tests 7ms, environment 0ms, prepare 153ms)[22m
+
+warning: in the working copy of 'packages/layout-engine/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/layout-engine/tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+[reconcile/on-origin-master ea13868] fix(layout-engine): import vitest globals, correct gap fixture, add package.json/tsconfig
+ 4 files changed, 43 insertions(+), 1 deletion(-)
+ create mode 100644 packages/layout-engine/package.json
+ create mode 100644 packages/layout-engine/tsconfig.json
+# exit: 0
+# seconds: 3.2

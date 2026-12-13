@@ -1,0 +1,78 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\b1.cmd
+# date: 2026-12-13T09:58:06.8569229+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+---git-diff-gitignore---
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+diff --git a/.gitignore b/.gitignore
+index 078dafe..43966a0 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,31 +1,41 @@
+-n++# Git ignore for Content Workflow
++n++# Dependencies
+ node_modules
+-# Large generated/downloaded runtime data (MFA models, project outputs, archives)
++
++# Build output
++dist
++build
++out/
++
++# Generated / downloaded runtime data (MFA models, project outputs, archives)
+ ContentWorkflow/models
+ ContentWorkflow/projects
+ ContentWorkflow/archives
+ ContentWorkflow/samples
+-tmp_filelist.txt
+-# Model/asset files
+-models/**/*.onnx
+-models/**/*.bin
+-models/**/*.wav
+-models/**/*.mp4
+-models/**/*.mp3
+-venv
+-.spikes
+-external
+-# Project outputs
+-out
+-# Audio/Video renders
++
++# Python
++__pycache__
++.venv/
++venv/
++
++# Models and generated media
++models/
++*.onnx
++*.bin
+ *.wav
+-*.mp4
+ *.mp3
+-*.raw
+-# Logs
++*.mp4
++
++# Local spikes and external downloads
++.spikes
++external
++spikes/external/
++
++# Logs and environment
+ *.log
+-__pycache__
+-*.env
++.env
++.env.*
++!.env.example
++tmp_filelist.txt
++
++# OS
+ .DS_Store
+-dist
+-build
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+[reconcile/on-origin-master 8be96cb] chore(gitignore): ignore generated media, models, venv, outputs
+ 1 file changed, 32 insertions(+), 22 deletions(-)
+# exit: 0
+# seconds: 0.9

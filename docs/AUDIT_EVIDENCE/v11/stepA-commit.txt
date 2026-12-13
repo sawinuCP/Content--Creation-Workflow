@@ -1,0 +1,71 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\a5-commit.cmd
+# date: 2026-12-13T09:54:27.4709681+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/INDEX.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/docker-version.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/env-check.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/ffmpeg-version.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/node-version.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/npm-ci.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/npm-test.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/npm-test2.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/npm-verify.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/npm-version.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/python-version.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/remotion-render.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/selftest.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/step4-failed.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/step5-kokoro.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/step6-mix.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/stepA-fetch.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/stepA-git-branch.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/stepA-git-log-graph.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/stepA-git-remote.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/stepA-git-status.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/stepA-mergebase-main.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/stepA-mergebase.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/stepA-show-stat.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/stepA-switch.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/stepA-tag-branch.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AUDIT_EVIDENCE/v11/tracker-check.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/INVENTORY.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/run-evidence.ps1', LF will be replaced by CRLF the next time Git touches it
+[reconcile/on-origin-master 9937e31] chore: carry over v11 evidence wrapper and inventory
+ 30 files changed, 876 insertions(+), 1 deletion(-)
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/INDEX.md
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/docker-version.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/env-check.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/ffmpeg-version.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/node-version.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/npm-ci.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/npm-test.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/npm-test2.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/npm-verify.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/npm-version.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/python-version.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/remotion-render.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/selftest.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/step4-failed.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/step5-kokoro.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/step6-mix.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/stepA-fetch.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/stepA-git-branch.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/stepA-git-log-graph.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/stepA-git-remote.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/stepA-git-status.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/stepA-mergebase-main.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/stepA-mergebase.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/stepA-show-stat.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/stepA-switch.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/stepA-tag-branch.txt
+ create mode 100644 docs/AUDIT_EVIDENCE/v11/tracker-check.txt
+ create mode 100644 docs/INVENTORY.md
+ create mode 100644 scripts/run-evidence.ps1
+9937e31 chore: carry over v11 evidence wrapper and inventory
+a51c0d1 Add sound design documentation, style reference analysis, and layout engine implementation
+b40bec5 Task 1: create master tracker and support scripts
+a7062af Task A: final green full-suite evidence (292 passed, 2 skipped) and explicit SCRIPT_DRAFT assert
+f90900e Task E/F: fix live-test-plan budget maths; record D-021 review points
+# exit: 0
+# seconds: 0.9

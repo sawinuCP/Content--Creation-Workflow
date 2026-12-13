@@ -1,0 +1,39 @@
+# cmd: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\b4.ps1
+# date: 2026-12-13T10:01:48.8808530+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+=== rm_tmp.md (encoding: unicode) first 5 lines ===
+# REMAINING WORK
+
+## Status A- Phase Table
+
+| Phase | DONE_VERIFIED | REPORTED_DONE | PARTIAL | NOT_STARTED | PARKED_API | BLOCKED_USER | BLOCKED_AGENT | DEFERRED | DROPPED | EXTRA |
+
+=== downgrades.psht (encoding: utf8) first 5 lines ===
+@(
+  @{id="4.17"; newStatus="BLOCKED_AGENT"; reason="esbuild Docker error prevents layoutOverlapGuard implementation; spec exists but guard cannot run"},
+  @{id="4.19"; newStatus="BLOCKED_AGENT"; reason="audioGuard mix not measured; no rendered mix with ducking/SFX to validate"},
+  @{id="6.24"; newStatus="NOT_STARTED"; reason="interactive props (laptop+phone) implementation not yet frame-verified"},
+  @{id="6.26"; newStatus="NOT_STARTED"; reason="layout slot system violates safe zones (found 1840 bottom exceeds 1920 canvas)"},
+
+=== downgrades.ps1 (MISSING on disk) ===
+=== SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md (encoding: utf8) first 5 lines ===
+# Social Media Shorts Automation Blueprint
+
+## Final Local-First Development Specification
+
+**Updated:** 30 November 2026  
+
+[reconcile/on-origin-master 302c998] chore: archive stray root files under docs/archive
+ 3 files changed, 0 insertions(+), 0 deletions(-)
+ rename SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md => docs/archive/SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md (100%)
+ rename downgrades.psht => docs/archive/downgrades.psht (100%)
+ rename rm_tmp.md => docs/archive/rm_tmp.md (100%)
+?? docs/AUDIT_EVIDENCE/v11/stepA-commit.txt
+?? docs/AUDIT_EVIDENCE/v11/stepA-verify.txt
+?? docs/AUDIT_EVIDENCE/v11/stepB1-gitignore.txt
+?? docs/AUDIT_EVIDENCE/v11/stepB1b-bom.txt
+?? docs/AUDIT_EVIDENCE/v11/stepB2-layout.txt
+?? docs/AUDIT_EVIDENCE/v11/stepB3-audio.txt
+?? docs/AUDIT_EVIDENCE/v11/stepB4-archive.txt
+# exit: 0
+# seconds: 1
