@@ -39,3 +39,8 @@ tmp_filelist.txt
 
 # OS
 .DS_Store
+
+# Licensed third-party reference clips (kept locally, never committed)
+assets/style-reference/*
+!assets/style-reference/README.md
+assests/
