@@ -1,0 +1,26 @@
+# cmd: ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,codec_type,width,height,r_frame_rate -of json out/docker-render/visual.mp4
+# date: 2026-12-13T11:45:37.5710626+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1080,
+            "height": 1920,
+            "r_frame_rate": "30/1"
+        }
+    ],
+    "format": {
+        "duration": "3.000000",
+        "size": "20372"
+    }
+}
+# exit: 0
+# seconds: 1.5
