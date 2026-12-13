@@ -1,0 +1,11 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p13\old-duck.cmd
+# date: 2026-12-13T10:47:15.1966138+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+OLD implementation: musicDuckDepthDb=11 ratio=3.55
+speechIntervals=13 gapIntervals=10
+meanSpeechRmsDb=-48.96
+meanGapRmsDb=-45.08
+measuredDuckDepthDb=3.88
+PASS_DEPTH_GE_8=False
+# exit: 1
+# seconds: 1.7

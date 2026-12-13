@@ -26,3 +26,10 @@ reconciliation on branch `reconcile/on-origin-master`.
 - Step D: `stepD1-kokoro-urls.txt`, `stepD2-kokoro-alt.txt`, `stepD3-download.txt`, `stepD4-narration.txt`, `stepD5-measure.txt`
 - Step E: `stepE-mix.txt`
 - Step F: `stepF-skipped.txt`, `stepF-tracker.txt`, `stepF-verify.txt`
+
+## Prompt 13
+
+- Step 1: `step1-old-duck.txt` (old sidechain implementation, 3.88 dB, fails),
+  `step1-mix.txt` (volume-automation ducking, 11.00 dB, PASS). `scripts/stepE-mix.py`
+  was moved to `docs/archive/stepE-mix-p12.py`; `scripts/step1-mix.ts` is the caller
+  for the TypeScript mixer in `packages/media-production-tool/src/`.
