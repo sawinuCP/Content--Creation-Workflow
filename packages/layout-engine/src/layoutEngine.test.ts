@@ -1,4 +1,5 @@
 // Layout Engine tests
+import { describe, it, expect } from 'vitest';
 import { SAFE, slotBbox, componentBbox, minGap, insideSafe, textBoxesGapOk, overlapGuard } from './layoutEngine';
 
 describe('layoutEngine', () => {
@@ -66,7 +67,7 @@ describe('layoutEngine', () => {
     it('returns true when texts have sufficient gap', () => {
       const texts = [
         { left: 0, right: 10, top: 0, bottom: 10 },
-        { left: 20, right: 30, top: 0, bottom: 10 }
+        { left: 40, right: 50, top: 0, bottom: 10 }
       ];
       expect(textBoxesGapOk(texts, 24)).toBe(true);
     });
