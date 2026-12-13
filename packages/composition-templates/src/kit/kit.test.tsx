@@ -109,3 +109,18 @@ describe("visual kit", () => {
     }
   });
 });
+
+import { characterParts, darkenHex } from "./rig";
+
+describe("face colours are theme independent", () => {
+  it("mouth and nose never use the accent colour", () => {
+    const parts = characterParts({
+      pose: "standing", height: 400, skin: "#8A5A36", hair: "#1A1A1A", shirt: "#ffffff",
+      jacket: "#121212", accent: "#1D4ED8", trousers: "#222222",
+    } as never);
+    const mouth = parts.find((p) => p.id === "mouth") as { fill?: string; stroke?: string };
+    const nose = parts.find((p) => p.id === "nose") as { stroke?: string };
+    expect([mouth.fill, mouth.stroke, nose.stroke]).not.toContain("#1D4ED8");
+    expect(nose.stroke).toBe(darkenHex("#8A5A36", 0.6));
+  });
+});

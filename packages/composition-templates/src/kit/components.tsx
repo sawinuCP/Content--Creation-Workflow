@@ -452,6 +452,7 @@ export function Character(props: {
   skin?: number;
   hair?: number;
   hairStyle?: number;
+  jacketIndex?: number;
   glasses?: boolean;
   mouthFrames?: number[];
 }) {
@@ -459,7 +460,7 @@ export function Character(props: {
   const skin = palette.skins[(props.skin ?? 0) % palette.skins.length];
   const hair = palette.hairs[(props.hair ?? 0) % palette.hairs.length];
   const shirt = palette.shirts[(props.skin ?? 0) % palette.shirts.length];
-  const jacket = palette.jackets[(props.hair ?? 0) % palette.jackets.length];
+  const jacket = palette.jackets[(props.jacketIndex ?? props.hair ?? 0) % palette.jackets.length];
   const boxWidth = props.box.right - props.box.left;
   const boxHeight = props.box.bottom - props.box.top;
   const height = Math.min(boxHeight, boxWidth * 2);
@@ -754,23 +755,27 @@ function renderComponent(props: {
       return <Callout theme={theme} text={str(p, "text")} sub={str(p, "sub") || undefined} frame={localFrame} fps={fps} />;
     case "CtaQuestion":
       return <CtaQuestion theme={theme} question={str(p, "question")} cta={str(p, "cta")} frame={localFrame} fps={fps} />;
-    case "Character":
+    case "Character": {
+      const member = Object.values(spec.cast).find((m) => m.appearanceId === str(p, "appearanceId"));
+      if (!member) throw new Error(`Character in ${props.scene.id} has no cast member "${str(p, "appearanceId")}"`);
       return (
         <Character
           theme={theme}
           pose={(str(p, "pose", "standing") as Pose)}
           box={component.box}
-          seed={seedFrom(`${props.scene.id}:character`)}
+          seed={member.seed}
           localFrame={localFrame}
           globalFrame={globalFrame}
           fps={fps}
-          skin={numProp(p, "skin")}
-          hair={numProp(p, "hair")}
-          hairStyle={numProp(p, "hairStyle")}
-          glasses={boolProp(p, "glasses")}
+          skin={member.skin}
+          hair={member.hair}
+          hairStyle={member.hairStyle}
+          jacketIndex={member.jacket}
+          glasses={member.glasses}
           mouthFrames={spec.mouthFrames}
         />
       );
+    }
     default:
       return null;
   }

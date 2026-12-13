@@ -194,11 +194,23 @@ function mouthPart(shape: MouthShape, ink: string): RigPart {
   }
 }
 
+/** Darken a #rrggbb colour by `amount` (0..1). Used so facial features never take the theme accent. */
+export function darkenHex(hex: string, amount: number): string {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return "#3a1f14";
+  const n = Number.parseInt(m[1], 16);
+  const f = 1 - Math.max(0, Math.min(1, amount));
+  const to = (v: number) => Math.round(v * f).toString(16).padStart(2, "0");
+  return `#${to((n >> 16) & 255)}${to((n >> 8) & 255)}${to(n & 255)}`;
+}
+
 export function characterParts(params: CharacterParams): RigPart[] {
   const pose = poseFor(params);
   const skin = params.skin;
   const sleeves = params.jacket;
-  const ink = params.accent;
+  const ink = params.accent; // tie only
+  // Facial features come from the skin tone, never from the theme accent (no blue lips).
+  const faceInk = darkenHex(skin, 0.6);
   const left = arm("left", "left", [72, 112], pose.left);
   const right = arm("right", "right", [128, 112], pose.right);
   const seated = params.seated === true || params.pose === "seated";
@@ -237,8 +249,8 @@ export function characterParts(params: CharacterParams): RigPart[] {
     { id: "pupil-right", kind: "circle", cx: 112, cy: 58 + bob, r: Math.max(0.6, 2.6 * (1 - blink)), fill: params.hair },
     { id: "brow-left", kind: "path", d: browPath("left", params.brow ?? "neutral"), fill: "none", stroke: params.hair, strokeWidth: 2.5, transform: `translate(0 ${bob})` },
     { id: "brow-right", kind: "path", d: browPath("right", params.brow ?? "neutral"), fill: "none", stroke: params.hair, strokeWidth: 2.5, transform: `translate(0 ${bob})` },
-    { id: "nose", kind: "path", d: "M100 62 L96 70 L103 70", fill: "none", stroke: ink, strokeWidth: 1.5 },
-    mouthPart(params.mouth ?? "closed", ink),
+    { id: "nose", kind: "path", d: "M100 62 L96 70 L103 70", fill: "none", stroke: faceInk, strokeWidth: 1.5 },
+    mouthPart(params.mouth ?? "closed", faceInk),
     // arms as two segments plus a hand
     { id: `${left.prefix}-upper`, kind: "rect", x: left.midUpper[0] - 8, y: left.midUpper[1] - 22, width: 16, height: 44, rx: 8, fill: sleeves, transform: `rotate(${pose.left[0]} ${left.midUpper[0]} ${left.midUpper[1]})` },
     { id: `${left.prefix}-lower`, kind: "rect", x: left.midLower[0] - 7, y: left.midLower[1] - 20, width: 14, height: 40, rx: 7, fill: sleeves, transform: `rotate(${pose.left[0] + pose.left[1]} ${left.midLower[0]} ${left.midLower[1]})` },

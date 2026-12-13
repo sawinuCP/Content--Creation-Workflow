@@ -124,3 +124,16 @@ describe("episode D fixture text encoding", () => {
     expect(text).not.toMatch(/%\^|%'|�/);
   });
 });
+
+describe("cast", () => {
+  it("rejects a Character that names an unknown appearanceId", () => {
+    const bad = JSON.parse(JSON.stringify(storyboardFixture));
+    bad.scenes[0].components.find((c: { type: string }) => c.type === "Character").props.appearanceId = "nobody";
+    expect(() => validateStoryboard(bad)).toThrow(/appearanceId/);
+  });
+  it("rejects a cast that is not exactly two people", () => {
+    const bad = JSON.parse(JSON.stringify(storyboardFixture));
+    delete bad.cast.colleague;
+    expect(() => validateStoryboard(bad)).toThrow(/exactly 2/);
+  });
+});
