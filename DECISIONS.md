@@ -160,3 +160,17 @@ Append-only. Each decision records context, choice, and consequence.
   - Run: `docker run --rm --network none --cpus 3 --memory 4g --shm-size 1g -v "<tmp>/slice:/app/slice:ro" -v "<tmp>/out:/out" --entrypoint node content-workflow/remotion-renderer:4.0.548 /app/slice/render.mjs /app/slice/job.json`
   - The render is video-only; host FFmpeg burns captions, mixes audio, normalizes loudness, and runs QC.
 - Consequence: Renders are offline and reproducible on this machine; the image version is pinned in `containers/remotion-renderer/README.md` and the renderer options. Local Remotion is not a supported fallback and must not be presented as one.
+
+## D-020 - Reserved (unused)
+
+- Date: 2026-12-13
+- Context: The decision log jumps from D-019 to D-021; no D-020 entry was ever written.
+- Decision: Reserved, unused. No decision is recorded under this number.
+- Consequence: D-020 stays a gap so that existing references to D-021 and later remain stable.
+
+## D-023 - Captions render inside Remotion
+
+- Date: 2026-12-13
+- Context: Caption styling and placement must use the same theme and slot data as the visual composition. Burning captions on the host with FFmpeg duplicates style logic and lets caption safe-area maths drift from the renderer's.
+- Decision: Captions are rendered inside Remotion as part of the composition, using the theme safe zones and caption style from `config/theme.json`. Host FFmpeg may still export SRT sidecars, but it does not burn captions in the default render path.
+- Consequence: One renderer owns caption geometry and typography; loudnorm, muxing and QC stay on the host, but caption burn-in is no longer a host step.
