@@ -22,3 +22,7 @@ reconciliation on branch `reconcile/on-origin-master`.
 - Step B5: `stepB5-clips.txt`
 - Step B6: `stepB6-decisions.txt`
 - Step B7: `stepB7-verify.txt`
+- Step C: `stepC-docker.txt` — BLOCKED_USER: Docker Desktop Linux engine returns HTTP 500, so no render was attempted
+- Step D: `stepD1-kokoro-urls.txt`, `stepD2-kokoro-alt.txt`, `stepD3-download.txt`, `stepD4-narration.txt`, `stepD5-measure.txt`
+- Step E: `stepE-mix.txt`
+- Step F: `stepF-skipped.txt`, `stepF-tracker.txt`, `stepF-verify.txt`

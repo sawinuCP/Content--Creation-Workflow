@@ -1,0 +1,24 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\f2-skipped-slice.cmd
+# date: 2026-12-13T10:26:16.1396617+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+=== skipIf sites ===
+packages\claude-client\src\live.contract.test.ts:13:describe.skipIf(!live)("live Claude contract", () => {
+packages\media-production-tool\src\remotion.spike.test.ts:22:describe.skipIf(!runSpike)("Remotion Docker 10s spike", () => {
+FINDSTR_EXIT=0
+=== skipped counts from stepB7-verify.txt ===
+[2m Test Files [22m [1m[32m51 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (53)[39m
+[2m      Tests [22m [1m[32m306 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (308)[39m
+=== slice artifact probe ===
+codec_name=h264
+width=1080
+height=1920
+r_frame_rate=30/1
+codec_name=aac
+r_frame_rate=0/0
+duration=12.000000
+size=326700
+FFPROBE_EXIT=0
+slice-report checks: {"actionBarNonBgPixels": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "captionBox": [{"brightPixels": 14846, "x0": 143, "x1": 868, "y0": 1340, "y1": 1469}, {"brightPixels": 14845, "x0": 143, "x1": 868, "y0": 1340, "y1": 1469}, {"brightPixels": 14845, "x0": 143, "x1": 868, "y0": 1340, "y1": 1469}, {"brightPixels": 14846, "x0": 143, "x1": 868, "y0": 1340, "y1": 1469}, {"brightPixels": 15006, "x0": 131, "x1": 874, "y0": 1340, "y1": 1456}, {"brightPixels": 15006, "x0": 131, "x1": 874, "y0": 1340, "y1": 1456}, {"brightPixels": 15006, "x0": 131, "x1": 874, "y0": 1340, "y1": 1456}, {"brightPixels": 15006, "x0": 131, "x1": 874, "y0": 1340, "y1": 1456}, {"brightPixels": 19662, "x0": 134, "x1": 877, "y0": 1340, "y1": 1469}, {"brightPixels": 19662, "x0": 134, "x1": 877, "y0": 1340, "y1": 1469}, {"brightPixels": 19662, "x0": 134, "x1": 877, "y0": 1340, "y1": 1469}, {"brightPixels": 19662, "x0": 134, "x1": 877, "y0": 1340, "y1": 1469}], "captionContrast": [21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21], "dimensions": true, "mouthEnvelope": {"correlation": 0.957, "distinctMouthStates": 6, "mouthDarkPixels": [407, 81, 341, 394, 105, 369, 268, 112, 365, 437, 102, 362], "sampledEnvelope": [0.907, 0.229, 0.879, 0.907, 0.229, 0.879, 0.907, 0.229, 0.879, 0.907, 0.229, 0.879]}, "sourceCard": {"firstFrame": 180, "runFrames": 96, "runSeconds": 3.2, "totalVideoFrames": 360}}
+probe: {"audioCodec": "aac", "durationSec": 12, "fps": 30, "hasAudio": true, "height": 1920, "videoCodec": "h264", "width": 1080}
+# exit: 0
+# seconds: 0.9

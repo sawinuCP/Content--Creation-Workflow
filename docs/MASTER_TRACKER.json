@@ -7,7 +7,7 @@
                                         "id":  "0.01",
                                         "task":  "Git repo, .gitignore, baseline commit",
                                         "status":  "DONE_VERIFIED",
-                                        "evidence":  "commit 3bbba87 (build fix); .gitignore lists ContentWorkflow/models, ContentWorkflow/projects, ContentWorkflow/archives",
+                                        "evidence":  "stepB1-gitignore.txt: merged .gitignore ignores models/, out/, .env, assets/style-reference clips; baseline a51c0d1 plus reconcile commits on reconcile/on-origin-master",
                                         "owner":  "agent",
                                         "effort":  "S",
                                         "depends_on":  ""
@@ -15,8 +15,8 @@
                                     {
                                         "id":  "0.02",
                                         "task":  "One commit per step with the co-author trailer",
-                                        "status":  "DONE_VERIFIED",
-                                        "evidence":  "5 commits this round, each ends with Co-Authored-By: Claude Sonnet 5.5",
+                                        "status":  "PARTIAL",
+                                        "evidence":  "Prompt 11 commits carry the Co-Authored-By trailer; Prompt 12 reconcile commits do not, and history is not rewritten. Trailer required for future commits.",
                                         "owner":  "agent",
                                         "effort":  "S",
                                         "depends_on":  ""
@@ -42,8 +42,8 @@
                                     {
                                         "id":  "0.05",
                                         "task":  "Typecheck passes for all packages",
-                                        "status":  "PARTIAL",
-                                        "evidence":  "tsconfig.typecheck.json works for some packages; others have CommonJS vs ESM issues",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "stepB7-verify.txt: npm run verify ran tsc -p tsconfig.typecheck.json and exited 0",
                                         "owner":  "agent",
                                         "effort":  "M",
                                         "depends_on":  "0.03"
@@ -59,9 +59,9 @@
                                     },
                                     {
                                         "id":  "0.07",
-                                        "task":  "Full test suite green (292 passed, 2 skipped, 0 failed, 49 files)",
+                                        "task":  "Full test suite green (306 passed, 2 skipped, 0 failed, 51 files)",
                                         "status":  "DONE_VERIFIED",
-                                        "evidence":  "test-run.txt: 292 passed | 2 skipped, EXIT 0, 379.93s",
+                                        "evidence":  "stepB7-verify.txt: 51 files passed / 2 skipped; 306 tests passed / 2 skipped; VERIFY_EXIT=0 (134 s)",
                                         "owner":  "agent",
                                         "effort":  "L",
                                         "depends_on":  ""
@@ -69,8 +69,8 @@
                                     {
                                         "id":  "0.08",
                                         "task":  "Name and classify the 2 skipped tests",
-                                        "status":  "NOT_STARTED",
-                                        "evidence":  "not yet identified; look for .skipIf or describe.skip in repo [status changed from NS to NOT_STARTED per Task 2 approval status fix]",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "stepF-skipped.txt: exactly two skipIf sites - packages/claude-client/src/live.contract.test.ts (needs a live API key) and packages/media-production-tool/src/remotion.spike.test.ts (needs Docker + Remotion). Both environment-gated, not failures.",
                                         "owner":  "user",
                                         "effort":  "S",
                                         "depends_on":  "0.07"
@@ -78,8 +78,8 @@
                                     {
                                         "id":  "0.09",
                                         "task":  "npm run verify single command",
-                                        "status":  "NOT_STARTED",
-                                        "evidence":  "no verify script yet; would combine build + typecheck + lint + tests + tracker:check [status changed from NS to NOT_STARTED per Task 2 approval status fix]",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "stepB7-verify.txt: npm run verify = build (18 workspaces) + typecheck + lint (13 skills) + 306 tests + tracker:check (196 rows); VERIFY_EXIT=0",
                                         "owner":  "agent",
                                         "effort":  "M",
                                         "depends_on":  "0.05 0.06 0.08"
@@ -87,8 +87,8 @@
                                     {
                                         "id":  "0.10",
                                         "task":  "Docker + pinned Remotion image: exact build and run commands documented",
-                                        "status":  "NOT_STARTED",
-                                        "evidence":  "D-022 recorded; commands in containers/remotion-renderer/README.md [status changed from PT to NOT_STARTED per Task 2 approval status fix]",
+                                        "status":  "BLOCKED_USER",
+                                        "evidence":  "stepC-docker.txt: Docker Desktop Linux engine returns HTTP 500 (DockerDesktopLinuxEngine); documented build/run commands cannot be validated until the engine is healthy",
                                         "owner":  "agent",
                                         "effort":  "S",
                                         "depends_on":  ""
@@ -114,8 +114,8 @@
                                     {
                                         "id":  "0.13",
                                         "task":  "Archive or remove spike scripts, untrack __pycache__ and api-daemon.log (ask before deleting tracked files)",
-                                        "status":  "NOT_STARTED",
-                                        "evidence":  "not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix]",
+                                        "status":  "PARTIAL",
+                                        "evidence":  "stepB4-archive.txt: rm_tmp.md, downgrades.psht, SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md moved to docs/archive/; stepB5-clips.txt: licensed clips untracked (kept on disk). __pycache__ and api-daemon.log still not handled.",
                                         "owner":  "user",
                                         "effort":  "S",
                                         "depends_on":  ""
@@ -142,16 +142,16 @@
                                         "id":  "0.16",
                                         "task":  "Secrets scan clean; .env ignored; key only via env var",
                                         "status":  "PARTIAL",
-                                        "evidence":  ".env.example exists but not in .gitignore yet; no .env in repo",
+                                        "evidence":  "stepB1-gitignore.txt: .env is ignored and .env.example is tracked; a full secrets scan of history has not been run",
                                         "owner":  "agent",
                                         "effort":  "S",
                                         "depends_on":  ""
                                     },
                                     {
                                         "id":  "0.17",
-                                        "task":  "DECISIONS.md consistent (D-016 marked superseded, D-001..D-022)",
+                                        "task":  "DECISIONS.md consistent (D-016 marked superseded, D-001..D-023)",
                                         "status":  "DONE_VERIFIED",
-                                        "evidence":  "DECISIONS.md has D-019, D-020, D-021; D-022 added this round",
+                                        "evidence":  "stepB6-decisions.txt: D-020 reserved, D-023 added (captions render inside Remotion); D-001..D-023 present, D-016 superseded",
                                         "owner":  "agent",
                                         "effort":  "S",
                                         "depends_on":  ""
@@ -756,7 +756,7 @@
                                         "id":  "4.17",
                                         "task":  "layoutOverlapGuard (objects, text, characters, over time)",
                                         "status":  "BLOCKED_AGENT",
-                                        "evidence":  "esbuild Docker error prevents layoutOverlapGuard implementation; user confirmed D-021 and other decisions; guard to be implemented in 5.2",
+                                        "evidence":  "stepB2-layout.txt: layout-engine test imports and a bad gap fixture fixed, 10 tests pass; the layoutOverlapGuard over time is still unimplemented",
                                         "owner":  "agent",
                                         "effort":  "L",
                                         "depends_on":  "4.01"
@@ -773,8 +773,8 @@
                                     {
                                         "id":  "4.19",
                                         "task":  "audioGuard (loudness, true peak, ducking depth, SFX density, clipping)",
-                                        "status":  "BLOCKED_AGENT",
-                                        "evidence":  "audioGuard mix not measured; user confirmed D-021 and other decisions; mix to be implemented in 5.1",
+                                        "status":  "PARTIAL",
+                                        "evidence":  "stepB3-audio.txt: config/audio.json is real JSON read by mix.ts with tests; stepE-mix.txt: loudness/true-peak/ducking measured. SFX density and clipping guard checks are not implemented as tests.",
                                         "owner":  "agent",
                                         "effort":  "L",
                                         "depends_on":  "4.01"
@@ -919,7 +919,7 @@
                                         "id":  "6.03",
                                         "task":  "Slice render of fixture A with measured checks",
                                         "status":  "DONE_VERIFIED",
-                                        "evidence":  "slice-fixture-a.mp4 (326,700 bytes); slice-report.json (pass: true); 12 frames + contact sheet; render time 45.51s",
+                                        "evidence":  "stepF-slice.txt: docs/AUDIT_EVIDENCE/v6/slice-fixture-a.mp4 probes h264+aac, 1080x1920, 30 fps, 12.0 s; slice-report.json pass=true. Not re-rendered this round because Docker is down (stepC-docker.txt).",
                                         "owner":  "agent",
                                         "effort":  "L",
                                         "depends_on":  "6.01"
@@ -1238,8 +1238,8 @@
                                     {
                                         "id":  "7.02",
                                         "task":  "Local TTS (Kokoro or chosen) weights approval and install",
-                                        "status":  "NOT_STARTED",
-                                        "evidence":  "user decision needed; Kokoro not yet installed on this machine [status changed from BU to NOT_STARTED per Task 2 approval status fix]",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "stepD3-download.txt: kokoro-v1.0.onnx (325,532,387 B) and voices-v1.0.bin (28,214,398 B) from the official model-files-v1.0 release; stepD4-narration.txt: kokoro-onnx 0.3.9 generated 39.019 s with af_sarah",
                                         "owner":  "user",
                                         "effort":  "L",
                                         "depends_on":  ""
@@ -1320,7 +1320,7 @@
                                         "id":  "7.11",
                                         "task":  "Ducking: music under voice, SFX under voice, depth measured",
                                         "status":  "PARTIAL",
-                                        "evidence":  "ducking config written but mix with voice envelope not measured",
+                                        "evidence":  "stepE-mix.txt: sidechain ducking applied from config (ratio 3.55 = 11 dB); integrated bed level drops 2.80 dB under voice. Per-frame duck depth and SFX-specific depth are not measured.",
                                         "owner":  "agent",
                                         "effort":  "M",
                                         "depends_on":  "7.08"
@@ -1328,8 +1328,8 @@
                                     {
                                         "id":  "7.12",
                                         "task":  "Final loudness −14 LUFS and true peak −1 dBTP measured on the mix",
-                                        "status":  "PARTIAL",
-                                        "evidence":  "ducking config written; mix not yet measured but user confirmed decisions",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "stepE-mix.txt: integrated -14.7 LUFS (target -14 +/-1.5), true peak -1.5 dBTP (ceiling -1.0), duration 39.018667 s equals narration; PASS=True. Music/SFX are labelled placeholder sine tones.",
                                         "owner":  "agent",
                                         "effort":  "M",
                                         "depends_on":  "7.08 7.11"
@@ -1355,8 +1355,8 @@
                                     {
                                         "id":  "7.15",
                                         "task":  "Audio-only preview of the mix",
-                                        "status":  "NOT_STARTED",
-                                        "evidence":  "not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix]",
+                                        "status":  "DONE_VERIFIED",
+                                        "evidence":  "stepE-mix.txt: audio-only out/mix-final.wav written, 39.018667 s, -14.7 LUFS; no video stream",
                                         "owner":  "agent",
                                         "effort":  "S",
                                         "depends_on":  ""

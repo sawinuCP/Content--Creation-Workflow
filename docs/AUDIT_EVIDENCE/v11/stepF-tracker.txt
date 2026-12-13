@@ -1,0 +1,25 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\f3-tracker.cmd
+# date: 2026-12-13T10:26:49.7221184+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+
+> content-workflow@0.1.0 tracker:summary
+> tsx scripts/tracker-summary.ts
+
+Wrote C:\MIHA\you_tube\Content--Creation-Workflow\docs\REMAINING_WORK.md
+Rows: 196 across 14 phases (open: 154)
+DONE_VERIFIED: 42
+PARTIAL: 14
+NOT_STARTED: 120
+PARKED_API: 16
+BLOCKED_USER: 2
+BLOCKED_AGENT: 1
+SUMMARY_EXIT=0
+
+> content-workflow@0.1.0 tracker:check
+> tsx scripts/tracker-check.ts
+
+G£ô tracker:check PASSED
+  196 rows validated; all IDs unique; statuses valid; evidence where required.
+CHECK_EXIT=0
+# exit: 0
+# seconds: 4.3
