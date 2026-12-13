@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { FORMAT_IDS, type FormatId } from "@content-workflow/domain-schemas";
 import { contrastRatio, parseHexColor } from "./color.js";
+import { resolveThemeAlias, THEME_PACKS } from "./themeSelector.js";
 
 export const CANVAS = { width: 1080, height: 1920 } as const;
 
@@ -129,13 +130,14 @@ async function readJson<T>(file: string): Promise<T> {
 
 export async function loadV3Configs(repoRoot = repoRootFromConfigModule()): Promise<V3Configs> {
   const configDir = path.join(repoRoot, "config");
-  const [channel, theme, formats, pronunciations, models] = await Promise.all([
+  const [channel, themeResolution, formats, pronunciations, models] = await Promise.all([
     readJson<ChannelConfig>(path.join(configDir, "channel.json")),
-    readJson<ThemeConfig>(path.join(configDir, "theme.json")),
+    resolveThemeAlias(repoRoot),
     readJson<FormatBook>(path.join(configDir, "formats.json")),
     readJson<PronunciationBook>(path.join(configDir, "pronunciations.json")),
     readJson<ModelBook>(path.join(configDir, "models.json")),
   ]);
+  const theme = themeResolution.theme;
   const issues = validateV3Configs({ channel, theme, formats, pronunciations, models });
   if (issues.length > 0) throw new ConfigError(issues);
   return { channel, theme, formats, pronunciations, models };
@@ -185,7 +187,9 @@ export function validateChannel(c: ChannelConfig): string[] {
 
 export function validateTheme(t: ThemeConfig): string[] {
   const issues: string[] = [];
-  if (t.id !== "evidence-office") issues.push("theme.id must be evidence-office");
+  if (!THEME_PACKS.some((pack) => pack.id === t.id)) {
+    issues.push(`theme.id must be one of ${THEME_PACKS.map((pack) => pack.id).join(", ")}`);
+  }
   if (t.font?.family !== "Inter") issues.push("theme.font.family must be Inter");
   const paletteKeys = ["paper", "ink", "accent", "muted", "highlight", "positive", "card"];
   for (const key of paletteKeys) {

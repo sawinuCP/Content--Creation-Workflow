@@ -1,0 +1,64 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p13\s4-themes.cmd
+# date: 2026-12-13T11:01:15.8781335+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+Step 4 theme packs GÇö WCAG, safe zones, alias and selector
+
+packs=paper-office, evidence-navy, teal-office
+
+## paper-office (id=evidence-office, file=config/themes/paper-office.json)
+palette={"paper":"#F5F1E8","ink":"#121212","accent":"#A9321B","muted":"#3B556D","highlight":"#F2C14E","positive":"#1F5C3D","card":"#FFFDF7","line":"#C9C2B2","white":"#FFFFFF"}
+safeZones top=290 bottom=420 left=60 right=130 content=890x1210
+contrast body: ink/paper 16.62:1 min 4.5 PASS
+contrast inverse-body: paper/ink 16.62:1 min 4.5 PASS
+contrast accent-label: accent/paper 5.90:1 min 4.5 PASS
+contrast accent-inverse: white/accent 6.65:1 min 4.5 PASS
+contrast muted-meta: muted/paper 6.88:1 min 4.5 PASS
+contrast highlight-marker: ink/highlight 11.16:1 min 4.5 PASS
+contrast positive-signal: positive/paper 7.01:1 min 4.5 PASS
+contrast source-card: ink/card 18.42:1 min 4.5 PASS
+contrast caption-stroke: paper/ink 16.62:1 min 4.5 PASS
+validation=PASS
+
+## evidence-navy (id=evidence-navy, file=config/themes/evidence-navy.json)
+palette={"paper":"#F3F5FA","ink":"#0E1626","accent":"#1D4ED8","muted":"#44546A","highlight":"#F2C14E","positive":"#1F6B45","card":"#FBFCFE","line":"#C8D1E0","white":"#FFFFFF"}
+safeZones top=290 bottom=420 left=60 right=130 content=890x1210
+contrast body: ink/paper 16.58:1 min 4.5 PASS
+contrast inverse-body: paper/ink 16.58:1 min 4.5 PASS
+contrast accent-label: accent/paper 6.14:1 min 4.5 PASS
+contrast accent-inverse: white/accent 6.70:1 min 4.5 PASS
+contrast muted-meta: muted/paper 7.07:1 min 4.5 PASS
+contrast highlight-marker: ink/highlight 10.77:1 min 4.5 PASS
+contrast positive-signal: positive/paper 5.93:1 min 4.5 PASS
+contrast source-card: ink/card 17.61:1 min 4.5 PASS
+contrast caption-stroke: paper/ink 16.58:1 min 4.5 PASS
+validation=PASS
+
+## teal-office (id=teal-office, file=config/themes/teal-office.json)
+palette={"paper":"#F2F6F5","ink":"#14232B","accent":"#0E6B66","muted":"#3D5A5C","highlight":"#EA9C7C","positive":"#1F5C3D","card":"#FBFDFC","line":"#C3D0CE","white":"#FFFFFF"}
+safeZones top=290 bottom=420 left=60 right=130 content=890x1210
+contrast body: ink/paper 14.77:1 min 4.5 PASS
+contrast inverse-body: paper/ink 14.77:1 min 4.5 PASS
+contrast accent-label: accent/paper 5.82:1 min 4.5 PASS
+contrast accent-inverse: white/accent 6.34:1 min 4.5 PASS
+contrast muted-meta: muted/paper 6.85:1 min 4.5 PASS
+contrast highlight-marker: ink/highlight 7.31:1 min 4.5 PASS
+contrast positive-signal: positive/paper 7.26:1 min 4.5 PASS
+contrast source-card: ink/card 15.75:1 min 4.5 PASS
+contrast caption-stroke: paper/ink 14.77:1 min 4.5 PASS
+validation=PASS
+
+alias config/theme.json -> paper-office (theme id evidence-office)
+
+selector (deterministic, no immediate repeat):
+  episode 1: paper-office
+  episode 2: evidence-navy
+  episode 3: teal-office
+  episode 4: paper-office
+  episode 5: evidence-navy
+  episode 6: teal-office
+unknown-id check: PASS (fail closed)
+
+PASS=true
+
+# exit: 0
+# seconds: 2.2
