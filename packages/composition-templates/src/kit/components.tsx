@@ -178,6 +178,24 @@ export function PercentFill(props: { theme: KitTheme; percent: number; label: st
 export function Phone(props: { theme: KitTheme; notification: string; frame: number; fps: number }) {
   const phase = Math.min(1, props.frame / Math.max(1, props.fps * 0.3));
   const wobble = Math.sin(phase * Math.PI * 6) * 3;
+
+  /** Named anchors in slot pixels for prop interaction. */
+  function anchorsFor(box: { left: number; right: number; top: number; bottom: number }): {
+    keyboard: [number, number];
+    screenEdge: [number, number];
+    handle: [number, number];
+  } {
+    const slotWidth = box.right - box.left;
+    const slotHeight = box.bottom - box.top;
+    // Phone takes most of the slot height; keyboard area at bottom
+    const keyboardY = slotHeight - 24; // 24px above slot bottom
+    const screenEdgeX = slotWidth / 2;
+    const screenEdgeY = 16; // 16px below slot top
+    const handleX = slotWidth / 2;
+    const handleY = slotHeight - 24;
+    return { keyboard: [screenEdgeX, keyboardY], screenEdge: [screenEdgeX, screenEdgeY], handle: [handleX, handleY] };
+  }
+
   return (
     <div
       data-prop="phone"
@@ -274,6 +292,27 @@ export function Laptop(props: {
   const phase = Math.min(1, props.frame / Math.max(1, props.fps * 0.3));
   const pulse = 1 + Math.sin(phase * Math.PI * 2) * 0.05;
 
+  /** Named anchors in slot pixels for prop interaction.
+   *  Slot box has {left, right, top, bottom}; anchors are [x, y] relative to slot top-left. */
+  function anchorsFor(box: { left: number; right: number; top: number; bottom: number }): {
+    keyboard: [number, number];
+    screenEdge: [number, number];
+    handle: [number, number];
+  } {
+    const slotWidth = box.right - box.left;
+    const slotHeight = box.bottom - box.top;
+    // Screen occupies top 60% of slot, keyboard bottom 40%
+    const screenHeight = slotHeight * 0.6;
+    const keyboardY = screenHeight + 8; // 8px below screen top
+    // screenEdge is the top-inner edge of the screen area
+    const screenEdgeX = slotWidth / 2; // centre x
+    const screenEdgeY = 8; // 8px below slot top (top of screen area)
+    // handle is at the bottom of the keyboard area
+    const handleX = slotWidth / 2;
+    const handleY = slotHeight - 8; // 8px above slot bottom
+    return { keyboard: [screenEdgeX, keyboardY], screenEdge: [screenEdgeX, screenEdgeY], handle: [handleX, handleY] };
+  }
+
   return (
     <div
       data-prop="laptop"
@@ -335,6 +374,18 @@ export function Laptop(props: {
 export function CoffeeMug(props: { theme: KitTheme; label?: string; frame: number; fps: number }) {
   const t = props.frame / props.fps;
   const steamPhase = Math.min(1, t % 2); // pulse period of 2 seconds
+
+  /** Named anchors in slot pixels for prop interaction. */
+  function anchorsFor(box: { left: number; right: number; top: number; bottom: number }): {
+    handle: [number, number];
+  } {
+    const slotWidth = box.right - box.left;
+    const slotHeight = box.bottom - box.top;
+    // Mug occupies most of the slot; handle on the right side
+    const handleX = slotWidth - 12; // 12px from slot right
+    const handleY = slotHeight / 2; // vertically centred
+    return { handle: [handleX, handleY] };
+  }
 
   // 2 wavy steam paths whose opacity pulses with frame
   const steamPaths = [
@@ -857,6 +908,56 @@ function renderComponent(props: {
     case "Character": {
       const member = Object.values(spec.cast).find((m) => m.appearanceId === str(p, "appearanceId"));
       if (!member) throw new Error(`Character in ${props.scene.id} has no cast member "${str(p, "appearanceId")}"`);
+      // Parse interact prop: { prop: "laptop"|"phone"|"mug"|"point-at-number"; hand: "left"|"right" }
+      const interactRaw = str(p, "interact");
+      let interact: { prop: string; hand: string } | undefined;
+      if (interactRaw) {
+        try {
+          interact = JSON.parse(interactRaw);
+          if (interact.prop !== "laptop" && interact.prop !== "phone" && interact.prop !== "mug" && interact.prop !== "point-at-number") {
+            interact = undefined;
+          }
+        } catch { interact = undefined; }
+      }
+      // Compute handTargets from interact prop if specified
+      let handTargets: { left?: [number, number]; right?: [number, number] } = undefined;
+      if (interact) {
+        const scale = props.spec.theme.height / 400;
+        const box = component.box; // EpisodeBox in canvas coords
+        // Convert canvas box to slot-relative: left/top are offsets from safe area
+        // Slot pixels: (0,0) is at canvas left+60, top (caption band start area)
+        // We'll use the component box directly converted
+        const anchor: [number, number] = [0, 0]; // default
+        if (interact.prop === "laptop") {
+          // Laptop anchor: use laptop anchorsFor
+          const laptopBox = { left: box.left, right: box.right, top: box.top, bottom: box.bottom };
+          const anchors = Laptop.anchorsFor(laptopBox);
+          // Map hand: "right" -> screenEdge, "left" -> keyboard
+          if (interact.hand === "right") {
+            handTargets = { right: [anchors.screenEdge[0] * scale, anchors.screenEdge[1] * scale] };
+          } else {
+            handTargets = { left: [anchors.keyboard[0] * scale, anchors.keyboard[1] * scale] };
+          }
+        } else if (interact.prop === "phone") {
+          const phoneBox = { left: box.left, right: box.right, top: box.top, bottom: box.bottom };
+          const anchors = Phone.anchorsFor(phoneBox);
+          if (interact.hand === "right") {
+            handTargets = { right: [anchors.screenEdge[0] * scale, anchors.screenEdge[1] * scale] };
+          } else {
+            handTargets = { left: [anchors.keyboard[0] * scale, anchors.keyboard[1] * scale] };
+          }
+        } else if (interact.prop === "mug") {
+          const mugBox = { left: box.left, right: box.right, top: box.top, bottom: box.bottom };
+          const anchors = CoffeeMug.anchorsFor(mugBox);
+          // mug has only "handle" anchor; use it for either hand
+          handTargets = { [interact.hand]: [anchors.handle[0] * scale, anchors.handle[1] * scale] };
+        } else if (interact.prop === "point-at-number") {
+          // point-at-number: hand target at centre of caption area
+          const captionCentreX = 512; // canvas centre x
+          const captionCentreY = 1100; // below caption band
+          handTargets = { [interact.hand]: [captionCentreX * scale, captionCentreY * scale] };
+        }
+      }
       return (
         <Character
           theme={theme}
@@ -872,6 +973,7 @@ function renderComponent(props: {
           jacketIndex={member.jacket}
           glasses={member.glasses}
           mouthFrames={spec.mouthFrames}
+          handTargets={handTargets}
         />
       );
     }
