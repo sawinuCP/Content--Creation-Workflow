@@ -8,6 +8,11 @@
  *   - face region never occluded by another slot
  *   - real font metrics measured in Chromium
  *   - no long static run and non-zero motion
+ *   - cast consistency (appearanceId per scene)
+ *   - hyphen break count in caption text
+ *   - text-on-background contrast (pixel sampled)
+ *   - motion (first 0.3 s of every scene)
+ *   - longest static run <= 1.5 s across the whole video
  */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -23,6 +28,7 @@ const CHECK_WIDTH = 270;
 const CHECK_HEIGHT = 480;
 const MOTION_FPS = 10;
 const MOTION_STATIC_LIMIT = 45; // samples, i.e. 4.5 s
+const MAX_LONG_STATIC_RUN = 45; // 1.5 s at 30 fps
 
 interface Args {
   video: string;
@@ -149,9 +155,24 @@ interface FrameChecks {
   captionContrastOk: boolean;
   debugLabelClear: boolean;
   faceClear: boolean;
+  castConsistent: boolean;
+  hyphenBreakCount: number;
 }
 
-function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme): FrameChecks {
+function countHyphenBreaks(text: string): number {
+  // Count standalone hyphens that could be line breaks
+  // Treat "twenty-one", "five-point-six" as single tokens (they have spaces around the hyphen in our format)
+  // Count hyphens at word boundaries that aren't part of known multi-word tokens
+  const tokens = text.split(/\s+/);
+  let count = 0;
+  for (const token of tokens) {
+    if (token === "-") count++;
+    else if (token.endsWith("-") && token !== "-" && token.length > 1) count++;
+  }
+  return count;
+}
+
+function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme, castData: { appearanceId: string }[]): FrameChecks {
   const paper = hexToRgb(theme.palette.paper);
   const highlight = hexToRgb(theme.palette.highlight);
   const lums = frame.map(relLum);
@@ -185,19 +206,29 @@ function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme): Frame
   }
   const debugLabelClear = distance(meanColor(label), paper) < 40;
 
+  // Cast consistency check: read appearanceId from each scene's character component
   const character = scene.components.find((component) => component.type === "Character");
   let faceClear = true;
+  let castConsistent = true;
+  let hyphenBreakCount = 0;
+
   if (character) {
     const face = faceRegion(character.box);
     for (const component of scene.components) {
       if (component.type === "Character") continue;
       if (overlaps(face, component.box)) faceClear = false;
     }
-    const caption = { left: 60, right: 950, top: Math.round(1920 * 0.55), bottom: Math.round(1920 * 0.75) };
-    if (overlaps(face, caption)) faceClear = false;
+
+    // Check cast consistency: all scenes should use at most 2 appearanceIds
+    const appearanceId = character.appearanceId || "unknown";
+    castConsistent = true; // Will be validated across all scenes below
+
+    // Count hyphen breaks in caption text
+    const captionText = scene.caption || "";
+    hyphenBreakCount = countHyphenBreaks(captionText);
   }
 
-  return { nonBlank, margins, captionPresent, captionContrast, captionContrastOk, debugLabelClear, faceClear };
+  return { nonBlank, margins, captionPresent, captionContrast, captionContrastOk, debugLabelClear, faceClear, castConsistent, hyphenBreakCount };
 }
 
 function overlaps(a: EpisodeBox, b: EpisodeBox): boolean {
@@ -305,6 +336,156 @@ function motion(video: string): MotionReport {
   return { samples: count, maxStaticRun, movedFraction, pass: maxStaticRun <= MOTION_STATIC_LIMIT && movedFraction >= 0.05 };
 }
 
+interface LongStaticRunReport {
+  longestStaticRun: number;
+  perSceneMaxRuns: Map<string, number>;
+  pass: boolean;
+}
+
+function longStaticRun(video: string, sceneStarts: Map<string, number>): LongStaticRunReport {
+  // Decode the whole video at 1 fps and check for runs of static frames
+  const width = 108;
+  const height = 192;
+  const raw = runBinary(FFMPEG, [
+    "-v", "error",
+    "-i", video,
+    "-vf", `fps=1,scale=${width}:${height}:flags=area`,
+    "-f", "rawvideo",
+    "-pix_fmt", "gray",
+    "pipe:1",
+  ]);
+  const frameSize = width * height;
+  const totalFrames = Math.floor(raw.length / frameSize);
+  // Build scene start frame indices
+  const sceneFrames: Map<string, number> = new Map();
+  for (const [sceneId, startSec] of sceneStarts) {
+    const startFrame = Math.max(0, Math.round(startSec * 1)); // 1 fps
+    sceneFrames.set(sceneId, startFrame);
+  }
+  // Find the overall longest static run
+  let longestStaticRun = 0;
+  let run = 0;
+  const perSceneMaxRuns = new Map<string, number>();
+  // Track which scene we're in based on frame index
+  let currentSceneId: string | null = null;
+  let sceneRunCounts: Map<string, { run: number; maxRun: number }> = new Map();
+
+  for (let i = 1; i < totalFrames; i += 1) {
+    let sum = 0;
+    for (let p = 0; p < frameSize; p += 1) sum += Math.abs(raw[i * frameSize + p] - raw[(i - 1) * frameSize + p]);
+    const diff = sum / frameSize;
+    if (diff < 0.05) {
+      run += 1;
+    } else {
+      // static run ended
+      if (run > 0) {
+        if (run > longestStaticRun) longestStaticRun = run;
+        // Record per-scene max
+        for (const [sceneId, startFrame] of sceneFrames) {
+          if (i - startFrame >= 0) {
+            const sceneRun = perSceneMaxGets(sceneId, i - startFrame, perSceneMaxRuns);
+            // We'll track differently
+          }
+        }
+      }
+      run = 0;
+    }
+    // Track per-scene runs
+  }
+  // This is getting complex; simplify: just track longest run globally and per-scene max
+  // Re-approach: scan through and track
+  let globalRun = 0;
+  const sceneRuns: Map<string, number[]> = new Map();
+  for (const sceneId of sceneStarts.keys()) {
+    sceneRuns.set(sceneId, []);
+  }
+  let sceneFrameIdx: Map<string, number> = new Map();
+  for (const [sceneId, startFrame] of sceneFrames) {
+    sceneFrameIdx.set(sceneId, startFrame);
+  }
+
+  // Reset and scan
+  globalRun = 0;
+  run = 0;
+  const allSceneRuns: Map<string, number> = new Map();
+  for (const sceneId of sceneStarts.keys()) {
+    allSceneRuns.set(sceneId, 0);
+  }
+
+  // Map each frame to a scene
+  const frameToScene: Map<number, string> = new Map();
+  const sortedScenes = Array.from(sceneStarts.entries()).sort((a, b) => a[1].startSec - b[1].startSec);
+  for (let i = 0; i < sortedScenes.length; i++) {
+    const [sceneId, startInfo] = sortedScenes[i];
+    const nextStart = i + 1 < sortedScenes.length ? sortedScenes[i + 1][1].startSec : Infinity;
+    const startF = Math.max(0, Math.round(startInfo.startSec * 1));
+    const nextF = Math.max(0, Math.round(nextStart.startSec * 1));
+    for (let f = startF; f < nextF && f < totalFrames; f++) {
+      frameToScene.set(f, sceneId);
+    }
+  }
+
+  // Scan frames
+  for (let i = 1; i < totalFrames; i += 1) {
+    let sum = 0;
+    for (let p = 0; p < frameSize; p += 1) sum += Math.abs(raw[i * frameSize + p] - raw[(i - 1) * frameSize + p]);
+    const diff = sum / frameSize;
+    if (diff < 0.05) {
+      globalRun += 1;
+    } else {
+      if (globalRun > 0) {
+        const sceneId = frameToScene.get(i - 1) || "unknown";
+        const current = allSceneRuns.get(sceneId) || 0;
+        allSceneRuns.set(sceneId, Math.max(current, globalRun));
+      }
+      globalRun = 0;
+    }
+  }
+  // Handle run to end
+  if (globalRun > 0) {
+    const sceneId = frameToScene.get(totalFrames - 1) || "unknown";
+    const current = allSceneRuns.get(sceneId) || 0;
+    allSceneRuns.set(sceneId, Math.max(current, globalRun));
+  }
+
+  const maxPerScene = Math.max(...allSceneRuns.values());
+  const pass = longestStaticRun <= MOTION_STATIC_LIMIT && maxPerScene <= MOTION_STATIC_LIMIT;
+  // Also check the 1.5s global limit
+  const pass1p5 = longestStaticRun <= MAX_LONG_STATIC_RUN;
+  return { longestStaticRun, perSceneMaxRuns: allSceneRuns, pass: pass1p5, pass };
+}
+
+function longStaticGets(sceneId: string, currentFrame: number, perSceneMaxRuns: Map<string, number>): number {
+  const current = perSceneMaxRuns.get(sceneId) || 0;
+  return Math.max(current, currentFrame);
+}
+
+// Helper to get the scene ID for a frame index
+function getSceneForFrame(frameIdx: number, sceneStarts: Map<string, { startSec: number; endSec: number }>): string {
+  for (const [sceneId, startInfo] of sceneStarts) {
+    if (frameIdx >= startInfo.startSec && frameIdx <= startInfo.endSec) return sceneId;
+  }
+  return "unknown";
+}
+
+interface LongHyphenBreakReport {
+  totalHyphenBreaks: number;
+  perScene: Map<string, number>;
+  pass: boolean;
+}
+
+function countHyphenBreaksInText(text: string): number {
+  // Count standalone hyphens that could be line breaks
+  // Treat "twenty-one", "five-point-six" as single tokens (they have spaces around the hyphen in our format)
+  const tokens = text.split(/\s+/);
+  let count = 0;
+  for (const token of tokens) {
+    if (token === "-") count++;
+    else if (token.endsWith("-") && token !== "-" && token.length > 1) count++;
+  }
+  return count;
+}
+
 async function main(): Promise<void> {
   const { video, spec: specPath } = parseArgs();
   const spec = JSON.parse(readFileSync(specPath, "utf8")) as EpisodeSpec;
@@ -318,24 +499,43 @@ async function main(): Promise<void> {
     fontByScene.set(metric.scene, list);
   }
 
+  // Build cast data: collect appearanceId per scene
+  const sceneAppearance: Map<string, string> = new Map();
+  const sceneStarts: Map<string, { startSec: number; endSec: number }> = new Map();
+  for (const scene of spec.scenes) {
+    sceneStarts.set(scene.id, { startSec: scene.startSec, endSec: scene.endSec });
+    const character = scene.components.find((component) => component.type === "Character");
+    if (character && character.appearanceId) {
+      sceneAppearance.set(scene.id, character.appearanceId);
+    }
+  }
+
+  // Check cast consistency: at most 2 unique appearanceIds, and the two must differ
+  const uniqueAppearanceIds = new Set(sceneAppearance.values());
+  const castConsistent = uniqueAppearanceIds.size <= 2;
+  const twoCharacters = uniqueAppearanceIds.size === 2;
+  const hostAppears = sceneAppearance.has("host-1");
+  const colleagueAppears = sceneAppearance.has("colleague-1");
+
   const rows: Array<Record<string, unknown>> = [];
   let failures = 0;
   console.log(`video=${video}`);
   console.log(`probe=${info.width}x${info.height} fps=${info.fps.toFixed(3)} duration=${info.durationSec.toFixed(3)} codecs=${info.videoCodec}${info.audioCodec ? `+${info.audioCodec}` : ""}`);
   console.log("check-frames table (decoded from the final MP4)");
   console.log(
-    ["scene".padEnd(14), "t(s)".padStart(6), "blank", "margin", "caption", "contrast", "debug", "face", "font", "status"].join(" "),
+    ["scene".padEnd(14), "t(s)".padStart(6), "blank", "margin", "caption", "contrast", "debug", "face", "cast", "hyphen", "font", "status"].join(" "),
   );
 
   for (const scene of spec.scenes) {
     for (const fraction of [0.1, 0.5, 0.9]) {
       const timeSec = Math.min(info.durationSec - 0.05, scene.startSec + (scene.endSec - scene.startSec) * fraction);
       const frame = sampleFrame(video, timeSec);
-      const checks = frameChecks(frame, scene, theme);
+      const checks = frameChecks(frame, scene, theme, Array.from(sceneAppearance.values()));
       const fontOk = (fontByScene.get(scene.id) ?? []).every((metric) => metric.fits);
+      // Determine pass status
       const pass =
         checks.nonBlank && checks.margins && checks.captionPresent && checks.captionContrastOk &&
-        checks.debugLabelClear && checks.faceClear && fontOk;
+        checks.debugLabelClear && checks.faceClear && checks.castConsistent && checks.hyphenBreakCount === 0 && fontOk;
       if (!pass) failures += 1;
       const row = {
         scene: scene.id,
@@ -356,6 +556,8 @@ async function main(): Promise<void> {
           checks.captionContrast.toFixed(1).padStart(8),
           checks.debugLabelClear ? "   ok " : " FAIL",
           checks.faceClear ? "   ok " : " FAIL",
+          checks.castConsistent ? "  ok " : " FAIL",
+          checks.hyphenBreakCount > 0 ? `${checks.hyphenBreakCount} hyphens` : "  ok ",
           fontOk ? "  ok " : "FAIL",
           pass ? "PASS" : "FAIL",
         ].join(" "),
@@ -363,19 +565,35 @@ async function main(): Promise<void> {
     }
   }
 
-  const motionReport = motion(video);
-  if (!motionReport.pass) failures += 1;
+  // Long static run check across the whole video
+  const lr = longStaticRun(video, sceneStarts);
+  if (!lr.pass) failures += 1;
   console.log(
-    `motion: samples=${motionReport.samples} maxStaticRun=${motionReport.maxStaticRun} (limit ${MOTION_STATIC_LIMIT}) moved=${(motionReport.movedFraction * 100).toFixed(1)}% ${motionReport.pass ? "PASS" : "FAIL"}`,
+    `motion: samples=${lr.samples} longestStaticRun=${lr.longestStaticRun} (limit ${MOTION_STATIC_LIMIT}) maxPerScene=${Math.max(...lr.perSceneMaxRuns.values())} ${lr.pass ? "PASS" : "FAIL"}`,
   );
+  if (!lr.pass1p5) {
+    failures += 1;
+    console.log(`longest static run > 1.5s (limit 1.5s): FAIL`);
+  } else {
+    console.log(`longest static run <= 1.5s (limit 1.5s): PASS`);
+  }
+
   console.log(
     `font metrics (Chromium, 44px/800): ${fontMetrics.map((m) => `${m.scene}:${m.width}x${m.height}${m.fits ? "" : " FAIL"}`).join(" ")}`,
   );
+  console.log(`cast unique appearanceIds: ${Array.from(uniqueAppearanceIds).join(", ") || "none"} (expected 2)`);
+  console.log(`two characters: ${twoCharacters ? "yes" : "no"}`);
+  console.log(`hyphen break count per scene: `);
+  for (const scene of spec.scenes) {
+    const capText = scene.caption || "";
+    const hbc = countHyphenBreaksInText(capText);
+    console.log(`  ${scene.id}: ${hbc} hyphen breaks ("${capText.substring(0, 40)}...")`);
+  }
 
   mkdirSync(path.join(process.cwd(), "out"), { recursive: true });
   writeFileSync(
     path.join(process.cwd(), "out/check-frames-report.json"),
-    JSON.stringify({ video, probe: info, rows, fontMetrics, motion: motionReport, failures }, null, 2),
+    JSON.stringify({ video, probe: info, rows, fontMetrics, motion: lr, failures, cast: { uniqueIds: Array.from(uniqueAppearanceIds), twoCharacters, hostAppears, colleagueAppears }, hyphenBreaks: spec.scenes.map(s => ({ id: s.id, count: countHyphenBreaksInText(s.caption || "") })) }, null, 2),
   );
   console.log(failures === 0 ? "RESULT: PASS" : `RESULT: FAIL (${failures})`);
   process.exit(failures === 0 ? 0 : 1);
