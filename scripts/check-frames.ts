@@ -185,8 +185,8 @@ function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme, castDa
   for (let y = 0; y < CHECK_HEIGHT; y += 1) for (let x = 0; x < leftCols; x += 1) border.push(frame[y * CHECK_WIDTH + x]);
   const margins = distance(meanColor(border), paper) < 12;
 
-  const bandTop = Math.floor(CHECK_HEIGHT * 0.55);
-  const bandBottom = Math.floor(CHECK_HEIGHT * 0.75);
+  const bandTop = Math.floor(CHECK_HEIGHT * 0.62);
+  const bandBottom = Math.floor(CHECK_HEIGHT * 0.78);
   const band: Rgb[] = [];
   for (let y = bandTop; y < bandBottom; y += 1) {
     for (let x = 0; x < CHECK_WIDTH; x += 1) band.push(frame[y * CHECK_WIDTH + x]);

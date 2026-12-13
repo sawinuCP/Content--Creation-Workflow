@@ -34,10 +34,10 @@ function episodeBoxes(layout: (typeof EPISODE_LAYOUT_IDS)[number]): EpisodeLayou
 }
 
 describe("episode layout rules", () => {
-  it("keeps captions in the 55-75% canvas band", () => {
+  it("keeps captions in the 62-78% canvas band", () => {
     const caption = captionBox();
-    expect(caption.top).toBe(Math.round(CANVAS_HEIGHT * 0.55));
-    expect(caption.bottom).toBe(Math.round(CANVAS_HEIGHT * 0.75));
+    expect(caption.top).toBe(Math.round(CANVAS_HEIGHT * 0.62));
+    expect(caption.bottom).toBe(Math.round(CANVAS_HEIGHT * 0.78));
     expect(CAPTION_BAND.top).toBe(caption.top);
     expect(CAPTION_BAND.bottom).toBe(caption.bottom);
   });

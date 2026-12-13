@@ -136,3 +136,46 @@ describe('layoutEngine', () => {
     });
   });
 });
+import { episodeLayoutGuard, CAPTION_CLEARANCE_PX, type EpisodeLayoutBox } from './layoutEngine';
+
+describe('caption collision rules', () => {
+  const safe = { left: 60, right: 950, top: 290, bottom: 1500 };
+  // Old scene 5 ("stat-compare") geometry: slots were fractions of the whole safe
+  // rectangle and the caption band was 55-75% of the canvas (y 1056-1440).
+  const oldScene5: EpisodeLayoutBox[] = [
+    { id: 'stat', box: { left: 60, right: 558, top: 459, bottom: 921 } },
+    { id: 'source', box: { left: 60, right: 558, top: 943, bottom: 1161 } },
+    { id: 'character', box: { left: 594, right: 950, top: 459, bottom: 1331 }, face: true,
+      faceBox: { left: 594, right: 950, top: 459, bottom: 721 } },
+    { id: 'caption', box: { left: 154, right: 856, top: 1230, bottom: 1353 }, caption: true },
+  ];
+
+  it('fails the old scene 5 with a caption collision and a character covered by the caption', () => {
+    const result = episodeLayoutGuard(() => oldScene5, [0], {
+      safe, canvasHeight: 1920, captionBand: { top: 0.55, bottom: 0.75 },
+    });
+    const codes = result.findings.map((f) => f.code);
+    expect(codes).toContain('LAYOUT_CAPTION_COLLISION');
+    expect(codes).toContain('LAYOUT_CAPTION_COVERS_CHARACTER');
+  });
+
+  it('accepts content that ends at least 24 px above the band', () => {
+    const bandTop = 1920 * 0.62;
+    const ok: EpisodeLayoutBox[] = [
+      { id: 'a', box: { left: 60, right: 500, top: 413, bottom: bandTop - CAPTION_CLEARANCE_PX } },
+      { id: 'caption', box: { left: 154, right: 856, top: 1283, bottom: 1406 }, caption: true },
+    ];
+    const result = episodeLayoutGuard(() => ok, [0], { safe, canvasHeight: 1920 });
+    expect(result.findings.map((f) => f.code)).not.toContain('LAYOUT_CAPTION_COLLISION');
+    expect(result.findings.map((f) => f.code)).not.toContain('LAYOUT_CAPTION_COVERS_CHARACTER');
+  });
+
+  it('flags a box 10 px above the band as too close', () => {
+    const bandTop = 1920 * 0.62;
+    const tooClose: EpisodeLayoutBox[] = [
+      { id: 'a', box: { left: 60, right: 500, top: 413, bottom: bandTop - 10 } },
+    ];
+    const result = episodeLayoutGuard(() => tooClose, [0], { safe, canvasHeight: 1920 });
+    expect(result.findings.map((f) => f.code)).toContain('LAYOUT_CAPTION_COLLISION');
+  });
+});
