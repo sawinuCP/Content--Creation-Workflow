@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "palette-kmeans",
+  "source": "docs/AUDIT_EVIDENCE/v8/clips (green-screen stock reference frames)",
+  "usage": "pixel statistics only; watermarked frames are never composited",
+  "frames": [
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_0001.png",
+      "sha256": "b8596f786cbddd2362f59f5c3316b9f530cd2faf4f1c5eae02f970947f799258",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_0002.png",
+      "sha256": "ceb1bd23ee39eaa56d6862af7d7b158ffab33e0afaee16a071e1addcff190ca3",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_0003.png",
+      "sha256": "9ec76a5fcb8a4f2dcbfe5cc9439086dd37428062b1aaad2a296eb5a6f393275b",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_0004.png",
+      "sha256": "00c6a34c28bce5028429feec441dcf142e547660836aaf92f4a089941e621a1e",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_0005.png",
+      "sha256": "0fdcf136b0460e3853f383cb652a0b65bf58142c3e935f12731405287c63c1bf",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_0006.png",
+      "sha256": "1d747ee07c8d1768ce6ebb2d0b939b10a82cbbb526b27e14d6fd88eba761561a",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_01.png",
+      "sha256": "b8596f786cbddd2362f59f5c3316b9f530cd2faf4f1c5eae02f970947f799258",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_02.png",
+      "sha256": "ceb1bd23ee39eaa56d6862af7d7b158ffab33e0afaee16a071e1addcff190ca3",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_03.png",
+      "sha256": "9ec76a5fcb8a4f2dcbfe5cc9439086dd37428062b1aaad2a296eb5a6f393275b",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_04.png",
+      "sha256": "00c6a34c28bce5028429feec441dcf142e547660836aaf92f4a089941e621a1e",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_05.png",
+      "sha256": "0fdcf136b0460e3853f383cb652a0b65bf58142c3e935f12731405287c63c1bf",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "docs/AUDIT_EVIDENCE/v8/clips/frame_06.png",
+      "sha256": "1d747ee07c8d1768ce6ebb2d0b939b10a82cbbb526b27e14d6fd88eba761561a",
+      "width": 768,
+      "height": 432
+    }
+  ],
+  "k": 5,
+  "sampleCount": 248832,
+  "randomState": 13,
+  "clusters": [
+    {
+      "hex": "#00FE00",
+      "rgb": [
+        0.08,
+        253.9,
+        0.11
+      ],
+      "share": 0.9613,
+      "luminance": 0.7082
+    },
+    {
+      "hex": "#30FA32",
+      "rgb": [
+        48.13,
+        249.78,
+        49.81
+      ],
+      "share": 0.0161,
+      "luminance": 0.6909
+    },
+    {
+      "hex": "#284D5B",
+      "rgb": [
+        40.06,
+        76.8,
+        90.73
+      ],
+      "share": 0.0112,
+      "luminance": 0.0648
+    },
+    {
+      "hex": "#C6E9F6",
+      "rgb": [
+        197.85,
+        232.83,
+        245.87
+      ],
+      "share": 0.0088,
+      "luminance": 0.7681
+    },
+    {
+      "hex": "#EA9C7C",
+      "rgb": [
+        234.23,
+        156.01,
+        123.83
+      ],
+      "share": 0.0026,
+      "luminance": 0.4276
+    }
+  ],
+  "screenKeyCluster": "#00FE00",
+  "tealOffice": {
+    "palette": {
+      "paper": "#F2F6F5",
+      "ink": "#14232B",
+      "accent": "#0E6B66",
+      "muted": "#3D5A5C",
+      "highlight": "#EA9C7C",
+      "positive": "#1F5C3D",
+      "card": "#FBFDFC",
+      "line": "#C3D0CE",
+      "white": "#FFFFFF"
+    },
+    "derivation": {
+      "paper": "measured pale-blue cluster #C6E9F6, lightened",
+      "ink": "measured navy cluster #284D5B, darkened",
+      "accent": "measured green screen key #00FE00, hue-shifted to teal and darkened for WCAG",
+      "muted": "measured navy cluster #284D5B, lightened and desaturated",
+      "highlight": "measured warm skin tone #EA9C7C, used unchanged",
+      "positive": "measured screen key hue, darkened to a deep green",
+      "card": "paper lightened",
+      "line": "muted tinted toward paper",
+      "white": "pure white"
+    },
+    "contrast": [
+      {
+        "id": "body",
+        "fg": "ink",
+        "bg": "paper",
+        "ratio": 14.77,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "id": "inverse-body",
+        "fg": "paper",
+        "bg": "ink",
+        "ratio": 14.77,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "id": "accent-label",
+        "fg": "accent",
+        "bg": "paper",
+        "ratio": 5.82,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "id": "accent-inverse",
+        "fg": "white",
+        "bg": "accent",
+        "ratio": 6.34,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "id": "muted-meta",
+        "fg": "muted",
+        "bg": "paper",
+        "ratio": 6.85,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "id": "highlight-marker",
+        "fg": "ink",
+        "bg": "highlight",
+        "ratio": 7.31,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "id": "positive-signal",
+        "fg": "positive",
+        "bg": "paper",
+        "ratio": 7.26,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "id": "source-card",
+        "fg": "ink",
+        "bg": "card",
+        "ratio": 15.75,
+        "min": 4.5,
+        "pass": true
+      },
+      {
+        "id": "caption-stroke",
+        "fg": "paper",
+        "bg": "ink",
+        "ratio": 14.77,
+        "min": 4.5,
+        "pass": true
+      }
+    ]
+  }
+}

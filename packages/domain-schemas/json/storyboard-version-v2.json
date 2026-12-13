@@ -7,7 +7,7 @@
     "schemaVersion": { "type": "string", "const": "2.0" },
     "version": { "type": "number" },
     "format": { "type": "string", "enum": ["decoder", "job_check", "translator"] },
-    "themeId": { "type": "string", "const": "evidence-office" },
+    "themeId": { "type": "string", "enum": ["evidence-office", "evidence-navy", "teal-office"] },
     "durationMs": { "type": "number" },
     "captionSha256": { "type": "string" },
     "narrationSha256": { "type": "string" },

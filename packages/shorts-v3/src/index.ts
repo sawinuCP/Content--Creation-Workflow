@@ -2,6 +2,7 @@ export * from "./color.js";
 export * from "./config.js";
 export * from "./guards.js";
 export * from "./theme.js";
+export * from "./themeSelector.js";
 export * from "./workflow.js";
 export * from "./gate0.js";
 export * from "./skills.js";

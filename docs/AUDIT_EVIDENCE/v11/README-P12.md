@@ -37,3 +37,8 @@ reconciliation on branch `reconcile/on-origin-master`.
 - Step 3: `step3-segment.txt` (10 sentences, 180 ms gaps, `out/narration-seg.wav`,
   38.972 s), `step3-timing.txt` (`out/timing-episode-d.json`, 105 words,
   mean onset error 25.4 ms, max 70.0 ms, PASS).
+- Step 4: `step4-palette.txt` (k-means k=5 over 12 v8 frames,
+  `docs/AUDIT_EVIDENCE/v13/palette-clips.json`), `step4-themes.txt`
+  (`config/themes/{paper-office,evidence-navy,teal-office}.json`, all 9 contrast
+  pairs pass in all 3 packs, safe zones 890x1210, alias resolves to paper-office,
+  selector rotation verified, unknown id fails closed).

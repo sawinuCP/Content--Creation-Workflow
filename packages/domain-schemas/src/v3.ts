@@ -137,7 +137,7 @@ export type StoryboardVersionV2 = {
   schemaVersion: "2.0";
   version: number;
   format: FormatId;
-  themeId: "evidence-office";
+  themeId: "evidence-office" | "evidence-navy" | "teal-office";
   durationMs: number;
   captionSha256: string;
   narrationSha256: string;
