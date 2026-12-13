@@ -1,31 +1,41 @@
-﻿# Git ignore for Content Workflow
+﻿# Dependencies
 node_modules
-# Large generated/downloaded runtime data (MFA models, project outputs, archives)
+
+# Build output
+dist
+build
+out/
+
+# Generated / downloaded runtime data (MFA models, project outputs, archives)
 ContentWorkflow/models
 ContentWorkflow/projects
 ContentWorkflow/archives
 ContentWorkflow/samples
-tmp_filelist.txt
-# Model/asset files
-models/**/*.onnx
-models/**/*.bin
-models/**/*.wav
-models/**/*.mp4
-models/**/*.mp3
-venv
+
+# Python
+__pycache__
+.venv/
+venv/
+
+# Models and generated media
+models/
+*.onnx
+*.bin
+*.wav
+*.mp3
+*.mp4
+
+# Local spikes and external downloads
 .spikes
 external
-# Project outputs
-out
-# Audio/Video renders
-*.wav
-*.mp4
-*.mp3
-*.raw
-# Logs
+spikes/external/
+
+# Logs and environment
 *.log
-__pycache__
-*.env
+.env
+.env.*
+!.env.example
+tmp_filelist.txt
+
+# OS
 .DS_Store
-dist
-build
