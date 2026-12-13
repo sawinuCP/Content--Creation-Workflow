@@ -1,0 +1,24 @@
+# cmd: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\b6.ps1
+# date: 2026-12-13T10:02:25.2527064+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+  - The render is video-only; host FFmpeg burns captions, mixes audio, normalizes loudness, and runs QC.
+- Consequence: Renders are offline and reproducible on this machine; the image version is pinned in `containers/remotion-renderer/README.md` and the renderer options. Local Remotion is not a supported fallback and must not be presented as one.
+
+## D-020 - Reserved (unused)
+
+- Date: 2026-12-13
+- Context: The decision log jumps from D-019 to D-021; no D-020 entry was ever written.
+- Decision: Reserved, unused. No decision is recorded under this number.
+- Consequence: D-020 stays a gap so that existing references to D-021 and later remain stable.
+
+## D-023 - Captions render inside Remotion
+
+- Date: 2026-12-13
+- Context: Caption styling and placement must use the same theme and slot data as the visual composition. Burning captions on the host with FFmpeg duplicates style logic and lets caption safe-area maths drift from the renderer's.
+- Decision: Captions are rendered inside Remotion as part of the composition, using the theme safe zones and caption style from `config/theme.json`. Host FFmpeg may still export SRT sidecars, but it does not burn captions in the default render path.
+- Consequence: One renderer owns caption geometry and typography; loudnorm, muxing and QC stay on the host, but caption burn-in is no longer a host step.
+warning: in the working copy of 'DECISIONS.md', LF will be replaced by CRLF the next time Git touches it
+[reconcile/on-origin-master bba75f8] docs(decisions): add D-020 (reserved) and D-023 (captions render inside Remotion)
+ 1 file changed, 14 insertions(+)
+# exit: 0
+# seconds: 0.6

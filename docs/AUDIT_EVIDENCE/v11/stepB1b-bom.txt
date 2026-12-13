@@ -1,0 +1,9 @@
+# cmd: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\b1b.ps1
+# date: 2026-12-13T09:58:24.4734743+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+first bytes: 35 32 68
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+[reconcile/on-origin-master 63b0232] style(gitignore): save as UTF-8 without BOM
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+# exit: 0
+# seconds: 0.4

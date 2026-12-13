@@ -1,0 +1,25 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\b3.cmd
+# date: 2026-12-13T10:01:23.5674522+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/MIHA/you_tube/Content--Creation-Workflow[39m
+
+ [32mG£ô[39m packages/media-production-tool/src/audioConfig.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32mG£ô[39m packages/media-production-tool/src/mix.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 701[2mms[22m[39m
+   [33m[2mG£ô[22m[39m music mix[2m > [22mrenders a ducked mix that is quieter than unducked music-only [33m694[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 10:01:26
+[2m   Duration [22m 1.97s[2m (transform 285ms, setup 0ms, collect 428ms, tests 715ms, environment 1ms, prepare 647ms)[22m
+
+warning: in the working copy of 'config/audio.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/media-production-tool/src/audioConfig.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/media-production-tool/src/audioConfig.ts', LF will be replaced by CRLF the next time Git touches it
+[reconcile/on-origin-master 7e624de] feat(audio): real config/audio.json parsed and read by the mixer, with tests
+ 6 files changed, 125 insertions(+), 61 deletions(-)
+ create mode 100644 packages/media-production-tool/src/audioConfig.test.ts
+ create mode 100644 packages/media-production-tool/src/audioConfig.ts
+# exit: 0
+# seconds: 5

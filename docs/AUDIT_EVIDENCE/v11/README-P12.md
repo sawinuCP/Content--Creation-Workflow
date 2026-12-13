@@ -1,0 +1,24 @@
+# Prompt 12 evidence (v11 wrapper)
+
+Every `.txt` file in this folder was written by `scripts/run-evidence.ps1` during the Prompt 12
+reconciliation on branch `reconcile/on-origin-master`.
+
+## Superseded Prompt 11 files (kept for history, do not cite)
+
+- `step5-kokoro.txt` — Prompt 11. The WAV it describes was a 45 s sine-tone placeholder, not Kokoro
+  output; the Kokoro model files were missing. Not Kokoro evidence.
+- `step6-mix.txt` — Prompt 11. Its own index records -28.0 LUFS and -0.8 dBTP, both failing the
+  Step 6 pass conditions. Superseded by Step E.
+- `npm-*.txt`, `docker-version.txt`, `remotion-render.txt`, `tracker-check.txt` — Prompt 11 runs made
+  on the unrelated `main` line. History only.
+
+## Prompt 12 evidence
+
+- Step A: `stepA-*.txt`
+- Step B1: `stepB1-gitignore.txt`, `stepB1b-bom.txt`
+- Step B2: `stepB2-layout.txt`
+- Step B3: `stepB3-audio.txt`
+- Step B4: `stepB4-archive.txt`
+- Step B5: `stepB5-clips.txt`
+- Step B6: `stepB6-decisions.txt`
+- Step B7: `stepB7-verify.txt`

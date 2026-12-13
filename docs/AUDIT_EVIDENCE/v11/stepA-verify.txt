@@ -1,0 +1,20 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\a6-verify.cmd
+# date: 2026-12-13T09:54:36.3178289+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+9937e31 chore: carry over v11 evidence wrapper and inventory
+a51c0d1 Add sound design documentation, style reference analysis, and layout engine implementation
+b40bec5 Task 1: create master tracker and support scripts
+a7062af Task A: final green full-suite evidence (292 passed, 2 skipped) and explicit SCRIPT_DRAFT assert
+f90900e Task E/F: fix live-test-plan budget maths; record D-021 review points
+9d69e63 Task D: real Remotion slice render with pixel measurements
+---renderer-src---
+contract.ts
+prepare-assets.ts
+render.ts
+Root.tsx
+Short.tsx
+---status---
+?? docs/AUDIT_EVIDENCE/v11/stepA-commit.txt
+?? docs/AUDIT_EVIDENCE/v11/stepA-verify.txt
+# exit: 0
+# seconds: 0.2

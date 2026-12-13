@@ -1,0 +1,90 @@
+# cmd: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Lap.lk\AppData\Local\Temp\opencode\p12\b5.ps1
+# date: 2026-12-13T10:02:08.9297252+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+=== assets/style-reference on disk ===
+README.md
+sample(1).mp4
+sample(2).mp4
+sample(3).mp4
+sample(4).mp4
+sample(5).mp4
+sample(6).mp4
+sample(7).mp4
+sample.mp4
+=== assests/style-reference on disk ===
+sample(1).mp4
+sample(2).mp4
+sample(3).mp4
+sample(4).mp4
+sample(5).mp4
+sample(6).mp4
+sample(7).mp4
+sample.mp4
+=== tracked before (git ls-files) ===
+assests/style-reference/sample(1).mp4
+assests/style-reference/sample(2).mp4
+assests/style-reference/sample(3).mp4
+assests/style-reference/sample(4).mp4
+assests/style-reference/sample(5).mp4
+assests/style-reference/sample(6).mp4
+assests/style-reference/sample(7).mp4
+assests/style-reference/sample.mp4
+assets/style-reference/sample(1).mp4
+assets/style-reference/sample(2).mp4
+assets/style-reference/sample(3).mp4
+assets/style-reference/sample(4).mp4
+assets/style-reference/sample(5).mp4
+assets/style-reference/sample(6).mp4
+assets/style-reference/sample(7).mp4
+assets/style-reference/sample.mp4
+=== untracking (git rm --cached -r; files stay on disk) ===
+rm 'assests/style-reference/sample(1).mp4'
+rm 'assests/style-reference/sample(2).mp4'
+rm 'assests/style-reference/sample(3).mp4'
+rm 'assests/style-reference/sample(4).mp4'
+rm 'assests/style-reference/sample(5).mp4'
+rm 'assests/style-reference/sample(6).mp4'
+rm 'assests/style-reference/sample(7).mp4'
+rm 'assests/style-reference/sample.mp4'
+rm 'assets/style-reference/sample(1).mp4'
+rm 'assets/style-reference/sample(2).mp4'
+rm 'assets/style-reference/sample(3).mp4'
+rm 'assets/style-reference/sample(4).mp4'
+rm 'assets/style-reference/sample(5).mp4'
+rm 'assets/style-reference/sample(6).mp4'
+rm 'assets/style-reference/sample(7).mp4'
+rm 'assets/style-reference/sample.mp4'
+=== tracked after ===
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'assets/style-reference/README.md', LF will be replaced by CRLF the next time Git touches it
+=== commit ===
+[reconcile/on-origin-master dbb382e] chore: untrack licensed style-reference clips (kept on disk), add README
+ 18 files changed, 10 insertions(+)
+ delete mode 100644 assests/style-reference/sample(1).mp4
+ delete mode 100644 assests/style-reference/sample(2).mp4
+ delete mode 100644 assests/style-reference/sample(3).mp4
+ delete mode 100644 assests/style-reference/sample(4).mp4
+ delete mode 100644 assests/style-reference/sample(5).mp4
+ delete mode 100644 assests/style-reference/sample(6).mp4
+ delete mode 100644 assests/style-reference/sample(7).mp4
+ delete mode 100644 assests/style-reference/sample.mp4
+ create mode 100644 assets/style-reference/README.md
+ delete mode 100644 assets/style-reference/sample(1).mp4
+ delete mode 100644 assets/style-reference/sample(2).mp4
+ delete mode 100644 assets/style-reference/sample(3).mp4
+ delete mode 100644 assets/style-reference/sample(4).mp4
+ delete mode 100644 assets/style-reference/sample(5).mp4
+ delete mode 100644 assets/style-reference/sample(6).mp4
+ delete mode 100644 assets/style-reference/sample(7).mp4
+ delete mode 100644 assets/style-reference/sample.mp4
+=== status ===
+?? docs/AUDIT_EVIDENCE/v11/stepA-commit.txt
+?? docs/AUDIT_EVIDENCE/v11/stepA-verify.txt
+?? docs/AUDIT_EVIDENCE/v11/stepB1-gitignore.txt
+?? docs/AUDIT_EVIDENCE/v11/stepB1b-bom.txt
+?? docs/AUDIT_EVIDENCE/v11/stepB2-layout.txt
+?? docs/AUDIT_EVIDENCE/v11/stepB3-audio.txt
+?? docs/AUDIT_EVIDENCE/v11/stepB4-archive.txt
+?? docs/AUDIT_EVIDENCE/v11/stepB5-clips.txt
+# exit: 0
+# seconds: 1.4
