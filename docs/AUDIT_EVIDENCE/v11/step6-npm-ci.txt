@@ -1,0 +1,20 @@
+# cmd: npm ci
+# date: 2026-12-13T11:26:14.3658216+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+
+added 323 packages, and audited 347 packages in 35s
+
+61 packages are looking for funding
+  run `npm fund` for details
+
+12 vulnerabilities (3 moderate, 7 high, 2 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+# exit: 0
+# seconds: 36.2

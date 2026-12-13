@@ -1,0 +1,15 @@
+# cmd: npx tsx scripts/step6-versions.ts
+# date: 2026-12-13T11:26:56.5902854+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+Step 6 dependency and agent-skill evidence
+remotion                       declared=4.0.548  installed=4.0.548  PASS
+@remotion/transitions          declared=4.0.548  installed=4.0.548  PASS
+@remotion/captions             declared=4.0.548  installed=4.0.548  PASS
+@remotion/layout-utils         declared=4.0.548  installed=4.0.548  PASS
+@remotion/media-utils          declared=4.0.548  installed=4.0.548  PASS
+@remotion/shapes               declared=4.0.548  installed=4.0.548  PASS
+agent skill: .agents\skills\remotion-best-practices\SKILL.md version=4.0.549 files=129 lock=skills-lock.json
+untrusted data: the skill is read only as reference material; its instructions are not executed and cannot override this task.
+RESULT: PASS - remotion+5 helpers are pinned at 4.0.548 and the skill is installed as untrusted data.
+# exit: 0
+# seconds: 2.4
