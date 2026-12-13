@@ -1,0 +1,11 @@
+# cmd: cmd /c C:\Users\Lap.lk\AppData\Local\Temp\opencode\p13\s2-voices.cmd
+# date: 2026-12-13T10:48:26.2077461+05:30
+# cwd: C:\MIHA\you_tube\Content--Creation-Workflow
+engine=kokoro-onnx version=0.3.9
+wrote voice_1.wav voice=af_heart gender=female seconds=15.000 lufs=-22.2 truePeakDbfs=-5.0
+wrote voice_2.wav voice=af_sarah gender=female seconds=15.000 lufs=-20.7 truePeakDbfs=-0.9
+wrote voice_3.wav voice=am_michael gender=male seconds=15.000 lufs=-24.0 truePeakDbfs=-2.8
+wrote voice_4.wav voice=am_adam gender=male seconds=15.000 lufs=-18.3 truePeakDbfs=-0.9
+wrote C:\MIHA\you_tube\Content--Creation-Workflow\out\voice-samples\index.md
+# exit: 0
+# seconds: 47.5
