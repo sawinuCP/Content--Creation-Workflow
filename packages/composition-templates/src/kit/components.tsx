@@ -1,4 +1,6 @@
 import React from "react";
+import { darkenHex } from "./rig.js";
+import { idleWeight, walkIn } from "./actingMath.js";
 import { spring } from "remotion";
 import { measureText } from "@remotion/layout-utils";
 import {
@@ -455,6 +457,10 @@ export function Character(props: {
   jacketIndex?: number;
   glasses?: boolean;
   mouthFrames?: number[];
+  /** Canvas point (px) the chosen hand reaches toward; clamped to the arm's reach. */
+  reach?: { hand: "left" | "right"; x: number; y: number };
+  lookTarget?: "camera" | "prop" | "other";
+  enter?: "left" | "right";
 }) {
   const palette = characterPalette(props.theme);
   const skin = palette.skins[(props.skin ?? 0) % palette.skins.length];
@@ -476,7 +482,18 @@ export function Character(props: {
   const mouth: MouthShape = mouthAt(props.globalFrame, props.mouthFrames);
   const brow: BrowState =
     props.pose === "surprised" ? "raised" : props.pose === "thinking" ? "worried" : props.pose === "smug" ? "smug" : "neutral";
+  const scale = height / 400;
+  const svgLeft = (props.box.left + props.box.right) / 2 - height * 0.25;
+  const svgTop = props.box.bottom - height;
+  const handTargets = props.reach
+    ? { [props.reach.hand]: [(props.reach.x - svgLeft) / scale, (props.reach.y - svgTop) / scale] as [number, number] }
+    : undefined;
+  const idle = idleWeight(props.localFrame, props.fps);
+  const walk = walkIn(props.enter, props.localFrame, { centerX: (props.box.left + props.box.right) / 2, halfWidth: height * 0.25 });
   const parts = characterParts({
+    handTargets,
+    lookTarget: props.lookTarget,
+    legSwingDeg: walk.leftLegDeg,
     pose: props.pose,
     fromPose: "standing",
     poseProgress: Math.max(0, Math.min(1.15, blend)),
@@ -496,8 +513,8 @@ export function Character(props: {
     glasses: props.glasses,
   });
   return (
-    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "visible" }}>
-      <svg viewBox="0 0 200 400" width={height * 0.5} height={height} aria-hidden style={{ overflow: "visible" }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "visible", transform: `translateX(${(walk.offsetX + idle.shiftPx).toFixed(2)}px)` }}>
+      <svg viewBox="0 0 200 400" width={height * 0.5} height={height} aria-hidden style={{ overflow: "visible", transform: `rotate(${idle.torsoDeg.toFixed(3)}deg)`, transformOrigin: "50% 100%" }}>
         {parts.map((part) => (
           <RigPartView key={part.id} part={part} />
         ))}
@@ -771,6 +788,9 @@ function renderComponent(props: {
           hair={member.hair}
           hairStyle={member.hairStyle}
           jacketIndex={member.jacket}
+          reach={reachFor(p, props.scene, spec)}
+          lookTarget={reachFor(p, props.scene, spec) ? "prop" : "camera"}
+          enter={(str(p, "enter") || undefined) as "left" | "right" | undefined}
           glasses={member.glasses}
           mouthFrames={spec.mouthFrames}
         />
@@ -779,6 +799,58 @@ function renderComponent(props: {
     default:
       return null;
   }
+}
+
+export const FLOOR_TOP = 1000;
+export const FLOOR_BOTTOM = 1166;
+
+/** Quiet office backdrop (wall line, floor band, one small wall object). Pure SVG, behind everything. */
+export function OfficeBackdrop(props: { theme: KitTheme; variant: number }) {
+  const paper = color(props.theme, "paper");
+  const line = color(props.theme, "line");
+  const floor = darkenHex(paper, 0.07);
+  const v = ((props.variant % 3) + 3) % 3;
+  return (
+    <svg data-layer="bg" viewBox="0 0 1080 1920" width={1080} height={1920} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
+      <rect x={0} y={FLOOR_TOP} width={1080} height={FLOOR_BOTTOM - FLOOR_TOP} fill={floor} />
+      <rect x={0} y={FLOOR_TOP - 6} width={1080} height={6} fill={line} />
+      {v === 0 ? (
+        <g stroke={line} strokeWidth={4} fill="none">
+          <rect x={800} y={310} width={150} height={190} rx={6} />
+          <line x1={875} y1={310} x2={875} y2={500} />
+          <line x1={800} y1={405} x2={950} y2={405} />
+        </g>
+      ) : null}
+      {v === 1 ? (
+        <g stroke={line} strokeWidth={4} fill="none">
+          <circle cx={875} cy={380} r={62} />
+          <line x1={875} y1={380} x2={875} y2={336} />
+          <line x1={875} y1={380} x2={905} y2={392} />
+        </g>
+      ) : null}
+      {v === 2 ? (
+        <g stroke={line} strokeWidth={4} fill="none">
+          <rect x={790} y={310} width={160} height={200} rx={4} />
+          <line x1={790} y1={380} x2={950} y2={380} />
+          <line x1={790} y1={450} x2={950} y2={450} />
+        </g>
+      ) : null}
+    </svg>
+  );
+}
+
+/** Canvas point a Character reaches for, derived from the named prop component in the same scene. */
+function reachFor(p: Record<string, unknown>, scene: ResolvedScene, _spec: EpisodeSpec) {
+  const interact = p.interact as { prop?: string; hand?: "left" | "right" } | undefined;
+  if (!interact?.prop) return undefined;
+  const target = scene.components.find((c) => c.type === interact.prop);
+  if (!target) return undefined;
+  const { box } = target;
+  const w = box.right - box.left;
+  const h = box.bottom - box.top;
+  // Laptop: keyboard edge; Phone/Mug: centre of the object.
+  const y = target.type === "Laptop" ? box.top + h * 0.8 : box.top + h * 0.5;
+  return { hand: interact.hand ?? "left", x: box.left + w * 0.5, y };
 }
 
 export function EpisodeSceneView(props: {
@@ -792,6 +864,7 @@ export function EpisodeSceneView(props: {
   const { spec, scene, localFrame, globalFrame, fps, theme } = { ...props, theme: props.spec.theme };
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", backgroundColor: color(theme, "paper"), fontFamily: FONT }}>
+      <OfficeBackdrop theme={theme} variant={seedFrom(scene.id)} />
       {scene.components.map((component, index) => (
         <Slot key={`${scene.id}:${component.type}:${component.slot}`} box={component.box} slot={component.slot} motion={motionFor({ theme, frame: localFrame, fps, index, seed: `${scene.id}:${component.slot}` })}>
           {renderComponent({ component, theme, scene, spec, localFrame, globalFrame, fps })}

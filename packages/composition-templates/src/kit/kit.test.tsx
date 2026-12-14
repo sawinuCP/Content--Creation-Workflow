@@ -124,3 +124,20 @@ describe("face colours are theme independent", () => {
     expect(nose.stroke).toBe(darkenHex("#8A5A36", 0.6));
   });
 });
+
+import { OfficeBackdrop, FLOOR_BOTTOM } from "./components";
+import { CAPTION_BAND } from "./episodeLayout";
+import { renderToStaticMarkup } from "react-dom/server";
+
+describe("office backdrop", () => {
+  it("is a bg layer, has all 3 variants, and stays above the caption band", () => {
+    const html = (v: number) => renderToStaticMarkup(<OfficeBackdrop theme={spec().theme} variant={v} />);
+    expect(html(0)).toContain('data-layer="bg"');
+    expect(new Set([0, 1, 2].map(html)).size).toBe(3);
+    expect(FLOOR_BOTTOM + 24).toBeLessThanOrEqual(CAPTION_BAND.top * 1920);
+    for (const v of [0, 1, 2]) {
+      const ys = [...html(v).matchAll(/\b(?:y|cy|y1|y2)="(\d+(?:\.\d+)?)"/g)].map((m) => Number(m[1]));
+      expect(Math.max(...ys)).toBeLessThanOrEqual(FLOOR_BOTTOM);
+    }
+  });
+});

@@ -137,3 +137,12 @@ describe("cast", () => {
     expect(() => validateStoryboard(bad)).toThrow(/exactly 2/);
   });
 });
+
+describe("character interaction", () => {
+  it("rejects interact with a prop the scene does not contain", () => {
+    const bad = JSON.parse(JSON.stringify(storyboardFixture));
+    const scene = bad.scenes.find((s: { components: { type: string }[] }) => s.components.some((c) => c.type === "Laptop"));
+    scene.components.find((c: { type: string }) => c.type === "Character").props.interact = { prop: "Phone", hand: "left" };
+    expect(() => validateStoryboard(bad)).toThrow(/interacts with Phone/);
+  });
+});

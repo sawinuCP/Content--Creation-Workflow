@@ -47,8 +47,14 @@
         }
       ],
       "soundCues": [
-        { "cue": "pop", "wordIndex": 3 },
-        { "cue": "record-scratch", "wordIndex": 14 }
+        {
+          "cue": "pop",
+          "wordIndex": 3
+        },
+        {
+          "cue": "record-scratch",
+          "wordIndex": 14
+        }
       ]
     },
     {
@@ -63,8 +69,14 @@
             "title": "Layoffs, indexed",
             "unit": "index",
             "points": [
-              { "label": "AI-blamed", "value": 100 },
-              { "label": "Total", "value": 59 }
+              {
+                "label": "AI-blamed",
+                "value": 100
+              },
+              {
+                "label": "Total",
+                "value": 59
+              }
             ],
             "delta": "−41%"
           }
@@ -87,7 +99,12 @@
           }
         }
       ],
-      "soundCues": [{ "cue": "whoosh", "wordIndex": 17 }]
+      "soundCues": [
+        {
+          "cue": "whoosh",
+          "wordIndex": 17
+        }
+      ]
     },
     {
       "id": "s3-percent",
@@ -116,11 +133,20 @@
           "slot": "character",
           "props": {
             "pose": "shrug",
-            "appearanceId": "colleague-1"
+            "appearanceId": "colleague-1",
+            "interact": {
+              "prop": "Phone",
+              "hand": "left"
+            }
           }
         }
       ],
-      "soundCues": [{ "cue": "ping", "wordIndex": 34 }]
+      "soundCues": [
+        {
+          "cue": "ping",
+          "wordIndex": 34
+        }
+      ]
     },
     {
       "id": "s4-punchline",
@@ -142,27 +168,47 @@
           "props": {
             "title": "Hiring dashboard",
             "bars": [
-              { "label": "AI", "value": 100 },
-              { "label": "Total", "value": 59 },
-              { "label": "Grads", "value": 74 }
+              {
+                "label": "AI",
+                "value": 100
+              },
+              {
+                "label": "Total",
+                "value": 59
+              },
+              {
+                "label": "Grads",
+                "value": 74
+              }
             ]
           }
         },
         {
           "type": "CoffeeMug",
           "slot": "mug",
-          "props": { "label": "HIRING" }
+          "props": {
+            "label": "HIRING"
+          }
         },
         {
           "type": "Character",
           "slot": "character",
           "props": {
             "pose": "smug",
-            "appearanceId": "host-1"
+            "appearanceId": "host-1",
+            "interact": {
+              "prop": "Laptop",
+              "hand": "left"
+            }
           }
         }
       ],
-      "soundCues": [{ "cue": "record-scratch", "wordIndex": 46 }]
+      "soundCues": [
+        {
+          "cue": "record-scratch",
+          "wordIndex": 46
+        }
+      ]
     },
     {
       "id": "s5-stat",
@@ -173,8 +219,14 @@
           "type": "StatCompare",
           "slot": "stat",
           "props": {
-            "a": { "label": "New grads", "value": "5.6%" },
-            "b": { "label": "Overall", "value": "4.1%" },
+            "a": {
+              "label": "New grads",
+              "value": "5.6%"
+            },
+            "b": {
+              "label": "Overall",
+              "value": "4.1%"
+            },
             "delta": "+1.5 pts",
             "caption": "unemployment rate"
           }
@@ -197,7 +249,12 @@
           }
         }
       ],
-      "soundCues": [{ "cue": "pop", "wordIndex": 62 }]
+      "soundCues": [
+        {
+          "cue": "pop",
+          "wordIndex": 62
+        }
+      ]
     },
     {
       "id": "s6-callout",
@@ -221,7 +278,12 @@
           }
         }
       ],
-      "soundCues": [{ "cue": "paper", "wordIndex": 76 }]
+      "soundCues": [
+        {
+          "cue": "paper",
+          "wordIndex": 76
+        }
+      ]
     },
     {
       "id": "s7-cta",
@@ -245,7 +307,12 @@
           }
         }
       ],
-      "soundCues": [{ "cue": "pop", "wordIndex": 100 }]
+      "soundCues": [
+        {
+          "cue": "pop",
+          "wordIndex": 100
+        }
+      ]
     }
   ]
 }
