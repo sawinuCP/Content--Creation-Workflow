@@ -44,3 +44,4 @@ tmp_filelist.txt
 assets/style-reference/*
 !assets/style-reference/README.md
 assests/
+review/*.png

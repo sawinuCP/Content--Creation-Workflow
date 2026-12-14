@@ -5,7 +5,7 @@ export default defineConfig({
     dedupe: ["react", "react-dom"],
   },
   test: {
-    include: ["packages/*/src/**/*.test.ts", "packages/*/src/**/*.test.tsx", "apps/*/src/**/*.test.ts", "apps/*/src/**/*.test.tsx"],
+    include: ["packages/*/src/**/*.test.ts", "packages/*/src/**/*.test.tsx", "apps/*/src/**/*.test.ts", "apps/*/src/**/*.test.tsx", "scripts/**/*.test.ts"],
     environment: "node",
     testTimeout: 60000,
     env: {

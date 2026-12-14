@@ -1,38 +1,19 @@
-import { describe, it, expect } from "vitest";
-// We test the size-check logic inline since the script uses require('fs')
-// and we can't import the full script in vitest easily.
+import { describe, expect, it } from "vitest";
+import { isValidStill, reviewHtml } from "./reviewPackLib.js";
 
-describe("review-pack size check", () => {
-  it("rejects a 1-byte buffer", () => {
-    // 1-byte buffer is below the 20 KB minimum
-    const fs = require("fs");
-    const MIN_PNG_SIZE = 20 * 1024;
-    // The minimum size is 20 * 1024 = 20480 bytes
-    expect(MIN_PNG_SIZE).toBe(20480);
-    // A 1-byte file should be rejected
-    const tempFile = "/tmp/test-1byte-tmp.png";
-    require("fs").writeFileSync(tempFile, Buffer.alloc(1));
-    const stats = require("fs").statSync(tempFile);
-    expect(stats.size).toBe(1);
-    expect(stats.size > MIN_PNG_SIZE).toBe(false);
-    // Clean up
-    try {
-      require("fs").unlinkSync(tempFile);
-    } catch {}
-  });
-
-  it("accepts a 30 KB buffer", () => {
-    const MIN_PNG_SIZE = 20 * 1024;
-    // A 30 KB buffer is above the 20 KB minimum
-    expect(MIN_PNG_SIZE).toBe(20480);
-    const tempFile = "/tmp/test-30kb-tmp.png";
-    require("fs").writeFileSync(tempFile, Buffer.alloc(30 * 1024));
-    const stats = require("fs").statSync(tempFile);
-    expect(stats.size).toBe(30 * 1024);
-    expect(stats.size > MIN_PNG_SIZE).toBe(true);
-    // Clean up
-    try {
-      require("fs").unlinkSync(tempFile);
-    } catch {}
+const png = (n: number) => {
+  const b = new Uint8Array(n);
+  b.set([0x89, 0x50, 0x4e, 0x47]);
+  return b;
+};
+describe("review pack stills", () => {
+  it("rejects a 1-byte file", () => expect(isValidStill(new Uint8Array(1))).toBe(false));
+  it("rejects 30 KB that is not a PNG", () => expect(isValidStill(new Uint8Array(30 * 1024))).toBe(false));
+  it("accepts a 30 KB PNG", () => expect(isValidStill(png(30 * 1024))).toBe(true));
+  it("html lists every second and links the video", () => {
+    const html = reviewHtml([1, 4], "../out/final-episode-d.mp4");
+    expect(html).toContain("still-01s.png");
+    expect(html).toContain("still-04s.png");
+    expect(html).toContain("final-episode-d.mp4");
   });
 });

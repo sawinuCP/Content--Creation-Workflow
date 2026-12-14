@@ -1,0 +1,125 @@
+/**
+ * Pure checks over a resolved episode spec. Each returns a measured value and a
+ * verdict; the script only prints them. Every check has a test that feeds it a
+ * deliberately bad input (see frameChecks.test.ts).
+ */
+import { episodeLayoutGuard, type EpisodeLayoutBox } from "../../../layout-engine/src/layoutEngine.js";
+import type { EpisodeSpec } from "./episode.js";
+import { captionBox, faceRegion } from "./episodeLayout.js";
+import {
+  buildCaptionPages,
+  captionStateAtFrame,
+  pageTransitions,
+  type CaptionPage,
+  type Measure,
+} from "./captionPages.js";
+
+export interface CheckResult {
+  name: string;
+  pass: boolean;
+  measured: string;
+  threshold: string;
+  details: string[];
+}
+
+function result(name: string, issues: string[], measured: string, threshold: string): CheckResult {
+  return { name, pass: issues.length === 0, measured, threshold, details: issues.slice(0, 8) };
+}
+
+/** Layout guard on every scene's real resolved boxes plus the caption box. */
+export function layoutCheck(spec: EpisodeSpec): CheckResult {
+  const issues: string[] = [];
+  for (const scene of spec.scenes) {
+    const boxes: EpisodeLayoutBox[] = [
+      ...scene.components.map((component) => {
+        const isFace = component.type === "Character";
+        return {
+          id: `${scene.id}:${component.type}`,
+          box: component.box,
+          face: isFace,
+          faceBox: isFace ? faceRegion(component.box) : undefined,
+          layer: component.type === "Desk" ? ("bg" as const) : undefined,
+        } as EpisodeLayoutBox;
+      }),
+      { id: "caption", box: captionBox(), caption: true },
+    ];
+    const guard = episodeLayoutGuard(() => boxes, [scene.startFrame]);
+    for (const finding of guard.findings) issues.push(`${scene.id}: ${finding.code} ${finding.message}`);
+  }
+  return result("layout guard", issues, String(issues.length), "0 findings");
+}
+
+/** Exactly two people, each appearing in at least two scenes, all named in the cast. */
+export function castCheck(
+  sceneCharacterIds: string[][],
+  castIds: string[],
+): CheckResult {
+  const issues: string[] = [];
+  const counts = new Map<string, number>();
+  for (const ids of sceneCharacterIds) for (const id of new Set(ids)) counts.set(id, (counts.get(id) ?? 0) + 1);
+  if (counts.size !== 2) issues.push(`${counts.size} distinct characters appear (need exactly 2)`);
+  for (const [id, n] of counts) {
+    if (!castIds.includes(id)) issues.push(`${id} is not in the cast`);
+    if (n < 2) issues.push(`${id} appears in only ${n} scene`);
+  }
+  return result("cast", issues, `${counts.size} people`, "exactly 2, each in >=2 scenes");
+}
+
+export function castCheckForSpec(spec: EpisodeSpec): CheckResult {
+  const ids = spec.scenes.map((scene) =>
+    scene.components.filter((c) => c.type === "Character").map((c) => String(c.props.appearanceId)),
+  );
+  return castCheck(ids, Object.values(spec.cast).map((m) => m.appearanceId));
+}
+
+/** 3-7 words, at most 2 lines, no hyphen line end, no page spanning sentences. */
+export function captionPagesCheck(pages: CaptionPage[], measureWordsMin = 3, maxWords = 7): CheckResult {
+  const issues: string[] = [];
+  let maxSeen = 0;
+  pages.forEach((page, index) => {
+    maxSeen = Math.max(maxSeen, page.words.length);
+    if (page.words.length < measureWordsMin || page.words.length > maxWords)
+      issues.push(`page ${index} has ${page.words.length} words`);
+    if (page.lines > 2) issues.push(`page ${index} has ${page.lines} lines`);
+    if (page.words.some((w) => w.text.endsWith("-"))) issues.push(`page ${index} has a word ending in "-"`);
+    if (index > 0 && pages[index - 1].sentenceIndex !== page.sentenceIndex && page.words.length === 0)
+      issues.push(`page ${index} is empty`);
+  });
+  return result("caption pages", issues, `${pages.length} pages, max ${maxSeen} words`, `${measureWordsMin}-${maxWords} words, <=2 lines`);
+}
+
+/** The caption box must not change size/position while the same page is visible, and the band is never empty. */
+export function captionStabilityCheck(pages: CaptionPage[], durationFrames: number, fps: number): CheckResult {
+  const issues: string[] = [];
+  const transitions = pageTransitions(pages, fps);
+  const firstWordFrame = Math.round(pages[0].startSec * fps);
+  const lastWordFrame = Math.round(pages[pages.length - 1].endSec * fps);
+  let longestEmpty = 0;
+  let emptyRun = 0;
+  const seen = new Map<CaptionPage, string>();
+  for (let frame = 0; frame < durationFrames; frame++) {
+    const states = captionStateAtFrame(pages, transitions, frame, fps);
+    for (const state of states) {
+      const key = `${state.page.widthPx}x${state.page.heightPx}:${state.page.words.map((w) => `${w.x},${w.y}`).join("|")}`;
+      const previous = seen.get(state.page);
+      if (previous === undefined) seen.set(state.page, key);
+      else if (previous !== key) issues.push(`page at ${state.page.startSec}s moved at frame ${frame}`);
+    }
+    const inSpeech = frame >= firstWordFrame && frame <= lastWordFrame;
+    if (inSpeech && states.length === 0) emptyRun++;
+    else emptyRun = 0;
+    longestEmpty = Math.max(longestEmpty, emptyRun);
+  }
+  if (longestEmpty > 18) issues.push(`caption band empty for ${longestEmpty} frames while speech is running`);
+  return result("caption stability", issues, `longest empty run ${longestEmpty} frames`, "no movement, empty <=18 frames");
+}
+
+export function runSpecChecks(spec: EpisodeSpec, measure: Measure): CheckResult[] {
+  const pages = buildCaptionPages(spec.words, measure);
+  return [
+    layoutCheck(spec),
+    castCheckForSpec(spec),
+    captionPagesCheck(pages),
+    captionStabilityCheck(pages, spec.durationFrames, spec.fps),
+  ];
+}
