@@ -7,6 +7,7 @@
  *   npm run episode-d -- --theme evidence-navy
  *   npm run episode-d -- --skip-build     # reuse the pinned image
  */
+import { audioIsAudible, parseVolumeDetect } from "./audioProbe.js";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -110,6 +111,9 @@ function mux(theme: ThemeId, visual: string): string {
       "-map", "1:a:0",
       "-c:v", "copy",
       "-c:a", "aac",
+      "-profile:a", "aac_low",
+      "-ar", "48000",
+      "-ac", "2",
       "-b:a", "192k",
       "-shortest",
       "-movflags", "+faststart",
@@ -171,7 +175,7 @@ function main(): void {
 
   const { spec, timingSource } = buildSpec(options);
   log("fixtures", `timing=${timingSource} scenes=${spec.scenes.length} frames=${spec.durationFrames} mouthFrames=${spec.mouthFrames?.length ?? 0}`);
-  log("captions", "rendered inside the composition (55-75% band)");
+  log("captions", "rendered inside the composition (62-78% band)");
 
   const specPath = path.join(out, `episode-spec-${options.theme}.json`);
   writeFileSync(specPath, JSON.stringify(spec, null, 2));
@@ -202,6 +206,10 @@ function main(): void {
 
   const finalPath = mux(options.theme, visual);
   log("mux", path.relative(root, finalPath));
+  const probe = spawnSync(FFMPEG, ["-hide_banner", "-i", finalPath, "-vn", "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" });
+  const volume = parseVolumeDetect(probe.stderr ?? "");
+  log("audio", volume ? `mean ${volume.meanDb} dB, max ${volume.maxDb} dB` : "volumedetect failed");
+  if (!audioIsAudible(volume)) throw new Error(`final video audio is silent or too quiet (${JSON.stringify(volume)})`);
 
   contactSheet(options.theme, spec, finalPath);
   motionStrip(options.theme, spec, finalPath);
