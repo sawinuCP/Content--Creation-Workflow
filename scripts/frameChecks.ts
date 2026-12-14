@@ -3,16 +3,16 @@
  * verdict; the script only prints them. Every check has a test that feeds it a
  * deliberately bad input (see frameChecks.test.ts).
  */
-import { episodeLayoutGuard, type EpisodeLayoutBox } from "../../../layout-engine/src/layoutEngine.js";
-import type { EpisodeSpec } from "./episode.js";
-import { captionBox, faceRegion } from "./episodeLayout.js";
+import { episodeLayoutGuard, type EpisodeLayoutBox } from "../packages/layout-engine/src/layoutEngine.js";
+import type { EpisodeSpec } from "../packages/composition-templates/src/kit/episode.js";
+import { captionBox, faceRegion } from "../packages/composition-templates/src/kit/episodeLayout.js";
 import {
   buildCaptionPages,
   captionStateAtFrame,
   pageTransitions,
   type CaptionPage,
   type Measure,
-} from "./captionPages.js";
+} from "../packages/composition-templates/src/kit/captionPages.js";
 
 export interface CheckResult {
   name: string;
@@ -38,7 +38,7 @@ export function layoutCheck(spec: EpisodeSpec): CheckResult {
           box: component.box,
           face: isFace,
           faceBox: isFace ? faceRegion(component.box) : undefined,
-          layer: component.type === "Desk" ? ("bg" as const) : undefined,
+          
         } as EpisodeLayoutBox;
       }),
       { id: "caption", box: captionBox(), caption: true },
