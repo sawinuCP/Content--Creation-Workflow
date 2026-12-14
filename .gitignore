@@ -45,3 +45,4 @@ assets/style-reference/*
 !assets/style-reference/README.md
 assests/
 review/*.png
+.venv-earshot/

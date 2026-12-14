@@ -7,7 +7,7 @@
  * out/mix-index.txt.
  */
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { runProcess } from "@content-workflow/media-production-tool";
 import {
@@ -16,6 +16,9 @@ import {
   duckVolumeFilter,
   measureDuckDepthDb,
 } from "@content-workflow/media-production-tool";
+
+import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
+import { enforceMinGap, padGraph, sfxFilterGraph, type PlacedCue } from "./sfxTrack.js";
 
 const ROOT = process.cwd();
 const FF = process.env.FFMPEG_PATH ?? "ffmpeg";
@@ -77,46 +80,41 @@ async function main(): Promise<void> {
   const narrationDuration = await ffprobeDuration(narrationWav);
   const d = narrationDuration.toFixed(6);
 
-  // Placeholder bed and SFX (same labelled placeholders as Prompt 12).
-  await runProcess(FF, [
-    "-y",
-    "-hide_banner",
-    "-loglevel",
-    "error",
-    "-f",
-    "lavfi",
-    "-i",
-    `sine=frequency=220:sample_rate=48000:duration=${d}`,
-    "-ac",
-    "2",
-    "-c:a",
-    "pcm_s16le",
-    path.join(ROOT, "out", "music-bed.wav"),
-  ]);
+  // Music bed: a soft synthetic pad (replace out/music-bed.wav with licensed music any time).
   await runProcess(
     FF,
-    [
-      "-y",
-      "-hide_banner",
-      "-loglevel",
-      "error",
-      "-f",
-      "lavfi",
-      "-i",
-      "sine=frequency=1200:sample_rate=48000:duration=0.15",
-      "-filter_complex",
-      "[0:a]asplit=3[a][b][c];[a]adelay=200|200[x];[b]adelay=10000|10000[y];" +
-        `[c]adelay=20000|20000[z];[x][y][z]amix=inputs=3:duration=longest,apad=whole_dur=${d}[out]`,
-      "-map",
-      "[out]",
-      "-ac",
-      "2",
-      "-c:a",
-      "pcm_s16le",
-      path.join(ROOT, "out", "sfx.wav"),
-    ],
+    ["-y", "-hide_banner", "-loglevel", "error", "-filter_complex", padGraph(narrationDuration), "-map", "[out]", "-ac", "2", "-c:a", "pcm_s16le", path.join(ROOT, "out", "music-bed.wav")],
     { allowFilterGraph: true },
   );
+
+  // SFX: the real cues from out/sfx (make them with scripts/make-sfx.py), placed at their word times.
+  const fixtures = loadEpisodeFixtures(ROOT);
+  const placed: PlacedCue[] = [];
+  const missing: string[] = [];
+  for (const scene of fixtures.storyboard.scenes) {
+    for (const cue of scene.soundCues) {
+      const file = path.join(ROOT, "out", "sfx", `${cue.cue}.wav`);
+      const word = fixtures.timing.words[cue.wordIndex];
+      if (!word) throw new Error(`cue ${cue.cue} in ${scene.id} points at missing word ${cue.wordIndex}`);
+      if (await access(file).then(() => false).catch(() => true)) {
+        if (!missing.includes(cue.cue)) missing.push(cue.cue);
+        continue;
+      }
+      placed.push({ file, timeSec: word.startSec });
+    }
+  }
+  if (missing.length > 0 || placed.length === 0) {
+    throw new Error(`missing sound cues in out/sfx: ${missing.join(", ") || "all"}. Run: python scripts/make-sfx.py`);
+  }
+  const spaced = enforceMinGap(placed, cfg.sfxMinGapMs);
+  for (const d of spaced.dropped) console.log(`sfx: dropped ${path.basename(d.file)} at ${d.timeSec.toFixed(2)} s (closer than ${cfg.sfxMinGapMs} ms to the previous cue)`);
+  const sfxGraph = sfxFilterGraph(spaced.kept, narrationDuration);
+  await runProcess(
+    FF,
+    ["-y", "-hide_banner", "-loglevel", "error", ...sfxGraph.inputs.flatMap((f) => ["-i", f]), "-filter_complex", sfxGraph.filter, "-map", "[out]", "-ac", "2", "-c:a", "pcm_s16le", path.join(ROOT, "out", "sfx.wav")],
+    { allowFilterGraph: true },
+  );
+  console.log(`sfx: ${spaced.kept.length} cues placed at ${spaced.kept.map((c) => c.timeSec.toFixed(2)).join(", ")} s`);
 
   // Stems: one gain stage per bus from config/audio.json.
   const renderStem = async (input: string, output: string, gainDb: number): Promise<void> => {
@@ -262,7 +260,7 @@ async function main(): Promise<void> {
   const lines = [
     "Step 1 audible mix — ducking measured per Prompt 13 definition",
     "",
-    "Bed/SFX: out/music-bed.wav is a 220 Hz sine; out/sfx.wav is three 1200 Hz pings.",
+    "Bed/SFX: out/music-bed.wav is a synthetic Cmaj7 pad; out/sfx.wav holds the Earshot cues placed at their word times.",
     `Narration: ${path.relative(ROOT, narrationWav)} (Kokoro, Step 3 segmented)`,
     "",
     `config/audio.json: ${JSON.stringify(cfg)}`,
