@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import paperOffice from "../../../../config/themes/paper-office.json";
-import { buildEpisodeSpec } from "./episode.js";
-import { loadEpisodeFixtures } from "./episodeLoad.js";
-import { buildCaptionPages, type CaptionPage } from "./captionPages.js";
+import paperOffice from "../config/themes/paper-office.json";
+import { buildEpisodeSpec } from "../packages/composition-templates/src/kit/episode.js";
+import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
+import { buildCaptionPages, type CaptionPage } from "../packages/composition-templates/src/kit/captionPages.js";
 import { captionPagesCheck, captionStabilityCheck, castCheck, layoutCheck, runSpecChecks } from "./frameChecks.js";
-import type { KitTheme } from "./theme.js";
+import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
 
 const measure = (text: string) => text.length * 44 * 0.6;
 function spec() {

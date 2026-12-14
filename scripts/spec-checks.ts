@@ -6,7 +6,7 @@ import path from "node:path";
 import { readFileSync } from "node:fs";
 import { buildEpisodeSpec } from "../packages/composition-templates/src/kit/episode.js";
 import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
-import { runSpecChecks } from "../packages/composition-templates/src/kit/frameChecks.js";
+import { runSpecChecks } from "./frameChecks.js";
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
 
 const root = process.cwd();
