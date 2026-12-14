@@ -1,8 +1,8 @@
 {
   "voiceLevelDb": 0,
-  "musicLevelDb": -18,
+  "musicLevelDb": -8,
   "musicDuckDepthDb": 11,
-  "sfxLevelDb": -24,
+  "sfxLevelDb": -12,
   "sfxDuckDepthDb": 6,
   "sfxMinGapMs": 1500,
   "roomToneLevelDb": -36,
