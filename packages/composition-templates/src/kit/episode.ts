@@ -210,6 +210,13 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
       if (component.type !== "Character") continue;
       const id = component.props.appearanceId;
       assert(typeof id === "string" && castIds.has(id), `scene ${scene.id} Character needs appearanceId from the cast, got ${String(id)}`);
+      const interact = component.props.interact as { prop?: string } | undefined;
+      if (interact) {
+        assert(
+          scene.components.some((c) => c.type === interact.prop),
+          `scene ${scene.id} Character interacts with ${String(interact.prop)} but the scene has no such component`,
+        );
+      }
     }
     assert(!seen.has(scene.id), `duplicate scene id ${scene.id}`);
     seen.add(scene.id);

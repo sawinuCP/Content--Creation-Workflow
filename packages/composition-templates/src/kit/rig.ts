@@ -46,6 +46,12 @@ export interface CharacterParams {
   headBob?: number;
   glasses?: boolean;
   seated?: boolean;
+  /** Hand targets in rig coordinates (200x400 viewBox); an arm with a target is solved by IK. */
+  handTargets?: { left?: [number, number]; right?: [number, number] };
+  /** Where the eyes look; pupils shift up to 3 units. */
+  lookTarget?: "camera" | "prop" | "other";
+  /** Leg swing in degrees (walk-in); left leg gets +deg, right leg -deg. Ignored when seated. */
+  legSwingDeg?: number;
 }
 
 export type RigPart =
@@ -129,8 +135,10 @@ function poseFor(params: CharacterParams): PoseAngles {
 }
 
 /** Arm geometry: shoulder -> elbow -> hand, rotated around the shoulder. */
-function arm(prefix: string, side: "left" | "right", shoulder: [number, number], angles: [number, number]) {
-  const dir = side === "left" ? -1 : 1;
+function arm(prefix: string, _side: "left" | "right", shoulder: [number, number], angles: [number, number]) {
+  // A segment at angle t points along (-sin t, cos t), exactly what SVG rotate(t) does to a
+  // downward rect. Left-arm angles are positive (outward = -x), right-arm angles negative.
+  const dir = -1;
   const [upper, lower] = angles;
   const upperLength = 46;
   const lowerLength = 44;
@@ -211,8 +219,16 @@ export function characterParts(params: CharacterParams): RigPart[] {
   const ink = params.accent; // tie only
   // Facial features come from the skin tone, never from the theme accent (no blue lips).
   const faceInk = darkenHex(skin, 0.6);
-  const left = arm("left", "left", [72, 112], pose.left);
-  const right = arm("right", "right", [128, 112], pose.right);
+  const leftAngles: [number, number] = params.handTargets?.left
+    ? (() => { const r = solveArm([72, 112], params.handTargets.left, UPPER_ARM_LEN, LOWER_ARM_LEN, true); return [r.upperDeg, r.lowerDeg] as [number, number]; })()
+    : pose.left;
+  const rightAngles: [number, number] = params.handTargets?.right
+    ? (() => { const r = solveArm([128, 112], params.handTargets.right, UPPER_ARM_LEN, LOWER_ARM_LEN, true); return [r.upperDeg, r.lowerDeg] as [number, number]; })()
+    : pose.right;
+  const left = arm("left", "left", [72, 112], leftAngles);
+  const right = arm("right", "right", [128, 112], rightAngles);
+  const lookX = params.lookTarget === "prop" ? 2.5 : params.lookTarget === "other" ? -3 : 0;
+  const lookY = params.lookTarget === "camera" ? -1.5 : params.lookTarget ? 1 : 0;
   const seated = params.seated === true || params.pose === "seated";
   const breath = params.breathing ?? 0;
   const bob = params.headBob ?? 0;
@@ -221,8 +237,8 @@ export function characterParts(params: CharacterParams): RigPart[] {
   const hairStyle = params.hairStyle ?? 0;
   const parts: RigPart[] = [
     // legs and shoes first so the torso overlaps them
-    { id: "leg-left", kind: "rect", x: 74, y: 236, width: 22, height: seated ? 92 : 128, rx: 9, fill: params.trousers, transform: seated ? "rotate(72 85 236)" : undefined },
-    { id: "leg-right", kind: "rect", x: 104, y: 236, width: 22, height: seated ? 92 : 128, rx: 9, fill: params.trousers, transform: seated ? "rotate(-72 115 236)" : undefined },
+    { id: "leg-left", kind: "rect", x: 74, y: 236, width: 22, height: seated ? 92 : 128, rx: 9, fill: params.trousers, transform: seated ? "rotate(72 85 236)" : params.legSwingDeg ? `rotate(${params.legSwingDeg} 85 236)` : undefined },
+    { id: "leg-right", kind: "rect", x: 104, y: 236, width: 22, height: seated ? 92 : 128, rx: 9, fill: params.trousers, transform: seated ? "rotate(-72 115 236)" : params.legSwingDeg ? `rotate(${-params.legSwingDeg} 115 236)` : undefined },
     { id: "shoe-left", kind: "rect", x: 62, y: seated ? 318 : 356, width: 40, height: 16, rx: 8, fill: params.hair },
     { id: "shoe-right", kind: "rect", x: 98, y: seated ? 318 : 356, width: 40, height: 16, rx: 8, fill: params.hair },
     // torso (breathing expands it by 2 px)
@@ -245,18 +261,18 @@ export function characterParts(params: CharacterParams): RigPart[] {
     { id: "hair", kind: "path", d: hairPath(hairStyle), fill: params.hair, transform: `translate(0 ${bob})` },
     { id: "eye-left", kind: "ellipse", cx: 88, cy: 58 + bob, rx: 5.5, ry: eyeRy, fill: "white" },
     { id: "eye-right", kind: "ellipse", cx: 112, cy: 58 + bob, rx: 5.5, ry: eyeRy, fill: "white" },
-    { id: "pupil-left", kind: "circle", cx: 88, cy: 58 + bob, r: Math.max(0.6, 2.6 * (1 - blink)), fill: params.hair },
-    { id: "pupil-right", kind: "circle", cx: 112, cy: 58 + bob, r: Math.max(0.6, 2.6 * (1 - blink)), fill: params.hair },
+    { id: "pupil-left", kind: "circle", cx: 88 + lookX, cy: 58 + bob + lookY, r: Math.max(0.6, 2.6 * (1 - blink)), fill: params.hair },
+    { id: "pupil-right", kind: "circle", cx: 112 + lookX, cy: 58 + bob + lookY, r: Math.max(0.6, 2.6 * (1 - blink)), fill: params.hair },
     { id: "brow-left", kind: "path", d: browPath("left", params.brow ?? "neutral"), fill: "none", stroke: params.hair, strokeWidth: 2.5, transform: `translate(0 ${bob})` },
     { id: "brow-right", kind: "path", d: browPath("right", params.brow ?? "neutral"), fill: "none", stroke: params.hair, strokeWidth: 2.5, transform: `translate(0 ${bob})` },
     { id: "nose", kind: "path", d: "M100 62 L96 70 L103 70", fill: "none", stroke: faceInk, strokeWidth: 1.5 },
     mouthPart(params.mouth ?? "closed", faceInk),
     // arms as two segments plus a hand
-    { id: `${left.prefix}-upper`, kind: "rect", x: left.midUpper[0] - 8, y: left.midUpper[1] - 22, width: 16, height: 44, rx: 8, fill: sleeves, transform: `rotate(${pose.left[0]} ${left.midUpper[0]} ${left.midUpper[1]})` },
-    { id: `${left.prefix}-lower`, kind: "rect", x: left.midLower[0] - 7, y: left.midLower[1] - 20, width: 14, height: 40, rx: 7, fill: sleeves, transform: `rotate(${pose.left[0] + pose.left[1]} ${left.midLower[0]} ${left.midLower[1]})` },
+    { id: `${left.prefix}-upper`, kind: "rect", x: left.midUpper[0] - 8, y: left.midUpper[1] - 22, width: 16, height: 44, rx: 8, fill: sleeves, transform: `rotate(${leftAngles[0]} ${left.midUpper[0]} ${left.midUpper[1]})` },
+    { id: `${left.prefix}-lower`, kind: "rect", x: left.midLower[0] - 7, y: left.midLower[1] - 20, width: 14, height: 40, rx: 7, fill: sleeves, transform: `rotate(${leftAngles[0] + leftAngles[1]} ${left.midLower[0]} ${left.midLower[1]})` },
     { id: `${left.prefix}-hand`, kind: "circle", cx: left.hand[0], cy: left.hand[1], r: 8, fill: skin },
-    { id: `${right.prefix}-upper`, kind: "rect", x: right.midUpper[0] - 8, y: right.midUpper[1] - 22, width: 16, height: 44, rx: 8, fill: sleeves, transform: `rotate(${pose.right[0]} ${right.midUpper[0]} ${right.midUpper[1]})` },
-    { id: `${right.prefix}-lower`, kind: "rect", x: right.midLower[0] - 7, y: right.midLower[1] - 20, width: 14, height: 40, rx: 7, fill: sleeves, transform: `rotate(${pose.right[0] + pose.right[1]} ${right.midLower[0]} ${right.midLower[1]})` },
+    { id: `${right.prefix}-upper`, kind: "rect", x: right.midUpper[0] - 8, y: right.midUpper[1] - 22, width: 16, height: 44, rx: 8, fill: sleeves, transform: `rotate(${rightAngles[0]} ${right.midUpper[0]} ${right.midUpper[1]})` },
+    { id: `${right.prefix}-lower`, kind: "rect", x: right.midLower[0] - 7, y: right.midLower[1] - 20, width: 14, height: 40, rx: 7, fill: sleeves, transform: `rotate(${rightAngles[0] + rightAngles[1]} ${right.midLower[0]} ${right.midLower[1]})` },
     { id: `${right.prefix}-hand`, kind: "circle", cx: right.hand[0], cy: right.hand[1], r: 8, fill: skin },
   ];
   if (params.glasses) {
@@ -274,6 +290,60 @@ export function characterParts(params: CharacterParams): RigPart[] {
     }
   }
   return parts;
+}
+
+export const UPPER_ARM_LEN = 46;
+export const LOWER_ARM_LEN = 44;
+
+/** Hand position for the angle convention used by arm(): segment at angle t points along (-sin t, cos t). */
+export function armForward(
+  shoulder: [number, number],
+  upperDeg: number,
+  lowerDeg: number,
+  upperLen = UPPER_ARM_LEN,
+  lowerLen = LOWER_ARM_LEN,
+): { elbow: [number, number]; hand: [number, number] } {
+  const u = (upperDeg * Math.PI) / 180;
+  const v = ((upperDeg + lowerDeg) * Math.PI) / 180;
+  const elbow: [number, number] = [shoulder[0] - Math.sin(u) * upperLen, shoulder[1] + Math.cos(u) * upperLen];
+  const hand: [number, number] = [elbow[0] - Math.sin(v) * lowerLen, elbow[1] + Math.cos(v) * lowerLen];
+  return { elbow, hand };
+}
+
+/**
+ * Two-bone IK in the same convention as arm(). Returns the two angles (degrees)
+ * that put the hand on `target`; a target beyond reach is clamped to the arm's
+ * maximum reach along the same direction (reachable=false). `elbowDown` picks the
+ * solution whose elbow hangs lower on screen (the natural one).
+ */
+export function solveArm(
+  shoulder: [number, number],
+  target: [number, number],
+  upperLen = UPPER_ARM_LEN,
+  lowerLen = LOWER_ARM_LEN,
+  elbowDown = true,
+): { upperDeg: number; lowerDeg: number; reachable: boolean; hand: [number, number] } {
+  const dx = target[0] - shoulder[0];
+  const dy = target[1] - shoulder[1];
+  const rawDist = Math.hypot(dx, dy);
+  const minReach = Math.abs(upperLen - lowerLen) + 0.01;
+  const maxReach = upperLen + lowerLen;
+  const reachable = rawDist <= maxReach && rawDist >= minReach;
+  const c = Math.min(maxReach, Math.max(minReach, rawDist));
+  const phi = rawDist === 0 ? 0 : Math.atan2(-dx, dy);
+  const clampCos = (v: number) => Math.max(-1, Math.min(1, v));
+  const alpha = Math.acos(clampCos((upperLen * upperLen + c * c - lowerLen * lowerLen) / (2 * upperLen * c)));
+  const beta = Math.acos(clampCos((upperLen * upperLen + lowerLen * lowerLen - c * c) / (2 * upperLen * lowerLen)));
+  let best: { upperDeg: number; lowerDeg: number; elbowY: number; hand: [number, number] } | undefined;
+  for (const bend of [1, -1]) {
+    const upperDeg = ((phi + bend * alpha) * 180) / Math.PI;
+    const lowerDeg = (-bend * (Math.PI - beta) * 180) / Math.PI;
+    const fk = armForward(shoulder, upperDeg, lowerDeg, upperLen, lowerLen);
+    const better = !best || (elbowDown ? fk.elbow[1] > best.elbowY : fk.elbow[1] < best.elbowY);
+    if (better) best = { upperDeg, lowerDeg, elbowY: fk.elbow[1], hand: fk.hand };
+  }
+  const found = best as NonNullable<typeof best>;
+  return { upperDeg: found.upperDeg, lowerDeg: found.lowerDeg, reachable, hand: found.hand };
 }
 
 /** Deterministic hand positions, used to anchor props to the rig. */
