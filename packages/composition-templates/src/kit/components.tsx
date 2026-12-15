@@ -1109,7 +1109,7 @@ export function StickyNote(props: { theme: KitTheme; text: string; tilt?: number
         alignItems: "center",
         justifyContent: "center",
         fontFamily: FONT,
-        backgroundColor: color(props.theme, "yellow"),
+        backgroundColor: color(props.theme, "highlight"),
         border: `2px solid ${color(props.theme, "line")}`,
         borderRadius: 12,
         padding: 12,
@@ -1247,12 +1247,12 @@ export function Meter(props: { theme: KitTheme; label: string; value: number; un
 export function Stamp(props: { theme: KitTheme; text: string; tone?: "good" | "bad" | "neutral"; frame: number; fps: number }) {
   const toneColor =
     props.tone === "good"
-      ? color(props.theme, "good")
+      ? color(props.theme, "positive")
       : props.tone === "bad"
-      ? color(props.theme, "bad")
+      ? color(props.theme, "accent")
       : color(props.theme, "muted");
   const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.25));
-  const scale = 1.4 - 0.9 * progress;
+  const scale = 1.4 - 0.4 * progress;
   return (
     <div
       style={{
