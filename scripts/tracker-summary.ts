@@ -1,5 +1,6 @@
 /**
  * Regenerates docs/REMAINING_WORK.md from docs/MASTER_TRACKER.json.
+ * Also writes docs/STATE_REPORT.md with generation date and status counts.
  * Fails (exits non-zero) if a status is outside the approved vocabulary or
  * if the per-status counts do not add up to the row count.
  */
@@ -127,7 +128,28 @@ lines.push('')
 
 fs.writeFileSync(MD_PATH, lines.join('\n'), 'utf-8')
 
+// Also write docs/STATE_REPORT.md
+const stateReportLines: string[] = []
+stateReportLines.push(`Generated from docs/MASTER_TRACKER.json. Do not edit by hand.`)
+stateReportLines.push(`Generated on ${new Date().toISOString().split('T')[0]}`)
+const statusNames = ['DONE_VERIFIED', 'PARTIAL', 'NOT_STARTED', 'PARKED_API', 'BLOCKED_USER', 'BLOCKED_AGENT']
+stateReportLines.push(`${statusNames.map(s => `${s}: ${GLOBAL_TOTALS[s]}`).join(' / ')}`)
+stateReportLines.push('')
+stateReportLines.push('## Status x Phase (same as REMAINING_WORK.md)')
+stateReportLines.push('')
+stateReportLines.push(lines.slice(88).join('\n')) // copy the phase table from REMAINING_WORK.md
+stateReportLines.push('')
+stateReportLines.push('## Open work')
+stateReportLines.push('')
+stateReportLines.push('Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files under')
+stateReportLines.push('`docs/AUDIT_EVIDENCE/` where a measurement exists.')
+stateReportLines.push('')
+stateReportLines.push(lines.slice(107).join('\n')) // copy the open work table
+
+fs.writeFileSync(path.join(REPO, 'docs', 'STATE_REPORT.md'), stateReportLines.join('\n'), 'utf-8')
+
 console.log(`Wrote ${MD_PATH}`)
+console.log(`Wrote docs/STATE_REPORT.md`)
 console.log(`Rows: ${TOTAL_ROWS} across ${phases.length} phases (open: ${open})`)
 console.log(`DONE_VERIFIED: ${GLOBAL_TOTALS['DONE_VERIFIED']}`)
 console.log(`PARTIAL: ${GLOBAL_TOTALS['PARTIAL']}`)
