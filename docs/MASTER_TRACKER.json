@@ -1446,8 +1446,8 @@
         {
           "id": "9.01",
           "task": "10-file package writer",
-          "status": "NOT_STARTED",
-          "evidence": "produce_short_video produces output package; 6 files in slice-src/ plus MP4, PNGs, JSON [status changed from RD to NOT_STARTED per Task 2 approval status fix]",
+          "status": "DONE_VERIFIED",
+          "evidence": "packages/shorts-v3/src/package.ts writePackage + assertPackageComplete (package.test.ts); `npm run make -- --dry --skip-render` wrote all 10 files to out/runs/episode-d-fixture/output (2026-12-15).",
           "owner": "agent",
           "effort": "S",
           "depends_on": ""
@@ -1455,8 +1455,8 @@
         {
           "id": "9.02",
           "task": "Fixture watermark and refusal",
-          "status": "NOT_STARTED",
-          "evidence": "reference.test.ts and produce.test.ts assert watermark and gate refusal [status changed from RD to NOT_STARTED per Task 2 approval status fix]",
+          "status": "DONE_VERIFIED",
+          "evidence": "fixtureGuard refuses fixture packages without the FIXTURE: DO NOT PUBLISH watermark (package.test.ts, failure-fixtures.test.ts); publish-pack and compliance checklist carry it.",
           "owner": "agent",
           "effort": "S",
           "depends_on": ""
@@ -1464,8 +1464,8 @@
         {
           "id": "9.03",
           "task": "qc-report.json (ffprobe, loudness)",
-          "status": "NOT_STARTED",
-          "evidence": "slice-ffprobe.json; slice-report.json with pass:true; ffprobe fields [status changed from RD to NOT_STARTED per Task 2 approval status fix]",
+          "status": "DONE_VERIFIED",
+          "evidence": "scripts/makeLib.ts evaluateQc: 10 rules, each with a failing-input test in scripts/makeLib.test.ts; qc-report.json written from real ffprobe + ebur128 measurements by scripts/make.ts.",
           "owner": "agent",
           "effort": "S",
           "depends_on": ""
@@ -1473,8 +1473,8 @@
         {
           "id": "9.04",
           "task": "Compliance checklist, credits, publish-pack (metadata only, no publishing)",
-          "status": "NOT_STARTED",
-          "evidence": "config/visual-style.json; config/theme.json; no hex; render-report.json pattern [status changed from RD to NOT_STARTED per Task 2 approval status fix]",
+          "status": "DONE_VERIFIED",
+          "evidence": "writePackage writes compliance-checklist.md, credits.md, publish-pack.json (metadata only, doNotPublish for fixtures); no upload code.",
           "owner": "agent",
           "effort": "M",
           "depends_on": "9.03"
@@ -1482,8 +1482,8 @@
         {
           "id": "9.05",
           "task": "Final-quality gate for real episodes",
-          "status": "NOT_STARTED",
-          "evidence": "not yet implemented; would combine all guard results [status changed from PT to NOT_STARTED per Task 2 approval status fix]",
+          "status": "PARTIAL",
+          "evidence": "QC gate exists (qc.passed controls the exit code); the extra \"real episode\" rules (no fixture, human review 2 recorded) are not wired because real episodes need the API stages.",
           "owner": "agent",
           "effort": "L",
           "depends_on": "9.04"
@@ -1491,8 +1491,8 @@
         {
           "id": "9.06",
           "task": "Cover image from a frame with the hook text",
-          "status": "NOT_STARTED",
-          "evidence": "not yet done; would grab frame from render [status changed from PT to NOT_STARTED per Task 2 approval status fix]",
+          "status": "DONE_VERIFIED",
+          "evidence": "scripts/make.ts cuts cover.png from the final video at 1.0 s with ffmpeg (hook text is on screen at that time).",
           "owner": "agent",
           "effort": "S",
           "depends_on": ""
@@ -1500,8 +1500,8 @@
         {
           "id": "9.07",
           "task": "Transcript and SRT",
-          "status": "NOT_STARTED",
-          "evidence": "captions JSON can be exported as SRT; format known [status changed from RD to NOT_STARTED per Task 2 approval status fix]",
+          "status": "DONE_VERIFIED",
+          "evidence": "srtFromPages and transcriptFromBeats in scripts/makeLib.ts (tests: cue numbering, no overlap); final.srt and transcript.txt written by make.",
           "owner": "agent",
           "effort": "S",
           "depends_on": ""
@@ -1509,8 +1509,8 @@
         {
           "id": "9.08",
           "task": "Duration check against the format range",
-          "status": "NOT_STARTED",
-          "evidence": "slice duration 12.000 s within 15–55 s range; test would check range [status changed from RD to NOT_STARTED per Task 2 approval status fix]",
+          "status": "DONE_VERIFIED",
+          "evidence": "QC_DURATION rule compares the real file duration with the format range from config/formats.json (test in makeLib.test.ts).",
           "owner": "agent",
           "effort": "S",
           "depends_on": ""
@@ -1568,8 +1568,8 @@
         {
           "id": "10.06",
           "task": "--dry mode (replay and fixtures)",
-          "status": "NOT_STARTED",
-          "evidence": "not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix]",
+          "status": "DONE_VERIFIED",
+          "evidence": "npm run make -- --dry runs claims gate 0, guards, render, subtitles, cover, QC and package offline from the Episode D fixtures; without --dry it refuses (scripts/make.test.ts).",
           "owner": "agent",
           "effort": "M",
           "depends_on": ""
@@ -1577,8 +1577,8 @@
         {
           "id": "10.07",
           "task": "Per-stage time and cost printed",
-          "status": "NOT_STARTED",
-          "evidence": "not yet done; cost.md provides stage costs but not per-run [status changed from NS to NOT_STARTED per Task 2 approval status fix]",
+          "status": "PARTIAL",
+          "evidence": "make prints per-stage seconds and stores them in manifest.json; cost is not printed because no model calls exist yet.",
           "owner": "agent",
           "effort": "M",
           "depends_on": ""
