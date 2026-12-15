@@ -4,7 +4,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 
-const timing = JSON.parse(readFileSync("out/timing-episode-d.json", "utf8")) as {
+const timing = JSON.parse(readFileSync("out/timing-episode-d-fixture.json", "utf8")) as {
   accuracyBasis?: string;
 };
 const tracker = JSON.parse(readFileSync("docs/MASTER_TRACKER.json", "utf8")) as {

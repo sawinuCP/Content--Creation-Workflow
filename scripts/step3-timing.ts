@@ -1,5 +1,5 @@
 /**
- * Step 3: build out/timing-episode-d.json from the per-sentence Kokoro
+ * Step 3: build out/timing-<episodeId>.json from the per-sentence Kokoro
  * manifest, then report plosive-onset error for 10 words.
  *
  * Word times: sentence-exact + character/syllable heuristic, refined to the
@@ -16,6 +16,9 @@ import {
   refineWordBoundaries,
   summarizeOnsetErrors,
 } from "@content-workflow/narration";
+import { readFileSync } from "node:fs";
+import { episodeDirFromArgv } from "./episodeArgs";
+import { spokenTextSha256 } from "./narrationInput";
 import { decodePcm16Wav } from "@content-workflow/media-production-tool";
 
 interface ManifestSentence {
@@ -28,6 +31,8 @@ interface ManifestSentence {
 }
 
 interface Manifest {
+  episodeId?: string;
+  scriptSha256?: string;
   engine: string;
   engineVersion: string;
   voice: string;
@@ -58,6 +63,13 @@ async function main(): Promise<void> {
   const manifest = JSON.parse(
     await readFile(path.join(ROOT, "out", "segments", "manifest.json"), "utf8"),
   ) as Manifest;
+  const script = JSON.parse(readFileSync(path.join(episodeDirFromArgv(process.argv.slice(2), ROOT), "script.json"), "utf8"));
+  if (!manifest.episodeId || !manifest.scriptSha256) {
+    throw new Error("out/segments/manifest.json has no episodeId/scriptSha256 (old narration). Run: npx tsx scripts/prepare-narration.ts, then python scripts/kokoro-segment.py");
+  }
+  if (manifest.episodeId !== script.episodeId || manifest.scriptSha256 !== spokenTextSha256(script)) {
+    throw new Error(`out/narration is for "${manifest.episodeId}" / another version of the script, not "${script.episodeId}". Run prepare-narration.ts and kokoro-segment.py again.`);
+  }
   const wav = decodePcm16Wav(await readFile(path.join(ROOT, manifest.output)));
   if (Math.abs(wav.durationSec - manifest.durationSec) > 0.001) {
     throw new Error(
@@ -91,6 +103,8 @@ async function main(): Promise<void> {
   const summary = summarizeOnsetErrors(onsetErrors);
 
   const timing = {
+    episodeId: manifest.episodeId,
+    scriptSha256: manifest.scriptSha256,
     method: "sentence-exact+heuristic-words",
     accuracyBasis: "self-measured (same energy signal)",
     engine: manifest.engine,
@@ -115,7 +129,7 @@ async function main(): Promise<void> {
     })),
   };
   await writeFile(
-    path.join(ROOT, "out", "timing-episode-d.json"),
+    path.join(ROOT, "out", `timing-${manifest.episodeId}.json`),
     `${JSON.stringify(timing, null, 2)}\n`,
     "utf8",
   );

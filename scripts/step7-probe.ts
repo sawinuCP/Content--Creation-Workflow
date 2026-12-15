@@ -9,7 +9,7 @@ import path from "node:path";
 const root = process.cwd();
 const FFPROBE = process.env.FFPROBE_PATH ?? "ffprobe";
 const expected = JSON.parse(
-  readFileSync(path.join(root, "out/timing-episode-d.json"), "utf8"),
+  readFileSync(path.join(root, "out/timing-episode-d-fixture.json"), "utf8"),
 ) as { durationSec: number };
 
 const themes = [

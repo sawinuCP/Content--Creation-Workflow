@@ -23,6 +23,7 @@ python -m venv .venv-earshot ; .venv-earshot\Scripts\pip install kokoro-onnx sou
 
 ```text
 python scripts/make-sfx.py
+npx tsx scripts/prepare-narration.ts
 python scripts/kokoro-segment.py
 npm run make -- --dry
 ```

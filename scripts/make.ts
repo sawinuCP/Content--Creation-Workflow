@@ -16,6 +16,7 @@ import {
 } from "@content-workflow/shorts-v3";
 import type { ClaimLedger, PublishPack, RiskFinding } from "@content-workflow/domain-schemas";
 import { buildCaptionPages } from "../packages/composition-templates/src/kit/captionPages.js";
+import { episodeDirFromArgv, finalVideoName } from "./episodeArgs.js";
 import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
 import {
   DEFAULT_QC_LIMITS, evaluateQc, parseEbur128, parseFraction, sha256, srtFromPages, transcriptFromBeats, type ProbeFacts,
@@ -84,12 +85,13 @@ async function main() {
   }
   const theme = value("theme", "paper-office");
   const cfg = await loadV3Configs(root);
-  const fx = loadEpisodeFixtures(root);
+  const episodeDir = episodeDirFromArgv(process.argv.slice(2), root);
+  const fx = loadEpisodeFixtures(root, episodeDir);
   const episodeId = fx.script.episodeId as string;
   const runDir = path.join(root, "out", "runs", episodeId);
   rmSync(runDir, { recursive: true, force: true });
   mkdirSync(runDir, { recursive: true });
-  const ledger = JSON.parse(readFileSync(path.join(root, "tests/fixtures/episode-d/claims.json"), "utf8")) as ClaimLedger;
+  const ledger = JSON.parse(readFileSync(path.join(episodeDir, "claims.json"), "utf8")) as ClaimLedger;
   const beats = fx.script.beats as Array<{ spokenText: string }>;
   const spoken = beats.map((b) => b.spokenText).join(" ");
 
@@ -112,14 +114,14 @@ async function main() {
   if (hasErrors(findings)) fail("a deterministic guard blocked the script", findings.filter((f) => f.severity === "error"));
 
   // 3. Render
-  const finalMp4 = path.join(root, "out", theme === "paper-office" ? "final-episode-d.mp4" : `final-episode-d-${theme}.mp4`);
+  const finalMp4 = path.join(root, "out", finalVideoName(episodeId, theme));
   if (flag("skip-render")) {
     if (!existsSync(finalMp4)) fail(`--skip-render but ${finalMp4} does not exist`);
     console.log(`[make] reusing ${path.relative(root, finalMp4)} (modified ${statSync(finalMp4).mtime.toISOString()})`);
   } else {
     stage("render (episode-d: narration, mix, Docker render, mux)", () => {
       const tsx = path.join(root, "node_modules", "tsx", "dist", "cli.mjs");
-      const r = spawnSync(process.execPath, [tsx, "scripts/episode-d.ts", "--theme", theme], { cwd: root, stdio: "inherit" });
+      const r = spawnSync(process.execPath, [tsx, "scripts/episode-d.ts", "--theme", theme, "--episode", episodeDir], { cwd: root, stdio: "inherit" });
       if (r.status !== 0) fail("episode-d failed (see output above)");
     });
   }

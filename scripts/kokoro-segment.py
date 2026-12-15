@@ -10,7 +10,6 @@ import hashlib
 import importlib.metadata
 import json
 import os
-import re
 import wave
 
 import numpy as np
@@ -26,24 +25,18 @@ VOICE = "af_sarah"
 SPEED = 1.0
 GAP_MS = 180
 
-TEXT = (
-    "Employers attributed almost twenty-one thousand job cuts to AI last month. "
-    "Sounds like the robots are winning. But total layoffs actually dropped forty-one "
-    "percent from a year ago. So what gives? In one survey, fifty-nine percent of HR "
-    "leaders admitted they overstated AI's role. Because 'the algorithm did it' sounds "
-    "better than 'we over-hired.' Still, new grads feel it. Recent graduates face "
-    "five-point-six percent unemployment, versus four-point-one overall. So AI may matter "
-    "for hiring, but the label isn't the same as the cause. Next time you see an AI "
-    "layoff number, ask who's counting, and what they're selling. What's the vaguest "
-    "layoff reason you've heard?"
-)
+INPUT = os.path.join(ROOT, "out", "narration-input.json")
 
 
-def split_sentences(text):
-    normalized = re.sub(r"\s+", " ", text).strip()
-    if not normalized:
-        return []
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z\"'])", normalized) if s.strip()]
+def load_input():
+    """Sentences come from `npx tsx scripts/prepare-narration.ts [--episode <dir>]` (script beats + pronunciation overrides)."""
+    if not os.path.exists(INPUT):
+        raise SystemExit("out/narration-input.json is missing. Run: npx tsx scripts/prepare-narration.ts")
+    with open(INPUT, encoding="utf-8") as f:
+        data = json.load(f)
+    if not data.get("sentences"):
+        raise SystemExit("narration-input.json has no sentences")
+    return data
 
 
 def trim_silence(audio, sample_rate, guard_sec=0.02):
@@ -84,7 +77,8 @@ def main():
     if not os.path.exists(MODEL) or not os.path.exists(VOICES):
         raise SystemExit("Kokoro model files are missing")
     os.makedirs(SEGMENTS, exist_ok=True)
-    sentences = split_sentences(TEXT)
+    narration = load_input()
+    sentences = narration["sentences"]
     kokoro = Kokoro(MODEL, VOICES)
     available = set(kokoro.get_voices())
     if VOICE not in available:
@@ -93,8 +87,9 @@ def main():
     entries = []
     chunks = []
     sample_rate = None
-    for index, sentence in enumerate(sentences, start=1):
-        audio, sr = kokoro.create(sentence, voice=VOICE, speed=SPEED, lang="en-us")
+    for index, item in enumerate(sentences, start=1):
+        sentence = item["text"]
+        audio, sr = kokoro.create(item["synthText"], voice=VOICE, speed=SPEED, lang="en-us")
         if sample_rate is None:
             sample_rate = sr
         elif sr != sample_rate:
@@ -110,6 +105,7 @@ def main():
                 "index": index - 1,
                 "file": os.path.relpath(path, ROOT).replace("\\", "/"),
                 "text": sentence,
+                "synthText": item["synthText"],
                 "startSec": round(sum(e["seconds"] for e in entries) + (index - 1) * GAP_MS / 1000, 6),
                 "seconds": round(seconds, 6),
                 "sha256": sha256(path),
@@ -128,6 +124,8 @@ def main():
     write_wav(OUTPUT, audio, sample_rate)
 
     manifest = {
+        "episodeId": narration["episodeId"],
+        "scriptSha256": narration["scriptSha256"],
         "engine": "kokoro-onnx",
         "engineVersion": importlib.metadata.version("kokoro-onnx"),
         "voice": VOICE,

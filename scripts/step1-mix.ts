@@ -17,6 +17,7 @@ import {
   measureDuckDepthDb,
 } from "@content-workflow/media-production-tool";
 
+import { episodeDirFromArgv } from "./episodeArgs.js";
 import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
 import { enforceMinGap, padGraph, sfxFilterGraph, type PlacedCue } from "./sfxTrack.js";
 
@@ -88,7 +89,7 @@ async function main(): Promise<void> {
   );
 
   // SFX: the real cues from out/sfx (make them with scripts/make-sfx.py), placed at their word times.
-  const fixtures = loadEpisodeFixtures(ROOT);
+  const fixtures = loadEpisodeFixtures(ROOT, episodeDirFromArgv(process.argv.slice(2), ROOT));
   const placed: PlacedCue[] = [];
   const missing: string[] = [];
   for (const scene of fixtures.storyboard.scenes) {

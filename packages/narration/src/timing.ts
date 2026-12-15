@@ -109,9 +109,10 @@ export interface PronunciationOverride {
  */
 export function spokenForm(text: string, overrides: PronunciationOverride[] = []): string {
   let out = text;
-  for (const override of overrides) {
+  // Whole-token match that also works for surfaces ending in a symbol, such as "401(k)"; longest surface first.
+  for (const override of [...overrides].sort((a, b) => b.surface.length - a.surface.length)) {
     const escaped = override.surface.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    out = out.replace(new RegExp(`\\b${escaped}\\b`, "g"), override.replacement);
+    out = out.replace(new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`, "g"), override.replacement);
   }
   out = out.replace(/\d[\d,]*(?:\.\d+)?%?/g, (match) => {
     const percent = match.endsWith("%");

@@ -7,6 +7,7 @@
  *   npm run episode-d -- --theme evidence-navy
  *   npm run episode-d -- --skip-build     # reuse the pinned image
  */
+import { episodeDirFromArgv, finalVideoName } from "./episodeArgs.js";
 import { audioIsAudible, parseVolumeDetect } from "./audioProbe.js";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -26,6 +27,7 @@ const out = path.join(root, "out");
 type ThemeId = "paper-office" | "evidence-navy";
 
 interface Options {
+  episodeDir: string;
   theme: ThemeId;
   skipBuild: boolean;
   skipPrep: boolean;
@@ -38,7 +40,7 @@ function parseArgs(): Options {
   if (theme !== "paper-office" && theme !== "evidence-navy") {
     throw new Error(`Unknown theme "${theme}" (expected paper-office or evidence-navy)`);
   }
-  return { theme, skipBuild: args.includes("--skip-build"), skipPrep: args.includes("--skip-prep") };
+  return { episodeDir: episodeDirFromArgv(args, root), theme, skipBuild: args.includes("--skip-build"), skipPrep: args.includes("--skip-prep") };
 }
 
 function log(stage: string, message: string): void {
@@ -61,7 +63,7 @@ function dockerPath(p: string): string {
 }
 
 function buildSpec(options: Options): { spec: EpisodeSpec; timingSource: string } {
-  const { script, storyboard, timing, timingSource } = loadEpisodeFixtures(root);
+  const { script, storyboard, timing, timingSource } = loadEpisodeFixtures(root, options.episodeDir);
   if (!timing.accuracyBasis) throw new Error("timing.json is missing accuracyBasis");
   const themeJson = JSON.parse(
     readFileSync(path.join(root, "config", "themes", `${options.theme}.json`), "utf8"),
@@ -97,8 +99,8 @@ function writeJob(spec: EpisodeSpec, theme: ThemeId): { jobPath: string; renderD
   return { jobPath, renderDir };
 }
 
-function mux(theme: ThemeId, visual: string): string {
-  const finalPath = path.join(out, theme === "paper-office" ? "final-episode-d.mp4" : `final-episode-d-${theme}.mp4`);
+function mux(theme: ThemeId, visual: string, episodeId: string): string {
+  const finalPath = path.join(out, finalVideoName(episodeId, theme));
   const mix = path.join(out, "mix-final.wav");
   if (!existsSync(mix)) throw new Error(`Missing ${mix}; run the Step 1 mixer first.`);
   run(
@@ -169,8 +171,9 @@ function main(): void {
   log("stage", `episode-d theme=${options.theme}`);
   const tsx = path.join(root, "node_modules", "tsx", "dist", "cli.mjs");
   if (!options.skipPrep) {
-    run(process.execPath, [tsx, "scripts/step3-timing.ts"], "timing");
-    run(process.execPath, [tsx, "scripts/step1-mix.ts"], "mix");
+    const ep = ["--episode", options.episodeDir];
+    run(process.execPath, [tsx, "scripts/step3-timing.ts", ...ep], "timing");
+    run(process.execPath, [tsx, "scripts/step1-mix.ts", ...ep], "mix");
   }
 
   const { spec, timingSource } = buildSpec(options);
@@ -204,7 +207,7 @@ function main(): void {
   if (!existsSync(visual)) throw new Error(`Docker render did not produce ${visual}`);
   log("docker-render", `visual.mp4 ready (job ${path.relative(root, jobPath)})`);
 
-  const finalPath = mux(options.theme, visual);
+  const finalPath = mux(options.theme, visual, spec.episodeId);
   log("mux", path.relative(root, finalPath));
   const probe = spawnSync(FFMPEG, ["-hide_banner", "-i", finalPath, "-vn", "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" });
   const volume = parseVolumeDetect(probe.stderr ?? "");

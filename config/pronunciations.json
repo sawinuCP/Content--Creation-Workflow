@@ -1,16 +1,90 @@
 {
   "version": "3.0.0",
   "overrides": [
-    { "surface": "GenAI", "replacement": "gen A I", "note": "Spell out for TTS" },
-    { "surface": "LLM", "replacement": "L L M", "note": "Spell out for TTS" },
-    { "surface": "API", "replacement": "A P I", "note": "Spell out for TTS" },
-    { "surface": "W-2", "replacement": "W two", "note": "Tax form" },
-    { "surface": "1099", "replacement": "ten ninety-nine", "note": "Tax form" },
-    { "surface": "Q1", "replacement": "Q one", "note": "Quarter label" },
-    { "surface": "Q2", "replacement": "Q two", "note": "Quarter label" },
-    { "surface": "Q3", "replacement": "Q three", "note": "Quarter label" },
-    { "surface": "Q4", "replacement": "Q four", "note": "Quarter label" },
-    { "surface": "RTO", "replacement": "R T O", "note": "Return to office" },
-    { "surface": "BLS", "replacement": "B L S", "note": "Bureau of Labor Statistics" }
+    {
+      "surface": "GenAI",
+      "replacement": "gen A I",
+      "note": "Spell out for TTS"
+    },
+    {
+      "surface": "LLM",
+      "replacement": "L L M",
+      "note": "Spell out for TTS"
+    },
+    {
+      "surface": "API",
+      "replacement": "A P I",
+      "note": "Spell out for TTS"
+    },
+    {
+      "surface": "W-2",
+      "replacement": "W two",
+      "note": "Tax form"
+    },
+    {
+      "surface": "1099",
+      "replacement": "ten ninety-nine",
+      "note": "Tax form"
+    },
+    {
+      "surface": "Q1",
+      "replacement": "Q one",
+      "note": "Quarter label"
+    },
+    {
+      "surface": "Q2",
+      "replacement": "Q two",
+      "note": "Quarter label"
+    },
+    {
+      "surface": "Q3",
+      "replacement": "Q three",
+      "note": "Quarter label"
+    },
+    {
+      "surface": "Q4",
+      "replacement": "Q four",
+      "note": "Quarter label"
+    },
+    {
+      "surface": "RTO",
+      "replacement": "R T O",
+      "note": "Return to office"
+    },
+    {
+      "surface": "BLS",
+      "replacement": "B L S",
+      "note": "Bureau of Labor Statistics"
+    },
+    {
+      "surface": "401(k)",
+      "replacement": "four oh one k",
+      "note": "Retirement plan"
+    },
+    {
+      "surface": "RIF",
+      "replacement": "R I F",
+      "note": "Reduction in force"
+    },
+    {
+      "surface": "WARN Act",
+      "replacement": "warn act",
+      "note": "Layoff notice law"
+    },
+    {
+      "surface": "YoY",
+      "replacement": "year over year",
+      "note": "Comparison"
+    },
+    {
+      "surface": "JOLTS",
+      "replacement": "jolts",
+      "note": "Job openings survey"
+    },
+    {
+      "surface": "CPI",
+      "replacement": "C P I",
+      "note": "Consumer prices"
+    }
   ]
 }
