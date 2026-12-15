@@ -14,6 +14,12 @@ import {
   Callout,
   CtaQuestion,
   Character,
+  QuestionCard,
+  ArtifactPop,
+  ChartLine,
+  CommentCard,
+  TranslatorSplit,
+  Sting,
 } from "./components";
 
 const theme = paperOffice as Record<string, unknown>;
@@ -122,6 +128,42 @@ const testCases = [
     },
     mainText: "standing",
   },
+  {
+    name: "QuestionCard",
+    Component: QuestionCard,
+    props: { question: "Is your role next on the list?" },
+    mainText: "Is your role next on the list?",
+  },
+  {
+    name: "ArtifactPop",
+    Component: ArtifactPop,
+    props: { kind: "payslip", title: "Pay statement", lines: ["Gross 4,200", "Tax 900"] },
+    mainText: "Pay statement",
+  },
+  {
+    name: "ChartLine",
+    Component: ChartLine,
+    props: { title: "Openings", points: [{ label: "Jan", value: 10 }, { label: "Feb", value: 14 }, { label: "Mar", value: 9 }] },
+    mainText: "Openings",
+  },
+  {
+    name: "CommentCard",
+    Component: CommentCard,
+    props: { author: "Sam", text: "My boss said restructuring.", likes: 12 },
+    mainText: "My boss said restructuring.",
+  },
+  {
+    name: "TranslatorSplit",
+    Component: TranslatorSplit,
+    props: { jargon: "Right-sizing", plain: "Layoffs" },
+    mainText: "Right-sizing",
+  },
+  {
+    name: "Sting",
+    Component: Sting,
+    props: { text: "Label is not cause" },
+    mainText: "Label is not cause",
+  },
 ];
 
 describe("visual kit render", () => {
@@ -143,7 +185,7 @@ if (mainText === "standing") {
         expect(markup0).toContain("viewBox");
       } else {
         expect(markup0).toBeTruthy();
-        expect(containsText(markup0, mainText));
+        expect(containsText(markup0, mainText)).toBe(true);
       }
 
       expect(markup20).not.toBe("");
@@ -153,8 +195,29 @@ if (mainText === "standing") {
         expect(markup20).toContain("viewBox");
       } else {
         expect(markup20).toBeTruthy();
-        expect(containsText(markup20, mainText));
+        expect(containsText(markup20, mainText)).toBe(true);
       }
     },
   );
+
+  test("ChartLine with all-equal values and a single point stays finite", () => {
+    const flat = renderToStaticMarkup(
+      <ChartLine theme={theme} title="Flat" points={[{ label: "a", value: 5 }, { label: "b", value: 5 }]} frame={30} fps={30} />,
+    );
+    expect(flat).not.toContain("NaN");
+    expect(flat).not.toContain("Infinity");
+    const one = renderToStaticMarkup(
+      <ChartLine theme={theme} title="One" points={[{ label: "a", value: 5 }]} frame={30} fps={30} />,
+    );
+    expect(one).not.toContain("NaN");
+  });
+
+  test("ArtifactPop shows at most 4 lines", () => {
+    const m = renderToStaticMarkup(
+      <ArtifactPop theme={theme} kind="email" title="T" lines={["L1", "L2", "L3", "L4", "L5", "L6"]} frame={30} fps={30} />,
+    );
+    expect(m).toContain("L4");
+    expect(m).not.toContain("L5");
+    expect(m).not.toContain("L6");
+  });
 });

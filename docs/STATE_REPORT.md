@@ -1,13 +1,9 @@
 Generated from docs/MASTER_TRACKER.json. Do not edit by hand.
 Generated on 2026-12-15
-DONE_VERIFIED: 80 / PARTIAL: 18 / NOT_STARTED: 90 / PARKED_API: 16 / BLOCKED_USER: 1 / BLOCKED_AGENT: 0
+DONE_VERIFIED: 84 / PARTIAL: 18 / NOT_STARTED: 86 / PARKED_API: 16 / BLOCKED_USER: 1 / BLOCKED_AGENT: 0
 
 ## Status x Phase (same as REMAINING_WORK.md)
 
-| 6.16 | NOT_STARTED | ChartLine | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 6.17 | NOT_STARTED | StatCompare | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 6.18 | NOT_STARTED | PercentFill | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 6.19 | NOT_STARTED | PunchlineCard | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 6.20 | NOT_STARTED | CommentCard | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 6.21 | NOT_STARTED | CtaQuestion | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 6.22 | NOT_STARTED | TranslatorSplit | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
@@ -77,7 +73,7 @@ DONE_VERIFIED: 80 / PARTIAL: 18 / NOT_STARTED: 90 / PARKED_API: 16 / BLOCKED_USE
 | 14.09 | NOT_STARTED | Word timings drive scene cuts and caption highlight | step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open. |
 | 14.10 | NOT_STARTED | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
 
-Open rows: 126.
+Open rows: 122.
 
 
 ## Open work
@@ -85,10 +81,6 @@ Open rows: 126.
 Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files under
 `docs/AUDIT_EVIDENCE/` where a measurement exists.
 
-| 7.03 | NOT_STARTED | TTS real-time factor measured | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 7.04 | NOT_STARTED | Alignment real-time factor and accuracy sample | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 7.05 | PARTIAL | Word timestamps drive scene cuts and caption highlight | step3-timing.txt emits per-word timings in out/timing-episode-d.json, but scene cuts and caption highlight do not consume them yet. |
-| 7.06 | NOT_STARTED | Pronunciation overrides with tests (401(k), RIF, WARN Act, YoY, BLS, Challenger) | pronunciation.json exists; test cases not yet written [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
 | 7.07 | NOT_STARTED | Amplitude envelope export as a pipeline step (not a script) | envelope.json computed from placeholder-narration.wav; not yet a pipeline step [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 7.08 | NOT_STARTED | Music bed: assets/music/, license files, selection, loop, fade | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.09 | PARTIAL | SFX library synthesized in code first (pop, whoosh, ping, typing, paper, soft thud, record-scratch) | code-synthesized SFX list documented in config/audio.json; user confirmed decisions release block; SFX: pop/whoosh/ping/typing/paper/thud/scratch in audio.json |
@@ -139,4 +131,4 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 14.09 | NOT_STARTED | Word timings drive scene cuts and caption highlight | step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open. |
 | 14.10 | NOT_STARTED | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
 
-Open rows: 126.
+Open rows: 122.

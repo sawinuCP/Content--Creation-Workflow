@@ -4,6 +4,35 @@ Local-first automation for **~60 second, 1080×1920 vertical shorts**. The workf
 
 Source of truth: `SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md`.
 
+## Make one video (offline fixture run)
+
+Nothing here publishes anything. Output stays on your disk.
+
+**Prerequisites:** Node 20+, Python 3.11+, Docker Desktop, ffmpeg and ffprobe on PATH.
+
+**One-time setup**
+
+```text
+npm ci
+# Kokoro voice files into models/kokoro/ (git-ignored). Exact sizes: 325,532,387 and 28,214,398 bytes
+curl.exe -L -C - -o models/kokoro/kokoro-v1.0.onnx <release url>
+python -m venv .venv-earshot ; .venv-earshot\Scripts\pip install kokoro-onnx soundfile earshot
+```
+
+**Each run**
+
+```text
+python scripts/make-sfx.py
+python scripts/kokoro-segment.py
+npm run make -- --dry
+```
+
+**Where things land:** `out/final-episode-d.mp4`, the package in `out/runs/episode-d-fixture/output/`, stills for review in `review/index.html` (`npm run review-pack`).
+
+**Environment variables (all optional offline):** `ANTHROPIC_API_KEY` (live Claude only), `CONTENT_WORKFLOW_LIVE_CLAUDE`, `FFMPEG_PATH`, `FFPROBE_PATH`, `REMOTION_IMAGE`.
+
+Before committing, run `npm run verify` and `npm run secrets-scan`.
+
 ## Workflow
 
 ```text
