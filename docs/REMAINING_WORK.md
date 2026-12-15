@@ -9,9 +9,9 @@ Rows: 206 across 15 phases.
 | Phase | DONE_VERIFIED | REPORTED_DONE | PARTIAL | NOT_STARTED | PARKED_API | BLOCKED_USER | BLOCKED_AGENT | DEFERRED | DROPPED | EXTRA | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Phase 0: Repo, environment, hygiene | 10 | 0 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 18 |
-| Phase 1: Orchestrator, state machine, gates | 6 | 0 | 2 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
+| Phase 1: Orchestrator, state machine, gates | 8 | 0 | 2 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
 | Phase 2: LLM layer (offline parts) | 1 | 0 | 0 | 7 | 3 | 0 | 0 | 0 | 0 | 0 | 11 |
-| Phase 3: Skills (13) | 0 | 0 | 0 | 19 | 2 | 0 | 0 | 0 | 0 | 0 | 21 |
+| Phase 3: Skills (13) | 16 | 0 | 0 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 21 |
 | Phase 4: Guards | 14 | 0 | 1 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 21 |
 | Phase 5: Research and claims | 2 | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 10 |
 | Phase 6: Visual engine (Remotion) | 8 | 0 | 4 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 36 |
@@ -23,7 +23,7 @@ Rows: 206 across 15 phases.
 | Phase 12: Content operations (human) | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | Phase 13: Final acceptance | 0 | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
 | Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
-| **Totals** | 62 | 1 | 18 | 108 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
+| **Totals** | 80 | 1 | 18 | 90 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
 
 ## Open work
 
@@ -40,8 +40,6 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 0.15 | NOT_STARTED | docs/README.md index of all docs | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 0.16 | PARTIAL | Secrets scan clean; .env ignored; key only via env var | stepB1-gitignore.txt: .env is ignored and .env.example is tracked; a full secrets scan of history has not been run |
 | 0.18 | NOT_STARTED | Replace docs/STATE_REPORT.md with a report generated from the tracker | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 1.03 | NOT_STARTED | Graph reachability test for 1.02 | not yet automated; isAllowedForward tests exist [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
-| 1.04 | NOT_STARTED | approveClaims refuses hash mismatch and undecided claims (test) | guard.test.ts has CLAIM_APPROVAL_HASH and CLAIM_NOT_APPROVED findings [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
 | 1.05 | PARTIAL | Editing the ledger after approval invalidates downstream (test) | not yet automated; would require re-running generateScript after ledger edit |
 | 1.07 | NOT_STARTED | Resume after crash or restart at every state | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 1.09 | NOT_STARTED | E2E test IDEA to PACKAGED offline | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
@@ -59,22 +57,6 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 2.09 | PARKED_API | Live contract test (currently skipped) | packages/claude-client/src/live.contract.test.ts line 13: describe.skipIf(!live) (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1) |
 | 2.10 | PARKED_API | First live record run | requires ANTHROPIC_API_KEY and CONTENT_WORKFLOW_LIVE_CLAUDE=1 (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1) |
 | 2.11 | PARKED_API | Measured cost per episode | not available until live key is provided (unparks_when: user provides ANTHROPIC_API_KEY and sets CONTENT_WORKFLOW_LIVE_CLAUDE=1) |
-| 3.01 | NOT_STARTED | channel-strategist | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.02 | NOT_STARTED | claim-scout | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.03 | NOT_STARTED | claim-verifier | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.04 | NOT_STARTED | fact-check-gate | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.05 | NOT_STARTED | script-architect | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.06 | NOT_STARTED | hook-doctor | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.07 | NOT_STARTED | humour-punchup (routed after script, before guards) | added to config/skills.json; routed in gate0.ts and runtime.ts; test passes [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
-| 3.08 | NOT_STARTED | narration-director | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.09 | NOT_STARTED | storyboard-director | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes; catalog ids closed [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.10 | NOT_STARTED | visual-designer | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.11 | NOT_STARTED | chart-builder | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.12 | NOT_STARTED | compliance-reviewer (hook 2 s, source card, no advice, variation) | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes; variation vocabulary parity [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.13 | NOT_STARTED | package-builder | SKILL.md, references/, examples/, eval-cases.json (4 cases); lintSkills passes [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 3.14 | NOT_STARTED | lint:skills fails on missing or fewer than 4 eval cases | scripts/lint-skills.ts runs; counts eval cases per skill; bad file must fail [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
-| 3.15 | NOT_STARTED | Parameterized test: every failure example yields its named finding | not yet written; each eval case expect string should resolve to a real guard code [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
-| 3.16 | NOT_STARTED | Skill size budget (about 200 lines max) | count source lines per skill; most are 120–180 [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
 | 3.17 | NOT_STARTED | storyboard-director switched to the closed catalog ids | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 3.18 | NOT_STARTED | New skill: sound-director (music and SFX cues) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 3.19 | NOT_STARTED | Acting and motion choices (casual animation) added to storyboard-director | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
@@ -177,4 +159,4 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 14.09 | NOT_STARTED | Word timings drive scene cuts and caption highlight | step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open. |
 | 14.10 | NOT_STARTED | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
 
-Open rows: 144.
+Open rows: 126.

@@ -55,6 +55,8 @@ async function exists(file: string): Promise<boolean> {
   }
 }
 
+export const SKILL_MAX_LINES = 200;
+
 export async function lintSkills(repoRoot: string): Promise<SkillLintResult> {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -90,6 +92,8 @@ export async function lintSkills(repoRoot: string): Promise<SkillLintResult> {
     if (!data.state) errors.push(`${name}: metadata.state is required`);
     if (!data.outputs) errors.push(`${name}: metadata.outputs is required`);
     if (body.trim().length < 200) errors.push(`${name}: SKILL.md body is too thin`);
+    const lineCount = raw.split(/\r?\n/).length;
+    if (lineCount > SKILL_MAX_LINES) errors.push(`${name}: SKILL.md has ${lineCount} lines (budget ${SKILL_MAX_LINES})`);
 
     const found = sections(body);
     for (const section of V3_REQUIRED_SECTIONS) {
@@ -107,7 +111,7 @@ export async function lintSkills(repoRoot: string): Promise<SkillLintResult> {
     try {
       const evalRaw = await readFile(path.join(dir, "eval-cases.json"), "utf8");
       const cases = JSON.parse(evalRaw) as Array<{ id?: string; input?: string; expect?: string }>;
-      if (!Array.isArray(cases) || cases.length < 3) errors.push(`${name}: eval-cases.json needs at least 3 cases`);
+      if (!Array.isArray(cases) || cases.length < 4) errors.push(`${name}: eval-cases.json needs at least 4 cases`);
       for (const [i, c] of (Array.isArray(cases) ? cases : []).entries()) {
         if (!c.id || !c.input || !c.expect) errors.push(`${name}: eval case ${i} needs id, input, and expect`);
       }
