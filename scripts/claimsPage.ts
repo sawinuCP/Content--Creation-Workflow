@@ -39,31 +39,26 @@ function escapeHtml(s: string): string {
     .replace(/'/g, "&#039;");
 }
 
-/** Render a single claim as HTML. */
+/** Render a single claim as HTML. Every value that came from the ledger goes through escapeHtml. */
 function claimHtml(claim: Claim): string {
-  const numbersDisplay = claim.numbers.map((n) => `${n}`).join(", ");
-  const sourceElements = claim.sources.map(
-    (src) => {
-      const safeTitle = escapeHtml(src.title);
-      const safePublisher = escapeHtml(src.publisher);
-      const safeExcerpt = escapeHtml(src.excerpt);
-      if (src.excerpt.startsWith("https://")) {
-        return `<li><strong>${safeTitle}</strong> — ${safePublisher}<br>
-          <a href="${src.excerpt}" rel="noopener">${src.excerpt}</a><br>
-          ${safeExcerpt}</li>`;
-      }
-      return `<li><strong>${safeTitle}</strong> — ${safePublisher}<br>
-        ${src.excerpt}</li>`;
-    }
-  ).join("\n");
+  const numbersDisplay = claim.numbers.map((n) => escapeHtml(String(n))).join(", ");
+  const sourceElements = claim.sources
+    .map((src) => {
+      const head = `<strong>${escapeHtml(src.title)}</strong> — ${escapeHtml(src.publisher)}${src.untrusted ? " <em>(untrusted source)</em>" : ""}`;
+      const link = src.excerpt.startsWith("https://")
+        ? `<a href="${escapeHtml(src.excerpt)}" rel="noopener">${escapeHtml(src.excerpt)}</a>`
+        : escapeHtml(src.excerpt);
+      return `<li>${head}<br>${link}</li>`;
+    })
+    .join("\n");
 
-  return `<div class="claim" id="claim-${claim.id}">
+  return `<div class="claim" id="claim-${escapeHtml(claim.id)}">
     <h2>${escapeHtml(claim.id)}</h2>
     <p>${escapeHtml(claim.text)}</p>
     <p><strong>Numbers:</strong> ${numbersDisplay}</p>
     <ul>${sourceElements}</ul>
-    <p><strong>Status:</strong> ${escapeHtml(claim.status)}</p>
-    <p><strong>Risk:</strong> ${escapeHtml(claim.risk)}</p>
+    <p><strong>Status:</strong> ${escapeHtml(claim.status)} &nbsp; <strong>Risk:</strong> ${escapeHtml(claim.risk)} &nbsp; <strong>Used in script:</strong> ${claim.usedInScript ? "yes" : "no"}</p>
+    ${claim.notes ? `<p><em>${escapeHtml(claim.notes)}</em></p>` : ""}
   </div>`;
 }
 

@@ -172,9 +172,11 @@ export function hairPath(style: number): string {
     case 5:
       return "M72 56 Q74 26 100 26 Q126 26 128 56 L120 50 Q112 36 100 38 Q88 36 80 50 Z";
     case 6:
-      return "M90 36 Q90 30 100 30 Q110 30 110 36 Q110 42 100 46 Q90 46 90 36 Z";
-    case 7:
-      return "M72 58 Q72 78 58 86 Q44 98 72 98 Q88 98 104 86 Q116 78 116 58 Z M88 58 Q88 78 100 78 Q112 78 112 58 Z";
+      // cap plus a bun on top
+      return "M72 56 Q74 26 100 26 Q126 26 128 56 Q120 42 100 44 Q80 46 72 56 Z M88 20 a12 12 0 1 1 24 0 a12 12 0 1 1 -24 0 Z";
+    default:
+      // case 7: cap plus long side curtains that stay left and right of the eyes (eyes at x 82-118)
+      return "M70 56 Q72 26 100 26 Q128 26 130 56 Q120 42 100 44 Q80 46 70 56 Z M70 52 Q60 84 66 112 L80 112 Q76 84 76 58 Z M130 52 Q140 84 134 112 L120 112 Q124 84 124 58 Z";
   }
 }
 

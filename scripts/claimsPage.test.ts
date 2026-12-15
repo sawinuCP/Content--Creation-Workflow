@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import { claimsPageHtml, type Claim, type Ledger } from "./claimsPage";
 import * as fs from "node:fs";
 import * as path from "node:path";
@@ -15,7 +16,7 @@ const FIXTURE_LEDGER: Ledger = JSON.parse(
 describe("claimsPageHtml", () => {
   it("the fixture ledger renders; the HTML contains every claim id", () => {
     const html = claimsPageHtml(FIXTURE_LEDGER, { episodeDir: "tests/fixtures/episode-d" });
-    expect(html).not.toBeEmpty();
+    expect(html.length).toBeGreaterThan(200);
     const ids = FIXTURE_LEDGER.claims.map((c) => c.id);
     for (const id of ids) {
       expect(html).toContain(id);
@@ -126,5 +127,16 @@ describe("claimsPageHtml", () => {
     };
     const nonFixtureHtml = claimsPageHtml(nonFixtureLedger, { episodeDir: "." });
     expect(nonFixtureHtml).not.contain("FIXTURE: DO NOT PUBLISH");
+  });
+
+  it("a plain-text (non-https) excerpt is escaped too", () => {
+    const ledger: Ledger = {
+      ...FIXTURE_LEDGER,
+      fixture: false,
+      claims: [{ ...FIXTURE_LEDGER.claims[0], sources: [{ ...FIXTURE_LEDGER.claims[0].sources[0], excerpt: "<img src=x onerror=alert(1)>" }] }],
+    };
+    const html = claimsPageHtml(ledger, { episodeDir: "." });
+    expect(html).not.toContain("<img");
+    expect(html).toContain("&lt;img");
   });
 });

@@ -46,3 +46,4 @@ assets/style-reference/*
 assests/
 review/*.png
 .venv-earshot/
+review/claims.html
