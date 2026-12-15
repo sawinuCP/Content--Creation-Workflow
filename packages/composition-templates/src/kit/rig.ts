@@ -157,8 +157,8 @@ function arm(prefix: string, _side: "left" | "right", shoulder: [number, number]
   };
 }
 
-function hairPath(style: number): string {
-  switch (((style % 6) + 6) % 6) {
+export function hairPath(style: number): string {
+  switch (((style % 8) + 8) % 8) {
     case 0:
       return "M72 56 Q74 26 100 26 Q126 26 128 56 Q120 42 100 44 Q80 46 72 56 Z";
     case 1:
@@ -169,8 +169,12 @@ function hairPath(style: number): string {
       return "M72 54 Q76 24 100 24 Q124 24 128 54 Q134 70 126 78 Q120 52 100 46 Q80 52 74 78 Q66 70 72 54 Z";
     case 4:
       return "M74 58 Q72 26 100 26 Q128 26 126 58 Q124 38 100 40 Q76 38 74 58 Z M76 46 Q86 30 100 30 Q114 30 124 46 Q112 38 100 38 Q88 38 76 46 Z";
-    default:
+    case 5:
       return "M72 56 Q74 26 100 26 Q126 26 128 56 L120 50 Q112 36 100 38 Q88 36 80 50 Z";
+    case 6:
+      return "M90 36 Q90 30 100 30 Q110 30 110 36 Q110 42 100 46 Q90 46 90 36 Z";
+    case 7:
+      return "M72 58 Q72 78 58 86 Q44 98 72 98 Q88 98 104 86 Q116 78 116 58 Z M88 58 Q88 78 100 78 Q112 78 112 58 Z";
   }
 }
 
