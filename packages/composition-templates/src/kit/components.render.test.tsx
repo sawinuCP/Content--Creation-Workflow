@@ -20,6 +20,10 @@ import {
   CommentCard,
   TranslatorSplit,
   Sting,
+  StickyNote,
+  Checklist,
+  Meter,
+  Stamp,
 } from "./components";
 
 const theme = paperOffice as Record<string, unknown>;
@@ -164,6 +168,10 @@ const testCases = [
     props: { text: "Label is not cause" },
     mainText: "Label is not cause",
   },
+  { name: "StickyNote", Component: StickyNote, props: { text: "Ask for it in writing" }, mainText: "Ask for it in writing" },
+  { name: "Checklist", Component: Checklist, props: { title: "Before you sign", items: [{ text: "Read severance terms", done: true }, { text: "Ask about benefits", done: false }] }, mainText: "Before you sign" },
+  { name: "Meter", Component: Meter, props: { label: "Confidence", value: 60, unit: "%" }, mainText: "Confidence" },
+  { name: "Stamp", Component: Stamp, props: { text: "CHECKED", tone: "good" }, mainText: "CHECKED" },
 ];
 
 describe("visual kit render", () => {
@@ -219,5 +227,24 @@ if (mainText === "standing") {
     expect(m).toContain("L4");
     expect(m).not.toContain("L5");
     expect(m).not.toContain("L6");
+  });
+
+  test("Meter clamps out-of-range values", () => {
+    for (const v of [250, -5]) {
+      const m = renderToStaticMarkup(<Meter theme={theme} label="L" value={v} frame={60} fps={30} />);
+      expect(m).not.toContain("NaN");
+      expect(m).not.toMatch(/width:\s*(1[0-9]{2}\.|[2-9][0-9]{2})/);
+    }
+  });
+
+  test("Checklist shows only the first 5 items", () => {
+    const items = Array.from({ length: 8 }, (_, i) => ({ text: `Item${i + 1}x`, done: false }));
+    const m = renderToStaticMarkup(<Checklist theme={theme} title="T" items={items} frame={120} fps={30} />);
+    expect(m).toContain("Item5x");
+    expect(m).not.toContain("Item6x");
+  });
+
+  test("StickyNote survives a 400-character text", () => {
+    expect(() => renderToStaticMarkup(<StickyNote theme={theme} text={"w".repeat(400)} frame={10} fps={30} />)).not.toThrow();
   });
 });
