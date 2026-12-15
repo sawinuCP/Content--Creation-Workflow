@@ -1093,6 +1093,198 @@ export function Sting(props: { theme: KitTheme; text: string; frame: number; fps
   );
 }
 
+export function StickyNote(props: { theme: KitTheme; text: string; tilt?: number; frame: number; fps: number }) {
+  const tiltDeg = props.tilt ?? -3;
+  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.3));
+  const scale = 0.9 + 0.1 * progress;
+  const lines = props.text.split("\n").slice(0, 4);
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        maxHeight: 120,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: FONT,
+        backgroundColor: color(props.theme, "yellow"),
+        border: `2px solid ${color(props.theme, "line")}`,
+        borderRadius: 12,
+        padding: 12,
+        boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+        transform: `rotate(${tiltDeg}deg) scale(${scale})`,
+        transformOrigin: "center center",
+        overflow: "hidden",
+      }}
+    >
+      {lines.map((line, i) => (
+        <div
+          key={i}
+          style={{
+            margin: "4px 0",
+            color: color(props.theme, "ink"),
+            fontSize: 20,
+            fontWeight: 600,
+            lineHeight: 1.2,
+            whiteSpace: "pre-wrap",
+          }}
+        >
+          {line}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Checklist(props: { theme: KitTheme; title: string; items: Array<{ text: string; done: boolean }>; frame: number; fps: number }) {
+  const visibleCount = Math.min(5, props.items.length);
+  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.25));
+  const translateY = -(1 - progress) * 100;
+  const displayed = props.items.slice(0, visibleCount);
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: FONT,
+        backgroundColor: color(props.theme, "card"),
+        border: `2px solid ${color(props.theme, "line")}`,
+        borderRadius: 12,
+        padding: 16,
+        transform: `translateY(${translateY}%)`,
+        transition: "transform 0.25s ease",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          fontSize: 24,
+          fontWeight: 700,
+          color: color(props.theme, "ink"),
+          marginBottom: 12,
+        }}
+      >
+        {props.title}
+      </div>
+      {displayed.map((item, i) => (
+        <div
+          key={i}
+          style={{
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            margin: "4px 0",
+            padding: "2px 0",
+            color: item.done ? color(props.theme, "muted") : color(props.theme, "ink"),
+            textDecoration: item.done ? "line-through" : "none",
+          }}
+        >
+          <div
+            style={{
+              width: 12,
+              height: 12,
+              border: `2px solid ${color(props.theme, "accent")}`,
+              borderRadius: 3,
+              flexShrink: 0,
+              marginRight: 8,
+              transform: `scale(${item.done ? 1 : 0})`,
+            }}
+          />
+          <div>{item.text}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Meter(props: { theme: KitTheme; label: string; value: number; unit?: string; frame: number; fps: number }) {
+  const clampedValue = Math.max(0, Math.min(100, props.value));
+  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.8));
+  const fillWidth = `${clampedValue}%`;
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: 40,
+        display: "flex",
+        alignItems: "center",
+        fontFamily: FONT,
+        backgroundColor: color(props.theme, "card"),
+        border: `1px solid ${color(props.theme, "line")}`,
+        borderRadius: 8,
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          width: fillWidth,
+          height: "100%",
+          backgroundColor: color(props.theme, "accent"),
+        }}
+      />
+      <div
+        style={{
+          marginLeft: 8,
+          color: color(props.theme, "ink"),
+          fontSize: 20,
+          fontWeight: 600,
+        }}
+      >
+        {props.label}: {clampedValue}
+        {props.unit ? ` ${props.unit}` : ""}
+      </div>
+    </div>
+  );
+}
+
+export function Stamp(props: { theme: KitTheme; text: string; tone?: "good" | "bad" | "neutral"; frame: number; fps: number }) {
+  const toneColor =
+    props.tone === "good"
+      ? color(props.theme, "good")
+      : props.tone === "bad"
+      ? color(props.theme, "bad")
+      : color(props.theme, "muted");
+  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.25));
+  const scale = 1.4 - 0.9 * progress;
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: FONT,
+        backgroundColor: toneColor,
+        transform: `rotate(-15deg) scale(${scale})`,
+        transformOrigin: "center center",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: color(props.theme, "paper"),
+          border: `2px solid ${color(props.theme, "line")}`,
+          borderRadius: 6,
+          padding: "8px 16px",
+          color: color(props.theme, "ink"),
+          fontSize: 24,
+          fontWeight: 700,
+        }}
+      >
+        {props.text}
+      </div>
+    </div>
+  );
+}
+
 function renderComponent(props: {
   component: ResolvedComponent;
   theme: KitTheme;
@@ -1185,6 +1377,35 @@ function renderComponent(props: {
       return <TranslatorSplit theme={theme} jargon={str(p, "jargon") || ""} plain={str(p, "plain") || ""} frame={localFrame} fps={fps} />;
     case "Sting":
       return <Sting theme={theme} text={str(p, "text") || ""} frame={localFrame} fps={fps} />;
+    case "StickyNote":
+      return <StickyNote theme={theme} text={str(p, "text") || ""} tilt={numProp(p, "tilt")} frame={localFrame} fps={fps} />;
+    case "Checklist":
+      return (
+        <Checklist
+          theme={theme}
+          title={str(p, "title") || ""}
+          items={(Array.isArray(p.items) ? p.items : []) as Array<{ text: string; done: boolean }>}
+          frame={localFrame}
+          fps={fps}
+        />
+      );
+    case "Meter":
+      return <Meter
+        theme={theme}
+        label={str(p, "label") || ""}
+        value={numProp(p, "value")}
+        unit={str(p, "unit")}
+        frame={localFrame}
+        fps={fps}
+      />;
+    case "Stamp":
+      return <Stamp
+        theme={theme}
+        text={str(p, "text") || ""}
+        tone={str(p, "tone") as "good" | "bad" | "neutral" || undefined}
+        frame={localFrame}
+        fps={fps}
+      />;
     case "Character": {
       const member = Object.values(spec.cast).find((m) => m.appearanceId === str(p, "appearanceId"));
       if (!member) throw new Error(`Character in ${props.scene.id} has no cast member "${str(p, "appearanceId")}"`);
