@@ -27,7 +27,7 @@ describe("episode D fixtures", () => {
     expect(storyboard.scenes).toHaveLength(7);
     expect(timing.sentences).toHaveLength(10);
     expect(timing.accuracyBasis).toBe("self-measured (same energy signal)");
-    expect(timingSource.endsWith("timing-episode-d.json") || timingSource.endsWith("timing.json")).toBe(true);
+    expect(/timing(-episode-d-fixture)?\.json$/.test(timingSource)).toBe(true);
   });
 
   it("puts the four claims through the real gate 0 approval", async () => {

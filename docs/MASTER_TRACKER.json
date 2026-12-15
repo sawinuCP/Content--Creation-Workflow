@@ -1274,8 +1274,8 @@
         {
           "id": "7.06",
           "task": "Pronunciation overrides with tests (401(k), RIF, WARN Act, YoY, BLS, Challenger)",
-          "status": "NOT_STARTED",
-          "evidence": "pronunciation.json exists; test cases not yet written [status changed from verify to NOT_STARTED per Task 2 approval status fix]",
+          "status": "DONE_VERIFIED",
+          "evidence": "config/pronunciations.json has 401(k), RIF, WARN Act, YoY, BLS, JOLTS, CPI; scripts/narrationInput.test.ts checks each (whole-token only) and that captions keep the original wording.",
           "owner": "agent",
           "effort": "M",
           "depends_on": ""
@@ -1912,8 +1912,8 @@
         {
           "id": "14.09",
           "task": "Word timings drive scene cuts and caption highlight",
-          "status": "NOT_STARTED",
-          "evidence": "step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open.",
+          "status": "PARTIAL",
+          "evidence": "Narration now built from script beats, timing keyed to episodeId + spoken-text hash with a stale guard (scripts/episodeLoad.test.ts); word-driven cuts exist, final audit still open.",
           "owner": "agent",
           "effort": "M",
           "depends_on": "14.04"
