@@ -1471,33 +1471,28 @@ export function OfficeBackdrop(props: { theme: KitTheme; variant: number }) {
       ) : null}
       {v === 3 ? (
         <g stroke={line} strokeWidth={4} fill="none">
-          <line x1={200} y1={350} x2={400} y2={350} />
-          <line x1={200} y1={450} x2={400} y2={450} />
-          <rect x={350} y={440} width={100} height={30} rx={4} />
+          <rect x={120} y={320} width={300} height={190} rx={6} />
+          <path d="M150 370 L330 370 M150 420 L390 420 M150 465 L260 465" />
+          <rect x={200} y={514} width={140} height={14} rx={3} />
         </g>
       ) : null}
       {v === 4 ? (
         <g stroke={line} strokeWidth={4} fill="none">
-          <rect x={200} y={300} width={80} height={40} rx={3} />
-          <rect x={300} y={280} width={60} height={40} rx={3} />
-          <rect x={420} y={320} width={40} height={50} rx={3} />
+          <rect x={120} y={320} width={90} height={120} rx={4} />
+          <rect x={235} y={340} width={140} height={90} rx={4} />
+          <rect x={400} y={320} width={70} height={100} rx={4} />
         </g>
       ) : null}
       {v === 5 ? (
         <g stroke={line} strokeWidth={4} fill="none">
-          <line x1={200} y1={400} x2={80} y2={400} />
-          <line x1={120} y1={380} x2={200} y2={380} />
-          <line x1={240} y1={360} x2={320} y2={360} />
-          <line x1={340} y1={380} x2={420} y2={380} />
+          <rect x={120} y={310} width={200} height={250} rx={4} />
+          <path d="M120 345 L320 345 M120 380 L320 380 M120 415 L320 415 M120 450 L320 450 M120 485 L320 485 M120 520 L320 520" />
         </g>
       ) : null}
       {v === 6 ? (
         <g stroke={line} strokeWidth={4} fill="none">
-          <line x1={820} y1={1000} x2={920} y2={1000} />
-          <circle cx={870} cy={970} r={12} />
-          <line x1={850} y1={950} x2={850} y2={970} />
-          <line x1={830} y1={950} x2={870} y2={950} />
-          <line x1={870} y1={950} x2={910} y2={950} />
+          <path d="M852 960 L908 960 L900 1000 L860 1000 Z" />
+          <path d="M880 960 Q850 905 862 860 M880 960 Q880 890 880 836 M880 960 Q910 905 898 860" />
         </g>
       ) : null}
     </svg>

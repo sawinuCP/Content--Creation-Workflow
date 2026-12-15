@@ -1,8 +1,9 @@
+import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { OfficeBackdrop } from "./components";
-import paperOfficeTheme from "../../theme/paper-office.json";
-import evidenceNavyTheme from "../../theme/evidence-navy.json";
-import tealOfficeTheme from "../../theme/teal-office.json";
+import paperOfficeTheme from "../../../../config/themes/paper-office.json";
+import evidenceNavyTheme from "../../../../config/themes/evidence-navy.json";
+import tealOfficeTheme from "../../../../config/themes/teal-office.json";
 
 describe("OfficeBackdrop", () => {
   const themes = [paperOfficeTheme, evidenceNavyTheme, tealOfficeTheme];
@@ -13,7 +14,7 @@ describe("OfficeBackdrop", () => {
       const markup = renderToStaticMarkup(
         <OfficeBackdrop theme={theme} variant={v} />
       );
-      expect(markup).not.toBeEmpty();
+      expect(markup.length).toBeGreaterThan(100);
       expect(markup).not.toContain("NaN");
       expect(markup).not.toContain("undefined");
     });

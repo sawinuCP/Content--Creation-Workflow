@@ -1,10 +1,11 @@
+import { describe, expect, it } from "vitest";
 import { hairPath } from "./rig";
 
 describe("hairPath", () => {
   for (let i = 0; i < 8; i += 1) {
     it(`hairPath(${i}) is a non-empty string and has no NaN`, () => {
       const result = hairPath(i);
-      expect(result).not.toBeEmpty();
+      expect(result.length).toBeGreaterThan(10);
       expect(result).not.toContain("NaN");
     });
   }
