@@ -8,7 +8,7 @@ Rows: 206 across 15 phases.
 
 | Phase | DONE_VERIFIED | REPORTED_DONE | PARTIAL | NOT_STARTED | PARKED_API | BLOCKED_USER | BLOCKED_AGENT | DEFERRED | DROPPED | EXTRA | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Phase 0: Repo, environment, hygiene | 10 | 0 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 18 |
+| Phase 0: Repo, environment, hygiene | 14 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 |
 | Phase 1: Orchestrator, state machine, gates | 8 | 0 | 2 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
 | Phase 2: LLM layer (offline parts) | 1 | 0 | 0 | 7 | 3 | 0 | 0 | 0 | 0 | 0 | 11 |
 | Phase 3: Skills (13) | 16 | 0 | 0 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 21 |
@@ -23,7 +23,7 @@ Rows: 206 across 15 phases.
 | Phase 12: Content operations (human) | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | Phase 13: Final acceptance | 0 | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
 | Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
-| **Totals** | 80 | 1 | 18 | 90 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
+| **Totals** | 84 | 1 | 18 | 86 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
 
 ## Open work
 
@@ -34,12 +34,8 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 |---|---|---|---|
 | 0.02 | PARTIAL | One commit per step with the co-author trailer | Prompt 11 commits carry the Co-Authored-By trailer; Prompt 12 reconcile commits do not, and history is not rewritten. Trailer required for future commits. |
 | 0.06 | PARTIAL | Lint passes | no ESLint configured; lint:skills passes |
-| 0.11 | NOT_STARTED | Windows quirks documented (npm drops --episode, paths with spaces) and tested | test-run on C:/MIHA/Content Creation Workflow (double space) works; single space path is phantom [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 0.13 | PARTIAL | Archive or remove spike scripts, untrack __pycache__ and api-daemon.log (ask before deleting tracked files) | stepB4-archive.txt: rm_tmp.md, downgrades.psht, SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md moved to docs/archive/; stepB5-clips.txt: licensed clips untracked (kept on disk). __pycache__ and api-daemon.log still not han… |
-| 0.14 | NOT_STARTED | README: how to make one video and env vars | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 0.15 | NOT_STARTED | docs/README.md index of all docs | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 0.16 | PARTIAL | Secrets scan clean; .env ignored; key only via env var | stepB1-gitignore.txt: .env is ignored and .env.example is tracked; a full secrets scan of history has not been run |
-| 0.18 | NOT_STARTED | Replace docs/STATE_REPORT.md with a report generated from the tracker | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
+| 0.16 | PARTIAL | Secrets scan clean; .env ignored; key only via env var | npm run secrets-scan (scripts/secretsScan.ts, 6 tests) passes on tracked files; git history not scanned. |
 | 1.05 | PARTIAL | Editing the ledger after approval invalidates downstream (test) | not yet automated; would require re-running generateScript after ledger edit |
 | 1.07 | NOT_STARTED | Resume after crash or restart at every state | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 1.09 | NOT_STARTED | E2E test IDEA to PACKAGED offline | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
@@ -159,4 +155,4 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 14.09 | NOT_STARTED | Word timings drive scene cuts and caption highlight | step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open. |
 | 14.10 | NOT_STARTED | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
 
-Open rows: 126.
+Open rows: 122.
