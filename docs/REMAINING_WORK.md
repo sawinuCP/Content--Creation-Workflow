@@ -17,13 +17,13 @@ Rows: 206 across 15 phases.
 | Phase 6: Visual engine (Remotion) | 8 | 0 | 4 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 36 |
 | Phase 7: Audio | 5 | 0 | 3 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
 | Phase 8: Assets and style reference | 1 | 1 | 1 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
-| Phase 9: Package and QC | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
-| Phase 10: One command and review pages | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| Phase 9: Package and QC | 7 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
+| Phase 10: One command and review pages | 1 | 0 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
 | Phase 11: Live tests (PARKED until the API key is ready) | 0 | 0 | 0 | 0 | 9 | 1 | 0 | 0 | 0 | 0 | 10 |
 | Phase 12: Content operations (human) | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | Phase 13: Final acceptance | 0 | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
-| Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
-| **Totals** | 54 | 1 | 18 | 116 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
+| Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| **Totals** | 62 | 1 | 18 | 108 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
 
 ## Open work
 
@@ -140,21 +140,13 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 8.05 | NOT_STARTED | Stock b-roll provider (Pexels, Pixabay) | user decided against live keys; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
 | 8.06 | NOT_STARTED | Asset ledger and credits for every non-generated asset | concept exists; not yet implemented per-asset [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 8.07 | NOT_STARTED | Provider terms re-check before any API use | user decided no live API keys without approval; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
-| 9.01 | NOT_STARTED | 10-file package writer | produce_short_video produces output package; 6 files in slice-src/ plus MP4, PNGs, JSON [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 9.02 | NOT_STARTED | Fixture watermark and refusal | reference.test.ts and produce.test.ts assert watermark and gate refusal [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 9.03 | NOT_STARTED | qc-report.json (ffprobe, loudness) | slice-ffprobe.json; slice-report.json with pass:true; ffprobe fields [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 9.04 | NOT_STARTED | Compliance checklist, credits, publish-pack (metadata only, no publishing) | config/visual-style.json; config/theme.json; no hex; render-report.json pattern [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 9.05 | NOT_STARTED | Final-quality gate for real episodes | not yet implemented; would combine all guard results [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
-| 9.06 | NOT_STARTED | Cover image from a frame with the hook text | not yet done; would grab frame from render [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
-| 9.07 | NOT_STARTED | Transcript and SRT | captions JSON can be exported as SRT; format known [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
-| 9.08 | NOT_STARTED | Duration check against the format range | slice duration 12.000 s within 15–55 s range; test would check range [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
+| 9.05 | PARTIAL | Final-quality gate for real episodes | QC gate exists (qc.passed controls the exit code); the extra "real episode" rules (no fixture, human review 2 recorded) are not wired because real episodes need the API stages. |
 | 10.01 | NOT_STARTED | npm run make -- --idea "..." | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 10.02 | NOT_STARTED | Format rotation history persisted | not yet done; would persist in project.json or a sidecar [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 10.03 | NOT_STARTED | Cast, background and layout picker using variation history | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 10.04 | NOT_STARTED | Review 1 page: claims with sources, script, humor lines, cost estimate | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 10.05 | NOT_STARTED | Review 2 page: player, QC, credits, scene list, fix scene N | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 10.06 | NOT_STARTED | --dry mode (replay and fixtures) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 10.07 | NOT_STARTED | Per-stage time and cost printed | not yet done; cost.md provides stage costs but not per-run [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
+| 10.07 | PARTIAL | Per-stage time and cost printed | make prints per-stage seconds and stores them in manifest.json; cost is not printed because no model calls exist yet. |
 | 10.08 | NOT_STARTED | Stage failure messages, retry, resume | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 10.09 | NOT_STARTED | Per-run folder and logs | not yet done; would add run-id to project.json [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 10.10 | NOT_STARTED | CLI help text | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
@@ -182,7 +174,7 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 13.07 | NOT_STARTED | Docs complete (README, user guide, troubleshooting) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 13.08 | NOT_STARTED | Final state report generated from the tracker | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 14.08 | PARTIAL | Docker build and render with the pinned Remotion image | step7-build.txt: docker build tagged content-workflow/remotion-renderer:4.0.548. step7-run.txt: --network none render reached done with totalFrames=90. step7-probe.txt: h264, 1080x1920, 30/1 fps, 3.000 s, video-only, 20… |
-| 14.09 | PARTIAL | Word timings drive scene cuts and caption highlight | step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open. |
-| 14.10 | PARTIAL | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
+| 14.09 | NOT_STARTED | Word timings drive scene cuts and caption highlight | step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open. |
+| 14.10 | NOT_STARTED | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
 
-Open rows: 152.
+Open rows: 144.
