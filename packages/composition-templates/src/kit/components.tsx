@@ -1443,7 +1443,7 @@ export function OfficeBackdrop(props: { theme: KitTheme; variant: number }) {
   const paper = color(props.theme, "paper");
   const line = color(props.theme, "line");
   const floor = darkenHex(paper, 0.07);
-  const v = ((props.variant % 3) + 3) % 3;
+  const v = ((props.variant % 7) + 7) % 7;
   return (
     <svg data-layer="bg" viewBox="0 0 1080 1920" width={1080} height={1920} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
       <rect x={0} y={FLOOR_TOP} width={1080} height={FLOOR_BOTTOM - FLOOR_TOP} fill={floor} />
@@ -1467,6 +1467,37 @@ export function OfficeBackdrop(props: { theme: KitTheme; variant: number }) {
           <rect x={790} y={310} width={160} height={200} rx={4} />
           <line x1={790} y1={380} x2={950} y2={380} />
           <line x1={790} y1={450} x2={950} y2={450} />
+        </g>
+      ) : null}
+      {v === 3 ? (
+        <g stroke={line} strokeWidth={4} fill="none">
+          <line x1={200} y1={350} x2={400} y2={350} />
+          <line x1={200} y1={450} x2={400} y2={450} />
+          <rect x={350} y={440} width={100} height={30} rx={4} />
+        </g>
+      ) : null}
+      {v === 4 ? (
+        <g stroke={line} strokeWidth={4} fill="none">
+          <rect x={200} y={300} width={80} height={40} rx={3} />
+          <rect x={300} y={280} width={60} height={40} rx={3} />
+          <rect x={420} y={320} width={40} height={50} rx={3} />
+        </g>
+      ) : null}
+      {v === 5 ? (
+        <g stroke={line} strokeWidth={4} fill="none">
+          <line x1={200} y1={400} x2={80} y2={400} />
+          <line x1={120} y1={380} x2={200} y2={380} />
+          <line x1={240} y1={360} x2={320} y2={360} />
+          <line x1={340} y1={380} x2={420} y2={380} />
+        </g>
+      ) : null}
+      {v === 6 ? (
+        <g stroke={line} strokeWidth={4} fill="none">
+          <line x1={820} y1={1000} x2={920} y2={1000} />
+          <circle cx={870} cy={970} r={12} />
+          <line x1={850} y1={950} x2={850} y2={970} />
+          <line x1={830} y1={950} x2={870} y2={950} />
+          <line x1={870} y1={950} x2={910} y2={950} />
         </g>
       ) : null}
     </svg>
