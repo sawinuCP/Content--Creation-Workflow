@@ -118,7 +118,7 @@ describe("caption pages", () => {
     });
     const mean = errors.reduce((a, b) => a + b, 0) / errors.length;
     const max = Math.max(...errors);
-    // eslint-disable-next-line no-console
+     
     console.log(`highlight error frames: mean=${mean.toFixed(3)} max=${max} over ${errors.length} words`);
     expect(max).toBeLessThanOrEqual(1);
   });
