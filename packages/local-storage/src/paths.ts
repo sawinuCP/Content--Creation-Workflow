@@ -16,6 +16,7 @@ export function sanitizeSegment(name: string): string {
   if (WINDOWS_RESERVED.test(trimmed)) {
     throw new PathSafetyError(`Reserved filename: ${name}`);
   }
+// eslint-disable-next-line no-control-regex
   if (/[<>:"|?*\u0000-\u001f]/.test(trimmed)) {
     throw new PathSafetyError(`Illegal characters in filename: ${name}`);
   }

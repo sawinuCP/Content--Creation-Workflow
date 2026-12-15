@@ -105,7 +105,7 @@ export async function finalizeNarration(
     const hash = chunkHash(modelId, modelVersion, voice, speed, text);
     const wavRel = `narration/cache/${hash}.wav`;
     const wavAbs = path.join(projectRoot, wavRel);
-    let cached = await exists(wavAbs);
+    const cached = await exists(wavAbs);
     if (!cached) {
       const synth = synthesizeChunk({
         pythonPath: cfg.pythonPath,

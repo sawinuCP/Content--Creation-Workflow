@@ -51,8 +51,8 @@
         {
           "id": "0.06",
           "task": "Lint passes",
-          "status": "PARTIAL",
-          "evidence": "no ESLint configured; lint:skills passes",
+          "status": "DONE_VERIFIED",
+          "evidence": "ESLint 9 + typescript-eslint added with user approval (eslint.config.js); npm run lint = skills lint + eslint, 0 errors, 16 unused-var warnings. Legacy scripts check-frames.ts, sample-render.ts, *.js are excluded.",
           "owner": "agent",
           "effort": "M",
           "depends_on": "0.05"
@@ -114,8 +114,8 @@
         {
           "id": "0.13",
           "task": "Archive or remove spike scripts, untrack __pycache__ and api-daemon.log (ask before deleting tracked files)",
-          "status": "PARTIAL",
-          "evidence": "stepB4-archive.txt: rm_tmp.md, downgrades.psht, SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md moved to docs/archive/; stepB5-clips.txt: licensed clips untracked (kept on disk). __pycache__ and api-daemon.log still not handled.",
+          "status": "DONE_VERIFIED",
+          "evidence": "__pycache__ and api-daemon.log are no longer tracked (git ls-files shows none); spike scripts archived earlier.",
           "owner": "user",
           "effort": "S",
           "depends_on": ""
