@@ -27,6 +27,12 @@ export const EPISODE_COMPONENT_NAMES = [
   "Callout",
   "CtaQuestion",
   "Character",
+  "QuestionCard",
+  "ArtifactPop",
+  "ChartLine",
+  "CommentCard",
+  "TranslatorSplit",
+  "Sting",
 ] as const;
 export type EpisodeComponentName = (typeof EPISODE_COMPONENT_NAMES)[number];
 

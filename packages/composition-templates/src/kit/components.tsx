@@ -710,6 +710,389 @@ export function FixtureWatermark(props: { theme: KitTheme; text: string }) {
   );
 }
 
+export function QuestionCard(props: { theme: KitTheme; question: string; frame: number; fps: number }) {
+  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.5));
+  const scale = 0.9 + 0.1 * progress;
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: FONT,
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          width: 80,
+          height: 80,
+          borderRadius: 50,
+          backgroundColor: color(props.theme, "accent"),
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: color(props.theme, "white"),
+          fontSize: 48,
+          fontWeight: 900,
+          transform: `scale(${scale})`,
+        }}
+      >
+        ❓
+      </div>
+      <div
+        style={{
+          marginLeft: 24,
+          maxWidth: 300,
+          color: color(props.theme, "ink"),
+          fontSize: 56,
+          fontWeight: 700,
+          lineHeight: 1.2,
+          overflow: "hidden",
+        }}
+      >
+        {props.question}
+      </div>
+    </div>
+  );
+}
+
+export function ArtifactPop(props: {
+  theme: KitTheme;
+  kind: "document" | "payslip" | "email" | "resume" | "headline" | "receipt";
+  title: string;
+  lines: string[];
+  frame: number;
+  fps: number;
+}) {
+  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.5));
+  const scale = 0.9 + 0.1 * progress;
+  const kindLabel = props.kind.toUpperCase().slice(0, 4);
+  const displayedLines = props.lines.slice(0, 4);
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: FONT,
+        backgroundColor: color(props.theme, "card"),
+        border: `4px solid ${color(props.theme, "line")}`,
+        borderRadius: 16,
+        transform: `scale(${scale})`,
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          top: 8,
+          left: 8,
+          color: color(props.theme, "muted"),
+          fontSize: 14,
+          fontWeight: 600,
+        }}
+      >
+        {kindLabel}
+      </div>
+      <div
+        style={{
+          marginBottom: 24,
+          textAlign: "center",
+          color: color(props.theme, "ink"),
+          fontSize: 36,
+          fontWeight: 700,
+        }}
+      >
+        {props.title}
+      </div>
+      {displayedLines.map((line, index) => (
+        <div
+          key={index}
+          style={{
+            margin: "4px 0",
+            color: color(props.theme, "muted"),
+            fontSize: 24,
+          }}
+        >
+          {line}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ChartLine(props: {
+  theme: KitTheme;
+  title: string;
+  points: Array<{ label: string; value: number }>;
+  unit?: string;
+  frame: number;
+  fps: number;
+}) {
+  const values = props.points.map((p) => p.value);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = max - min === 0 ? 1 : max - min;
+  const normalized = props.points.map((p) => ((p.value - min) / range) * 200);
+  const totalDuration = props.fps * 0.8;
+  const dashArray = `${normalized[0]} ${200 - normalized[0]}`;
+  const lastX = Math.min(props.points.length - 1, 8) * 40;
+  const lastY = 200 - normalized[normalized.length - 1] || 0;
+  return (
+    <svg
+      width="360"
+      height="200"
+      viewBox="0 0 360 200"
+      style={{ width: "100%", height: "100%" }}
+    >
+      <polyline
+        points={props.points.map((p, i) => `${i * 40 + 20},${200 - normalized[i]}`).join(" ")}
+        stroke={color(props.theme, "accent")}
+        strokeWidth={2}
+        fill="none"
+        strokeDasharray={dashArray}
+        style={{ strokeDasharray: `${lastX} ${200 - lastX}` }}
+      />
+      <circle
+        cx={lastX + 20}
+        cy={lastY + 10}
+        r={4}
+        fill={color(props.theme, "accent")}
+      />
+      <text
+        x={lastX + 20}
+        y={lastY + 18}
+        font-family={FONT}
+        font-size={18}
+        font-weight={700}
+        fill={color(props.theme, "white")}
+        text-anchor="middle"
+      >
+        {props.points[props.points.length - 1].value}
+      </text>
+      <text
+        x={10}
+        y={30}
+        font-family={FONT}
+        font-size={24}
+        font-weight={700}
+        fill={color(props.theme, "ink")}
+      >
+        {props.title}
+      </text>
+      {props.unit ? (
+        <text
+          x={340}
+          y={30}
+          font-family={FONT}
+          font-size={18}
+          fill={color(props.theme, "muted")}
+        >
+          {props.unit}
+        </text>
+      ) : null}
+    </svg>
+  );
+}
+
+export function CommentCard(props: {
+  theme: KitTheme;
+  author: string;
+  text: string;
+  likes?: number;
+  frame: number;
+  fps: number;
+}) {
+  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.3));
+  const scale = 0.9 + 0.1 * progress;
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: FONT,
+        backgroundColor: color(props.theme, "card"),
+        border: `4px solid ${color(props.theme, "line")}`,
+        borderRadius: 20,
+        transform: `scale(${scale})`,
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          width: 40,
+          height: 40,
+          borderRadius: 50,
+          backgroundColor: color(props.theme, "accent"),
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          marginRight: 16,
+          color: color(props.theme, "white"),
+          fontSize: 20,
+          fontWeight: 700,
+        }}
+      >
+        {props.author.slice(0, 1)}
+      </div>
+      <div>
+        <div
+          style={{
+            color: color(props.theme, "ink"),
+            fontSize: 24,
+            fontWeight: 700,
+            marginBottom: 8,
+          }}
+        >
+          {props.author}
+        </div>
+        <div
+          style={{
+            color: color(props.theme, "muted"),
+            fontSize: 20,
+            lineHeight: 1.5,
+          }}
+        >
+          {props.text}
+        </div>
+      </div>
+      {props.likes !== undefined && (
+        <div
+          style={{
+            marginTop: 8,
+            color: color(props.theme, "accent"),
+            fontSize: 18,
+          }}
+        >
+          <span>&hearts;</span> {props.likes}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function TranslatorSplit(props: {
+  theme: KitTheme;
+  jargon: string;
+  plain: string;
+  frame: number;
+  fps: number;
+}) {
+  const enterProgress = Math.min(1, props.frame / Math.max(1, props.fps * 0.4));
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        fontFamily: FONT,
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: color(props.theme, "card"),
+          border: `4px solid ${color(props.theme, "line")}`,
+          borderRadius: 16,
+          padding: 24,
+          color: color(props.theme, "ink"),
+          fontSize: 36,
+          fontWeight: 700,
+        }}
+      >
+        THEY SAY
+      </div>
+      <div
+        style={{
+          marginTop: 24,
+          backgroundColor: color(props.theme, "highlight"),
+          borderRadius: 16,
+          padding: 24,
+          color: color(props.theme, "ink"),
+          fontSize: 36,
+        }}
+      >
+        {props.jargon}
+      </div>
+      <div
+        style={{
+          marginTop: 24,
+          backgroundColor: color(props.theme, "card"),
+          border: `4px solid ${color(props.theme, "line")}`,
+          borderRadius: 16,
+          padding: 24,
+          color: color(props.theme, "ink"),
+          fontSize: 36,
+          transform: `translateY(${(-1 + 2 * enterProgress) * 100}%)`,
+          transition: "transform 0.4s ease",
+        }}
+      >
+        THEY MEAN
+      </div>
+      <div
+        style={{
+          marginTop: 24,
+          backgroundColor: color(props.theme, "highlight"),
+          borderRadius: 16,
+          padding: 24,
+          color: color(props.theme, "ink"),
+          fontSize: 36,
+        }}
+      >
+        {props.plain}
+      </div>
+    </div>
+  );
+}
+
+export function Sting(props: { theme: KitTheme; text: string; frame: number; fps: number }) {
+  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.5));
+  const underlineLength = progress * 360;
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        backgroundColor: color(props.theme, "accent"),
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: FONT,
+        color: color(props.theme, "white"),
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          textAlign: "center",
+          fontSize: 72,
+          fontWeight: 900,
+        }}
+      >
+        {props.text}
+      </div>
+      <div
+        style={{
+          width: `${underlineLength}px`,
+          height: 4,
+          backgroundColor: color(props.theme, "white"),
+          marginTop: 12,
+        }}
+      />
+    </div>
+  );
+}
+
 function renderComponent(props: {
   component: ResolvedComponent;
   theme: KitTheme;
@@ -772,6 +1155,36 @@ function renderComponent(props: {
       return <Callout theme={theme} text={str(p, "text")} sub={str(p, "sub") || undefined} frame={localFrame} fps={fps} />;
     case "CtaQuestion":
       return <CtaQuestion theme={theme} question={str(p, "question")} cta={str(p, "cta")} frame={localFrame} fps={fps} />;
+    case "QuestionCard":
+      return <QuestionCard theme={theme} question={str(p, "question")} frame={localFrame} fps={fps} />;
+    case "ArtifactPop":
+      return (
+        <ArtifactPop
+          theme={theme}
+          kind={((str(p, "kind") || "document") as "document" | "payslip" | "email" | "resume" | "headline" | "receipt")}
+          title={str(p, "title") || ""}
+          lines={(Array.isArray(p.lines) ? p.lines : []) as string[]}
+          frame={localFrame}
+          fps={fps}
+        />
+      );
+    case "ChartLine":
+      return (
+        <ChartLine
+          theme={theme}
+          title={str(p, "title")}
+          points={(Array.isArray(p.points) ? p.points : []) as Array<{ label: string; value: number }>}
+          unit={str(p, "unit") || undefined}
+          frame={localFrame}
+          fps={fps}
+        />
+      );
+    case "CommentCard":
+      return <CommentCard theme={theme} author={str(p, "author") || ""} text={str(p, "text") || ""} likes={numProp(p, "likes")} frame={localFrame} fps={fps} />;
+    case "TranslatorSplit":
+      return <TranslatorSplit theme={theme} jargon={str(p, "jargon") || ""} plain={str(p, "plain") || ""} frame={localFrame} fps={fps} />;
+    case "Sting":
+      return <Sting theme={theme} text={str(p, "text") || ""} frame={localFrame} fps={fps} />;
     case "Character": {
       const member = Object.values(spec.cast).find((m) => m.appearanceId === str(p, "appearanceId"));
       if (!member) throw new Error(`Character in ${props.scene.id} has no cast member "${str(p, "appearanceId")}"`);
