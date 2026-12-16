@@ -191,14 +191,19 @@ function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme, castDa
   for (let y = bandTop; y < bandBottom; y += 1) {
     for (let x = 0; x < CHECK_WIDTH; x += 1) band.push(frame[y * CHECK_WIDTH + x]);
   }
-  const bandHighlight = band.filter((pixel) => distance(pixel, highlight) < 40).length / band.length;
-  const bandInk = band.filter((pixel) => relLum(pixel) < 0.2).length / band.length;
+  const blockPixels = band.filter((pixel) => distance(pixel, highlight) < 40);
+  const inkPixels = band.filter((pixel) => relLum(pixel) < 0.2);
+  const bandHighlight = blockPixels.length / band.length;
+  const bandInk = inkPixels.length / band.length;
   const captionPresent = bandHighlight > 0.05 && bandInk > 0.005;
-  const bandLums = band.map(relLum).sort((a, b) => a - b);
-  const low = bandLums[Math.floor(bandLums.length * 0.02)];
-  const high = bandLums[Math.floor(bandLums.length * 0.98)];
-  const captionContrast = (high + 0.05) / (low + 0.05);
-  const captionContrastOk = captionContrast >= 4.5;
+  // Contrast the caption's own ink against the highlight block behind it. The old
+  // 2%/98% luminance percentiles compared paper to block, so a short caption (few
+  // ink pixels) reported ~1.6 and failed even though the text was perfectly legible.
+  const meanLum = (pixels: Rgb[]): number => pixels.reduce((sum, pixel) => sum + relLum(pixel), 0) / pixels.length;
+  const inkLum = inkPixels.length ? meanLum(inkPixels) : 0;
+  const blockLum = blockPixels.length ? meanLum(blockPixels) : 0;
+  const captionContrast = (Math.max(inkLum, blockLum) + 0.05) / (Math.min(inkLum, blockLum) + 0.05);
+  const captionContrastOk = captionPresent && captionContrast >= 4.5;
 
   const label: Rgb[] = [];
   for (let y = 0; y < Math.round(CHECK_HEIGHT * 0.05); y += 1) {
@@ -219,9 +224,9 @@ function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme, castDa
       if (overlaps(face, component.box)) faceClear = false;
     }
 
-    // Check cast consistency: all scenes should use at most 2 appearanceIds
-    const appearanceId = character.appearanceId || "unknown";
-    castConsistent = true; // Will be validated across all scenes below
+    // Cast consistency is validated across all scenes in main(); a single frame
+    // cannot know the other scenes' appearanceIds.
+    castConsistent = true;
 
     // Count hyphen breaks in caption text
     const captionText = scene.caption || "";
@@ -337,9 +342,11 @@ function motion(video: string): MotionReport {
 }
 
 interface LongStaticRunReport {
+  samples: number;
   longestStaticRun: number;
   perSceneMaxRuns: Map<string, number>;
   pass: boolean;
+  pass1p5: boolean;
 }
 
 function longStaticRun(video: string, sceneStarts: Map<string, number>): LongStaticRunReport {
@@ -449,10 +456,12 @@ function longStaticRun(video: string, sceneStarts: Map<string, number>): LongSta
   }
 
   const maxPerScene = Math.max(...allSceneRuns.values());
-  const pass = longestStaticRun <= MOTION_STATIC_LIMIT && maxPerScene <= MOTION_STATIC_LIMIT;
-  // Also check the 1.5s global limit
+  // Also check the 1.5s global limit. Both fields must be returned: the caller
+  // prints lr.samples and lr.pass1p5, and a missing pass1p5 used to print
+  // "=undefined" and always fail the 1.5s line.
   const pass1p5 = longestStaticRun <= MAX_LONG_STATIC_RUN;
-  return { longestStaticRun, perSceneMaxRuns: allSceneRuns, pass: pass1p5, pass };
+  const pass = longestStaticRun <= MOTION_STATIC_LIMIT && maxPerScene <= MOTION_STATIC_LIMIT;
+  return { samples: totalFrames, longestStaticRun, perSceneMaxRuns: allSceneRuns, pass, pass1p5 };
 }
 
 function longStaticGets(sceneId: string, currentFrame: number, perSceneMaxRuns: Map<string, number>): number {
@@ -505,8 +514,9 @@ async function main(): Promise<void> {
   for (const scene of spec.scenes) {
     sceneStarts.set(scene.id, { startSec: scene.startSec, endSec: scene.endSec });
     const character = scene.components.find((component) => component.type === "Character");
-    if (character && character.appearanceId) {
-      sceneAppearance.set(scene.id, character.appearanceId);
+    const appearanceId = character?.props.appearanceId;
+    if (typeof appearanceId === "string") {
+      sceneAppearance.set(scene.id, appearanceId);
     }
   }
 

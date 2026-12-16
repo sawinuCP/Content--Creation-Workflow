@@ -118,6 +118,10 @@ async function main() {
   const finalMp4 = path.join(root, "out", finalVideoName(episodeId, theme));
   if (flag("skip-render")) {
     if (!existsSync(finalMp4)) fail(`--skip-render but ${finalMp4} does not exist`);
+    // --skip-render is not a licence to package a stale video: verify it still
+    // matches the current code, exactly like the render branch below.
+    const stale = lastRunProblems(root, finalMp4);
+    if (stale.length) fail("--skip-render would reuse a video that is not fresh", stale.map((message) => ({ severity: "error", code: "STALE_VIDEO", message }) as RiskFinding));
     console.log(`[make] reusing ${path.relative(root, finalMp4)} (modified ${statSync(finalMp4).mtime.toISOString()})`);
   } else {
     stage("render (episode-d: narration, mix, Docker render, mux)", () => {
