@@ -167,6 +167,17 @@ function motionStrip(theme: ThemeId, spec: EpisodeSpec, finalPath: string): void
   );
 }
 
+/** True when the Kokoro output on disk was made from exactly the narration input that was just written. */
+function narrationIsCurrent(): boolean {
+  try {
+    const input = JSON.parse(readFileSync(path.join(out, "narration-input.json"), "utf8")) as { episodeId: string; scriptSha256: string; speed: number };
+    const manifest = JSON.parse(readFileSync(path.join(out, "segments", "manifest.json"), "utf8")) as { episodeId?: string; scriptSha256?: string; speed?: number };
+    return manifest.episodeId === input.episodeId && manifest.scriptSha256 === input.scriptSha256 && manifest.speed === input.speed && existsSync(path.join(out, "narration-seg.wav"));
+  } catch {
+    return false;
+  }
+}
+
 function main(): void {
   const options = parseArgs();
   mkdirSync(out, { recursive: true });
@@ -174,6 +185,14 @@ function main(): void {
   const tsx = path.join(root, "node_modules", "tsx", "dist", "cli.mjs");
   if (!options.skipPrep) {
     const ep = ["--episode", options.episodeDir];
+    run(process.execPath, [tsx, "scripts/prepare-narration.ts", ...ep], "narration-input");
+    if (!narrationIsCurrent()) {
+      // Kokoro lives in a Python venv (README: .venv-earshot). Fall back to `python` on PATH.
+      const venvPython = process.platform === "win32" ? path.join(root, ".venv-earshot", "Scripts", "python.exe") : path.join(root, ".venv-earshot", "bin", "python");
+      run(existsSync(venvPython) ? venvPython : "python", ["scripts/kokoro-segment.py"], "narration (Kokoro)");
+    } else {
+      log("narration", "out/segments already matches this script and speed; reusing");
+    }
     run(process.execPath, [tsx, "scripts/step3-timing.ts", ...ep], "timing");
     run(process.execPath, [tsx, "scripts/step1-mix.ts", ...ep], "mix");
   }
