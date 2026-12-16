@@ -6,18 +6,18 @@
     "host": {
       "appearanceId": "host-1",
       "seed": 42,
-      "skin": 1,
+      "skin": 6,
       "hair": 0,
-      "hairStyle": 2,
+      "hairStyle": 6,
       "jacket": 1,
       "glasses": false
     },
     "colleague": {
       "appearanceId": "colleague-1",
       "seed": 99,
-      "skin": 3,
+      "skin": 7,
       "hair": 1,
-      "hairStyle": 0,
+      "hairStyle": 7,
       "jacket": 2,
       "glasses": true
     }
