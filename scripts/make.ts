@@ -81,7 +81,7 @@ function probe(file: string): ProbeFacts {
 
 async function main() {
   if (!flag("dry")) {
-    console.error('npm run make needs --dry for now. The idea -> script stages call the model API (parked until the key is ready).\nUsage: npm run make -- --dry [--theme paper-office] [--skip-render]');
+    console.error('npm run make needs --dry for now. Shortcuts that need no extra flags: npm run make:dry, make:g-story, make:e-myth, make:f-howto. The idea -> script stages call the model API (parked until the key is ready).\nUsage: npm run make -- --dry [--theme paper-office] [--skip-render]');
     process.exit(2);
   }
   const theme = value("theme", "paper-office");
