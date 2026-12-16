@@ -68,3 +68,27 @@ export function barGrow(frame: number, fps: number, index: number): number {
     durationInFrames: Math.max(1, Math.round(fps * 0.5)),
   });
 }
+
+export const TRANSITION_FRAMES: Record<string, number> = { cut: 0, slide: 10, zoom: 9, iris: 14 };
+
+export interface TransitionStyle {
+  opacity: number;
+  translateX: number;
+  scale: number;
+  /** Circle radius in px around the canvas centre, or null for no clipping. */
+  clipRadius: number | null;
+}
+
+const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
+
+/** How the incoming scene is drawn `localFrame` frames after it starts. The result is finite for any input. */
+export function transitionStyle(kind: string, localFrame: number): TransitionStyle {
+  const dur = TRANSITION_FRAMES[kind] ?? 0;
+  const none: TransitionStyle = { opacity: 1, translateX: 0, scale: 1, clipRadius: null };
+  if (dur === 0 || !Number.isFinite(localFrame) || localFrame >= dur) return none;
+  const p = easeOutCubic(Math.max(0, localFrame) / dur);
+  if (kind === "slide") return { ...none, translateX: Math.round((1 - p) * 1080) };
+  if (kind === "zoom") return { ...none, opacity: p, scale: 1.15 - 0.15 * p };
+  if (kind === "iris") return { ...none, clipRadius: Math.round(p * 1800) };
+  return none;
+}
