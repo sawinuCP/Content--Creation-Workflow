@@ -32,6 +32,8 @@ npm run make -- --dry
 
 **Environment variables (all optional offline):** `ANTHROPIC_API_KEY` (live Claude only), `CONTENT_WORKFLOW_LIVE_CLAUDE`, `FFMPEG_PATH`, `FFPROBE_PATH`, `REMOTION_IMAGE`.
 
+**Which video is this?** After a run, `npm run which-video` prints the video, when and from which commit it was built, and warns if the code changed after it was rendered. `out/last-run.json` has the details. A failed run deletes the old video instead of leaving it behind. The renderer image is rebuilt automatically whenever the kit changes (its tag carries a hash of the code), so a stale image can no longer be reused.
+
 Before committing, run `npm run verify` and `npm run secrets-scan`.
 
 ## Workflow

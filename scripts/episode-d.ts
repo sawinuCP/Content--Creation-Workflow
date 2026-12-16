@@ -8,9 +8,11 @@
  *   npm run episode-d -- --skip-build     # reuse the pinned image
  */
 import { episodeDirFromArgv, finalVideoName } from "./episodeArgs.js";
+import { imageTagFor, renderInputsHash } from "./renderImage.js";
 import { audioIsAudible, parseVolumeDetect } from "./audioProbe.js";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { decodePcm16Wav } from "@content-workflow/media-production-tool";
 import { buildEpisodeSpec, type EpisodeSpec } from "../packages/composition-templates/src/kit/episode.js";
@@ -19,7 +21,6 @@ import { makeEnvelope, mouthFramesFromEnvelope } from "../packages/composition-t
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
 
 const FFMPEG = process.env.FFMPEG_PATH ?? "ffmpeg";
-const IMAGE = "content-workflow/remotion-renderer:4.0.548";
 const CONTRACT = "4.0.548";
 const root = process.cwd();
 const out = path.join(root, "out");
@@ -99,7 +100,7 @@ function writeJob(spec: EpisodeSpec, theme: ThemeId): { jobPath: string; renderD
   return { jobPath, renderDir };
 }
 
-function mux(theme: ThemeId, visual: string, episodeId: string): string {
+function mux(theme: ThemeId, visual: string, episodeId: string, buildNote: string): string {
   const finalPath = path.join(out, finalVideoName(episodeId, theme));
   const mix = path.join(out, "mix-final.wav");
   if (!existsSync(mix)) throw new Error(`Missing ${mix}; run the Step 1 mixer first.`);
@@ -118,6 +119,7 @@ function mux(theme: ThemeId, visual: string, episodeId: string): string {
       "-ac", "2",
       "-b:a", "192k",
       "-shortest",
+      "-metadata", `comment=${buildNote}`,
       "-movflags", "+faststart",
       finalPath,
     ],
@@ -176,6 +178,7 @@ function main(): void {
     run(process.execPath, [tsx, "scripts/step1-mix.ts", ...ep], "mix");
   }
 
+  const runId = new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14);
   const { spec, timingSource } = buildSpec(options);
   log("fixtures", `timing=${timingSource} scenes=${spec.scenes.length} frames=${spec.durationFrames} mouthFrames=${spec.mouthFrames?.length ?? 0}`);
   log("captions", "rendered inside the composition (62-78% band)");
@@ -184,11 +187,23 @@ function main(): void {
   writeFileSync(specPath, JSON.stringify(spec, null, 2));
   log("spec", path.relative(root, specPath));
 
-  if (!options.skipBuild) {
+  // The kit is baked into the image, so the image tag carries a hash of every file that goes into it.
+  const kitHash = renderInputsHash(root);
+  const IMAGE = imageTagFor(kitHash);
+  const imageExists = spawnSync("docker", ["image", "inspect", IMAGE], { encoding: "utf8" }).status === 0;
+  if (imageExists) {
+    log("docker-build", `image ${IMAGE} already matches the current code; reusing it`);
+  } else if (options.skipBuild) {
+    throw new Error(`--skip-build refused: no image for the current code (${IMAGE}). The kit changed since the last build. Run again without --skip-build.`);
+  } else {
     run("docker", ["build", "-f", "containers/remotion-renderer/Dockerfile", "-t", IMAGE, "."], "docker-build");
   }
 
   const { jobPath, renderDir } = writeJob(spec, options.theme);
+  // A failed run must never leave an older video behind that looks like the new one.
+  rmSync(path.join(renderDir, "visual.mp4"), { force: true });
+  rmSync(path.join(out, finalVideoName(spec.episodeId, options.theme)), { force: true });
+  rmSync(path.join(out, "last-run.json"), { force: true });
   const workDir = path.join(out, "docker-work");
   mkdirSync(workDir, { recursive: true });
   const visual = path.join(renderDir, "visual.mp4");
@@ -207,8 +222,28 @@ function main(): void {
   if (!existsSync(visual)) throw new Error(`Docker render did not produce ${visual}`);
   log("docker-render", `visual.mp4 ready (job ${path.relative(root, jobPath)})`);
 
-  const finalPath = mux(options.theme, visual, spec.episodeId);
+  const finalPath = mux(options.theme, visual, spec.episodeId, `build=${runId} kit=${kitHash.slice(0, 12)}`);
   log("mux", path.relative(root, finalPath));
+  const gitHead = spawnSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" }).stdout?.trim() ?? "unknown";
+  const gitDirty = (spawnSync("git", ["status", "--porcelain"], { encoding: "utf8" }).stdout ?? "").trim().length > 0;
+  const record = {
+    runId,
+    builtAt: new Date().toISOString(),
+    episodeId: spec.episodeId,
+    theme: options.theme,
+    video: path.relative(root, finalPath),
+    videoBytes: statSync(finalPath).size,
+    videoSha256: createHash("sha256").update(readFileSync(finalPath)).digest("hex"),
+    specSha256: createHash("sha256").update(readFileSync(specPath)).digest("hex"),
+    renderImage: IMAGE,
+    kitHash,
+    gitCommit: gitHead,
+    gitDirty,
+    scenes: spec.scenes.length,
+    durationSec: Math.round((spec.durationFrames / spec.fps) * 10) / 10,
+  };
+  writeFileSync(path.join(out, "last-run.json"), `${JSON.stringify(record, null, 2)}\n`, "utf8");
+  log("BUILT", `${record.video} | ${record.builtAt} | commit ${gitHead}${gitDirty ? "+local changes" : ""} | image ${IMAGE}`);
   const probe = spawnSync(FFMPEG, ["-hide_banner", "-i", finalPath, "-vn", "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" });
   const volume = parseVolumeDetect(probe.stderr ?? "");
   log("audio", volume ? `mean ${volume.meanDb} dB, max ${volume.maxDb} dB` : "volumedetect failed");

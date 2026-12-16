@@ -16,6 +16,7 @@ import {
 } from "@content-workflow/shorts-v3";
 import type { ClaimLedger, PublishPack, RiskFinding } from "@content-workflow/domain-schemas";
 import { buildCaptionPages } from "../packages/composition-templates/src/kit/captionPages.js";
+import { lastRunProblems } from "./renderImage.js";
 import { episodeDirFromArgv, finalVideoName } from "./episodeArgs.js";
 import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
 import {
@@ -124,6 +125,8 @@ async function main() {
       const r = spawnSync(process.execPath, [tsx, "scripts/episode-d.ts", "--theme", theme, "--episode", episodeDir], { cwd: root, stdio: "inherit" });
       if (r.status !== 0) fail("episode-d failed (see output above)");
     });
+    const stale = lastRunProblems(root, finalMp4);
+    if (stale.length) fail("render finished but the video is not fresh", stale.map((message) => ({ severity: "error", code: "STALE_VIDEO", message }) as RiskFinding));
   }
 
   // 4. Files that sit next to the video
