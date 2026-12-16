@@ -16,11 +16,28 @@ export type Pose =
   | "smug"
   | "seated";
 
-export type BrowState = "neutral" | "raised" | "worried" | "smug";
+export type BrowState = 
+  | "neutral"
+  | "raised"
+  | "worried"
+  | "smug"
+  | "happy"
+  | "sad"
+  | "angry"
+  | "focus";
+export const BROW_STATES: BrowState[] = [
+  "neutral",
+  "raised",
+  "worried",
+  "smug",
+  "happy",
+  "sad",
+  "angry",
+  "focus",
+];
 export type MouthShape = "closed" | "small" | "wide" | "o";
 
 export const POSES: Pose[] = ["standing", "explain", "point", "shrug", "thinking", "surprised", "smug", "seated"];
-export const BROW_STATES: BrowState[] = ["neutral", "raised", "worried", "smug"];
 export const MOUTH_SHAPES: MouthShape[] = ["closed", "small", "wide", "o"];
 
 export interface CharacterParams {

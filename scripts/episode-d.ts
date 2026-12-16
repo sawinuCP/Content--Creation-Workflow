@@ -8,7 +8,7 @@
  *   npm run episode-d -- --skip-build     # reuse the pinned image
  */
 import { episodeDirFromArgv, finalVideoName } from "./episodeArgs.js";
-import { imageTagFor, renderInputsHash } from "./renderImage.js";
+import { episodeInputsHash, imageTagFor, renderInputsHash } from "./renderImage.js";
 import { audioIsAudible, parseVolumeDetect } from "./audioProbe.js";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
@@ -189,6 +189,9 @@ function main(): void {
 
   // The kit is baked into the image, so the image tag carries a hash of every file that goes into it.
   const kitHash = renderInputsHash(root);
+  // The spec depends on these inputs, so record them: a later storyboard/script/timing/theme
+  // change must invalidate this video instead of being silently reused by --skip-render.
+  const inputsSha256 = episodeInputsHash(root, options.episodeDir, options.theme);
   const IMAGE = imageTagFor(kitHash);
   const imageExists = spawnSync("docker", ["image", "inspect", IMAGE], { encoding: "utf8" }).status === 0;
   if (imageExists) {
@@ -237,6 +240,8 @@ function main(): void {
     specSha256: createHash("sha256").update(readFileSync(specPath)).digest("hex"),
     renderImage: IMAGE,
     kitHash,
+    episodeDir: path.relative(root, options.episodeDir).replace(/\\/g, "/"),
+    inputsSha256,
     gitCommit: gitHead,
     gitDirty,
     scenes: spec.scenes.length,

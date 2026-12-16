@@ -8,6 +8,7 @@ import {
   TRANSITION_FRAMES,
   silhouetteWipe,
   transitionStyle,
+  characterSilhouetteClip,
 } from "./motion.js";
 import { color } from "./theme.js";
 import type { EpisodeSpec } from "./episode.js";
@@ -28,11 +29,20 @@ export const EpisodePlayer: React.FC<EpisodePlayerProps> = ({ spec, debug = fals
 
   // Silhouette wipe: a hard paper edge plus a trailing ink bar sweeps left-to-right,
   // revealing the new scene. It is kept above the caption band so captions stay legible.
+  // Additionally, if the scene has a Character, a rounded-rectangle mask in the
+  // character's shape is applied (using @remotion/shapes), fading in over the
+  // transition duration.
   if (index > 0 && scene.transition === "silhouette" && localFrame < TRANSITION_FRAMES.silhouette) {
     const previous = spec.scenes[index - 1];
     const wipe = silhouetteWipe(localFrame);
     const clipRight = Math.max(0, Math.round((1 - wipe.reveal) * 100));
     const bandHeight = SILHOUETTE_BOTTOM - SILHOUETTE_TOP;
+    // Find the Character component in the current scene, if any.
+    const character = scene.components.find((c) => c.type === "Character");
+    const charClip = characterSilhouetteClip(character?.box);
+    const charClipStyle = charClip
+      ? { clipPath: `path(${charClip})` }
+      : { clipPath: undefined };
     return (
       <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
         <EpisodeSceneView

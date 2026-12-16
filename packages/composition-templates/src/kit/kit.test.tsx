@@ -23,9 +23,9 @@ function spec() {
 }
 
 describe("visual kit", () => {
-  it("draws a face with eyes, four brows, four mouths and six-plus poses", () => {
+  it("draws a face with eyes, eight brows, four mouths and six-plus poses", () => {
     expect(POSES.length).toBeGreaterThanOrEqual(6);
-    expect(BROW_STATES).toHaveLength(4);
+    expect(BROW_STATES).toHaveLength(8);
     expect(MOUTH_SHAPES).toHaveLength(4);
     const base = characterParts({
       pose: "standing",
