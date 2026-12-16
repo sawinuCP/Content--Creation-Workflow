@@ -12,6 +12,8 @@ export const THEME_PACKS = [
   { packId: "paper-office", id: "evidence-office", file: "paper-office.json" },
   { packId: "evidence-navy", id: "evidence-navy", file: "evidence-navy.json" },
   { packId: "teal-office", id: "teal-office", file: "teal-office.json" },
+  { packId: "midnight-data", id: "midnight-data", file: "midnight-data.json" },
+  { packId: "sunny-pop", id: "sunny-pop", file: "sunny-pop.json" },
 ] as const;
 
 export type ThemePackId = (typeof THEME_PACKS)[number]["packId"];

@@ -15,7 +15,7 @@
   "palette": {
     "paper": "#FFF6DC",
     "ink": "#2B2140",
-    "accent": "#E4457A",
+    "accent": "#B8204F",
     "muted": "#5B4B7A",
     "highlight": "#FF9F1C",
     "positive": "#12805C",
@@ -198,14 +198,14 @@
     "shirts": [
       "#FFFFFF",
       "#FF9F1C",
-      "#E4457A",
+      "#B8204F",
       "#12805C",
       "#7A4B94",
       "#2B8FD6"
     ],
     "jackets": [
       "#2B2140",
-      "#E4457A",
+      "#B8204F",
       "#12805C",
       "#7A4B94",
       "#2B8FD6",

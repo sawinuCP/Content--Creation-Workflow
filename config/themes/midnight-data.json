@@ -141,7 +141,7 @@
     },
     {
       "id": "accent-inverse",
-      "fg": "white",
+      "fg": "paper",
       "bg": "accent",
       "min": 4.5
     },
@@ -153,7 +153,7 @@
     },
     {
       "id": "highlight-marker",
-      "fg": "ink",
+      "fg": "paper",
       "bg": "highlight",
       "min": 4.5
     },

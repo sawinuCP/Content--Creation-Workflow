@@ -21,7 +21,9 @@ describe("theme selector", () => {
     expect(selectTheme([])).toBe("paper-office");
     expect(selectTheme(["paper-office"])).toBe("evidence-navy");
     expect(selectTheme(["paper-office", "evidence-navy"])).toBe("teal-office");
-    expect(selectTheme(["paper-office", "evidence-navy", "teal-office"])).toBe("paper-office");
+    expect(selectTheme(["paper-office", "evidence-navy", "teal-office"])).toBe("midnight-data");
+    expect(selectTheme(["paper-office", "evidence-navy", "teal-office", "midnight-data"])).toBe("sunny-pop");
+    expect(selectTheme(["paper-office", "evidence-navy", "teal-office", "midnight-data", "sunny-pop"])).toBe("paper-office");
   });
 
   it("never repeats the immediately previous pack", () => {
@@ -58,7 +60,7 @@ describe("theme selector", () => {
       expect(validateThemePack(theme, pack)).toEqual([]);
       expect(themeIdForPack(pack.packId)).toBe(pack.id);
     }
-    expect(themePackIds()).toEqual(["paper-office", "evidence-navy", "teal-office"]);
+    expect(themePackIds()).toEqual(["paper-office", "evidence-navy", "teal-office", "midnight-data", "sunny-pop"]);
   });
 
   it("rejects a pack whose contrast pair is below WCAG AA", async () => {
