@@ -98,3 +98,11 @@ model) and exported as a small JSON envelope alongside the WAV.
 - Archetypes are distinguished by accessory colour from theme tokens, not by
   identity group.
 - `representationGuard` must pass for every cast member.
+
+## Reference grammar
+
+`docs/style-reference-analysis.md` records the flat-vector grammar studied from
+the local style-reference clips: palette discipline, circle/speech-bubble
+framing, white↔black silhouette inversion, layered parallax, and calm looping
+motion. The clips are third-party and are never committed or composited; only
+the grammar informs original work.

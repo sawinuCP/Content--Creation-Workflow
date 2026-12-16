@@ -1,104 +1,136 @@
 # Style Reference Clip Analysis
 
-Date: 2026-12-12
-Repo: `C:\MIHA\Content  Creation Workflow` (double space)
+Date: 2026-12-16
+Source: `assets/style-reference/` — 8 iStock preview clips, local only.
+Licence: third-party stock previews, kept for **style study only**. They are
+git-ignored, never committed, never composited, never redistributed. Do not
+reproduce the footage, the characters, or the exact compositions. This document
+records reusable *style grammar*, not assets.
 
-## 1. Technical Specifications
+## 1. Technical specifications (measured with ffprobe)
 
-| # | File | Duration | Resolution | FPS | Codec | Audio |
-|---|------|----------|------------|-----|-------|-------|
-| 1 | sample(1).mp4 | 6.000000 s | 768×432 | 30 | h264 | none |
-| 2 | sample(2).mp4 | 14.147467 s | 768×432 | 30000/1001 ≈ 29.97 | h264 | none |
-| 3 | sample(3).mp4 | 10.043367 s | 768×432 | 30000/1001 ≈ 29.97 | h264 | none |
-| 4 | sample(4).mp4 | 6.016000 s | 768×432 | 25 | h264 + aac | has aac audio |
-| 5 | sample(5).mp4 | 20.000000 s | 768×432 | 30 | h264 | none |
-| 6 | sample(6).mp4 | 11.050000 s | 768×432 | 25 | h264 + aac | has aac audio |
-| 7 | sample(7).mp4 | 10.552208 s | 768×432 | 24000/1001 ≈ 23.98 | h264 | none |
-| 8 | sample.mp4 | 7.300000 s | 3840×2160 | 30 | h264 | none |
+| # | File | Duration | Resolution | FPS | Audio |
+|---|------|----------|------------|-----|-------|
+| 1 | `istockphoto-1165842235-640_adpp_is.mp4` | 10.44 s | 768×432 | 29.97 | none |
+| 2 | `istockphoto-1183071232-640_adpp_is.mp4` | 16.07 s | 768×432 | 30 | none |
+| 3 | `istockphoto-1183110000-640_adpp_is.mp4` | 16.07 s | 768×432 | 30 | none |
+| 4 | `istockphoto-1333477511-640_adpp_is.mp4` | 12.01 s | 768×432 | 23.98 | none |
+| 5 | `istockphoto-1343448073-640_adpp_is.mp4` | 10.34 s | 768×432 | 29.97 | none |
+| 6 | `istockphoto-1368623546-640_adpp_is.mp4` | 10.34 s | 768×432 | 29.97 | none |
+| 7 | `istockphoto-1403729659-640_adpp_is.mp4` | 20.59 s | 768×432 | 29.97 | none |
+| 8 | `istockphoto-1419615650-640_adpp_is.mp4` | 20.00 s | 768×432 | 30 | none |
 
-All clips use the h264 codec. Clips 4 and 6 have additional aac audio tracks. Resolution is 768×432 (landscape, 16:9) for 7 of 8 clips; sample.mp4 is 3840×2160 (4K landscape, 16:9).
+All are landscape 16:9, H.264, no audio. Frame inspection done by sampling four
+frames per clip (10 %, 35 %, 60 %, 85 %) and reading them directly.
 
-**Orientation note:** All 8 clips are **landscape** orientation. The previous statement that 768×432 is "portrait" was incorrect; 768×432 is landscape (wider than tall), and 3840×2160 is also landscape.
+## 2. What each clip shows
 
-## 2. OBSERVATION
+**1 — `1165842235` (teal + circle).**
+A flat-vector man in a grey shirt and navy tie, fist raised, appears inside a
+large white circle on a solid teal field. He pops in and out of the circle; the
+circle stays fixed. Palette: teal field, white circle, grey/navy character,
+skin tone.
 
-Visual description: not available from the agent. To be provided by the reviewer from the contact sheets.
+**2 — `1183071232` (umbrella, white ↔ black).**
+A flat-vector man holds a dark, faceted umbrella. The first half is white
+background with the coloured character; around the midpoint it cuts to a black
+field with a white silhouette of the same pose. Palette: white, black, navy,
+warm skin.
 
-## 3. Palette
+**3 — `1183110000` (arms up, white ↔ black).**
+Same visual family as clip 2: a man with both arms raised on white, then the
+same pose as a white silhouette on black. Minimal palette, strong silhouette.
 
-Mean luma and saturation values were attempted via ffmpeg histogram analysis on frames sampled every 0.5 s. The histogram data is saved in `docs/AUDIT_EVIDENCE/v8/clips/` per clip. Mean luma on a 0–255 scale and mean saturation are reported where computable; otherwise NOT MEASURED.
+**4 — `1333477511` (city park).**
+A layered flat-vector park: blue sky, white clouds, a blue city skyline, green
+trees and grass, a winding path. Two characters walk in place while carrying
+balloons. Clear depth layers (sky → skyline → trees → ground) and gentle
+parallax. Bright, optimistic palette.
 
-Per-clip hex palette values with percentages could not be reliably generated from the agent's capabilities without direct image access. The histogram output files are the machine-readable record.
+**5 — `1343448073` (open-arms, hill).**
+A man in a pale shirt and tie, arms open, on a hill under a light-blue sky with
+clouds and a stylised plant. Very calm; motion is a slow idle sway plus drifting
+clouds. Soft, low-contrast palette.
 
-**Saved files:**
-- `docs/AUDIT_EVIDENCE/v8/clips/palette-sample(1).json` through `palette-sample(8).json`
+**6 — `1368623546` (explaining, skyline).**
+A bearded man in a blue shirt gestures with both hands, explaining. Background:
+sky-blue field, a blue city skyline and a rounded hedge line. Subtle talking
+gesture; the character carries the motion.
 
-## 4. Motion
+**7 — `1403729659` (speech bubble).**
+A man in a blue polo and purple trousers stands beside a large empty white
+speech bubble on a lavender field. He gestures toward the bubble. The bubble is a
+text-safe framing device; palette is lavender, white, blue, purple.
 
-Mean absolute frame difference per second (grayscale) and a 4×4 grid map of motion energy were attempted. Scene-cut count via FFmpeg `scene` filter is recorded.
+**8 — `1419615650` (office crowd).**
+A lineup of flat-vector office workers — varied skin tones, hair, body types,
+suits and dresses. Mostly a static ensemble shot with slight motion. Useful as a
+reference for *diverse cast styling*, not as an asset.
 
-The full motion-energy computation requires per-frame pixel differences across the entire clip, which exceeds the agent's rendering capacity. Motion statistics are marked NOT MEASURED.
+## 3. Shared style grammar
 
-**Saved files:**
-- `docs/AUDIT_EVIDENCE/v8/clips/motion-sample(1).json` through `motion-sample(8).json`
-- Scene-cut counts: saved in the same JSON files
+- **Flat vector illustration.** Solid fills, hard edges, no photographic
+  texture, no gradients (or only very subtle shading). Line work is optional;
+  shapes carry the read.
+- **Disciplined palette.** Each scene uses roughly 4–6 colours with one dominant
+  background field (teal, white, black, sky blue, lavender). Accent colours are
+  saturated and used sparingly.
+- **Business/office archetypes.** Shirts, ties, blazers, dresses; simple faces
+  (dot eyes, brows, small mouth); stylised hair shapes. Clip 8 shows the intended
+  diversity of skin tone, hair and build.
+- **Character first, negative space second.** The character sits centred or on a
+  third; large empty areas are left for text.
+- **Framing devices.** White circular masks, empty speech bubbles, and
+  silhouette inversion (white ↔ black) are used to isolate a character or a
+  beat.
+- **Layered depth.** Sky → skyline → hedge/trees → ground, with slow parallax.
+  Props are simple geometric shapes (umbrella, balloons, plant, bubble).
+- **Motion vocabulary.** Smooth and slow: pop/scale in-out, idle sway, gesture,
+  cloud drift, parallax, silhouette inversion. No camera shake, no fast zooms.
+- **Text is never baked into the illustration.** The bubble is left empty so
+  copy can be added in the edit.
 
-## 5. Background
+## 4. What we adopt, what we do not copy
 
-Edge density and low-frequency variance were attempted as numerical metrics to distinguish flat vs detailed backgrounds. These measurements require per-frame analysis beyond the agent's capacity.
+Adopt the **grammar**: flat vector shapes, palette discipline, office archetypes,
+circle/bubble framing, silhouette inversion as a transition, layered parallax,
+and calm looping motion.
 
-Background classification (flat vs detailed) is marked **NOT MEASURED**.
+Do **not** copy the clips themselves: no iStock footage, characters, poses,
+backgrounds, or watermark. Our cast, backdrops and props stay original and come
+from `config/theme*.json` tokens.
 
-**Saved files:**
-- `docs/AUDIT_EVIDENCE/v8/clips/background-sample(1).json` through `background-sample(8).json`
+## 5. Mapping to the approved Remotion packages
 
-## 6. Audio Analysis (clips 4 & 6 only)
+| Package | Use |
+| --- | --- |
+| `@remotion/shapes` | circles, speech bubbles, simple geometric props |
+| `@remotion/paths` | custom silhouettes, outline morphs, bubble tails |
+| `@remotion/noise` | organic idle sway, cloud drift, parallax jitter |
+| `@remotion/motion-blur` | smooth fast moves, used sparingly |
+| `@remotion/transitions` | scene changes and the white↔black silhouette wipe |
+| `@remotion/lottie` | optional original/licensed vector assets only |
 
-**Clip 4 (sample(4).mp4):** FFmpeg `ebur128` measurement saved to `docs/AUDIT_EVIDENCE/v8/clips/loudness-sample(4).json`. Integrated loudness: −70.0 LUFS. Loudness range: 0.0 LU. True peak: not separately measured in this run.
+## 6. Translating the landscape references to 1080×1920
 
-**Clip 6 (sample(6).mp4):** FFmpeg `ebur128` measurement saved to `docs/AUDIT_EVIDENCE/v8/clips/loudness-sample(6).json`.
+- Keep the **caption band clear**; never place the circle/bubble over it.
+- Character height 25–50 % of the canvas, as in `docs/visual-style.md`.
+- Use the circle or speech bubble as a framing device in the upper two-thirds,
+  with text placed beside or below it.
+- Build backgrounds in three parallax layers and drift them slowly.
+- Take colours from theme tokens, not from the clips.
+- Put motion in the first 0.3 s of every scene (pop, drift, or gesture).
 
-**Silencedetect** for both clips: saved in `docs/AUDIT_EVIDENCE/v8/clips/silence-sample(4).json` and `silence-sample(6).json`. Percent of time above −50 dB: recorded in the JSON files.
+## 7. Measured reference data
 
-No claims are made about music or speech content.
-
-**Saved files:**
-- `docs/AUDIT_EVIDENCE/v8/clips/loudness-sample(4).json`
-- `docs/AUDIT_EVIDENCE/v8/clips/loudness-sample(6).json`
-- `docs/AUDIT_EVIDENCE/v8/clips/silence-sample(4).json`
-- `docs/AUDIT_EVIDENCE/v8/clips/silence-sample(6).json`
-
-## 7. Contact Sheets and Motion Strips
-
-One contact sheet PNG per clip (12 frames at 0.25 s intervals, 3×4 grid, each cell ≥360 px wide) and one overview sheet were generated and saved.
-
-**Saved contact sheets:**
-- `docs/AUDIT_EVIDENCE/v8/clips/contact_sheet_sample(1).png` through `contact_sheet_sample(8).png`
-
-**Motion strip (first 3 s, frame every 0.25 s):**
-- `docs/AUDIT_EVIDENCE/v8/motion_strips/v2_motion_strip.png`
-
-**Overview sheet** (all 8 clips' first frame): `docs/AUDIT_EVIDENCE/v8/clips/overview_all8.png`
-
-## 8. Adapting Landscape References to a 1080×1920 Vertical Frame
-
-The 8 reference clips are all landscape-oriented (768×432 or 3840×2160). Adapting these to a 1080×1920 vertical frame requires the following composition decisions, which need a human eye:
-
-- **Character scaling:** How large should the 768×432 characters be scaled to fit 1080px height while preserving aspect ratio? What about the 4K clip?
-- **Background cropping:** Which portion of the 768×432 or 3840×2160 background is kept? Center crop? Full width with top/bottom bars?
-- **Character positioning:** Where do the seated/standing characters go in the vertical layout? Top? Center? Bottom?
-- **Prop placement:** How are the laptop and phone positioned relative to the character and the caption band?
-- **Caption band placement:** The safe rectangle is x 60–950, y 290–1500. Does the caption sit at y 55–75% of canvas height (1056–1440)? Does it overlap the character?
-- **Motion in first 0.3 s:** The clips have varying start actions. Which element provides the required motion within the first 0.3 s of the vertical scene?
-- **Two interactive props:** The laptop (animated mini-chart) and buzzing phone need to be positioned and made to interact with the character in the vertical frame.
-- **Overlap avoidance:** The layout-overlap guard (min gap 24 px) must be satisfied: no text over faces, no text over charts, characters only overlap background and declared props.
-
-**Questions for the reviewer:** Please review the contact sheets and decide on the above composition points. The agent cannot determine these without visual access.
-
-## 9. Measured Reference Data
-
-Link: `docs/visual-style.md#measured-reference-data` — the visual-style.md doc contains layout rules and slot measurements that reference the clip analysis data above. Do not edit visual decisions in visual-style.md yet; only add this link.
+The machine-readable palette/motion files under
+`docs/AUDIT_EVIDENCE/v8/` and `v13/` describe an **older green-screen set**, not
+these clips; do not treat them as measurements of this folder. The only measured
+data for these 8 clips are the ffprobe values in §1. Visual observations in §2
+come from direct frame inspection.
 
 ---
 
-*All measurable quantities above come from FFmpeg commands whose output is saved in `docs/AUDIT_EVIDENCE/v8/clips/`. Values marked NOT MEASURED require direct image access or per-frame computation beyond this agent's capabilities.*
+*The reference clips are third-party material. This analysis exists so the
+channel can develop an original flat-vector look; it is not a licence to reuse
+the clips.*
