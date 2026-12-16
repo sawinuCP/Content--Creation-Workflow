@@ -1,0 +1,81 @@
+{
+  "fixture": true,
+  "watermark": "FIXTURE: DO NOT PUBLISH",
+  "episodeId": "episode-f-howto-fixture",
+  "title": "Ask for a raise in five steps",
+  "fps": 30,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "sentenceIndexes": [
+        0
+      ],
+      "spokenText": "Five steps to ask for a raise without the awkward part.",
+      "onScreenText": "Ask for a raise: 5 steps"
+    },
+    {
+      "id": "s1",
+      "kind": "step",
+      "sentenceIndexes": [
+        1
+      ],
+      "spokenText": "Step one is to write down three results with real numbers.",
+      "onScreenText": "1. Three results, with numbers"
+    },
+    {
+      "id": "s2",
+      "kind": "step",
+      "sentenceIndexes": [
+        2
+      ],
+      "spokenText": "Step two is to look up what the role pays in your city.",
+      "onScreenText": "2. Know the market pay"
+    },
+    {
+      "id": "s3",
+      "kind": "step",
+      "sentenceIndexes": [
+        3
+      ],
+      "spokenText": "Step three is to pick a calm moment, not the Friday rush.",
+      "onScreenText": "3. Pick a calm moment"
+    },
+    {
+      "id": "s4",
+      "kind": "step",
+      "sentenceIndexes": [
+        4
+      ],
+      "spokenText": "Step four is to say the number first, then stop talking.",
+      "onScreenText": "4. Say the number, then pause"
+    },
+    {
+      "id": "s5",
+      "kind": "step",
+      "sentenceIndexes": [
+        5
+      ],
+      "spokenText": "Step five: if the answer is no, ask what it would take.",
+      "onScreenText": "5. Ask what it would take"
+    },
+    {
+      "id": "payoff",
+      "kind": "payoff",
+      "sentenceIndexes": [
+        6
+      ],
+      "spokenText": "A raise is a conversation, not a confession.",
+      "onScreenText": "A conversation, not a confession"
+    },
+    {
+      "id": "cta",
+      "kind": "cta",
+      "sentenceIndexes": [
+        7
+      ],
+      "spokenText": "What would you add as step six?",
+      "onScreenText": "Your step six?"
+    }
+  ]
+}

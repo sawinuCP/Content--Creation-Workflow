@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "episode-g-story-fixture",
+  "title": "The Monday email",
+  "fixture": true,
+  "createdAt": "2026-12-16T00:00:00.000Z",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Vague messages can cause more anxiety than clear bad news.",
+      "kind": "framing",
+      "numbers": [],
+      "sources": [
+        {
+          "sourceId": "src-1",
+          "title": "Fixture source (TO VERIFY)",
+          "publisher": "Fixture only",
+          "excerpt": "TO VERIFY - invented for pipeline testing; never publish.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Framing claim."
+    },
+    {
+      "id": "c2",
+      "text": "Some commenters say they received a vague email before layoffs.",
+      "kind": "statistic",
+      "numbers": [
+        412
+      ],
+      "sources": [
+        {
+          "sourceId": "src-2",
+          "title": "Fixture source (TO VERIFY)",
+          "publisher": "Fixture only",
+          "excerpt": "TO VERIFY - invented for pipeline testing; never publish.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Anecdote, not a statistic."
+    }
+  ]
+}

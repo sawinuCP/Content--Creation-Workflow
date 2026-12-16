@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "episode-f-howto-fixture",
+  "title": "Ask for a raise in five steps",
+  "fixture": true,
+  "createdAt": "2026-12-16T00:00:00.000Z",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "A raise request works best with three results backed by numbers.",
+      "kind": "statistic",
+      "numbers": [
+        3
+      ],
+      "sources": [
+        {
+          "sourceId": "src-1",
+          "title": "Fixture source (TO VERIFY)",
+          "publisher": "Fixture only",
+          "excerpt": "TO VERIFY - invented for pipeline testing; never publish.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Advice, not a statistic."
+    },
+    {
+      "id": "c2",
+      "text": "Market pay differs by city.",
+      "kind": "framing",
+      "numbers": [],
+      "sources": [
+        {
+          "sourceId": "src-2",
+          "title": "Fixture source (TO VERIFY)",
+          "publisher": "Fixture only",
+          "excerpt": "TO VERIFY - invented for pipeline testing; never publish.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Framing claim."
+    }
+  ]
+}

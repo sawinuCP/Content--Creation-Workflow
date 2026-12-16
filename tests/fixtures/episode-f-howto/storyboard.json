@@ -1,0 +1,271 @@
+{
+  "fixture": true,
+  "schemaVersion": "1.0",
+  "themePreference": "sunny-pop",
+  "cast": {
+    "coach": {
+      "appearanceId": "coach-1",
+      "seed": 7,
+      "skin": 4,
+      "hair": 2,
+      "hairStyle": 2,
+      "jacket": 3,
+      "glasses": true
+    }
+  },
+  "scenes": [
+    {
+      "id": "f1",
+      "layout": "hero-side",
+      "beatId": "hook",
+      "setting": "home",
+      "framing": "circle",
+      "components": [
+        {
+          "type": "Sting",
+          "slot": "hero",
+          "props": {
+            "text": "Ask for a raise"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "explain",
+            "appearanceId": "coach-1",
+            "brow": "happy",
+            "enter": "left"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "pop",
+          "wordIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "layout": "hero-side",
+      "beatId": "s1",
+      "setting": "home",
+      "transition": "slide",
+      "components": [
+        {
+          "type": "StickyNote",
+          "slot": "hero",
+          "props": {
+            "text": "3 results, with numbers",
+            "tilt": -4
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "point",
+            "appearanceId": "coach-1",
+            "brow": "focus"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "whoosh",
+          "wordIndex": 11
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "layout": "hero-side",
+      "beatId": "s2",
+      "setting": "city",
+      "transition": "zoom",
+      "components": [
+        {
+          "type": "ArtifactPop",
+          "slot": "hero",
+          "props": {
+            "kind": "payslip",
+            "title": "Market pay check",
+            "lines": [
+              "Role: analyst",
+              "City: Austin",
+              "Range: TO VERIFY"
+            ]
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "thinking",
+            "appearanceId": "coach-1"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "paper",
+          "wordIndex": 22
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "layout": "hero-side",
+      "beatId": "s3",
+      "setting": "park",
+      "transition": "iris",
+      "components": [
+        {
+          "type": "Callout",
+          "slot": "hero",
+          "props": {
+            "text": "Calm moment",
+            "sub": "Not the Friday rush"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "standing",
+            "appearanceId": "coach-1",
+            "brow": "happy"
+          }
+        }
+      ],
+      "soundCues": []
+    },
+    {
+      "id": "f5",
+      "layout": "hero-side",
+      "beatId": "s4",
+      "setting": "pastel",
+      "transition": "silhouette",
+      "components": [
+        {
+          "type": "BigNumber",
+          "slot": "hero",
+          "props": {
+            "value": "$X",
+            "label": "say the number, then pause"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "point",
+            "appearanceId": "coach-1",
+            "brow": "focus"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "pop",
+          "wordIndex": 50
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "layout": "hero-side",
+      "beatId": "s5",
+      "setting": "home",
+      "transition": "slide",
+      "components": [
+        {
+          "type": "Checklist",
+          "slot": "hero",
+          "props": {
+            "title": "If it is a no",
+            "items": [
+              {
+                "text": "Ask what it takes",
+                "done": true
+              },
+              {
+                "text": "Ask for a date",
+                "done": false
+              },
+              {
+                "text": "Follow up in writing",
+                "done": false
+              }
+            ]
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "shrug",
+            "appearanceId": "coach-1",
+            "brow": "sad"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "ping",
+          "wordIndex": 62
+        }
+      ]
+    },
+    {
+      "id": "f7",
+      "layout": "hero-side",
+      "beatId": "payoff",
+      "setting": "pastel",
+      "transition": "zoom",
+      "components": [
+        {
+          "type": "Sting",
+          "slot": "hero",
+          "props": {
+            "text": "A conversation, not a confession"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "smug",
+            "appearanceId": "coach-1",
+            "brow": "happy"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "pop",
+          "wordIndex": 70
+        }
+      ]
+    },
+    {
+      "id": "f8",
+      "layout": "hero",
+      "beatId": "cta",
+      "setting": "void",
+      "transition": "iris",
+      "components": [
+        {
+          "type": "CtaQuestion",
+          "slot": "hero",
+          "props": {
+            "question": "What would you add as step six?",
+            "cta": "Comment it"
+          }
+        }
+      ],
+      "soundCues": []
+    }
+  ]
+}

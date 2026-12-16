@@ -1,0 +1,245 @@
+{
+  "fixture": true,
+  "schemaVersion": "1.0",
+  "themePreference": "teal-office",
+  "cast": {
+    "sam": {
+      "appearanceId": "sam-1",
+      "seed": 21,
+      "skin": 2,
+      "hair": 3,
+      "hairStyle": 1,
+      "jacket": 4,
+      "glasses": false
+    },
+    "priya": {
+      "appearanceId": "priya-1",
+      "seed": 58,
+      "skin": 5,
+      "hair": 0,
+      "hairStyle": 7,
+      "jacket": 0,
+      "glasses": true
+    }
+  },
+  "scenes": [
+    {
+      "id": "g1",
+      "layout": "hero-side",
+      "beatId": "hook",
+      "setting": "city",
+      "components": [
+        {
+          "type": "ArtifactPop",
+          "slot": "hero",
+          "props": {
+            "kind": "email",
+            "title": "Subject: quick chat",
+            "lines": [
+              "From: Manager",
+              "Got a minute today?",
+              "(no more details)"
+            ]
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "surprised",
+            "appearanceId": "sam-1",
+            "enter": "left"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "ping",
+          "wordIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "layout": "hero-side",
+      "beatId": "story1",
+      "setting": "city",
+      "transition": "slide",
+      "components": [
+        {
+          "type": "CoffeeMug",
+          "slot": "hero",
+          "props": {
+            "label": "cooling"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "thinking",
+            "appearanceId": "sam-1",
+            "brow": "worried"
+          }
+        }
+      ],
+      "soundCues": []
+    },
+    {
+      "id": "g3",
+      "layout": "hero-side",
+      "beatId": "story2",
+      "setting": "home",
+      "transition": "iris",
+      "components": [
+        {
+          "type": "QuestionCard",
+          "slot": "hero",
+          "props": {
+            "question": "A raise or a reorg?"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "shrug",
+            "appearanceId": "priya-1",
+            "brow": "angry",
+            "enter": "right"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "pop",
+          "wordIndex": 26
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "layout": "hero-side",
+      "beatId": "story3",
+      "setting": "pastel",
+      "transition": "zoom",
+      "components": [
+        {
+          "type": "Callout",
+          "slot": "hero",
+          "props": {
+            "text": "Vague = panic",
+            "sub": "More than bad news"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "explain",
+            "appearanceId": "priya-1",
+            "brow": "focus"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "whoosh",
+          "wordIndex": 38
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "layout": "hero-side",
+      "beatId": "comment",
+      "setting": "park",
+      "transition": "silhouette",
+      "components": [
+        {
+          "type": "CommentCard",
+          "slot": "hero",
+          "props": {
+            "author": "@night_shift",
+            "text": "Got that exact email before layoffs.",
+            "likes": 412
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "surprised",
+            "appearanceId": "sam-1",
+            "brow": "sad"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "ping",
+          "wordIndex": 49
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "layout": "hero-side",
+      "beatId": "payoff",
+      "setting": "home",
+      "transition": "slide",
+      "components": [
+        {
+          "type": "Checklist",
+          "slot": "hero",
+          "props": {
+            "title": "Your reply",
+            "items": [
+              {
+                "text": "Name a time",
+                "done": true
+              },
+              {
+                "text": "Ask one question",
+                "done": true
+              }
+            ]
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "pose": "point",
+            "appearanceId": "priya-1",
+            "brow": "happy"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "pop",
+          "wordIndex": 58
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "layout": "hero",
+      "beatId": "cta",
+      "setting": "void",
+      "transition": "iris",
+      "components": [
+        {
+          "type": "CtaQuestion",
+          "slot": "hero",
+          "props": {
+            "question": "Have you ever gotten that email?",
+            "cta": "Tell us"
+          }
+        }
+      ],
+      "soundCues": []
+    }
+  ]
+}

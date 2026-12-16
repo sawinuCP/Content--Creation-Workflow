@@ -1,0 +1,73 @@
+{
+  "fixture": true,
+  "watermark": "FIXTURE: DO NOT PUBLISH",
+  "episodeId": "episode-g-story-fixture",
+  "title": "The Monday email",
+  "fps": 30,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "sentenceIndexes": [
+        0
+      ],
+      "spokenText": "It was Monday and the subject line only said quick chat.",
+      "onScreenText": "Subject: quick chat"
+    },
+    {
+      "id": "story1",
+      "kind": "story",
+      "sentenceIndexes": [
+        1
+      ],
+      "spokenText": "Sam read it four times before his coffee even cooled.",
+      "onScreenText": "Sam reads it 4 times"
+    },
+    {
+      "id": "story2",
+      "kind": "story",
+      "sentenceIndexes": [
+        2
+      ],
+      "spokenText": "Priya looked over and said, that is either a raise or a reorg.",
+      "onScreenText": "Raise or reorg?"
+    },
+    {
+      "id": "story3",
+      "kind": "question",
+      "sentenceIndexes": [
+        3,
+        4
+      ],
+      "spokenText": "Here is the thing. Vague emails create more panic than bad news.",
+      "onScreenText": "Vague emails cause panic"
+    },
+    {
+      "id": "comment",
+      "kind": "story",
+      "sentenceIndexes": [
+        5
+      ],
+      "spokenText": "Half the replies online said they got the same email before layoffs.",
+      "onScreenText": "The comments"
+    },
+    {
+      "id": "payoff",
+      "kind": "payoff",
+      "sentenceIndexes": [
+        6
+      ],
+      "spokenText": "Reply with a time and one question, and you control the story.",
+      "onScreenText": "Reply: time + one question"
+    },
+    {
+      "id": "cta",
+      "kind": "cta",
+      "sentenceIndexes": [
+        7
+      ],
+      "spokenText": "Have you ever gotten that email?",
+      "onScreenText": "Ever gotten that email?"
+    }
+  ]
+}
