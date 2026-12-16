@@ -15,11 +15,14 @@ export interface NarrationSentence {
 export interface NarrationInput {
   episodeId: string;
   scriptSha256: string;
+  /** Kokoro speaking speed; 1 is the engine default. Set by script.narrationSpeed. */
+  speed: number;
   sentences: NarrationSentence[];
 }
 
 interface ScriptLike {
   episodeId: string;
+  narrationSpeed?: number;
   beats: Array<{ id: string; spokenText: string; sentenceIndexes: number[] }>;
 }
 
@@ -72,8 +75,11 @@ export function buildNarrationInput(script: ScriptLike, overrides: Pronunciation
   if (cursor !== sentences.length) {
     throw new Error(`beats hold ${cursor} sentences but the joined script splits into ${sentences.length}`);
   }
+  const speed = script.narrationSpeed ?? 1;
+  if (!(speed >= 0.7 && speed <= 1.2)) throw new Error(`narrationSpeed must be between 0.7 and 1.2 (got ${speed})`);
   return {
     episodeId: script.episodeId,
+    speed,
     scriptSha256: spokenTextSha256(script),
     sentences: sentences.map((text) => ({ text, synthText: applyPronunciations(text, overrides) })),
   };

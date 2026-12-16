@@ -113,7 +113,7 @@
       "soundCues": [
         {
           "cue": "pop",
-          "wordIndex": 26
+          "wordIndex": 42
         }
       ]
     },
@@ -145,7 +145,7 @@
       "soundCues": [
         {
           "cue": "whoosh",
-          "wordIndex": 38
+          "wordIndex": 60
         }
       ]
     },
@@ -178,7 +178,7 @@
       "soundCues": [
         {
           "cue": "ping",
-          "wordIndex": 49
+          "wordIndex": 71
         }
       ]
     },
@@ -219,7 +219,7 @@
       "soundCues": [
         {
           "cue": "pop",
-          "wordIndex": 58
+          "wordIndex": 89
         }
       ]
     },

@@ -78,6 +78,7 @@ def main():
         raise SystemExit("Kokoro model files are missing")
     os.makedirs(SEGMENTS, exist_ok=True)
     narration = load_input()
+    INPUT_SPEED = float(narration.get("speed", 1.0))
     sentences = narration["sentences"]
     kokoro = Kokoro(MODEL, VOICES)
     available = set(kokoro.get_voices())
@@ -89,7 +90,7 @@ def main():
     sample_rate = None
     for index, item in enumerate(sentences, start=1):
         sentence = item["text"]
-        audio, sr = kokoro.create(item["synthText"], voice=VOICE, speed=SPEED, lang="en-us")
+        audio, sr = kokoro.create(item["synthText"], voice=VOICE, speed=float(INPUT_SPEED), lang="en-us")
         if sample_rate is None:
             sample_rate = sr
         elif sr != sample_rate:
@@ -129,7 +130,7 @@ def main():
         "engine": "kokoro-onnx",
         "engineVersion": importlib.metadata.version("kokoro-onnx"),
         "voice": VOICE,
-        "speed": SPEED,
+        "speed": INPUT_SPEED,
         "sampleRate": sample_rate,
         "gapMs": GAP_MS,
         "sentences": entries,

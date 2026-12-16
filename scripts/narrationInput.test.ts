@@ -63,3 +63,16 @@ describe("episode args", () => {
     expect(finalVideoName("ep-9", "evidence-navy")).toBe("final-ep-9-evidence-navy.mp4");
   });
 });
+
+import { buildNarrationInput as _build } from "./narrationInput";
+import { describe as _d, expect as _e, test as _t } from "vitest";
+_d("narrationSpeed", () => {
+  const base = { episodeId: "x", beats: [{ id: "a", spokenText: "Hello there.", sentenceIndexes: [0] }] };
+  _t("defaults to 1 and carries a script value", () => {
+    _e(_build(base, []).speed).toBe(1);
+    _e(_build({ ...base, narrationSpeed: 0.8 }, []).speed).toBe(0.8);
+  });
+  _t("rejects speeds outside 0.7-1.2", () => {
+    _e(() => _build({ ...base, narrationSpeed: 0.5 }, [])).toThrow(/narrationSpeed/);
+  });
+});

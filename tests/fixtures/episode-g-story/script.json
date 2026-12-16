@@ -4,40 +4,44 @@
   "episodeId": "episode-g-story-fixture",
   "title": "The Monday email",
   "fps": 30,
+  "narrationSpeed": 0.78,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
       "sentenceIndexes": [
-        0
+        0,
+        1
       ],
-      "spokenText": "It was Monday and the subject line only said quick chat.",
+      "spokenText": "It was Monday morning, and the subject line only said quick chat. There was no agenda and no hint.",
       "onScreenText": "Subject: quick chat"
     },
     {
       "id": "story1",
       "kind": "story",
       "sentenceIndexes": [
-        1
+        2,
+        3
       ],
-      "spokenText": "Sam read it four times before his coffee even cooled.",
+      "spokenText": "Sam read it four times before his coffee even cooled. He checked who else was on the invite.",
       "onScreenText": "Sam reads it 4 times"
     },
     {
       "id": "story2",
       "kind": "story",
       "sentenceIndexes": [
-        2
+        4,
+        5
       ],
-      "spokenText": "Priya looked over and said, that is either a raise or a reorg.",
+      "spokenText": "Priya looked over and said, that is either a raise or a reorg. Honestly, it could be either one.",
       "onScreenText": "Raise or reorg?"
     },
     {
       "id": "story3",
       "kind": "question",
       "sentenceIndexes": [
-        3,
-        4
+        6,
+        7
       ],
       "spokenText": "Here is the thing. Vague emails create more panic than bad news.",
       "onScreenText": "Vague emails cause panic"
@@ -46,25 +50,27 @@
       "id": "comment",
       "kind": "story",
       "sentenceIndexes": [
-        5
+        8,
+        9
       ],
-      "spokenText": "Half the replies online said they got the same email before layoffs.",
+      "spokenText": "Half the replies online said they got the same email before layoffs. Other people said it was just a budget check.",
       "onScreenText": "The comments"
     },
     {
       "id": "payoff",
       "kind": "payoff",
       "sentenceIndexes": [
-        6
+        10,
+        11
       ],
-      "spokenText": "Reply with a time and one question, and you control the story.",
+      "spokenText": "Reply with a time and one question, and you control the story. Short and calm beats a long panicked reply.",
       "onScreenText": "Reply: time + one question"
     },
     {
       "id": "cta",
       "kind": "cta",
       "sentenceIndexes": [
-        7
+        12
       ],
       "spokenText": "Have you ever gotten that email?",
       "onScreenText": "Ever gotten that email?"
