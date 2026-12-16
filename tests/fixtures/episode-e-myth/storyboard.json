@@ -45,7 +45,7 @@
       "soundCues": [
         {
           "cue": "record-scratch",
-          "wordIndex": 15
+          "wordIndex": 25
         }
       ]
     },
@@ -90,7 +90,7 @@
       "soundCues": [
         {
           "cue": "whoosh",
-          "wordIndex": 26
+          "wordIndex": 42
         }
       ]
     },
@@ -130,7 +130,7 @@
       "soundCues": [
         {
           "cue": "ping",
-          "wordIndex": 37
+          "wordIndex": 64
         }
       ]
     },
@@ -154,7 +154,7 @@
       "soundCues": [
         {
           "cue": "pop",
-          "wordIndex": 51
+          "wordIndex": 78
         }
       ]
     },
@@ -177,7 +177,7 @@
       "soundCues": [
         {
           "cue": "whoosh",
-          "wordIndex": 65
+          "wordIndex": 98
         }
       ]
     },
@@ -213,7 +213,7 @@
       "soundCues": [
         {
           "cue": "ping",
-          "wordIndex": 73
+          "wordIndex": 106
         }
       ]
     },

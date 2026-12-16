@@ -4,48 +4,53 @@
   "episodeId": "episode-f-howto-fixture",
   "title": "Ask for a raise in five steps",
   "fps": 30,
+  "narrationSpeed": 0.78,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
       "sentenceIndexes": [
-        0
+        0,
+        1
       ],
-      "spokenText": "Five steps to ask for a raise without the awkward part.",
+      "spokenText": "Here are five steps to ask for a raise without the awkward part. You can do all of them this week.",
       "onScreenText": "Ask for a raise: 5 steps"
     },
     {
       "id": "s1",
       "kind": "step",
       "sentenceIndexes": [
-        1
+        2,
+        3
       ],
-      "spokenText": "Step one is to write down three results with real numbers.",
+      "spokenText": "Step one is to write down three results with real numbers. Hours saved, money earned, or deadlines met.",
       "onScreenText": "1. Three results, with numbers"
     },
     {
       "id": "s2",
       "kind": "step",
       "sentenceIndexes": [
-        2
+        4,
+        5
       ],
-      "spokenText": "Step two is to look up what the role pays in your city.",
+      "spokenText": "Step two is to look up what the role pays in your city. Job boards and public salary data are a good start.",
       "onScreenText": "2. Know the market pay"
     },
     {
       "id": "s3",
       "kind": "step",
       "sentenceIndexes": [
-        3
+        6,
+        7
       ],
-      "spokenText": "Step three is to pick a calm moment, not the Friday rush.",
+      "spokenText": "Step three is to pick a calm moment, not the Friday rush. Ask for a short meeting ahead of time.",
       "onScreenText": "3. Pick a calm moment"
     },
     {
       "id": "s4",
       "kind": "step",
       "sentenceIndexes": [
-        4
+        8
       ],
       "spokenText": "Step four is to say the number first, then stop talking.",
       "onScreenText": "4. Say the number, then pause"
@@ -54,7 +59,7 @@
       "id": "s5",
       "kind": "step",
       "sentenceIndexes": [
-        5
+        9
       ],
       "spokenText": "Step five: if the answer is no, ask what it would take.",
       "onScreenText": "5. Ask what it would take"
@@ -63,16 +68,17 @@
       "id": "payoff",
       "kind": "payoff",
       "sentenceIndexes": [
-        6
+        10,
+        11
       ],
-      "spokenText": "A raise is a conversation, not a confession.",
+      "spokenText": "Remember, a raise is a conversation, not a confession. You are simply showing your work.",
       "onScreenText": "A conversation, not a confession"
     },
     {
       "id": "cta",
       "kind": "cta",
       "sentenceIndexes": [
-        7
+        12
       ],
       "spokenText": "What would you add as step six?",
       "onScreenText": "Your step six?"

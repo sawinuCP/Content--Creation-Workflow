@@ -4,6 +4,7 @@
   "episodeId": "episode-e-myth-fixture",
   "title": "Entry-level jobs are not gone",
   "fps": 30,
+  "narrationSpeed": 0.88,
   "beats": [
     {
       "id": "hook",
@@ -12,32 +13,34 @@
         0,
         1
       ],
-      "spokenText": "Is every entry-level job about to disappear? That is the claim going around.",
+      "spokenText": "Is every entry-level job about to disappear? That is the claim going around this week, and it is getting a lot of shares.",
       "onScreenText": "Entry-level jobs: gone?"
     },
     {
       "id": "myth",
       "kind": "myth",
       "sentenceIndexes": [
-        2
+        2,
+        3
       ],
-      "spokenText": "The myth says companies will stop hiring beginners entirely.",
+      "spokenText": "The myth says companies will stop hiring beginners entirely. No new graduates, no interns, nobody.",
       "onScreenText": "MYTH: no more beginners"
     },
     {
       "id": "fact",
       "kind": "fact",
       "sentenceIndexes": [
-        3
+        4,
+        5
       ],
-      "spokenText": "But postings for entry-level roles fell about ten percent in one survey.",
+      "spokenText": "But postings for entry-level roles fell about ten percent in one survey. That is a real drop, and it is worth taking seriously.",
       "onScreenText": "Entry-level postings: down about 10%"
     },
     {
       "id": "compare",
       "kind": "compare",
       "sentenceIndexes": [
-        4
+        6
       ],
       "spokenText": "Postings for experienced roles fell about four percent over the same time.",
       "onScreenText": "10% vs 4%"
@@ -46,16 +49,17 @@
       "id": "gap",
       "kind": "stat",
       "sentenceIndexes": [
-        5
+        7,
+        8
       ],
-      "spokenText": "So beginners are hit harder, but the gap is six points, not total.",
+      "spokenText": "So beginners are hit harder, but the gap is six points, not total. A drop is not a disappearance.",
       "onScreenText": "The gap: 6 points"
     },
     {
       "id": "jargon",
       "kind": "compare",
       "sentenceIndexes": [
-        6
+        9
       ],
       "spokenText": "When a memo says right-sizing, it usually means layoffs.",
       "onScreenText": "Right-sizing = layoffs"
@@ -64,16 +68,16 @@
       "id": "payoff",
       "kind": "payoff",
       "sentenceIndexes": [
-        7
+        10
       ],
-      "spokenText": "Check three things: the date, the sample size, and who paid for the study.",
+      "spokenText": "Before you share a scary number, check three things: the date, the sample size, and who paid for the study.",
       "onScreenText": "Date. Sample. Who paid."
     },
     {
       "id": "cta",
       "kind": "cta",
       "sentenceIndexes": [
-        8
+        11
       ],
       "spokenText": "Which headline fooled you this month?",
       "onScreenText": "Which headline fooled you?"

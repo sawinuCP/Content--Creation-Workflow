@@ -82,6 +82,8 @@ export interface EpisodeScript {
   episodeId: string;
   title: string;
   fps: number;
+  /** Optional Kokoro speed (0.7-1.2). Default 1. Slower speech helps longer scripts stay within the format's words-per-minute range. */
+  narrationSpeed?: number;
   beats: ScriptBeat[];
 }
 

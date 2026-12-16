@@ -1,17 +1,17 @@
 {
   "episodeId": "episode-e-myth-fixture",
-  "scriptSha256": "40300a25599208d56e84ab387782219be089acb2c66c2b00e942b78ca92040ea",
+  "scriptSha256": "3724815e0fd235d52cd7a765f2ca236d88384e18315ef5bdc6f990ae1813504b",
   "method": "sentence-exact+heuristic-words",
   "accuracyBasis": "self-measured (same energy signal)",
   "engine": "kokoro-onnx",
   "engineVersion": "0.6.1",
   "voice": "af_sarah",
-  "speed": 1,
+  "speed": 0.88,
   "sampleRate": 24000,
   "gapMs": 180,
-  "durationSec": 29.855457999999995,
+  "durationSec": 44.917999,
   "narration": "out/narration-seg.wav",
-  "narrationSha256": "7b6575a321867759a189638d72efee3f1f12ebefef6921de862c86a929b8c53d",
+  "narrationSha256": "4b308f807b0aa686bb16f0a3370396c6234a743ba18075dd7d20b4f32adca094",
   "sentences": [
     {
       "index": 0,
@@ -19,619 +19,883 @@
       "text": "Is every entry-level job about to disappear?",
       "synthText": "Is every entry-level job about to disappear?",
       "startSec": 0,
-      "seconds": 2.645083,
-      "sha256": "41b9d76f297a5cb1251f4be17325af9b170e4bfa1ece9217e5b8df68b35e7edf",
-      "endSec": 2.645083
+      "seconds": 2.844708,
+      "sha256": "b9c0b8f58a1d21cdd54323d8281009ee2cb62710cba98830de5347155bf6bfa9",
+      "endSec": 2.844708
     },
     {
       "index": 1,
       "file": "out/segments/sentence-02.wav",
-      "text": "That is the claim going around.",
-      "synthText": "That is the claim going around.",
-      "startSec": 2.825083,
-      "seconds": 1.5175,
-      "sha256": "9f74927f4bfaf691be91f6c7447478b972b4db9e18d6ea83118358fd4b927147",
-      "endSec": 4.342583
+      "text": "That is the claim going around this week, and it is getting a lot of shares.",
+      "synthText": "That is the claim going around this week, and it is getting a lot of shares.",
+      "startSec": 3.024708,
+      "seconds": 4.276583,
+      "sha256": "bcffe6dc620ecddfee28e3b619c4dfa6aa04e54d37427a1784fccadbdc3d87b6",
+      "endSec": 7.301291
     },
     {
       "index": 2,
       "file": "out/segments/sentence-03.wav",
       "text": "The myth says companies will stop hiring beginners entirely.",
       "synthText": "The myth says companies will stop hiring beginners entirely.",
-      "startSec": 4.522583,
-      "seconds": 3.385125,
-      "sha256": "a6e54a19b43d635714609492bc995cb3c30d83da1412ae8d2dd0a9e1224827c7",
-      "endSec": 7.907708
+      "startSec": 7.481291,
+      "seconds": 3.618208,
+      "sha256": "4eccf0c983529502a20c67b6821a34e15a8768fccf1e1a35b7bdca84d1e1ca19",
+      "endSec": 11.099499
     },
     {
       "index": 3,
       "file": "out/segments/sentence-04.wav",
-      "text": "But postings for entry-level roles fell about ten percent in one survey.",
-      "synthText": "But postings for entry-level roles fell about ten percent in one survey.",
-      "startSec": 8.087708,
-      "seconds": 4.386542,
-      "sha256": "66fe10fd35be1b2278d705cc9772e0e04c8bc01941c153c256f1c01dfef8eda5",
-      "endSec": 12.47425
+      "text": "No new graduates, no interns, nobody.",
+      "synthText": "No new graduates, no interns, nobody.",
+      "startSec": 11.279499,
+      "seconds": 2.597708,
+      "sha256": "4d820037618c6e9849e76f80b0a7a8d44c7893f149ef4cc1683cd73025140465",
+      "endSec": 13.877207
     },
     {
       "index": 4,
       "file": "out/segments/sentence-05.wav",
-      "text": "Postings for experienced roles fell about four percent over the same time.",
-      "synthText": "Postings for experienced roles fell about four percent over the same time.",
-      "startSec": 12.65425,
-      "seconds": 4.172042,
-      "sha256": "b48551d541c2d9b2c2f7fd19d552915a08db798ea9bf0082e7932a0bdbb95df4",
-      "endSec": 16.826292
+      "text": "But postings for entry-level roles fell about ten percent in one survey.",
+      "synthText": "But postings for entry-level roles fell about ten percent in one survey.",
+      "startSec": 14.057207,
+      "seconds": 4.7415,
+      "sha256": "15b9c039814a345a57c697ecf2c720fea12c179f8220bfde6c8bdb8a4bc32b64",
+      "endSec": 18.798707
     },
     {
       "index": 5,
       "file": "out/segments/sentence-06.wav",
-      "text": "So beginners are hit harder, but the gap is six points, not total.",
-      "synthText": "So beginners are hit harder, but the gap is six points, not total.",
-      "startSec": 17.006292,
-      "seconds": 3.548208,
-      "sha256": "2b8a1284491aaf1bc3492ee66c2d093397625eb0db510b8396b016d35433116d",
-      "endSec": 20.5545
+      "text": "That is a real drop, and it is worth taking seriously.",
+      "synthText": "That is a real drop, and it is worth taking seriously.",
+      "startSec": 18.978707,
+      "seconds": 3.333792,
+      "sha256": "50f9b85d8cada7f4391bf71234ffc3e65c50e61286b6a0ea38caed000adb2fe5",
+      "endSec": 22.312499
     },
     {
       "index": 6,
       "file": "out/segments/sentence-07.wav",
-      "text": "When a memo says right-sizing, it usually means layoffs.",
-      "synthText": "When a memo says right-sizing, it usually means layoffs.",
-      "startSec": 20.7345,
-      "seconds": 3.166208,
-      "sha256": "86ae657692bf89225fc3a2923f827279acf83fd492f792a903a1a700eb9f36b5",
-      "endSec": 23.900708
+      "text": "Postings for experienced roles fell about four percent over the same time.",
+      "synthText": "Postings for experienced roles fell about four percent over the same time.",
+      "startSec": 22.492499,
+      "seconds": 4.551083,
+      "sha256": "4e96937789824c99c0bd971e4ed0cfce4cc858df78cab74197450726bbd54919",
+      "endSec": 27.043582
     },
     {
       "index": 7,
       "file": "out/segments/sentence-08.wav",
-      "text": "Check three things: the date, the sample size, and who paid for the study.",
-      "synthText": "Check three things: the date, the sample size, and who paid for the study.",
-      "startSec": 24.080708,
-      "seconds": 3.991583,
-      "sha256": "8f4b8f66c5ca82f7e47f93c412d65a3c27fd1d1b26cb5aca3d91a3274783d53a",
-      "endSec": 28.072291
+      "text": "So beginners are hit harder, but the gap is six points, not total.",
+      "synthText": "So beginners are hit harder, but the gap is six points, not total.",
+      "startSec": 27.223582,
+      "seconds": 3.825708,
+      "sha256": "3e32c163c7844345e789c012b8a36e9b2da92e199fef9c81706dba5884fc60c5",
+      "endSec": 31.04929
     },
     {
       "index": 8,
       "file": "out/segments/sentence-09.wav",
+      "text": "A drop is not a disappearance.",
+      "synthText": "A drop is not a disappearance.",
+      "startSec": 31.22929,
+      "seconds": 1.745792,
+      "sha256": "39aea7b0c56cb0a40d71c44f9d4f0e5695c850223c69b9e27faecf5875e2bf7c",
+      "endSec": 32.975082
+    },
+    {
+      "index": 9,
+      "file": "out/segments/sentence-10.wav",
+      "text": "When a memo says right-sizing, it usually means layoffs.",
+      "synthText": "When a memo says right-sizing, it usually means layoffs.",
+      "startSec": 33.155082,
+      "seconds": 3.467917,
+      "sha256": "615c88a96d5f0bd5bc2f47de096b50ac425682a85c1dd149d00f59e9b4324696",
+      "endSec": 36.622999
+    },
+    {
+      "index": 10,
+      "file": "out/segments/sentence-11.wav",
+      "text": "Before you share a scary number, check three things: the date, the sample size, and who paid for the study.",
+      "synthText": "Before you share a scary number, check three things: the date, the sample size, and who paid for the study.",
+      "startSec": 36.802999,
+      "seconds": 6.141208,
+      "sha256": "897a628346e6e87274ca7ed9a71ea72025d9a094b6e9cecf248f42e10a494ba5",
+      "endSec": 42.944207
+    },
+    {
+      "index": 11,
+      "file": "out/segments/sentence-12.wav",
       "text": "Which headline fooled you this month?",
       "synthText": "Which headline fooled you this month?",
-      "startSec": 28.252291,
-      "seconds": 1.603167,
-      "sha256": "e42bfe0f0432ad4eb10959f44f74e8afa39cbe11c72b82b1a015da708cd7dc23",
-      "endSec": 29.855458
+      "startSec": 43.124207,
+      "seconds": 1.793792,
+      "sha256": "8d9f805718ebb30711ddcaf813de1690aab392d2b25f66d5f25aabcfb1204f09",
+      "endSec": 44.917999
     }
   ],
   "words": [
     {
       "word": "Is",
       "startSec": 0,
-      "endSec": 0.165,
+      "endSec": 0.185,
       "sentenceIndex": 0
     },
     {
       "word": "every",
-      "startSec": 0.165,
-      "endSec": 0.51,
+      "startSec": 0.185,
+      "endSec": 0.57,
       "sentenceIndex": 0
     },
     {
       "word": "entry-level",
-      "startSec": 0.51,
-      "endSec": 1.385,
+      "startSec": 0.57,
+      "endSec": 1.49,
       "sentenceIndex": 0
     },
     {
       "word": "job",
-      "startSec": 1.385,
-      "endSec": 1.59,
+      "startSec": 1.49,
+      "endSec": 1.705,
       "sentenceIndex": 0
     },
     {
       "word": "about",
-      "startSec": 1.59,
-      "endSec": 1.945,
+      "startSec": 1.705,
+      "endSec": 2.09,
       "sentenceIndex": 0
     },
     {
       "word": "to",
-      "startSec": 1.945,
-      "endSec": 2.005,
+      "startSec": 2.09,
+      "endSec": 2.18,
       "sentenceIndex": 0
     },
     {
       "word": "disappear",
-      "startSec": 2.005,
-      "endSec": 2.645083,
+      "startSec": 2.18,
+      "endSec": 2.844708,
       "sentenceIndex": 0
     },
     {
       "word": "That",
-      "startSec": 2.825083,
-      "endSec": 3.12,
+      "startSec": 3.024708,
+      "endSec": 3.33,
       "sentenceIndex": 1
     },
     {
       "word": "is",
-      "startSec": 3.12,
-      "endSec": 3.22,
+      "startSec": 3.33,
+      "endSec": 3.525,
       "sentenceIndex": 1
     },
     {
       "word": "the",
-      "startSec": 3.22,
-      "endSec": 3.455,
+      "startSec": 3.525,
+      "endSec": 3.635,
       "sentenceIndex": 1
     },
     {
       "word": "claim",
-      "startSec": 3.455,
-      "endSec": 3.74,
+      "startSec": 3.635,
+      "endSec": 4.02,
       "sentenceIndex": 1
     },
     {
       "word": "going",
-      "startSec": 3.74,
-      "endSec": 3.9,
+      "startSec": 4.02,
+      "endSec": 4.39,
       "sentenceIndex": 1
     },
     {
       "word": "around",
-      "startSec": 3.9,
-      "endSec": 4.342583,
+      "startSec": 4.39,
+      "endSec": 4.83,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "this",
+      "startSec": 4.83,
+      "endSec": 5.085,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "week",
+      "startSec": 5.085,
+      "endSec": 5.255,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "and",
+      "startSec": 5.255,
+      "endSec": 5.555,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "it",
+      "startSec": 5.555,
+      "endSec": 5.64,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "is",
+      "startSec": 5.64,
+      "endSec": 5.93,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "getting",
+      "startSec": 5.93,
+      "endSec": 6.375,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "a",
+      "startSec": 6.375,
+      "endSec": 6.415,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "lot",
+      "startSec": 6.415,
+      "endSec": 6.645,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "of",
+      "startSec": 6.645,
+      "endSec": 6.8,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "shares",
+      "startSec": 6.8,
+      "endSec": 7.301291,
       "sentenceIndex": 1
     },
     {
       "word": "The",
-      "startSec": 4.522583,
-      "endSec": 4.74,
+      "startSec": 7.481291,
+      "endSec": 7.735,
       "sentenceIndex": 2
     },
     {
       "word": "myth",
-      "startSec": 4.74,
-      "endSec": 5.03,
+      "startSec": 7.735,
+      "endSec": 8.02,
       "sentenceIndex": 2
     },
     {
       "word": "says",
-      "startSec": 5.03,
-      "endSec": 5.275,
+      "startSec": 8.02,
+      "endSec": 8.27,
       "sentenceIndex": 2
     },
     {
       "word": "companies",
-      "startSec": 5.275,
-      "endSec": 5.86,
+      "startSec": 8.27,
+      "endSec": 8.875,
       "sentenceIndex": 2
     },
     {
       "word": "will",
-      "startSec": 5.86,
-      "endSec": 6.06,
+      "startSec": 8.875,
+      "endSec": 9.08,
       "sentenceIndex": 2
     },
     {
       "word": "stop",
-      "startSec": 6.06,
-      "endSec": 6.365,
+      "startSec": 9.08,
+      "endSec": 9.445,
       "sentenceIndex": 2
     },
     {
       "word": "hiring",
-      "startSec": 6.365,
-      "endSec": 6.65,
+      "startSec": 9.445,
+      "endSec": 9.845,
       "sentenceIndex": 2
     },
     {
       "word": "beginners",
-      "startSec": 6.65,
-      "endSec": 7.36,
+      "startSec": 9.845,
+      "endSec": 10.505,
       "sentenceIndex": 2
     },
     {
       "word": "entirely",
-      "startSec": 7.36,
-      "endSec": 7.907708,
+      "startSec": 10.505,
+      "endSec": 11.099499,
       "sentenceIndex": 2
     },
     {
-      "word": "But",
-      "startSec": 8.087708,
-      "endSec": 8.25,
+      "word": "No",
+      "startSec": 11.279499,
+      "endSec": 11.525,
       "sentenceIndex": 3
+    },
+    {
+      "word": "new",
+      "startSec": 11.525,
+      "endSec": 11.675,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "graduates",
+      "startSec": 11.675,
+      "endSec": 12.46,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "no",
+      "startSec": 12.46,
+      "endSec": 12.72,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "interns",
+      "startSec": 12.72,
+      "endSec": 13.265,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "nobody",
+      "startSec": 13.265,
+      "endSec": 13.877207,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "But",
+      "startSec": 14.057207,
+      "endSec": 14.235,
+      "sentenceIndex": 4
     },
     {
       "word": "postings",
-      "startSec": 8.25,
-      "endSec": 8.91,
-      "sentenceIndex": 3
+      "startSec": 14.235,
+      "endSec": 14.94,
+      "sentenceIndex": 4
     },
     {
       "word": "for",
-      "startSec": 8.91,
-      "endSec": 9.13,
-      "sentenceIndex": 3
+      "startSec": 14.94,
+      "endSec": 15.18,
+      "sentenceIndex": 4
     },
     {
       "word": "entry-level",
-      "startSec": 9.13,
-      "endSec": 9.955,
-      "sentenceIndex": 3
+      "startSec": 15.18,
+      "endSec": 15.985,
+      "sentenceIndex": 4
     },
     {
       "word": "roles",
-      "startSec": 9.955,
-      "endSec": 10.255,
-      "sentenceIndex": 3
+      "startSec": 15.985,
+      "endSec": 16.465,
+      "sentenceIndex": 4
     },
     {
       "word": "fell",
-      "startSec": 10.255,
-      "endSec": 10.56,
-      "sentenceIndex": 3
+      "startSec": 16.465,
+      "endSec": 16.78,
+      "sentenceIndex": 4
     },
     {
       "word": "about",
-      "startSec": 10.56,
-      "endSec": 10.89,
-      "sentenceIndex": 3
+      "startSec": 16.78,
+      "endSec": 17.115,
+      "sentenceIndex": 4
     },
     {
       "word": "ten",
-      "startSec": 10.89,
-      "endSec": 11.11,
-      "sentenceIndex": 3
+      "startSec": 17.115,
+      "endSec": 17.335,
+      "sentenceIndex": 4
     },
     {
       "word": "percent",
-      "startSec": 11.11,
-      "endSec": 11.63,
-      "sentenceIndex": 3
+      "startSec": 17.335,
+      "endSec": 17.885,
+      "sentenceIndex": 4
     },
     {
       "word": "in",
-      "startSec": 11.63,
-      "endSec": 11.79,
-      "sentenceIndex": 3
+      "startSec": 17.885,
+      "endSec": 18.095,
+      "sentenceIndex": 4
     },
     {
       "word": "one",
-      "startSec": 11.79,
-      "endSec": 12.035,
-      "sentenceIndex": 3
+      "startSec": 18.095,
+      "endSec": 18.37,
+      "sentenceIndex": 4
     },
     {
       "word": "survey",
-      "startSec": 12.035,
-      "endSec": 12.47425,
-      "sentenceIndex": 3
-    },
-    {
-      "word": "Postings",
-      "startSec": 12.65425,
-      "endSec": 13.22,
+      "startSec": 18.37,
+      "endSec": 18.798707,
       "sentenceIndex": 4
     },
     {
-      "word": "for",
-      "startSec": 13.22,
-      "endSec": 13.41,
-      "sentenceIndex": 4
-    },
-    {
-      "word": "experienced",
-      "startSec": 13.41,
-      "endSec": 14.185,
-      "sentenceIndex": 4
-    },
-    {
-      "word": "roles",
-      "startSec": 14.185,
-      "endSec": 14.55,
-      "sentenceIndex": 4
-    },
-    {
-      "word": "fell",
-      "startSec": 14.55,
-      "endSec": 14.68,
-      "sentenceIndex": 4
-    },
-    {
-      "word": "about",
-      "startSec": 14.68,
-      "endSec": 15.075,
-      "sentenceIndex": 4
-    },
-    {
-      "word": "four",
-      "startSec": 15.075,
-      "endSec": 15.385,
-      "sentenceIndex": 4
-    },
-    {
-      "word": "percent",
-      "startSec": 15.385,
-      "endSec": 15.855,
-      "sentenceIndex": 4
-    },
-    {
-      "word": "over",
-      "startSec": 15.855,
-      "endSec": 16.155,
-      "sentenceIndex": 4
-    },
-    {
-      "word": "the",
-      "startSec": 16.155,
-      "endSec": 16.38,
-      "sentenceIndex": 4
-    },
-    {
-      "word": "same",
-      "startSec": 16.38,
-      "endSec": 16.63,
-      "sentenceIndex": 4
-    },
-    {
-      "word": "time",
-      "startSec": 16.63,
-      "endSec": 16.826292,
-      "sentenceIndex": 4
-    },
-    {
-      "word": "So",
-      "startSec": 17.006292,
-      "endSec": 17.165,
-      "sentenceIndex": 5
-    },
-    {
-      "word": "beginners",
-      "startSec": 17.165,
-      "endSec": 17.76,
-      "sentenceIndex": 5
-    },
-    {
-      "word": "are",
-      "startSec": 17.76,
-      "endSec": 17.94,
-      "sentenceIndex": 5
-    },
-    {
-      "word": "hit",
-      "startSec": 17.94,
-      "endSec": 18.27,
-      "sentenceIndex": 5
-    },
-    {
-      "word": "harder",
-      "startSec": 18.27,
-      "endSec": 18.58,
-      "sentenceIndex": 5
-    },
-    {
-      "word": "but",
-      "startSec": 18.58,
-      "endSec": 18.805,
-      "sentenceIndex": 5
-    },
-    {
-      "word": "the",
-      "startSec": 18.805,
-      "endSec": 19.105,
-      "sentenceIndex": 5
-    },
-    {
-      "word": "gap",
-      "startSec": 19.105,
-      "endSec": 19.255,
+      "word": "That",
+      "startSec": 18.978707,
+      "endSec": 19.215,
       "sentenceIndex": 5
     },
     {
       "word": "is",
-      "startSec": 19.255,
-      "endSec": 19.445,
+      "startSec": 19.215,
+      "endSec": 19.515,
       "sentenceIndex": 5
-    },
-    {
-      "word": "six",
-      "startSec": 19.445,
-      "endSec": 19.57,
-      "sentenceIndex": 5
-    },
-    {
-      "word": "points",
-      "startSec": 19.57,
-      "endSec": 19.92,
-      "sentenceIndex": 5
-    },
-    {
-      "word": "not",
-      "startSec": 19.92,
-      "endSec": 20.18,
-      "sentenceIndex": 5
-    },
-    {
-      "word": "total",
-      "startSec": 20.18,
-      "endSec": 20.5545,
-      "sentenceIndex": 5
-    },
-    {
-      "word": "When",
-      "startSec": 20.7345,
-      "endSec": 21.02,
-      "sentenceIndex": 6
     },
     {
       "word": "a",
-      "startSec": 21.02,
-      "endSec": 21.17,
-      "sentenceIndex": 6
+      "startSec": 19.515,
+      "endSec": 19.545,
+      "sentenceIndex": 5
     },
     {
-      "word": "memo",
-      "startSec": 21.17,
-      "endSec": 21.475,
-      "sentenceIndex": 6
+      "word": "real",
+      "startSec": 19.545,
+      "endSec": 19.825,
+      "sentenceIndex": 5
     },
     {
-      "word": "says",
-      "startSec": 21.475,
-      "endSec": 21.69,
-      "sentenceIndex": 6
-    },
-    {
-      "word": "right-sizing",
-      "startSec": 21.69,
-      "endSec": 22.42,
-      "sentenceIndex": 6
-    },
-    {
-      "word": "it",
-      "startSec": 22.42,
-      "endSec": 22.62,
-      "sentenceIndex": 6
-    },
-    {
-      "word": "usually",
-      "startSec": 22.62,
-      "endSec": 23.23,
-      "sentenceIndex": 6
-    },
-    {
-      "word": "means",
-      "startSec": 23.23,
-      "endSec": 23.545,
-      "sentenceIndex": 6
-    },
-    {
-      "word": "layoffs",
-      "startSec": 23.545,
-      "endSec": 23.900708,
-      "sentenceIndex": 6
-    },
-    {
-      "word": "Check",
-      "startSec": 24.080708,
-      "endSec": 24.345,
-      "sentenceIndex": 7
-    },
-    {
-      "word": "three",
-      "startSec": 24.345,
-      "endSec": 24.775,
-      "sentenceIndex": 7
-    },
-    {
-      "word": "things",
-      "startSec": 24.775,
-      "endSec": 25.055,
-      "sentenceIndex": 7
-    },
-    {
-      "word": "the",
-      "startSec": 25.055,
-      "endSec": 25.285,
-      "sentenceIndex": 7
-    },
-    {
-      "word": "date",
-      "startSec": 25.285,
-      "endSec": 25.66,
-      "sentenceIndex": 7
-    },
-    {
-      "word": "the",
-      "startSec": 25.66,
-      "endSec": 25.82,
-      "sentenceIndex": 7
-    },
-    {
-      "word": "sample",
-      "startSec": 25.82,
-      "endSec": 26.2,
-      "sentenceIndex": 7
-    },
-    {
-      "word": "size",
-      "startSec": 26.2,
-      "endSec": 26.585,
-      "sentenceIndex": 7
+      "word": "drop",
+      "startSec": 19.825,
+      "endSec": 20.205,
+      "sentenceIndex": 5
     },
     {
       "word": "and",
-      "startSec": 26.585,
-      "endSec": 26.81,
-      "sentenceIndex": 7
+      "startSec": 20.205,
+      "endSec": 20.465,
+      "sentenceIndex": 5
     },
     {
-      "word": "who",
-      "startSec": 26.81,
-      "endSec": 26.91,
-      "sentenceIndex": 7
+      "word": "it",
+      "startSec": 20.465,
+      "endSec": 20.53,
+      "sentenceIndex": 5
     },
     {
-      "word": "paid",
-      "startSec": 26.91,
-      "endSec": 27.19,
-      "sentenceIndex": 7
+      "word": "is",
+      "startSec": 20.53,
+      "endSec": 20.75,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "worth",
+      "startSec": 20.75,
+      "endSec": 21.13,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "taking",
+      "startSec": 21.13,
+      "endSec": 21.605,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "seriously",
+      "startSec": 21.605,
+      "endSec": 22.312499,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "Postings",
+      "startSec": 22.492499,
+      "endSec": 23.105,
+      "sentenceIndex": 6
     },
     {
       "word": "for",
-      "startSec": 27.19,
-      "endSec": 27.485,
+      "startSec": 23.105,
+      "endSec": 23.325,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "experienced",
+      "startSec": 23.325,
+      "endSec": 24.155,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "roles",
+      "startSec": 24.155,
+      "endSec": 24.555,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "fell",
+      "startSec": 24.555,
+      "endSec": 24.72,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "about",
+      "startSec": 24.72,
+      "endSec": 25.125,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "four",
+      "startSec": 25.125,
+      "endSec": 25.495,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "percent",
+      "startSec": 25.495,
+      "endSec": 25.99,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "over",
+      "startSec": 25.99,
+      "endSec": 26.315,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "the",
+      "startSec": 26.315,
+      "endSec": 26.555,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "same",
+      "startSec": 26.555,
+      "endSec": 26.83,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "time",
+      "startSec": 26.83,
+      "endSec": 27.043582,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "So",
+      "startSec": 27.223582,
+      "endSec": 27.4,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "beginners",
+      "startSec": 27.4,
+      "endSec": 28.05,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "are",
+      "startSec": 28.05,
+      "endSec": 28.255,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "hit",
+      "startSec": 28.255,
+      "endSec": 28.575,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "harder",
+      "startSec": 28.575,
+      "endSec": 28.92,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "but",
+      "startSec": 28.92,
+      "endSec": 29.165,
       "sentenceIndex": 7
     },
     {
       "word": "the",
-      "startSec": 27.485,
-      "endSec": 27.72,
+      "startSec": 29.165,
+      "endSec": 29.425,
       "sentenceIndex": 7
     },
     {
-      "word": "study",
-      "startSec": 27.72,
-      "endSec": 28.072291,
+      "word": "gap",
+      "startSec": 29.425,
+      "endSec": 29.67,
       "sentenceIndex": 7
     },
     {
-      "word": "Which",
-      "startSec": 28.252291,
-      "endSec": 28.555,
+      "word": "is",
+      "startSec": 29.67,
+      "endSec": 29.875,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "six",
+      "startSec": 29.875,
+      "endSec": 29.98,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "points",
+      "startSec": 29.98,
+      "endSec": 30.37,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "not",
+      "startSec": 30.37,
+      "endSec": 30.64,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "total",
+      "startSec": 30.64,
+      "endSec": 31.04929,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "A",
+      "startSec": 31.22929,
+      "endSec": 31.355,
       "sentenceIndex": 8
     },
     {
-      "word": "headline",
-      "startSec": 28.555,
-      "endSec": 28.935,
+      "word": "drop",
+      "startSec": 31.355,
+      "endSec": 31.66,
       "sentenceIndex": 8
     },
     {
-      "word": "fooled",
-      "startSec": 28.935,
-      "endSec": 29.3,
+      "word": "is",
+      "startSec": 31.66,
+      "endSec": 31.775,
       "sentenceIndex": 8
+    },
+    {
+      "word": "not",
+      "startSec": 31.775,
+      "endSec": 31.92,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "a",
+      "startSec": 31.92,
+      "endSec": 32.09,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "disappearance",
+      "startSec": 32.09,
+      "endSec": 32.975082,
+      "sentenceIndex": 8
+    },
+    {
+      "word": "When",
+      "startSec": 33.155082,
+      "endSec": 33.465,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "a",
+      "startSec": 33.465,
+      "endSec": 33.61,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "memo",
+      "startSec": 33.61,
+      "endSec": 33.935,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "says",
+      "startSec": 33.935,
+      "endSec": 34.155,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "right-sizing",
+      "startSec": 34.155,
+      "endSec": 35.07,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "it",
+      "startSec": 35.07,
+      "endSec": 35.21,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "usually",
+      "startSec": 35.21,
+      "endSec": 35.89,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "means",
+      "startSec": 35.89,
+      "endSec": 36.22,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "layoffs",
+      "startSec": 36.22,
+      "endSec": 36.622999,
+      "sentenceIndex": 9
+    },
+    {
+      "word": "Before",
+      "startSec": 36.802999,
+      "endSec": 37.3,
+      "sentenceIndex": 10
     },
     {
       "word": "you",
-      "startSec": 29.3,
-      "endSec": 29.465,
-      "sentenceIndex": 8
+      "startSec": 37.3,
+      "endSec": 37.545,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "share",
+      "startSec": 37.545,
+      "endSec": 37.87,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "a",
+      "startSec": 37.87,
+      "endSec": 38.005,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "scary",
+      "startSec": 38.005,
+      "endSec": 38.355,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "number",
+      "startSec": 38.355,
+      "endSec": 38.745,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "check",
+      "startSec": 38.745,
+      "endSec": 39.2,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "three",
+      "startSec": 39.2,
+      "endSec": 39.425,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "things",
+      "startSec": 39.425,
+      "endSec": 39.895,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "the",
+      "startSec": 39.895,
+      "endSec": 40.13,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "date",
+      "startSec": 40.13,
+      "endSec": 40.405,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "the",
+      "startSec": 40.405,
+      "endSec": 40.585,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "sample",
+      "startSec": 40.585,
+      "endSec": 41.095,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "size",
+      "startSec": 41.095,
+      "endSec": 41.405,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "and",
+      "startSec": 41.405,
+      "endSec": 41.635,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "who",
+      "startSec": 41.635,
+      "endSec": 41.745,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "paid",
+      "startSec": 41.745,
+      "endSec": 42.035,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "for",
+      "startSec": 42.035,
+      "endSec": 42.33,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "the",
+      "startSec": 42.33,
+      "endSec": 42.565,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "study",
+      "startSec": 42.565,
+      "endSec": 42.944207,
+      "sentenceIndex": 10
+    },
+    {
+      "word": "Which",
+      "startSec": 43.124207,
+      "endSec": 43.35,
+      "sentenceIndex": 11
+    },
+    {
+      "word": "headline",
+      "startSec": 43.35,
+      "endSec": 43.92,
+      "sentenceIndex": 11
+    },
+    {
+      "word": "fooled",
+      "startSec": 43.92,
+      "endSec": 44.2,
+      "sentenceIndex": 11
+    },
+    {
+      "word": "you",
+      "startSec": 44.2,
+      "endSec": 44.355,
+      "sentenceIndex": 11
     },
     {
       "word": "this",
-      "startSec": 29.465,
-      "endSec": 29.67,
-      "sentenceIndex": 8
+      "startSec": 44.355,
+      "endSec": 44.705,
+      "sentenceIndex": 11
     },
     {
       "word": "month",
-      "startSec": 29.67,
-      "endSec": 29.855458,
-      "sentenceIndex": 8
+      "startSec": 44.705,
+      "endSec": 44.917999,
+      "sentenceIndex": 11
     }
   ]
 }
