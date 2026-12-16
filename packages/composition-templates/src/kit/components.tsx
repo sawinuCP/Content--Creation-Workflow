@@ -24,6 +24,7 @@ import {
 } from "./captionPages.js";
 import type { EpisodeSpec, ResolvedComponent, ResolvedScene, TimingWord } from "./episode.js";
 import { sceneAtFrame } from "./episodeTimeline.js";
+import { SettingBackdrop } from "./settings.js";
 
 const FONT = 'Arial, "Liberation Sans", "Helvetica Neue", sans-serif';
 
@@ -1513,6 +1514,18 @@ function reachFor(p: Record<string, unknown>, scene: ResolvedScene, _spec: Episo
   return { hand: interact.hand ?? "left", x: box.left + w * 0.5, y };
 }
 
+/** Captions plus the fixture watermark. Drawn once, on top, even while two scenes overlap in a transition. */
+export function EpisodeOverlay(props: { spec: EpisodeSpec; scene: ResolvedScene; globalFrame: number; fps: number }) {
+  const { spec, scene, globalFrame, fps } = props;
+  const theme = spec.theme;
+  return (
+    <>
+      <CaptionTrack theme={theme} words={spec.words} globalFrame={globalFrame} fps={fps} fallback={scene.caption} />
+      {spec.fixture ? <FixtureWatermark theme={theme} text={spec.watermark} /> : null}
+    </>
+  );
+}
+
 export function EpisodeSceneView(props: {
   spec: EpisodeSpec;
   scene: ResolvedScene;
@@ -1520,18 +1533,19 @@ export function EpisodeSceneView(props: {
   globalFrame: number;
   fps: number;
   debug?: boolean;
+  /** true while this scene is drawn inside a transition; captions come from EpisodeOverlay instead. */
+  withoutOverlay?: boolean;
 }) {
   const { spec, scene, localFrame, globalFrame, fps, theme } = { ...props, theme: props.spec.theme };
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", backgroundColor: color(theme, "paper"), fontFamily: FONT }}>
-      <OfficeBackdrop theme={theme} variant={seedFrom(scene.id)} />
+      <SettingBackdrop theme={theme} setting={scene.setting} variant={seedFrom(scene.id)} frame={localFrame} />
       {scene.components.map((component, index) => (
         <Slot key={`${scene.id}:${component.type}:${component.slot}`} box={component.box} slot={component.slot} motion={motionFor({ theme, frame: localFrame, fps, index, seed: `${scene.id}:${component.slot}` })}>
           {renderComponent({ component, theme, scene, spec, localFrame, globalFrame, fps })}
         </Slot>
       ))}
-      <CaptionTrack theme={theme} words={spec.words} globalFrame={globalFrame} fps={fps} fallback={scene.caption} />
-      <FixtureWatermark theme={theme} text={spec.watermark} />
+      {props.withoutOverlay ? null : <EpisodeOverlay spec={spec} scene={scene} globalFrame={globalFrame} fps={fps} />}
       <DebugLabel debug={props.debug === true} theme={theme} label={`${scene.id} f${localFrame}`} />
     </div>
   );

@@ -7,3 +7,4 @@ export * from "./episode.js";
 export * from "./episodeLoad.js";
 export * from "./components.js";
 export * from "./EpisodePlayer.js";
+export * from "./settings.js";

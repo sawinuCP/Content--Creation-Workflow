@@ -49,7 +49,7 @@ export function layoutCheck(spec: EpisodeSpec): CheckResult {
   return result("layout guard", issues, String(issues.length), "0 findings");
 }
 
-/** Exactly two people, each appearing in at least two scenes, all named in the cast. */
+/** Up to four people, each named in the cast and appearing in at least two scenes (an episode may have none). */
 export function castCheck(
   sceneCharacterIds: string[][],
   castIds: string[],
@@ -57,12 +57,12 @@ export function castCheck(
   const issues: string[] = [];
   const counts = new Map<string, number>();
   for (const ids of sceneCharacterIds) for (const id of new Set(ids)) counts.set(id, (counts.get(id) ?? 0) + 1);
-  if (counts.size !== 2) issues.push(`${counts.size} distinct characters appear (need exactly 2)`);
+  if (counts.size > 4) issues.push(`${counts.size} distinct characters appear (at most 4)`);
   for (const [id, n] of counts) {
     if (!castIds.includes(id)) issues.push(`${id} is not in the cast`);
     if (n < 2) issues.push(`${id} appears in only ${n} scene`);
   }
-  return result("cast", issues, `${counts.size} people`, "exactly 2, each in >=2 scenes");
+  return result("cast", issues, `${counts.size} people`, "at most 4, each in >=2 scenes");
 }
 
 export function castCheckForSpec(spec: EpisodeSpec): CheckResult {

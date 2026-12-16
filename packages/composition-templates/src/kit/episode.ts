@@ -46,17 +46,35 @@ export const SAFE_TOP = 290;
 export const SAFE_BOTTOM = 1500;
 export const SAFE_HEIGHT = SAFE_BOTTOM - SAFE_TOP;
 
+export const BEAT_KINDS = [
+  "hook", "context", "percent", "punchline", "stat", "callout", "cta",
+  "myth", "fact", "step", "story", "compare", "payoff", "question",
+] as const;
+export type BeatKind = (typeof BEAT_KINDS)[number];
+
+/** Scene settings (backgrounds). The theme only changes colours and fonts, never the setting. */
+export const SETTING_IDS = ["office", "park", "city", "graph", "pastel", "home", "void"] as const;
+export type SettingId = (typeof SETTING_IDS)[number];
+
+export const TRANSITION_IDS = ["cut", "slide", "iris", "zoom"] as const;
+export type TransitionId = (typeof TRANSITION_IDS)[number];
+
+export const MIN_SCENES = 3;
+export const MAX_SCENES = 16;
+export const MAX_CAST = 4;
+
 export interface ScriptBeat {
   id: string;
-  kind: "hook" | "context" | "percent" | "punchline" | "stat" | "callout" | "cta";
+  kind: BeatKind;
   sentenceIndexes: number[];
   spokenText: string;
   onScreenText: string;
 }
 
 export interface EpisodeScript {
-  fixture: true;
-  watermark: string;
+  /** true marks test material; fixtures carry the watermark. Real episodes set false. */
+  fixture: boolean;
+  watermark?: string;
   episodeId: string;
   title: string;
   fps: number;
@@ -78,6 +96,10 @@ export interface EpisodeSceneDef {
   id: string;
   layout: EpisodeLayoutId;
   beatId: string;
+  /** Background. Default "office". */
+  setting?: SettingId;
+  /** How this scene comes in. Default "cut". */
+  transition?: TransitionId;
   components: EpisodeComponentDef[];
   soundCues: SoundCue[];
 }
@@ -96,10 +118,10 @@ export interface CastAppearance {
 export type EpisodeCast = Record<string, CastAppearance>;
 
 export interface EpisodeStoryboard {
-  fixture: true;
+  fixture: boolean;
   schemaVersion: "1.0";
   themePreference: string;
-  /** Exactly two recurring people; every Character must name one by appearanceId. */
+  /** Up to four recurring people (none needed if no Character is used); every Character must name one by appearanceId. */
   cast?: EpisodeCast;
   scenes: EpisodeSceneDef[];
 }
@@ -138,6 +160,8 @@ export interface ResolvedCue extends SoundCue {
 export interface ResolvedScene {
   id: string;
   layout: EpisodeLayoutId;
+  setting: SettingId;
+  transition: TransitionId;
   beatId: string;
   kind: ScriptBeat["kind"];
   startSec: number;
@@ -151,7 +175,7 @@ export interface ResolvedScene {
 }
 
 export interface EpisodeSpec {
-  fixture: true;
+  fixture: boolean;
   watermark: string;
   episodeId: string;
   title: string;
@@ -178,6 +202,9 @@ export const REQUIRED_COMPONENTS: Record<EpisodeLayoutId, EpisodeComponentName[]
   "stat-compare": ["StatCompare", "SourceCard", "Character"],
   callout: ["Callout", "Character"],
   "cta-question": ["CtaQuestion", "Character"],
+  hero: [],
+  duo: [],
+  "hero-side": [],
 };
 
 export const CUE_NAMES: SoundCue["cue"][] = ["pop", "whoosh", "ping", "record-scratch", "paper"];
@@ -187,12 +214,16 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 export function validateScript(script: EpisodeScript): void {
-  assert(script.fixture === true, "script must set fixture=true");
-  assert(script.watermark === FIXTURE_WATERMARK, `script watermark must be ${FIXTURE_WATERMARK}`);
+  assert(typeof script.fixture === "boolean", "script must set fixture to true or false");
+  if (script.fixture) assert(script.watermark === FIXTURE_WATERMARK, `fixture script watermark must be ${FIXTURE_WATERMARK}`);
   assert(script.fps === EPISODE_FPS, `script fps must be ${EPISODE_FPS}`);
-  assert(script.beats.length === 7, `script needs 7 beats, got ${script.beats.length}`);
+  assert(
+    script.beats.length >= MIN_SCENES && script.beats.length <= MAX_SCENES,
+    `script needs ${MIN_SCENES}-${MAX_SCENES} beats, got ${script.beats.length}`,
+  );
   const ids = new Set<string>();
   for (const beat of script.beats) {
+    assert((BEAT_KINDS as readonly string[]).includes(beat.kind), `beat ${beat.id} has unknown kind ${beat.kind}`);
     assert(!ids.has(beat.id), `duplicate beat id ${beat.id}`);
     ids.add(beat.id);
     assert(beat.sentenceIndexes.length > 0, `beat ${beat.id} has no sentences`);
@@ -202,18 +233,25 @@ export function validateScript(script: EpisodeScript): void {
 }
 
 export function validateStoryboard(storyboard: EpisodeStoryboard): void {
-  assert(storyboard.fixture === true, "storyboard must set fixture=true");
+  assert(typeof storyboard.fixture === "boolean", "storyboard must set fixture to true or false");
   assert(storyboard.schemaVersion === "1.0", "storyboard schemaVersion must be 1.0");
-  assert(storyboard.scenes.length === 7, `storyboard needs 7 scenes, got ${storyboard.scenes.length}`);
+  assert(
+    storyboard.scenes.length >= MIN_SCENES && storyboard.scenes.length <= MAX_SCENES,
+    `storyboard needs ${MIN_SCENES}-${MAX_SCENES} scenes, got ${storyboard.scenes.length}`,
+  );
   const cast = storyboard.cast ?? {};
   const castList = Object.values(cast);
-  assert(castList.length === 2, `storyboard cast must have exactly 2 people, got ${castList.length}`);
+  assert(castList.length <= MAX_CAST, `storyboard cast has ${castList.length} people; the maximum is ${MAX_CAST}`);
   const castIds = new Set(castList.map((member) => member.appearanceId));
-  assert(castIds.size === 2, "cast appearanceIds must be unique");
-  assert(
-    castList[0].skin !== castList[1].skin && castList[0].hair !== castList[1].hair,
-    "the two cast members must differ in skin and hair so viewers can tell them apart",
-  );
+  assert(castIds.size === castList.length, "cast appearanceIds must be unique");
+  for (let i = 0; i < castList.length; i += 1) {
+    for (let j = i + 1; j < castList.length; j += 1) {
+      const a = castList[i];
+      const b = castList[j];
+      const differences = [a.skin !== b.skin, a.hair !== b.hair, a.hairStyle !== b.hairStyle, a.jacket !== b.jacket, a.glasses !== b.glasses].filter(Boolean).length;
+      assert(differences >= 2, `cast members ${a.appearanceId} and ${b.appearanceId} must differ in at least two of skin, hair, hair style, jacket, glasses so viewers can tell them apart`);
+    }
+  }
   const seen = new Set<string>();
   for (const scene of storyboard.scenes) {
     for (const component of scene.components) {
@@ -232,6 +270,9 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
     seen.add(scene.id);
     const required = REQUIRED_COMPONENTS[scene.layout];
     assert(required, `scene ${scene.id} uses unknown layout ${scene.layout}`);
+    assert(scene.components.length > 0, `scene ${scene.id} has no components`);
+    if (scene.setting !== undefined) assert((SETTING_IDS as readonly string[]).includes(scene.setting), `scene ${scene.id} has unknown setting ${scene.setting}`);
+    if (scene.transition !== undefined) assert((TRANSITION_IDS as readonly string[]).includes(scene.transition), `scene ${scene.id} has unknown transition ${scene.transition}`);
     const slots = new Set<string>();
     const types = new Set<EpisodeComponentName>();
     for (const component of scene.components) {
@@ -292,12 +333,13 @@ export function buildEpisodeSpec(
       return { ...component, box };
     });
     const character = components.find((component) => component.type === "Character");
-    assert(character, `scene ${scene.id} has no character`);
-    const characterHeight = character.box.bottom - character.box.top;
-    assert(
-      characterHeight >= SAFE_HEIGHT * 0.45,
-      `scene ${scene.id} character is ${characterHeight}px; hero scenes need >= ${Math.round(SAFE_HEIGHT * 0.45)}px`,
-    );
+    if (character) {
+      const characterHeight = character.box.bottom - character.box.top;
+      assert(
+        characterHeight >= SAFE_HEIGHT * 0.45,
+        `scene ${scene.id} character is ${characterHeight}px; hero scenes need >= ${Math.round(SAFE_HEIGHT * 0.45)}px`,
+      );
+    }
 
     const words = timing.words.filter((word) => beat.sentenceIndexes.includes(word.sentenceIndex));
     for (const cue of scene.soundCues) {
@@ -313,6 +355,8 @@ export function buildEpisodeSpec(
     scenes.push({
       id: scene.id,
       layout: scene.layout,
+      setting: scene.setting ?? "office",
+      transition: scene.transition ?? "cut",
       beatId: beat.id,
       kind: beat.kind,
       startSec,
@@ -331,7 +375,6 @@ export function buildEpisodeSpec(
   }
 
   assert(usedSentences.size === timing.sentences.length, `storyboard covers ${usedSentences.size}/${timing.sentences.length} sentences`);
-  assert(scenes.length === 7, "episode needs seven scenes");
   scenes[scenes.length - 1].endFrame = totalFrames;
   for (let i = 1; i < scenes.length; i += 1) scenes[i].startFrame = scenes[i - 1].endFrame;
   assert(scenes[0].startFrame === 0, "first scene must start at frame 0");
@@ -339,8 +382,8 @@ export function buildEpisodeSpec(
   assert(Math.abs(covered - timing.durationSec) <= 0.1, `scene seconds sum ${covered} != narration ${timing.durationSec}`);
 
   return {
-    fixture: true,
-    watermark: script.watermark,
+    fixture: script.fixture,
+    watermark: script.watermark ?? "",
     episodeId: script.episodeId,
     title: script.title,
     fps,
@@ -351,7 +394,7 @@ export function buildEpisodeSpec(
     captionBand: CAPTION_BAND,
     theme,
     scenes,
-    cast: storyboard.cast as EpisodeCast,
+    cast: (storyboard.cast ?? {}) as EpisodeCast,
     words: timing.words,
     mouthFrames: options.mouthFrames,
   };
