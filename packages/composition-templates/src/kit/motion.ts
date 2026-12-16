@@ -1,5 +1,4 @@
 import { interpolate, spring } from "remotion";
-import { makeRect } from "@remotion/shapes";
 import type { EpisodeBox } from "./episodeLayout.js";
 
 /** Deterministic 32-bit string hash (FNV-1a). */
@@ -122,21 +121,3 @@ export function silhouetteWipe(localFrame: number): SilhouetteWipe {
   const reveal = 0.08 + 0.92 * easeOutCubic(t);
   return { reveal, edgePx: Math.round(reveal * 1080), bandWidth: SILHOUETTE_BAND };
 }
-
-/** Build an SVG clip-path string from a character box, using a rounded rect from @remotion/shapes. */
-export function characterSilhouetteClip(box?: EpisodeBox): string | null {
-  if (!box) return null;
-  const { left, right, top, bottom } = box;
-  // Create a rounded-rect SVG path using the same geometry as makeRect,
-  // but positioned at the character's box. The path format is:
-  // M x,y ... Z  (absolute SVG moveto/lineto)
-  const width = right - left;
-  const height = bottom - top;
-  const r = Math.min(0.15 * width, 0.15 * height, 30); // clamp radius
-  // Start at top-left, go around with rounded corners
-  const x = left;
-  const y = top;
-  const path = `M ${x + r} ${y} L ${x + width - r} ${y} A ${r} ${r} 0 0 1 ${x + width} ${y + r} L ${x + width} ${y + height - r} A ${r} ${r} 0 0 1 ${x + width - r} ${y + height} L ${x + r} ${y + height} A ${r} ${r} 0 0 1 ${x} ${y + height - r} Z`;
-  return path;
-}
-

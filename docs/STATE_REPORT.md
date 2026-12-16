@@ -1,6 +1,6 @@
 Generated from docs/MASTER_TRACKER.json. Do not edit by hand.
 Generated on 2026-12-16
-DONE_VERIFIED: 87 / PARTIAL: 16 / NOT_STARTED: 84 / PARKED_API: 16 / BLOCKED_USER: 1 / BLOCKED_AGENT: 0
+DONE_VERIFIED: 87 / PARTIAL: 18 / NOT_STARTED: 84 / PARKED_API: 16 / BLOCKED_USER: 1 / BLOCKED_AGENT: 0
 
 ## Status x Phase (same as REMAINING_WORK.md)
 
@@ -27,8 +27,8 @@ DONE_VERIFIED: 87 / PARTIAL: 16 / NOT_STARTED: 84 / PARKED_API: 16 / BLOCKED_USE
 | 7.13 | NOT_STARTED | Voice disclosure metadata in the package | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.14 | NOT_STARTED | Dead-air trim; first sound within 0.3 s | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.16 | NOT_STARTED | Creator voice override import | not applicable yet; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
-| 8.02 | REPORTED_DONE | Analysis of the 8 clips: frames, palette, objects, motions, layout, sound | style reference analysis completed in docs/style-reference-analysis.md; clip measurements saved; grammar implemented in the kit: circle/bubble framing, silhouette wipe, noise idle/parallax (commit 500cf3f) |
-| 8.03 | PARTIAL | docs/visual-style.md rewritten from the analysis | visual-style.md now documents the implemented framing/wipe/noise devices and links the analysis; the older palette/motion prose has not been rewritten end to end |
+| 8.02 | PARTIAL | Analysis of the 8 clips: frames, palette, objects, motions, layout, sound | docs/style-reference-analysis.md exists (agent-written, 256 lines); not independently checked against the clips except my own viewing in docs/style-reference-observations.md |
+| 8.03 | PARTIAL | docs/visual-style.md rewritten from the analysis | visual-style.md link added but no new layout rules from clip analysis yet |
 | 8.04 | NOT_STARTED | assets/user/ folder support | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 8.05 | NOT_STARTED | Stock b-roll provider (Pexels, Pixabay) | user decided against live keys; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
 | 8.06 | NOT_STARTED | Asset ledger and credits for every non-generated asset | concept exists; not yet implemented per-asset [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
@@ -82,8 +82,8 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 7.13 | NOT_STARTED | Voice disclosure metadata in the package | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.14 | NOT_STARTED | Dead-air trim; first sound within 0.3 s | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.16 | NOT_STARTED | Creator voice override import | not applicable yet; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
-| 8.02 | REPORTED_DONE | Analysis of the 8 clips: frames, palette, objects, motions, layout, sound | style reference analysis completed in docs/style-reference-analysis.md; clip measurements saved; grammar implemented in the kit: circle/bubble framing, silhouette wipe, noise idle/parallax (commit 500cf3f) |
-| 8.03 | PARTIAL | docs/visual-style.md rewritten from the analysis | visual-style.md now documents the implemented framing/wipe/noise devices and links the analysis; the older palette/motion prose has not been rewritten end to end |
+| 8.02 | PARTIAL | Analysis of the 8 clips: frames, palette, objects, motions, layout, sound | docs/style-reference-analysis.md exists (agent-written, 256 lines); not independently checked against the clips except my own viewing in docs/style-reference-observations.md |
+| 8.03 | PARTIAL | docs/visual-style.md rewritten from the analysis | visual-style.md link added but no new layout rules from clip analysis yet |
 | 8.04 | NOT_STARTED | assets/user/ folder support | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 8.05 | NOT_STARTED | Stock b-roll provider (Pexels, Pixabay) | user decided against live keys; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
 | 8.06 | NOT_STARTED | Asset ledger and credits for every non-generated asset | concept exists; not yet implemented per-asset [status changed from PT to NOT_STARTED per Task 2 approval status fix] |

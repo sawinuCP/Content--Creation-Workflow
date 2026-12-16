@@ -14,7 +14,6 @@ const MD_PATH = path.join(REPO, 'docs', 'REMAINING_WORK.md')
 
 const ALL_STATUSES = [
   'DONE_VERIFIED',
-  'REPORTED_DONE',
   'PARTIAL',
   'NOT_STARTED',
   'PARKED_API',

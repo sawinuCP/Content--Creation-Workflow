@@ -197,7 +197,7 @@ export function hairPath(style: number): string {
   }
 }
 
-function browPath(side: "left" | "right", state: BrowState): string {
+export function browPath(side: "left" | "right", state: BrowState): string {
   const x = side === "left" ? 80 : 106;
   const dir = side === "left" ? 1 : -1;
   switch (state) {
@@ -207,6 +207,16 @@ function browPath(side: "left" | "right", state: BrowState): string {
       return `M${x} 48 Q${x + 7 * dir} 42 ${x + 14 * dir} 48`;
     case "smug":
       return `M${x} 46 Q${x + 7 * dir} 44 ${x + 14 * dir} 49`;
+    case "happy":
+      return `M${x} 47 Q${x + 7 * dir} 40 ${x + 14 * dir} 47`;
+    case "sad":
+      // inner end (toward the nose) lifted
+      return `M${x} 48 L${x + 14 * dir} 43`;
+    case "angry":
+      // inner end pulled down
+      return `M${x} 42 L${x + 14 * dir} 48`;
+    case "focus":
+      return `M${x} 47 L${x + 14 * dir} 47`;
     default:
       return `M${x} 45 L${x + 14 * dir} 45`;
   }

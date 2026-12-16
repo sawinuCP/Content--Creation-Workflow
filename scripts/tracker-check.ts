@@ -16,7 +16,6 @@ interface Row {
 
 const VALID_STATUSES = new Set([
   "DONE_VERIFIED",
-  "REPORTED_DONE",
   "PARTIAL",
   "NOT_STARTED",
   "PARKED_API",

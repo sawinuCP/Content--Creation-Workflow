@@ -141,3 +141,21 @@ describe("office backdrop", () => {
     }
   });
 });
+
+describe("eyebrow states", () => {
+  it("every one of the eight draws a different, finite path on both sides", async () => {
+    const { BROW_STATES, browPath } = await import("./rig.js");
+    for (const side of ["left", "right"] as const) {
+      const paths = BROW_STATES.map((state) => browPath(side, state));
+      expect(new Set(paths).size).toBe(BROW_STATES.length);
+      for (const d of paths) expect(d).not.toMatch(/NaN|undefined/);
+    }
+  });
+  it("sad lifts the inner end and angry lowers it", async () => {
+    const { browPath } = await import("./rig.js");
+    // left brow: starts at x=80 (outer) and ends at x=94 (inner). Smaller y is higher on screen.
+    const y = (d: string) => d.match(/(\d+) (\d+)$/)!.slice(1).map(Number)[1];
+    expect(y(browPath("left", "sad"))).toBeLessThan(y(browPath("left", "neutral")));
+    expect(y(browPath("left", "angry"))).toBeGreaterThan(y(browPath("left", "neutral")));
+  });
+});

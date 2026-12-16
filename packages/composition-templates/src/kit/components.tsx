@@ -8,6 +8,7 @@ import {
   characterParts,
   makeEnvelope,
   mouthAt,
+  BROW_STATES,
   type BrowState,
   type MouthShape,
   type Pose,
@@ -460,6 +461,8 @@ export function Character(props: {
   jacketIndex?: number;
   glasses?: boolean;
   mouthFrames?: number[];
+  /** Force an eyebrow state (otherwise it follows the pose). */
+  brow?: BrowState;
   /** Canvas point (px) the chosen hand reaches toward; clamped to the arm's reach. */
   reach?: { hand: "left" | "right"; x: number; y: number };
   lookTarget?: "camera" | "prop" | "other";
@@ -483,8 +486,8 @@ export function Character(props: {
   const headBob = Math.sin((props.localFrame / props.fps) * (Math.PI * 2) / 3.2) * 1.6;
   const blink = blinkAt(props.globalFrame, props.fps, props.seed);
   const mouth: MouthShape = mouthAt(props.globalFrame, props.mouthFrames);
-  const brow: BrowState =
-    props.pose === "surprised" ? "raised" : props.pose === "thinking" ? "worried" : props.pose === "smug" ? "smug" : "neutral";
+  const brow: BrowState = props.brow ?? (
+    props.pose === "surprised" ? "raised" : props.pose === "thinking" ? "worried" : props.pose === "smug" ? "smug" : "neutral");
   const scale = height / 400;
   const svgLeft = (props.box.left + props.box.right) / 2 - height * 0.25;
   const svgTop = props.box.bottom - height;
@@ -661,7 +664,7 @@ export function CharacterSheet(props: { theme: KitTheme }) {
   return (
     <div style={{ position: "absolute", inset: 0, backgroundColor: color(props.theme, "paper"), fontFamily: FONT }}>
       <div style={{ position: "absolute", left: 60, top: 60, fontSize: 36, fontWeight: 800, color: color(props.theme, "ink") }}>
-        CHARACTER SHEET — 8 poses, 4 brows, 4 mouths, blink
+        CHARACTER SHEET — 8 poses, 8 brows, 4 mouths, blink
       </div>
       {poses.map((pose, index) => (
         <div
@@ -1433,6 +1436,7 @@ function renderComponent(props: {
           enter={(str(p, "enter") || undefined) as "left" | "right" | undefined}
           glasses={member.glasses}
           mouthFrames={spec.mouthFrames}
+          brow={(BROW_STATES as string[]).includes(str(p, "brow")) ? (str(p, "brow") as BrowState) : undefined}
         />
       );
     }
