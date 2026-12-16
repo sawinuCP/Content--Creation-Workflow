@@ -56,8 +56,12 @@ export type BeatKind = (typeof BEAT_KINDS)[number];
 export const SETTING_IDS = ["office", "park", "city", "graph", "pastel", "home", "void"] as const;
 export type SettingId = (typeof SETTING_IDS)[number];
 
-export const TRANSITION_IDS = ["cut", "slide", "iris", "zoom"] as const;
+export const TRANSITION_IDS = ["cut", "slide", "iris", "zoom", "silhouette"] as const;
 export type TransitionId = (typeof TRANSITION_IDS)[number];
+
+/** Optional scene framing device drawn behind the content (circle stage / empty speech bubble). */
+export const FRAMING_IDS = ["none", "circle", "bubble"] as const;
+export type FramingId = (typeof FRAMING_IDS)[number];
 
 export const MIN_SCENES = 3;
 export const MAX_SCENES = 16;
@@ -100,6 +104,8 @@ export interface EpisodeSceneDef {
   setting?: SettingId;
   /** How this scene comes in. Default "cut". */
   transition?: TransitionId;
+  /** Optional framing device behind the content. Default "none". */
+  framing?: FramingId;
   components: EpisodeComponentDef[];
   soundCues: SoundCue[];
 }
@@ -162,6 +168,7 @@ export interface ResolvedScene {
   layout: EpisodeLayoutId;
   setting: SettingId;
   transition: TransitionId;
+  framing: FramingId;
   beatId: string;
   kind: ScriptBeat["kind"];
   startSec: number;
@@ -273,6 +280,7 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
     assert(scene.components.length > 0, `scene ${scene.id} has no components`);
     if (scene.setting !== undefined) assert((SETTING_IDS as readonly string[]).includes(scene.setting), `scene ${scene.id} has unknown setting ${scene.setting}`);
     if (scene.transition !== undefined) assert((TRANSITION_IDS as readonly string[]).includes(scene.transition), `scene ${scene.id} has unknown transition ${scene.transition}`);
+    if (scene.framing !== undefined) assert((FRAMING_IDS as readonly string[]).includes(scene.framing), `scene ${scene.id} has unknown framing ${scene.framing}`);
     const slots = new Set<string>();
     const types = new Set<EpisodeComponentName>();
     for (const component of scene.components) {
@@ -357,6 +365,7 @@ export function buildEpisodeSpec(
       layout: scene.layout,
       setting: scene.setting ?? "office",
       transition: scene.transition ?? "cut",
+      framing: scene.framing ?? "none",
       beatId: beat.id,
       kind: beat.kind,
       startSec,

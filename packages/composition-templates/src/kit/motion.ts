@@ -69,7 +69,7 @@ export function barGrow(frame: number, fps: number, index: number): number {
   });
 }
 
-export const TRANSITION_FRAMES: Record<string, number> = { cut: 0, slide: 10, zoom: 9, iris: 14 };
+export const TRANSITION_FRAMES: Record<string, number> = { cut: 0, slide: 10, zoom: 9, iris: 14, silhouette: 8 };
 
 export interface TransitionStyle {
   opacity: number;
@@ -92,3 +92,32 @@ export function transitionStyle(kind: string, localFrame: number): TransitionSty
   if (kind === "iris") return { ...none, clipRadius: Math.round(p * 1800) };
   return none;
 }
+
+/** Height band the silhouette wipe covers. It stops above the caption band so captions stay legible. */
+export const SILHOUETTE_TOP = 120;
+export const SILHOUETTE_BOTTOM = 1180;
+/** Width of the trailing ink silhouette bar, px. */
+export const SILHOUETTE_BAND = 120;
+
+export interface SilhouetteWipe {
+  /** Fraction of the canvas width already revealed, 0.08..1 (never 0, so the bar starts inside the frame). */
+  reveal: number;
+  /** Canvas x of the leading (paper) edge, px. */
+  edgePx: number;
+  /** Width of the trailing ink bar, px. */
+  bandWidth: number;
+}
+
+/**
+ * Hard white/black silhouette wipe used by the `silhouette` transition. The
+ * incoming scene is revealed left-to-right; a paper edge line leads and an ink
+ * bar trails it. It starts 8% in so the bar never sits on the top/left margin
+ * band checked by the frame QC, and it stays above the caption band.
+ */
+export function silhouetteWipe(localFrame: number): SilhouetteWipe {
+  const dur = TRANSITION_FRAMES.silhouette;
+  const t = Number.isFinite(localFrame) ? Math.min(1, Math.max(0, localFrame / dur)) : 1;
+  const reveal = 0.08 + 0.92 * easeOutCubic(t);
+  return { reveal, edgePx: Math.round(reveal * 1080), bandWidth: SILHOUETTE_BAND };
+}
+

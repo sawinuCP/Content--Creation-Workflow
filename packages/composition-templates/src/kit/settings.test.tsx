@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import React from "react";
 import { drift, mixHex, SettingBackdrop } from "./settings.js";
 import { SETTING_IDS } from "./episode.js";
-import { TRANSITION_FRAMES, transitionStyle } from "./motion.js";
+import { SILHOUETTE_BOTTOM, SILHOUETTE_TOP, TRANSITION_FRAMES, silhouetteWipe, transitionStyle } from "./motion.js";
 import type { KitTheme } from "./theme.js";
 
 const load = (id: string) => JSON.parse(readFileSync(`config/themes/${id}.json`, "utf8")) as KitTheme;
@@ -79,5 +79,19 @@ describe("transitions", () => {
     expect(transitionStyle("spin", 3)).toEqual({ opacity: 1, translateX: 0, scale: 1, clipRadius: null });
     expect(transitionStyle("slide", Number.NaN).translateX).toBe(0);
     expect(transitionStyle("iris", -4).clipRadius).toBe(0);
+  });
+  it("silhouette wipe reveals left-to-right and clears the QC margins", () => {
+    const start = silhouetteWipe(0);
+    const mid = silhouetteWipe(4);
+    const end = silhouetteWipe(TRANSITION_FRAMES.silhouette);
+    expect(start.reveal).toBeLessThan(mid.reveal);
+    expect(mid.reveal).toBeLessThan(end.reveal);
+    expect(end.reveal).toBe(1);
+    // Starts inside the frame so the ink bar never sits on the left/top QC margin.
+    expect(start.edgePx).toBeGreaterThan(80);
+    expect(start.bandWidth).toBeGreaterThan(0);
+    expect(SILHOUETTE_TOP).toBeGreaterThan(40);
+    expect(SILHOUETTE_BOTTOM).toBeLessThan(1300);
+    expect(silhouetteWipe(Number.NaN).reveal).toBe(1);
   });
 });
