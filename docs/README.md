@@ -14,6 +14,7 @@
 | [cost.md](cost.md) | Date: 2026-12-12 |
 | [guard-map.md](guard-map.md) | For each of the 11 deterministic guards in `packages/shorts-v3/src/guards.ts`, the exact state or function whe |
 | [implementation-plan.md](implementation-plan.md) | - Status: Complete — all phases implemented and verified. The Remotion image builds and the 10s |
+| [invalidation-map.md](invalidation-map.md) | What must not be reused when an input changes; the hashes and guards that enforce it. |
 | [layout-system.md](layout-system.md) | Each layout defines a set of named regions (slots) that components snap to at render time. Slots guarantee con |
 | [live-test-plan.md](live-test-plan.md) | This plan covers only: **idea → brief → claims draft → script → humour → storyboard**. |
 | [machine-baseline.md](machine-baseline.md) | Recorded: 3 December 2026 |

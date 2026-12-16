@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
 
 export const REMOTION_VERSION = "4.0.548";
 export const IMAGE_REPO = "content-workflow/remotion-renderer";
@@ -50,6 +51,41 @@ export function imageTagFor(hash: string): string {
   return `${IMAGE_REPO}:${REMOTION_VERSION}-${hash.slice(0, 12)}`;
 }
 
+function hashFile(h: ReturnType<typeof createHash>, label: string, abs: string): void {
+  h.update(label);
+  h.update("\0");
+  if (existsSync(abs)) h.update(readFileSync(abs));
+  else h.update("missing");
+  h.update("\0");
+}
+
+/**
+ * Hash of every input that decides the rendered video besides the kit: the
+ * fixture script/storyboard/claims, the timing file actually used, the theme
+ * palette, the segmented narration and the final mix. `--skip-render` and
+ * `which-video` compare this against the value recorded at render time, so a
+ * new storyboard can never silently reuse an older video.
+ */
+export function episodeInputsHash(root: string, episodeDir: string, theme: string): string {
+  // episodeDir may be relative to the repo root (as stored in last-run.json).
+  const fixtures = loadEpisodeFixtures(root, path.resolve(root, episodeDir));
+  const out = path.join(root, "out");
+  // Resolve the effective timing file: loadEpisodeFixtures already picked it, and its
+  // content (not its path) is what the spec depends on, so hashing the JSON is enough.
+  const h = createHash("sha256");
+  h.update(JSON.stringify({
+    script: fixtures.script,
+    storyboard: fixtures.storyboard,
+    claims: fixtures.claims,
+    timing: fixtures.timing,
+  }));
+  h.update("\0");
+  hashFile(h, "theme", path.join(root, "config", "themes", `${theme}.json`));
+  hashFile(h, "narration", path.join(out, "narration-seg.wav"));
+  hashFile(h, "mix", path.join(out, "mix-final.wav"));
+  return h.digest("hex");
+}
+
 export interface LastRun {
   runId: string;
   builtAt: string;
@@ -59,6 +95,10 @@ export interface LastRun {
   renderImage: string;
   gitCommit: string;
   gitDirty: boolean;
+  /** Present since 2026-12-16; older records are treated as stale. */
+  theme?: string;
+  episodeDir?: string;
+  inputsSha256?: string;
 }
 
 /** Problems that mean "the video you are about to open may not match the current code". Empty list = fresh. */
@@ -71,5 +111,18 @@ export function lastRunProblems(root: string, videoAbs: string): string[] {
   const sha = createHash("sha256").update(readFileSync(videoAbs)).digest("hex");
   if (sha !== run.videoSha256) problems.push("the video on disk is not the one the last run recorded (it was replaced or edited)");
   if (run.kitHash !== renderInputsHash(root)) problems.push("the kit or renderer changed after this video was rendered: the video is OLD, render again");
+  if (!run.episodeDir || !run.inputsSha256) {
+    problems.push("the run record does not say which script/storyboard/timing it rendered, so freshness cannot be proven: render again");
+  } else {
+    try {
+      const expected = episodeInputsHash(root, run.episodeDir, run.theme ?? "paper-office");
+      if (expected !== run.inputsSha256) {
+        problems.push("the script, storyboard, timing, narration, mix or theme changed after this video was rendered: the video is OLD, render again");
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      problems.push(`could not recompute the episode inputs (${message}): treat the video as OLD and render again`);
+    }
+  }
   return problems;
 }
