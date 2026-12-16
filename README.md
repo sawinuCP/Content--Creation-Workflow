@@ -154,3 +154,7 @@ Live Claude calls stay off until you set `ANTHROPIC_API_KEY` and `CONTENT_WORKFL
 Set `CONTENT_WORKFLOW_ROOT` to override the default `./ContentWorkflow` directory. Bind any future UI to `127.0.0.1` only.
 
 Do not commit API keys, model weights, generated projects, or voice samples.
+
+### Shortcuts (no `--` needed; useful when a shell swallows flags)
+
+`npm run make:dry` (Episode D), `npm run make:g-story`, `npm run make:e-myth`, `npm run make:f-howto`. All run with `--dry`, so no API key is needed.
