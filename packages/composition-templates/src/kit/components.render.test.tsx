@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import paperOffice from "../../../../config/themes/paper-office.json";
 import {
