@@ -131,10 +131,40 @@ describe("cast", () => {
     bad.scenes[0].components.find((c: { type: string }) => c.type === "Character").props.appearanceId = "nobody";
     expect(() => validateStoryboard(bad)).toThrow(/appearanceId/);
   });
-  it("rejects a cast that is not exactly two people", () => {
+  it("rejects a Character whose person is missing from the cast", () => {
     const bad = JSON.parse(JSON.stringify(storyboardFixture));
     delete bad.cast.colleague;
-    expect(() => validateStoryboard(bad)).toThrow(/exactly 2/);
+    expect(() => validateStoryboard(bad)).toThrow(/appearanceId from the cast/);
+  });
+  it("rejects more than four people", () => {
+    const bad = JSON.parse(JSON.stringify(storyboardFixture));
+    for (let i = 0; i < 3; i += 1) bad.cast[`extra${i}`] = { appearanceId: `extra${i}`, seed: i, skin: 2 + i, hair: 2 + i, hairStyle: i, jacket: i, glasses: false };
+    expect(() => validateStoryboard(bad)).toThrow(/maximum is 4/);
+  });
+  it("rejects two people who look too alike", () => {
+    const bad = JSON.parse(JSON.stringify(storyboardFixture));
+    const [a, b] = Object.values(bad.cast) as { skin: number; hair: number; hairStyle: number; jacket: number; glasses: boolean }[];
+    Object.assign(b, { skin: a.skin, hair: a.hair, hairStyle: a.hairStyle, jacket: a.jacket, glasses: a.glasses });
+    expect(() => validateStoryboard(bad)).toThrow(/differ in at least two/);
+  });
+  it("accepts a storyboard with no characters and a non-fixture flag", () => {
+    const sb = {
+      fixture: false,
+      schemaVersion: "1.0",
+      themePreference: "paper-office",
+      scenes: [
+        { id: "a", layout: "hero", beatId: "b1", setting: "graph", components: [{ type: "BigNumber", slot: "hero", props: { value: "9", label: "x" } }], soundCues: [] },
+        { id: "b", layout: "duo", beatId: "b2", setting: "city", transition: "iris", components: [{ type: "ChartLine", slot: "top", props: {} }, { type: "Meter", slot: "bottom", props: {} }], soundCues: [] },
+        { id: "c", layout: "hero", beatId: "b3", components: [{ type: "Sting", slot: "hero", props: { text: "x" } }], soundCues: [] },
+      ],
+    };
+    expect(() => validateStoryboard(sb as never)).not.toThrow();
+  });
+  it("rejects an unknown setting, transition and an empty scene", () => {
+    const mk = (extra: object) => ({ fixture: false, schemaVersion: "1.0", themePreference: "x", scenes: [1, 2, 3].map((n) => ({ id: `s${n}`, layout: "hero", beatId: "b", components: [{ type: "Sting", slot: "hero", props: {} }], soundCues: [], ...(n === 1 ? extra : {}) })) });
+    expect(() => validateStoryboard(mk({ setting: "moon" }) as never)).toThrow(/unknown setting/);
+    expect(() => validateStoryboard(mk({ transition: "spin" }) as never)).toThrow(/unknown transition/);
+    expect(() => validateStoryboard(mk({ components: [] }) as never)).toThrow(/no components/);
   });
 });
 

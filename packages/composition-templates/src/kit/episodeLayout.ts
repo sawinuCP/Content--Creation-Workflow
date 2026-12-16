@@ -14,7 +14,10 @@ export type EpisodeLayoutId =
   | "punchline-laptop"
   | "stat-compare"
   | "callout"
-  | "cta-question";
+  | "cta-question"
+  | "hero"
+  | "duo"
+  | "hero-side";
 
 export interface EpisodeSlotDef {
   /** Fractions of the safe rectangle, except the caption box. */
@@ -32,6 +35,9 @@ export const EPISODE_LAYOUT_IDS: EpisodeLayoutId[] = [
   "stat-compare",
   "callout",
   "cta-question",
+  "hero",
+  "duo",
+  "hero-side",
 ];
 
 /**
@@ -72,6 +78,18 @@ export const EPISODE_LAYOUTS: Record<EpisodeLayoutId, Record<string, EpisodeSlot
   callout: {
     callout: { x: 0, y: 0.14, width: 0.56, height: 0.36 },
     note: { x: 0, y: 0.52, width: 0.56, height: 0.2 },
+    character: { x: 0.6, y: 0.14, width: 0.4, height: 0.72 },
+  },
+  // Generic layouts: no character is required. "hero" is one big piece; "duo" stacks two; "hero-side" has an optional character.
+  hero: {
+    hero: { x: 0, y: 0.1, width: 1, height: 0.8 },
+  },
+  duo: {
+    top: { x: 0, y: 0.08, width: 1, height: 0.42 },
+    bottom: { x: 0, y: 0.54, width: 1, height: 0.38 },
+  },
+  "hero-side": {
+    hero: { x: 0, y: 0.14, width: 0.56, height: 0.72 },
     character: { x: 0.6, y: 0.14, width: 0.4, height: 0.72 },
   },
   "cta-question": {

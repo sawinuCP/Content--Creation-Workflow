@@ -24,8 +24,13 @@ describe("frame checks fail on bad input", () => {
     s.scenes[1].components[0].box = { left: 100, right: 900, top: 1250, bottom: 1400 };
     expect(layoutCheck(s).pass).toBe(false);
   });
-  it("cast: three people", () => {
-    expect(castCheck([["a", "b"], ["b", "c"], ["a", "c"]], ["a", "b", "c"]).pass).toBe(false);
+  it("cast: five people", () => {
+    const ids = ["a", "b", "c", "d", "e"];
+    expect(castCheck([ids, ids], ids).pass).toBe(false);
+  });
+  it("cast: three people is fine, and none is fine", () => {
+    expect(castCheck([["a", "b"], ["b", "c"], ["a", "c"]], ["a", "b", "c"]).pass).toBe(true);
+    expect(castCheck([[], []], []).pass).toBe(true);
   });
   it("cast: a person in one scene only", () => {
     expect(castCheck([["a"], ["a"], ["b"]], ["a", "b"]).pass).toBe(false);

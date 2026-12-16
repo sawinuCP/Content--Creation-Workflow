@@ -1,0 +1,215 @@
+{
+  "id": "midnight-data",
+  "version": "3.0.0",
+  "font": {
+    "family": "Inter",
+    "fallback": "Arial, Helvetica, sans-serif",
+    "weights": [
+      400,
+      600,
+      800
+    ],
+    "license": "SIL Open Font License 1.1",
+    "source": "bundled"
+  },
+  "palette": {
+    "paper": "#101826",
+    "ink": "#F2F5FA",
+    "accent": "#5CC8FF",
+    "muted": "#A9B6C9",
+    "highlight": "#FFB648",
+    "positive": "#5FD38D",
+    "card": "#1B2638",
+    "line": "#33425A",
+    "white": "#FFFFFF"
+  },
+  "typography": {
+    "hook": {
+      "sizePx": 104,
+      "weight": 800,
+      "lineHeight": 1.02,
+      "maxLines": 4
+    },
+    "body": {
+      "sizePx": 54,
+      "weight": 600,
+      "lineHeight": 1.18,
+      "maxLines": 5
+    },
+    "caption": {
+      "sizePx": 68,
+      "weight": 600,
+      "lineHeight": 1.15,
+      "maxLines": 2
+    },
+    "source": {
+      "sizePx": 30,
+      "weight": 400,
+      "lineHeight": 1.2,
+      "maxLines": 3
+    },
+    "label": {
+      "sizePx": 28,
+      "weight": 600,
+      "lineHeight": 1.1,
+      "maxLines": 1
+    }
+  },
+  "captions": {
+    "style": "bold-centered-safe",
+    "fill": "paper",
+    "stroke": "ink",
+    "strokePx": 8,
+    "highlight": "highlight",
+    "maxWordsPerPage": 6,
+    "position": "lower-third-safe"
+  },
+  "sourceCard": {
+    "background": "card",
+    "foreground": "ink",
+    "accent": "accent",
+    "label": "SOURCE",
+    "borderPx": 4,
+    "minDurationMs": 3000
+  },
+  "sting": {
+    "enabled": true,
+    "kind": "paper-stamp",
+    "durationMs": 700,
+    "sound": "none-in-replay"
+  },
+  "safeZones": {
+    "topPx": 290,
+    "bottomPx": 420,
+    "leftPx": 60,
+    "rightPx": 130,
+    "titleSafePx": 48
+  },
+  "components": {
+    "hookLayouts": [
+      "statement",
+      "question",
+      "number",
+      "contrast"
+    ],
+    "chartTypes": [
+      "bar",
+      "line",
+      "dot",
+      "slope"
+    ],
+    "artifactTypes": [
+      "document",
+      "receipt",
+      "email",
+      "resume",
+      "headline",
+      "payslip"
+    ],
+    "sceneTypes": [
+      "hook",
+      "context",
+      "chart",
+      "quote",
+      "artifact",
+      "source-card",
+      "payoff"
+    ],
+    "transitions": [
+      "cut",
+      "paper-wipe"
+    ]
+  },
+  "contrastPairs": [
+    {
+      "id": "body",
+      "fg": "ink",
+      "bg": "paper",
+      "min": 4.5
+    },
+    {
+      "id": "inverse-body",
+      "fg": "paper",
+      "bg": "ink",
+      "min": 4.5
+    },
+    {
+      "id": "accent-label",
+      "fg": "accent",
+      "bg": "paper",
+      "min": 4.5
+    },
+    {
+      "id": "accent-inverse",
+      "fg": "white",
+      "bg": "accent",
+      "min": 4.5
+    },
+    {
+      "id": "muted-meta",
+      "fg": "muted",
+      "bg": "paper",
+      "min": 4.5
+    },
+    {
+      "id": "highlight-marker",
+      "fg": "ink",
+      "bg": "highlight",
+      "min": 4.5
+    },
+    {
+      "id": "positive-signal",
+      "fg": "positive",
+      "bg": "paper",
+      "min": 4.5
+    },
+    {
+      "id": "source-card",
+      "fg": "ink",
+      "bg": "card",
+      "min": 4.5
+    },
+    {
+      "id": "caption-stroke",
+      "fg": "paper",
+      "bg": "ink",
+      "min": 4.5
+    }
+  ],
+  "characters": {
+    "skins": [
+      "#8D5524",
+      "#C68642",
+      "#E0AC69",
+      "#F1C27D",
+      "#FFDBAC",
+      "#6B3F1D",
+      "#E4B48B",
+      "#D19A66"
+    ],
+    "hairs": [
+      "#E8C07A",
+      "#D8D2C4",
+      "#B5651D",
+      "#F2F2F2",
+      "#9AA5B1",
+      "#C98B5B"
+    ],
+    "shirts": [
+      "#F2F5FA",
+      "#FFB648",
+      "#5CC8FF",
+      "#5FD38D",
+      "#E8EEF7",
+      "#C9B6FF"
+    ],
+    "jackets": [
+      "#7C8AA5",
+      "#5CC8FF",
+      "#FFB648",
+      "#5FD38D",
+      "#B8C4D9",
+      "#E58DB5"
+    ]
+  }
+}
