@@ -25,6 +25,8 @@ import {
 import type { EpisodeSpec, ResolvedComponent, ResolvedScene, TimingWord } from "./episode.js";
 import { sceneAtFrame } from "./episodeTimeline.js";
 import { SettingBackdrop } from "./settings.js";
+import { SceneFraming } from "./frames.js";
+import { organicAmp } from "./noise.js";
 
 const FONT = 'Arial, "Liberation Sans", "Helvetica Neue", sans-serif';
 
@@ -490,6 +492,9 @@ export function Character(props: {
     ? { [props.reach.hand]: [(props.reach.x - svgLeft) / scale, (props.reach.y - svgTop) / scale] as [number, number] }
     : undefined;
   const idle = idleWeight(props.localFrame, props.fps);
+  // Noise-driven sway layered on the sine idle: smooth, seeded, never random.
+  const organicTorso = organicAmp(`idle:${props.seed}`, props.localFrame, 0.9, 0.013, 0);
+  const organicShift = organicAmp(`idle:${props.seed}`, props.localFrame, 1.8, 0.011, 1);
   const walk = walkIn(props.enter, props.localFrame, { centerX: (props.box.left + props.box.right) / 2, halfWidth: height * 0.25 });
   const parts = characterParts({
     handTargets,
@@ -514,8 +519,8 @@ export function Character(props: {
     glasses: props.glasses,
   });
   return (
-    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "visible", transform: `translateX(${(walk.offsetX + idle.shiftPx).toFixed(2)}px)` }}>
-      <svg viewBox="0 0 200 400" width={height * 0.5} height={height} aria-hidden style={{ overflow: "visible", transform: `rotate(${idle.torsoDeg.toFixed(3)}deg)`, transformOrigin: "50% 100%" }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "visible", transform: `translateX(${(walk.offsetX + idle.shiftPx + organicShift).toFixed(2)}px)` }}>
+      <svg viewBox="0 0 200 400" width={height * 0.5} height={height} aria-hidden style={{ overflow: "visible", transform: `rotate(${(idle.torsoDeg + organicTorso).toFixed(3)}deg)`, transformOrigin: "50% 100%" }}>
         {parts.map((part) => (
           <RigPartView key={part.id} part={part} />
         ))}
@@ -1540,6 +1545,7 @@ export function EpisodeSceneView(props: {
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", backgroundColor: color(theme, "paper"), fontFamily: FONT }}>
       <SettingBackdrop theme={theme} setting={scene.setting} variant={seedFrom(scene.id)} frame={localFrame} />
+      <SceneFraming theme={theme} scene={scene} localFrame={localFrame} />
       {scene.components.map((component, index) => (
         <Slot key={`${scene.id}:${component.type}:${component.slot}`} box={component.box} slot={component.slot} motion={motionFor({ theme, frame: localFrame, fps, index, seed: `${scene.id}:${component.slot}` })}>
           {renderComponent({ component, theme, scene, spec, localFrame, globalFrame, fps })}

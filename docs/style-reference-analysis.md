@@ -131,6 +131,36 @@ come from direct frame inspection.
 
 ---
 
+## 8. Implemented in the kit (first pass, 2026-12-16)
+
+The grammar in §3 is now partly live in `packages/composition-templates/src/kit`:
+
+- **Framing devices** — `scene.framing` accepts `"none" | "circle" | "bubble"`
+  (`frames.tsx`). `circle` draws a theme-tinted disc with an accent ring behind
+  the character; `bubble` draws an empty card-coloured speech bubble with a tail
+  and lets the scene copy sit on top. Both are pure SVG from theme tokens, sit
+  behind the components, clear the top/left margins, and stop above the caption
+  band.
+- **Silhouette wipe** — `transition: "silhouette"` (`motion.ts`,
+  `EpisodePlayer.tsx`). An 8-frame hard wipe reveals the incoming scene
+  left-to-right; a paper edge leads an ink bar with a paper accent stripe. The
+  bar is bounded to the content area (y 120–1180) so captions stay legible and
+  the frame QC margins are never touched.
+- **Noise-driven idle and parallax** — `noise.ts` (`organic`, `organicAmp`,
+  built on `@remotion/noise`). The character's idle sway adds seeded low-frequency
+  noise to the existing sine breathe; park/city clouds and the pastel blobs get
+  organic drift. Same seed + frame always renders the same.
+
+Episode D opts in on two scenes (`s1-hook` circle, `s7-cta` bubble) and one
+transition (`s4-punchline` silhouette). The render passed `check-frames`
+(RESULT: PASS) and `QC PASSED: no findings`; stills were inspected directly.
+
+Not done yet: the silhouette is a hard black/white bar wipe, not a
+character-shaped silhouette mask, and `@remotion/shapes` / `@remotion/motion-blur`
+/ `@remotion/lottie` are staged but unused.
+
+---
+
 *The reference clips are third-party material. This analysis exists so the
 channel can develop an original flat-vector look; it is not a licence to reuse
 the clips.*

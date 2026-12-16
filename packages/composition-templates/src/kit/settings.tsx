@@ -8,6 +8,7 @@ import React from "react";
 import { FLOOR_BOTTOM, FLOOR_TOP, OfficeBackdrop } from "./components.js";
 import type { SettingId } from "./episode.js";
 import { seededRandom } from "./motion.js";
+import { organicAmp } from "./noise.js";
 import { darkenHex } from "./rig.js";
 import { color, parseHex, type KitTheme } from "./theme.js";
 
@@ -91,10 +92,10 @@ function Park(props: { theme: KitTheme; frame: number; variant: number }) {
   return (
     <svg data-layer="bg" data-setting="park" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
       <rect x={0} y={0} width={W} height={FLOOR_TOP} fill={sky} />
-      <circle cx={850} cy={380 + bob} r={64} fill={color(theme, "highlight")} />
-      <Cloud x={drift(200, frame, 0.5, W)} y={420} scale={1.2} fill={white} />
-      <Cloud x={drift(620, frame, 0.3, W)} y={560} scale={0.9} fill={white} />
-      <Cloud x={drift(940, frame, 0.7, W)} y={340} scale={0.7} fill={white} />
+      <circle cx={850} cy={380 + bob + organicAmp("park-sun", frame, 8, 0.009, 2)} r={64} fill={color(theme, "highlight")} />
+      <Cloud x={drift(200, frame, 0.5, W) + organicAmp("park-cloud-a", frame, 18, 0.007, 0)} y={420 + organicAmp("park-cloud-a", frame, 10, 0.006, 1)} scale={1.2} fill={white} />
+      <Cloud x={drift(620, frame, 0.3, W) + organicAmp("park-cloud-b", frame, 14, 0.008, 0)} y={560 + organicAmp("park-cloud-b", frame, 8, 0.005, 1)} scale={0.9} fill={white} />
+      <Cloud x={drift(940, frame, 0.7, W) + organicAmp("park-cloud-c", frame, 20, 0.006, 0)} y={340 + organicAmp("park-cloud-c", frame, 9, 0.007, 1)} scale={0.7} fill={white} />
       <SkylineLayer seed={11} baseY={FLOOR_TOP - 30} fill={far} frame={frame} speed={0.25} minH={120} maxH={330} />
       <path d={`M0 ${FLOOR_TOP - 20} Q270 ${FLOOR_TOP - 150} 560 ${FLOOR_TOP - 50} T${W} ${FLOOR_TOP - 70} L${W} ${FLOOR_TOP} L0 ${FLOOR_TOP} Z`} fill={hill} />
       {[130, 470, 960].map((x, i) => (
@@ -119,7 +120,7 @@ function City(props: { theme: KitTheme; frame: number; variant: number }) {
   return (
     <svg data-layer="bg" data-setting="city" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
       <rect x={0} y={0} width={W} height={FLOOR_TOP} fill={sky} />
-      <Cloud x={drift(300, frame, 0.35, W)} y={380} scale={1} fill={color(theme, "white")} />
+      <Cloud x={drift(300, frame, 0.35, W) + organicAmp("city-cloud-a", frame, 16, 0.007, 0)} y={380 + organicAmp("city-cloud-a", frame, 9, 0.006, 1)} scale={1} fill={color(theme, "white")} />
       <SkylineLayer seed={21} baseY={FLOOR_TOP - 40} fill={far} frame={frame} speed={0.3} minH={220} maxH={560} />
       <SkylineLayer seed={22} baseY={FLOOR_TOP - 10} fill={near} frame={frame} speed={0.7} minH={120} maxH={360} />
       {Array.from({ length: 12 }, (_, i) => (
@@ -160,8 +161,8 @@ function Pastel(props: { theme: KitTheme; frame: number; variant: number }) {
   return (
     <svg data-layer="bg" data-setting="pastel" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
       <rect x={0} y={0} width={W} height={H} fill={base} />
-      <circle cx={220 + Math.sin(frame / 60 + phase) * 30} cy={520} r={260} fill={blobB} />
-      <circle cx={860 + Math.cos(frame / 70 + phase) * 30} cy={760} r={200} fill={blobA} />
+      <circle cx={220 + Math.sin(frame / 60 + phase) * 30 + organicAmp("pastel-a", frame, 16, 0.006, 0)} cy={520 + organicAmp("pastel-a", frame, 12, 0.005, 1)} r={260} fill={blobB} />
+      <circle cx={860 + Math.cos(frame / 70 + phase) * 30 + organicAmp("pastel-b", frame, 16, 0.007, 0)} cy={760 + organicAmp("pastel-b", frame, 12, 0.004, 1)} r={200} fill={blobA} />
       <circle cx={540} cy={1700} r={380} fill={blobB} />
       <ellipse cx={540} cy={FLOOR_BOTTOM - 10} rx={460} ry={34} fill={darkenHex(base, 0.1)} />
     </svg>

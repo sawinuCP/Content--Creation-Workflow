@@ -89,6 +89,12 @@ describe("episode D fixtures", () => {
       expect(character, scene.id).toBeTruthy();
       expect(character!.box.bottom - character!.box.top).toBeGreaterThanOrEqual(0.45 * (1500 - 290));
     }
+    // Framing/transition defaults and the fixture's opt-ins resolve onto the scene.
+    expect(spec.scenes[0].framing).toBe("circle");
+    expect(spec.scenes[6].framing).toBe("bubble");
+    expect(spec.scenes[3].transition).toBe("silhouette");
+    expect(spec.scenes[1].framing).toBe("none");
+    expect(spec.scenes[1].transition).toBe("cut");
   });
 
   it("rejects an unknown component name", () => {
@@ -164,6 +170,7 @@ describe("cast", () => {
     const mk = (extra: object) => ({ fixture: false, schemaVersion: "1.0", themePreference: "x", scenes: [1, 2, 3].map((n) => ({ id: `s${n}`, layout: "hero", beatId: "b", components: [{ type: "Sting", slot: "hero", props: {} }], soundCues: [], ...(n === 1 ? extra : {}) })) });
     expect(() => validateStoryboard(mk({ setting: "moon" }) as never)).toThrow(/unknown setting/);
     expect(() => validateStoryboard(mk({ transition: "spin" }) as never)).toThrow(/unknown transition/);
+    expect(() => validateStoryboard(mk({ framing: "halo" }) as never)).toThrow(/unknown framing/);
     expect(() => validateStoryboard(mk({ components: [] }) as never)).toThrow(/no components/);
   });
 });

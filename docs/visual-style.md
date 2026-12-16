@@ -106,3 +106,8 @@ the local style-reference clips: palette discipline, circle/speech-bubble
 framing, white↔black silhouette inversion, layered parallax, and calm looping
 motion. The clips are third-party and are never committed or composited; only
 the grammar informs original work.
+
+Implemented so far (`scene.framing`, `transition: "silhouette"`, and
+`noise.ts`): the circle/bubble framing devices, the hard black↔white wipe, and
+seeded noise on idle sway and background drift. Framing always stays above the
+caption band and inside the safe margins.
