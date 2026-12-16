@@ -776,10 +776,11 @@ export function ArtifactPop(props: {
   frame: number;
   fps: number;
 }) {
-  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.5));
-  const scale = 0.9 + 0.1 * progress;
-  const kindLabel = props.kind.toUpperCase().slice(0, 4);
+  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.4));
+  const scale = 0.88 + 0.12 * progress;
+  const kindLabel = props.kind.toUpperCase();
   const displayedLines = props.lines.slice(0, 4);
+  const lineStep = Math.max(1, Math.round(props.fps * 0.18));
   return (
     <div
       style={{
@@ -787,51 +788,55 @@ export function ArtifactPop(props: {
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
         justifyContent: "center",
+        boxSizing: "border-box",
+        padding: "28px 32px",
         fontFamily: FONT,
         backgroundColor: color(props.theme, "card"),
-        border: `4px solid ${color(props.theme, "line")}`,
-        borderRadius: 16,
+        border: `5px solid ${color(props.theme, "line")}`,
+        borderRadius: 24,
         transform: `scale(${scale})`,
+        opacity: Math.min(1, progress * 2),
         overflow: "hidden",
       }}
     >
       <div
         style={{
-          position: "absolute",
-          top: 8,
-          left: 8,
-          color: color(props.theme, "muted"),
-          fontSize: 14,
-          fontWeight: 600,
+          alignSelf: "flex-start",
+          marginBottom: 16,
+          padding: "4px 16px",
+          borderRadius: 999,
+          backgroundColor: color(props.theme, "accent"),
+          color: color(props.theme, "white"),
+          fontSize: 26,
+          fontWeight: 800,
+          letterSpacing: 2,
         }}
       >
         {kindLabel}
       </div>
-      <div
-        style={{
-          marginBottom: 24,
-          textAlign: "center",
-          color: color(props.theme, "ink"),
-          fontSize: 36,
-          fontWeight: 700,
-        }}
-      >
+      <div style={{ color: color(props.theme, "ink"), fontSize: 50, fontWeight: 800, lineHeight: 1.1, marginBottom: 20 }}>
         {props.title}
       </div>
-      {displayedLines.map((line, index) => (
-        <div
-          key={index}
-          style={{
-            margin: "4px 0",
-            color: color(props.theme, "muted"),
-            fontSize: 24,
-          }}
-        >
-          {line}
-        </div>
-      ))}
+      {displayedLines.map((line, index) => {
+        const shown = Math.min(1, Math.max(0, (props.frame - props.fps * 0.3 - index * lineStep) / lineStep));
+        return (
+          <div
+            key={index}
+            style={{
+              padding: "10px 0",
+              borderTop: `3px solid ${color(props.theme, "line")}`,
+              color: color(props.theme, "ink"),
+              fontSize: 36,
+              fontWeight: 600,
+              opacity: shown,
+              transform: `translateX(${(1 - shown) * 30}px)`,
+            }}
+          >
+            {line}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -844,69 +849,77 @@ export function ChartLine(props: {
   frame: number;
   fps: number;
 }) {
-  const values = props.points.map((p) => p.value);
+  const pts = props.points.length > 0 ? props.points : [{ label: "", value: 0 }];
+  const values = pts.map((p) => p.value);
   const min = Math.min(...values);
   const max = Math.max(...values);
   const range = max - min === 0 ? 1 : max - min;
-  const normalized = props.points.map((p) => ((p.value - min) / range) * 200);
-  const totalDuration = props.fps * 0.8;
-  const dashArray = `${normalized[0]} ${200 - normalized[0]}`;
-  const lastX = Math.min(props.points.length - 1, 8) * 40;
-  const lastY = 200 - normalized[normalized.length - 1] || 0;
+  const W = 400;
+  const H = 260;
+  const padX = 28;
+  const padTop = 30;
+  const padBottom = 34;
+  const step = pts.length > 1 ? (W - padX * 2) / (pts.length - 1) : 0;
+  const xy = pts.map((p, i) => ({
+    x: pts.length > 1 ? padX + i * step : W / 2,
+    y: padTop + (1 - (p.value - min) / range) * (H - padTop - padBottom),
+  }));
+  const draw = Math.min(1, props.frame / Math.max(1, props.fps * 0.9));
+  const last = xy[xy.length - 1];
+  const lastLabel = pts[pts.length - 1];
+  const ink = color(props.theme, "ink");
   return (
-    <svg
-      width="360"
-      height="200"
-      viewBox="0 0 360 200"
-      style={{ width: "100%", height: "100%" }}
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        boxSizing: "border-box",
+        padding: "20px 24px",
+        fontFamily: FONT,
+        backgroundColor: color(props.theme, "card"),
+        border: `4px solid ${color(props.theme, "line")}`,
+        borderRadius: 24,
+      }}
     >
-      <polyline
-        points={props.points.map((p, i) => `${i * 40 + 20},${200 - normalized[i]}`).join(" ")}
-        stroke={color(props.theme, "accent")}
-        strokeWidth={2}
-        fill="none"
-        strokeDasharray={dashArray}
-        style={{ strokeDasharray: `${lastX} ${200 - lastX}` }}
-      />
-      <circle
-        cx={lastX + 20}
-        cy={lastY + 10}
-        r={4}
-        fill={color(props.theme, "accent")}
-      />
-      <text
-        x={lastX + 20}
-        y={lastY + 18}
-        font-family={FONT}
-        font-size={18}
-        font-weight={700}
-        fill={color(props.theme, "white")}
-        text-anchor="middle"
-      >
-        {props.points[props.points.length - 1].value}
-      </text>
-      <text
-        x={10}
-        y={30}
-        font-family={FONT}
-        font-size={24}
-        font-weight={700}
-        fill={color(props.theme, "ink")}
-      >
-        {props.title}
-      </text>
+      <div style={{ color: ink, fontSize: 44, fontWeight: 800, lineHeight: 1.1 }}>{props.title}</div>
       {props.unit ? (
-        <text
-          x={340}
-          y={30}
-          font-family={FONT}
-          font-size={18}
-          fill={color(props.theme, "muted")}
-        >
-          {props.unit}
-        </text>
+        <div style={{ color: color(props.theme, "muted"), fontSize: 28, fontWeight: 600, marginTop: 4 }}>{props.unit}</div>
       ) : null}
-    </svg>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", flex: 1, minHeight: 0 }}>
+        <line x1={padX} y1={H - padBottom} x2={W - padX} y2={H - padBottom} stroke={color(props.theme, "line")} strokeWidth={2} />
+        {xy.length > 1 ? (
+          <polyline
+            points={xy.map((p) => `${p.x},${p.y}`).join(" ")}
+            stroke={color(props.theme, "accent")}
+            strokeWidth={6}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+            pathLength={100}
+            strokeDasharray="100"
+            strokeDashoffset={(1 - draw) * 100}
+          />
+        ) : null}
+        {xy.map((p, i) => {
+          const reveal = xy.length > 1 ? i / (xy.length - 1) <= draw : true;
+          return reveal ? <circle key={i} cx={p.x} cy={p.y} r={7} fill={color(props.theme, "accent")} /> : null;
+        })}
+        {pts.map((p, i) =>
+          pts.length <= 6 || i === 0 || i === pts.length - 1 ? (
+            <text key={i} x={xy[i].x} y={H - 8} fontFamily={FONT} fontSize={20} fontWeight={600} fill={color(props.theme, "muted")} textAnchor="middle">
+              {p.label}
+            </text>
+          ) : null,
+        )}
+        {draw >= 1 ? (
+          <text x={last.x} y={Math.max(24, last.y - 14)} fontFamily={FONT} fontSize={30} fontWeight={800} fill={ink} textAnchor="middle">
+            {lastLabel.value}
+          </text>
+        ) : null}
+      </svg>
+    </div>
   );
 }
 
@@ -919,69 +932,50 @@ export function CommentCard(props: {
   fps: number;
 }) {
   const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.3));
-  const scale = 0.9 + 0.1 * progress;
+  const scale = 0.88 + 0.12 * progress;
   return (
     <div
       style={{
         width: "100%",
         height: "100%",
         display: "flex",
-        alignItems: "center",
+        flexDirection: "column",
         justifyContent: "center",
+        boxSizing: "border-box",
+        padding: "24px 30px",
         fontFamily: FONT,
         backgroundColor: color(props.theme, "card"),
-        border: `4px solid ${color(props.theme, "line")}`,
-        borderRadius: 20,
+        border: `5px solid ${color(props.theme, "line")}`,
+        borderRadius: 28,
         transform: `scale(${scale})`,
+        opacity: Math.min(1, progress * 2),
         overflow: "hidden",
       }}
     >
-      <div
-        style={{
-          width: 40,
-          height: 40,
-          borderRadius: 50,
-          backgroundColor: color(props.theme, "accent"),
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          marginRight: 16,
-          color: color(props.theme, "white"),
-          fontSize: 20,
-          fontWeight: 700,
-        }}
-      >
-        {props.author.slice(0, 1)}
-      </div>
-      <div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: 16 }}>
         <div
           style={{
-            color: color(props.theme, "ink"),
-            fontSize: 24,
-            fontWeight: 700,
-            marginBottom: 8,
+            width: 76,
+            height: 76,
+            borderRadius: 38,
+            backgroundColor: color(props.theme, "accent"),
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            marginRight: 18,
+            color: color(props.theme, "white"),
+            fontSize: 40,
+            fontWeight: 800,
+            flexShrink: 0,
           }}
         >
-          {props.author}
+          {props.author.replace(/^@/, "").slice(0, 1).toUpperCase()}
         </div>
-        <div
-          style={{
-            color: color(props.theme, "muted"),
-            fontSize: 20,
-            lineHeight: 1.5,
-          }}
-        >
-          {props.text}
-        </div>
+        <div style={{ color: color(props.theme, "ink"), fontSize: 38, fontWeight: 800 }}>{props.author}</div>
       </div>
+      <div style={{ color: color(props.theme, "ink"), fontSize: 42, fontWeight: 600, lineHeight: 1.25 }}>{props.text}</div>
       {props.likes !== undefined && (
-        <div
-          style={{
-            marginTop: 8,
-            color: color(props.theme, "accent"),
-            fontSize: 18,
-          }}
-        >
+        <div style={{ marginTop: 16, color: color(props.theme, "accent"), fontSize: 34, fontWeight: 700 }}>
           <span>&hearts;</span> {props.likes}
         </div>
       )}
@@ -1148,10 +1142,9 @@ export function StickyNote(props: { theme: KitTheme; text: string; tilt?: number
 }
 
 export function Checklist(props: { theme: KitTheme; title: string; items: Array<{ text: string; done: boolean }>; frame: number; fps: number }) {
-  const visibleCount = Math.min(5, props.items.length);
-  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.25));
-  const translateY = -(1 - progress) * 100;
-  const displayed = props.items.slice(0, visibleCount);
+  const displayed = props.items.slice(0, Math.min(5, props.items.length));
+  const enter = Math.min(1, props.frame / Math.max(1, props.fps * 0.25));
+  const rowStep = Math.max(1, Math.round(props.fps * 0.25));
   return (
     <div
       style={{
@@ -1159,56 +1152,61 @@ export function Checklist(props: { theme: KitTheme; title: string; items: Array<
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
         justifyContent: "center",
+        boxSizing: "border-box",
+        padding: "24px 30px",
         fontFamily: FONT,
         backgroundColor: color(props.theme, "card"),
-        border: `2px solid ${color(props.theme, "line")}`,
-        borderRadius: 12,
-        padding: 16,
-        transform: `translateY(${translateY}%)`,
-        transition: "transform 0.25s ease",
+        border: `5px solid ${color(props.theme, "line")}`,
+        borderRadius: 24,
+        opacity: enter,
         overflow: "hidden",
       }}
     >
-      <div
-        style={{
-          fontSize: 24,
-          fontWeight: 700,
-          color: color(props.theme, "ink"),
-          marginBottom: 12,
-        }}
-      >
+      <div style={{ fontSize: 46, fontWeight: 800, color: color(props.theme, "ink"), marginBottom: 20, lineHeight: 1.1 }}>
         {props.title}
       </div>
-      {displayed.map((item, i) => (
-        <div
-          key={i}
-          style={{
-            width: "100%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            margin: "4px 0",
-            padding: "2px 0",
-            color: item.done ? color(props.theme, "muted") : color(props.theme, "ink"),
-            textDecoration: item.done ? "line-through" : "none",
-          }}
-        >
+      {displayed.map((item, i) => {
+        const shown = Math.min(1, Math.max(0, (props.frame - props.fps * 0.2 - i * rowStep) / rowStep));
+        return (
           <div
+            key={i}
             style={{
-              width: 12,
-              height: 12,
-              border: `2px solid ${color(props.theme, "accent")}`,
-              borderRadius: 3,
-              flexShrink: 0,
-              marginRight: 8,
-              transform: `scale(${item.done ? 1 : 0})`,
+              display: "flex",
+              alignItems: "center",
+              margin: "8px 0",
+              opacity: shown,
+              transform: `translateX(${(1 - shown) * 40}px)`,
+              color: color(props.theme, "ink"),
+              fontSize: 38,
+              fontWeight: 600,
+              lineHeight: 1.15,
             }}
-          />
-          <div>{item.text}</div>
-        </div>
-      ))}
+          >
+            <div
+              style={{
+                width: 48,
+                height: 48,
+                flexShrink: 0,
+                marginRight: 18,
+                boxSizing: "border-box",
+                border: `5px solid ${color(props.theme, "accent")}`,
+                borderRadius: 10,
+                backgroundColor: item.done ? color(props.theme, "accent") : "transparent",
+                color: color(props.theme, "white"),
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 34,
+                fontWeight: 800,
+              }}
+            >
+              {item.done ? "✓" : ""}
+            </div>
+            <div>{item.text}</div>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -1260,8 +1258,8 @@ export function Stamp(props: { theme: KitTheme; text: string; tone?: "good" | "b
       : props.tone === "bad"
       ? color(props.theme, "accent")
       : color(props.theme, "muted");
-  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.25));
-  const scale = 1.4 - 0.4 * progress;
+  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.2));
+  const scale = 1.6 - 0.6 * progress;
   return (
     <div
       style={{
@@ -1271,21 +1269,23 @@ export function Stamp(props: { theme: KitTheme; text: string; tone?: "good" | "b
         alignItems: "center",
         justifyContent: "center",
         fontFamily: FONT,
-        backgroundColor: toneColor,
-        transform: `rotate(-15deg) scale(${scale})`,
-        transformOrigin: "center center",
         overflow: "hidden",
       }}
     >
       <div
         style={{
-          backgroundColor: color(props.theme, "paper"),
-          border: `2px solid ${color(props.theme, "line")}`,
-          borderRadius: 6,
-          padding: "8px 16px",
-          color: color(props.theme, "ink"),
-          fontSize: 24,
-          fontWeight: 700,
+          border: `12px solid ${toneColor}`,
+          borderRadius: 18,
+          padding: "10px 36px",
+          color: toneColor,
+          backgroundColor: color(props.theme, "card"),
+          fontSize: 120,
+          fontWeight: 900,
+          letterSpacing: 6,
+          textAlign: "center",
+          lineHeight: 1.05,
+          transform: `rotate(-8deg) scale(${scale})`,
+          opacity: Math.min(1, progress * 2.5),
         }}
       >
         {props.text}

@@ -1,0 +1,609 @@
+{
+  "episodeId": "episode-f-howto-fixture",
+  "scriptSha256": "dd2adae81a013beb206300f81cfcbde7aa71214fb030eb028e47d63494f2033e",
+  "method": "sentence-exact+heuristic-words",
+  "accuracyBasis": "self-measured (same energy signal)",
+  "engine": "kokoro-onnx",
+  "engineVersion": "0.6.1",
+  "voice": "af_sarah",
+  "speed": 1,
+  "sampleRate": 24000,
+  "gapMs": 180,
+  "durationSec": 23.636249,
+  "narration": "out/narration-seg.wav",
+  "narrationSha256": "61622edf1a4c483db10af2a2ac17c2f082db1e07db9058acd2ddcea536893d67",
+  "sentences": [
+    {
+      "index": 0,
+      "file": "out/segments/sentence-01.wav",
+      "text": "Five steps to ask for a raise without the awkward part.",
+      "synthText": "Five steps to ask for a raise without the awkward part.",
+      "startSec": 0,
+      "seconds": 2.975333,
+      "sha256": "d5023bab2e5be7f356226af7a16b6a4c4c56cc993d4254421d9516d71bccae21",
+      "endSec": 2.975333
+    },
+    {
+      "index": 1,
+      "file": "out/segments/sentence-02.wav",
+      "text": "Step one is to write down three results with real numbers.",
+      "synthText": "Step one is to write down three results with real numbers.",
+      "startSec": 3.155333,
+      "seconds": 3.277,
+      "sha256": "6bf53cf1e3970d8c0e362e9d7cfba3af039892dbda0ec9c03adc20abf13fe7ba",
+      "endSec": 6.432333
+    },
+    {
+      "index": 2,
+      "file": "out/segments/sentence-03.wav",
+      "text": "Step two is to look up what the role pays in your city.",
+      "synthText": "Step two is to look up what the role pays in your city.",
+      "startSec": 6.612333,
+      "seconds": 2.881208,
+      "sha256": "dba118f231e124792e2c4d28ead30695308404ca3819f4af7df3f1fc1258bbcb",
+      "endSec": 9.493541
+    },
+    {
+      "index": 3,
+      "file": "out/segments/sentence-04.wav",
+      "text": "Step three is to pick a calm moment, not the Friday rush.",
+      "synthText": "Step three is to pick a calm moment, not the Friday rush.",
+      "startSec": 9.673541,
+      "seconds": 3.208958,
+      "sha256": "e90ffe0f91f7269cd14fb107cd27bb477e2a69eec9866b8afffc136bf83caee6",
+      "endSec": 12.882499
+    },
+    {
+      "index": 4,
+      "file": "out/segments/sentence-05.wav",
+      "text": "Step four is to say the number first, then stop talking.",
+      "synthText": "Step four is to say the number first, then stop talking.",
+      "startSec": 13.062499,
+      "seconds": 3.171125,
+      "sha256": "356b5dc2e8f7479119f2ed82def520b3fba201416f992524574d32725f95154b",
+      "endSec": 16.233624
+    },
+    {
+      "index": 5,
+      "file": "out/segments/sentence-06.wav",
+      "text": "Step five: if the answer is no, ask what it would take.",
+      "synthText": "Step five: if the answer is no, ask what it would take.",
+      "startSec": 16.413624,
+      "seconds": 2.910333,
+      "sha256": "4e37fba16495d28a4b80a9f14ce7237c2124be5edcca573bb921cd28545015d8",
+      "endSec": 19.323957
+    },
+    {
+      "index": 6,
+      "file": "out/segments/sentence-07.wav",
+      "text": "A raise is a conversation, not a confession.",
+      "synthText": "A raise is a conversation, not a confession.",
+      "startSec": 19.503957,
+      "seconds": 2.497917,
+      "sha256": "77a2797799c8c38f82c9c68ae3e1322421a247a5f303b4a68f8d1ae5d8c44d68",
+      "endSec": 22.001874
+    },
+    {
+      "index": 7,
+      "file": "out/segments/sentence-08.wav",
+      "text": "What would you add as step six?",
+      "synthText": "What would you add as step six?",
+      "startSec": 22.181874,
+      "seconds": 1.454375,
+      "sha256": "5f5064608e3ea4f86f12639d6f92a156dd6bd6f5273c5563aa376e3dece564df",
+      "endSec": 23.636249
+    }
+  ],
+  "words": [
+    {
+      "word": "Five",
+      "startSec": 0,
+      "endSec": 0.245,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "steps",
+      "startSec": 0.245,
+      "endSec": 0.545,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "to",
+      "startSec": 0.545,
+      "endSec": 0.76,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "ask",
+      "startSec": 0.76,
+      "endSec": 1,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "for",
+      "startSec": 1,
+      "endSec": 1.1,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "a",
+      "startSec": 1.1,
+      "endSec": 1.26,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "raise",
+      "startSec": 1.26,
+      "endSec": 1.59,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "without",
+      "startSec": 1.59,
+      "endSec": 2.095,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "the",
+      "startSec": 2.095,
+      "endSec": 2.215,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "awkward",
+      "startSec": 2.215,
+      "endSec": 2.655,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "part",
+      "startSec": 2.655,
+      "endSec": 2.975333,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "Step",
+      "startSec": 3.155333,
+      "endSec": 3.425,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "one",
+      "startSec": 3.425,
+      "endSec": 3.705,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "is",
+      "startSec": 3.705,
+      "endSec": 3.875,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "to",
+      "startSec": 3.875,
+      "endSec": 3.92,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "write",
+      "startSec": 3.92,
+      "endSec": 4.365,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "down",
+      "startSec": 4.365,
+      "endSec": 4.64,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "three",
+      "startSec": 4.64,
+      "endSec": 4.845,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "results",
+      "startSec": 4.845,
+      "endSec": 5.45,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "with",
+      "startSec": 5.45,
+      "endSec": 5.615,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "real",
+      "startSec": 5.615,
+      "endSec": 5.905,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "numbers",
+      "startSec": 5.905,
+      "endSec": 6.432333,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "Step",
+      "startSec": 6.612333,
+      "endSec": 6.92,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "two",
+      "startSec": 6.92,
+      "endSec": 7.005,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "is",
+      "startSec": 7.005,
+      "endSec": 7.275,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "to",
+      "startSec": 7.275,
+      "endSec": 7.405,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "look",
+      "startSec": 7.405,
+      "endSec": 7.59,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "up",
+      "startSec": 7.59,
+      "endSec": 7.73,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "what",
+      "startSec": 7.73,
+      "endSec": 8.05,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "the",
+      "startSec": 8.05,
+      "endSec": 8.18,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "role",
+      "startSec": 8.18,
+      "endSec": 8.575,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "pays",
+      "startSec": 8.575,
+      "endSec": 8.845,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "in",
+      "startSec": 8.845,
+      "endSec": 8.9,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "your",
+      "startSec": 8.9,
+      "endSec": 9.21,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "city",
+      "startSec": 9.21,
+      "endSec": 9.493541,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "Step",
+      "startSec": 9.673541,
+      "endSec": 9.985,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "three",
+      "startSec": 9.985,
+      "endSec": 10.265,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "is",
+      "startSec": 10.265,
+      "endSec": 10.41,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "to",
+      "startSec": 10.41,
+      "endSec": 10.66,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "pick",
+      "startSec": 10.66,
+      "endSec": 10.825,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "a",
+      "startSec": 10.825,
+      "endSec": 11.065,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "calm",
+      "startSec": 11.065,
+      "endSec": 11.27,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "moment",
+      "startSec": 11.27,
+      "endSec": 11.67,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "not",
+      "startSec": 11.67,
+      "endSec": 11.955,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "the",
+      "startSec": 11.955,
+      "endSec": 12.11,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "Friday",
+      "startSec": 12.11,
+      "endSec": 12.65,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "rush",
+      "startSec": 12.65,
+      "endSec": 12.882499,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "Step",
+      "startSec": 13.062499,
+      "endSec": 13.34,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "four",
+      "startSec": 13.34,
+      "endSec": 13.64,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "is",
+      "startSec": 13.64,
+      "endSec": 13.795,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "to",
+      "startSec": 13.795,
+      "endSec": 13.995,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "say",
+      "startSec": 13.995,
+      "endSec": 14.145,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "the",
+      "startSec": 14.145,
+      "endSec": 14.465,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "number",
+      "startSec": 14.465,
+      "endSec": 14.855,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "first",
+      "startSec": 14.855,
+      "endSec": 15.16,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "then",
+      "startSec": 15.16,
+      "endSec": 15.48,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "stop",
+      "startSec": 15.48,
+      "endSec": 15.72,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "talking",
+      "startSec": 15.72,
+      "endSec": 16.233624,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "Step",
+      "startSec": 16.413624,
+      "endSec": 16.685,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "five",
+      "startSec": 16.685,
+      "endSec": 16.965,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "if",
+      "startSec": 16.965,
+      "endSec": 17.175,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "the",
+      "startSec": 17.175,
+      "endSec": 17.27,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "answer",
+      "startSec": 17.27,
+      "endSec": 17.755,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "is",
+      "startSec": 17.755,
+      "endSec": 17.935,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "no",
+      "startSec": 17.935,
+      "endSec": 18.135,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "ask",
+      "startSec": 18.135,
+      "endSec": 18.315,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "what",
+      "startSec": 18.315,
+      "endSec": 18.61,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "it",
+      "startSec": 18.61,
+      "endSec": 18.8,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "would",
+      "startSec": 18.8,
+      "endSec": 18.995,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "take",
+      "startSec": 18.995,
+      "endSec": 19.323957,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "A",
+      "startSec": 19.503957,
+      "endSec": 19.61,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "raise",
+      "startSec": 19.61,
+      "endSec": 19.98,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "is",
+      "startSec": 19.98,
+      "endSec": 20.035,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "a",
+      "startSec": 20.035,
+      "endSec": 20.195,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "conversation",
+      "startSec": 20.195,
+      "endSec": 21.075,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "not",
+      "startSec": 21.075,
+      "endSec": 21.16,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "a",
+      "startSec": 21.16,
+      "endSec": 21.39,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "confession",
+      "startSec": 21.39,
+      "endSec": 22.001874,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "What",
+      "startSec": 22.181874,
+      "endSec": 22.385,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "would",
+      "startSec": 22.385,
+      "endSec": 22.73,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "you",
+      "startSec": 22.73,
+      "endSec": 22.925,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "add",
+      "startSec": 22.925,
+      "endSec": 23.13,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "as",
+      "startSec": 23.13,
+      "endSec": 23.16,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "step",
+      "startSec": 23.16,
+      "endSec": 23.45,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "six",
+      "startSec": 23.45,
+      "endSec": 23.636249,
+      "sentenceIndex": 7
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "episode-e-myth-fixture",
+  "title": "Entry-level jobs are not gone",
+  "fixture": true,
+  "createdAt": "2026-12-16T00:00:00.000Z",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Entry-level postings fell about ten percent in one survey.",
+      "kind": "statistic",
+      "numbers": [
+        10
+      ],
+      "sources": [
+        {
+          "sourceId": "src-1",
+          "title": "Fixture source (TO VERIFY)",
+          "publisher": "Fixture only",
+          "excerpt": "TO VERIFY - invented for pipeline testing; never publish.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Fixture claim: source is a TO VERIFY stub."
+    },
+    {
+      "id": "c2",
+      "text": "Experienced-role postings fell about four percent over the same time.",
+      "kind": "statistic",
+      "numbers": [
+        4
+      ],
+      "sources": [
+        {
+          "sourceId": "src-2",
+          "title": "Fixture source (TO VERIFY)",
+          "publisher": "Fixture only",
+          "excerpt": "TO VERIFY - invented for pipeline testing; never publish.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Fixture claim: source is a TO VERIFY stub."
+    },
+    {
+      "id": "c3",
+      "text": "The gap between the two is six points.",
+      "kind": "statistic",
+      "numbers": [
+        6
+      ],
+      "sources": [
+        {
+          "sourceId": "src-3",
+          "title": "Fixture source (TO VERIFY)",
+          "publisher": "Fixture only",
+          "excerpt": "TO VERIFY - invented for pipeline testing; never publish.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Fixture claim: source is a TO VERIFY stub."
+    },
+    {
+      "id": "c4",
+      "text": "Right-sizing is a common word for layoffs.",
+      "kind": "framing",
+      "numbers": [],
+      "sources": [
+        {
+          "sourceId": "src-4",
+          "title": "Fixture source (TO VERIFY)",
+          "publisher": "Fixture only",
+          "excerpt": "TO VERIFY - invented for pipeline testing; never publish.",
+          "untrusted": true
+        }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Framing claim."
+    }
+  ]
+}

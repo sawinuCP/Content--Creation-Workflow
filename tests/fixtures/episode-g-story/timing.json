@@ -1,0 +1,555 @@
+{
+  "episodeId": "episode-g-story-fixture",
+  "scriptSha256": "e4856f1bd3d6aa32ece377f7b61c567026488753b1de9fa3d106380b161cf710",
+  "method": "sentence-exact+heuristic-words",
+  "accuracyBasis": "self-measured (same energy signal)",
+  "engine": "kokoro-onnx",
+  "engineVersion": "0.6.1",
+  "voice": "af_sarah",
+  "speed": 1,
+  "sampleRate": 24000,
+  "gapMs": 180,
+  "durationSec": 22.721708,
+  "narration": "out/narration-seg.wav",
+  "narrationSha256": "0c124e8d8efd4258c3113c26d71ec6bc22d7bfc063e79efb960d437007a64a49",
+  "sentences": [
+    {
+      "index": 0,
+      "file": "out/segments/sentence-01.wav",
+      "text": "It was Monday and the subject line only said quick chat.",
+      "synthText": "It was Monday and the subject line only said quick chat.",
+      "startSec": 0,
+      "seconds": 3.261833,
+      "sha256": "e3cb542c049e61d10fb619ea67fca7c66aeca776caf6923afb64c81a8c84fe84",
+      "endSec": 3.261833
+    },
+    {
+      "index": 1,
+      "file": "out/segments/sentence-02.wav",
+      "text": "Sam read it four times before his coffee even cooled.",
+      "synthText": "Sam read it four times before his coffee even cooled.",
+      "startSec": 3.441833,
+      "seconds": 2.879792,
+      "sha256": "34371719a019c70839d3e6409568e6a85ea7445bc6fed2512ee3f813ba502564",
+      "endSec": 6.321625
+    },
+    {
+      "index": 2,
+      "file": "out/segments/sentence-03.wav",
+      "text": "Priya looked over and said, that is either a raise or a reorg.",
+      "synthText": "Priya looked over and said, that is either a raise or a reorg.",
+      "startSec": 6.501625,
+      "seconds": 3.265708,
+      "sha256": "585a9a6b14b5f18caaa30ce72eb28827efe1dbd48a5cf28ea644b0c593422e60",
+      "endSec": 9.767333
+    },
+    {
+      "index": 3,
+      "file": "out/segments/sentence-04.wav",
+      "text": "Here is the thing.",
+      "synthText": "Here is the thing.",
+      "startSec": 9.947333,
+      "seconds": 0.949458,
+      "sha256": "6919492ef05259bae4861dac8087dc4f5eba756ad282ac5775a26c1de7232c43",
+      "endSec": 10.896791
+    },
+    {
+      "index": 4,
+      "file": "out/segments/sentence-05.wav",
+      "text": "Vague emails create more panic than bad news.",
+      "synthText": "Vague emails create more panic than bad news.",
+      "startSec": 11.076791,
+      "seconds": 2.430375,
+      "sha256": "7158e4119c1ab77d312198f87bcf27800aadf9b96e89eba440d55f75550bea28",
+      "endSec": 13.507166
+    },
+    {
+      "index": 5,
+      "file": "out/segments/sentence-06.wav",
+      "text": "Half the replies online said they got the same email before layoffs.",
+      "synthText": "Half the replies online said they got the same email before layoffs.",
+      "startSec": 13.687166,
+      "seconds": 3.584,
+      "sha256": "e4d93d1b1112ff9afe4921ab1848c1624cf9feee576c0bb131cc719b94d7c67f",
+      "endSec": 17.271166
+    },
+    {
+      "index": 6,
+      "file": "out/segments/sentence-07.wav",
+      "text": "Reply with a time and one question, and you control the story.",
+      "synthText": "Reply with a time and one question, and you control the story.",
+      "startSec": 17.451166,
+      "seconds": 3.558542,
+      "sha256": "fd0148fe4e8aeadf256d26fa981702b9b7c6e929546c7eee8d6c009a12975ed5",
+      "endSec": 21.009708
+    },
+    {
+      "index": 7,
+      "file": "out/segments/sentence-08.wav",
+      "text": "Have you ever gotten that email?",
+      "synthText": "Have you ever gotten that email?",
+      "startSec": 21.189708,
+      "seconds": 1.532,
+      "sha256": "c7f40648392e7b565b3075ebf65d005308fa071e04e94700ee4d414ca6a5d1e7",
+      "endSec": 22.721708
+    }
+  ],
+  "words": [
+    {
+      "word": "It",
+      "startSec": 0,
+      "endSec": 0.23,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "was",
+      "startSec": 0.23,
+      "endSec": 0.405,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "Monday",
+      "startSec": 0.405,
+      "endSec": 0.865,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "and",
+      "startSec": 0.865,
+      "endSec": 1.105,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "the",
+      "startSec": 1.105,
+      "endSec": 1.305,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "subject",
+      "startSec": 1.305,
+      "endSec": 1.81,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "line",
+      "startSec": 1.81,
+      "endSec": 2,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "only",
+      "startSec": 2,
+      "endSec": 2.405,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "said",
+      "startSec": 2.405,
+      "endSec": 2.6,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "quick",
+      "startSec": 2.6,
+      "endSec": 2.925,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "chat",
+      "startSec": 2.925,
+      "endSec": 3.261833,
+      "sentenceIndex": 0
+    },
+    {
+      "word": "Sam",
+      "startSec": 3.441833,
+      "endSec": 3.705,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "read",
+      "startSec": 3.705,
+      "endSec": 3.91,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "it",
+      "startSec": 3.91,
+      "endSec": 4.01,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "four",
+      "startSec": 4.01,
+      "endSec": 4.305,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "times",
+      "startSec": 4.305,
+      "endSec": 4.69,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "before",
+      "startSec": 4.69,
+      "endSec": 5.085,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "his",
+      "startSec": 5.085,
+      "endSec": 5.31,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "coffee",
+      "startSec": 5.31,
+      "endSec": 5.585,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "even",
+      "startSec": 5.585,
+      "endSec": 5.875,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "cooled",
+      "startSec": 5.875,
+      "endSec": 6.321625,
+      "sentenceIndex": 1
+    },
+    {
+      "word": "Priya",
+      "startSec": 6.501625,
+      "endSec": 6.79,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "looked",
+      "startSec": 6.79,
+      "endSec": 7.19,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "over",
+      "startSec": 7.19,
+      "endSec": 7.475,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "and",
+      "startSec": 7.475,
+      "endSec": 7.76,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "said",
+      "startSec": 7.76,
+      "endSec": 7.95,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "that",
+      "startSec": 7.95,
+      "endSec": 8.25,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "is",
+      "startSec": 8.25,
+      "endSec": 8.38,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "either",
+      "startSec": 8.38,
+      "endSec": 8.855,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "a",
+      "startSec": 8.855,
+      "endSec": 8.915,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "raise",
+      "startSec": 8.915,
+      "endSec": 9.265,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "or",
+      "startSec": 9.265,
+      "endSec": 9.3,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "a",
+      "startSec": 9.3,
+      "endSec": 9.405,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "reorg",
+      "startSec": 9.405,
+      "endSec": 9.767333,
+      "sentenceIndex": 2
+    },
+    {
+      "word": "Here",
+      "startSec": 9.947333,
+      "endSec": 10.255,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "is",
+      "startSec": 10.255,
+      "endSec": 10.345,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "the",
+      "startSec": 10.345,
+      "endSec": 10.525,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "thing",
+      "startSec": 10.525,
+      "endSec": 10.896791,
+      "sentenceIndex": 3
+    },
+    {
+      "word": "Vague",
+      "startSec": 11.076791,
+      "endSec": 11.355,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "emails",
+      "startSec": 11.355,
+      "endSec": 11.78,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "create",
+      "startSec": 11.78,
+      "endSec": 12.1,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "more",
+      "startSec": 12.1,
+      "endSec": 12.355,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "panic",
+      "startSec": 12.355,
+      "endSec": 12.82,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "than",
+      "startSec": 12.82,
+      "endSec": 13.035,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "bad",
+      "startSec": 13.035,
+      "endSec": 13.295,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "news",
+      "startSec": 13.295,
+      "endSec": 13.507166,
+      "sentenceIndex": 4
+    },
+    {
+      "word": "Half",
+      "startSec": 13.687166,
+      "endSec": 13.925,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "the",
+      "startSec": 13.925,
+      "endSec": 14.11,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "replies",
+      "startSec": 14.11,
+      "endSec": 14.645,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "online",
+      "startSec": 14.645,
+      "endSec": 15.04,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "said",
+      "startSec": 15.04,
+      "endSec": 15.235,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "they",
+      "startSec": 15.235,
+      "endSec": 15.52,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "got",
+      "startSec": 15.52,
+      "endSec": 15.705,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "the",
+      "startSec": 15.705,
+      "endSec": 15.94,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "same",
+      "startSec": 15.94,
+      "endSec": 16.175,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "email",
+      "startSec": 16.175,
+      "endSec": 16.42,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "before",
+      "startSec": 16.42,
+      "endSec": 16.94,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "layoffs",
+      "startSec": 16.94,
+      "endSec": 17.271166,
+      "sentenceIndex": 5
+    },
+    {
+      "word": "Reply",
+      "startSec": 17.451166,
+      "endSec": 17.87,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "with",
+      "startSec": 17.87,
+      "endSec": 18.05,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "a",
+      "startSec": 18.05,
+      "endSec": 18.185,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "time",
+      "startSec": 18.185,
+      "endSec": 18.465,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "and",
+      "startSec": 18.465,
+      "endSec": 18.655,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "one",
+      "startSec": 18.655,
+      "endSec": 18.89,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "question",
+      "startSec": 18.89,
+      "endSec": 19.44,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "and",
+      "startSec": 19.44,
+      "endSec": 19.715,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "you",
+      "startSec": 19.715,
+      "endSec": 19.975,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "control",
+      "startSec": 19.975,
+      "endSec": 20.44,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "the",
+      "startSec": 20.44,
+      "endSec": 20.605,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "story",
+      "startSec": 20.605,
+      "endSec": 21.009708,
+      "sentenceIndex": 6
+    },
+    {
+      "word": "Have",
+      "startSec": 21.189708,
+      "endSec": 21.465,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "you",
+      "startSec": 21.465,
+      "endSec": 21.585,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "ever",
+      "startSec": 21.585,
+      "endSec": 21.905,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "gotten",
+      "startSec": 21.905,
+      "endSec": 22.21,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "that",
+      "startSec": 22.21,
+      "endSec": 22.475,
+      "sentenceIndex": 7
+    },
+    {
+      "word": "email",
+      "startSec": 22.475,
+      "endSec": 22.721708,
+      "sentenceIndex": 7
+    }
+  ]
+}

@@ -6,13 +6,16 @@ import path from "node:path";
 import { readFileSync } from "node:fs";
 import { buildEpisodeSpec } from "../packages/composition-templates/src/kit/episode.js";
 import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
+import { episodeDirFromArgv } from "./episodeArgs.js";
 import { runSpecChecks } from "./frameChecks.js";
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
 
 const root = process.cwd();
-const themeId = process.argv[2] ?? "paper-office";
+const episodeDir = episodeDirFromArgv(process.argv, root);
+const themeArg = process.argv.slice(2).find((a, i, all) => !a.startsWith("--") && all[i - 1] !== "--episode");
+const themeId = themeArg ?? "paper-office";
 const theme = JSON.parse(readFileSync(path.join(root, "config/themes", `${themeId}.json`), "utf8")) as KitTheme;
-const f = loadEpisodeFixtures(root);
+const f = loadEpisodeFixtures(root, episodeDir);
 const spec = buildEpisodeSpec(f.script, f.storyboard, f.timing, theme);
 const results = runSpecChecks(spec, (text) => text.length * 44 * 0.6);
 let failed = 0;

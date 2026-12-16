@@ -1,0 +1,239 @@
+{
+  "fixture": true,
+  "schemaVersion": "1.0",
+  "themePreference": "midnight-data",
+  "cast": {},
+  "scenes": [
+    {
+      "id": "e1",
+      "layout": "hero",
+      "beatId": "hook",
+      "setting": "void",
+      "framing": "none",
+      "components": [
+        {
+          "type": "QuestionCard",
+          "slot": "hero",
+          "props": {
+            "question": "Is every entry-level job about to disappear?"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "pop",
+          "wordIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "layout": "hero",
+      "beatId": "myth",
+      "setting": "graph",
+      "transition": "slide",
+      "components": [
+        {
+          "type": "Stamp",
+          "slot": "hero",
+          "props": {
+            "text": "MYTH",
+            "tone": "bad"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "record-scratch",
+          "wordIndex": 15
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "layout": "hero",
+      "beatId": "fact",
+      "setting": "graph",
+      "transition": "zoom",
+      "components": [
+        {
+          "type": "ChartLine",
+          "slot": "hero",
+          "props": {
+            "title": "Entry-level postings (index)",
+            "unit": "index",
+            "points": [
+              {
+                "label": "2022",
+                "value": 100
+              },
+              {
+                "label": "2023",
+                "value": 96
+              },
+              {
+                "label": "2024",
+                "value": 93
+              },
+              {
+                "label": "2025",
+                "value": 91
+              },
+              {
+                "label": "2026",
+                "value": 90
+              }
+            ]
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "whoosh",
+          "wordIndex": 26
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "layout": "duo",
+      "beatId": "compare",
+      "setting": "city",
+      "transition": "iris",
+      "components": [
+        {
+          "type": "StatCompare",
+          "slot": "top",
+          "props": {
+            "a": {
+              "label": "Entry-level",
+              "value": "-10%"
+            },
+            "b": {
+              "label": "Experienced",
+              "value": "-4%"
+            },
+            "delta": "6 pts",
+            "caption": "Postings change"
+          }
+        },
+        {
+          "type": "Meter",
+          "slot": "bottom",
+          "props": {
+            "label": "Gap vs entry-level drop",
+            "value": 60,
+            "unit": "%"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "ping",
+          "wordIndex": 37
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "layout": "hero",
+      "beatId": "gap",
+      "setting": "pastel",
+      "transition": "silhouette",
+      "components": [
+        {
+          "type": "BigNumber",
+          "slot": "hero",
+          "props": {
+            "value": "6 pts",
+            "label": "the gap, not a collapse",
+            "sub": "TO VERIFY"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "pop",
+          "wordIndex": 51
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "layout": "hero",
+      "beatId": "jargon",
+      "setting": "void",
+      "transition": "slide",
+      "components": [
+        {
+          "type": "TranslatorSplit",
+          "slot": "hero",
+          "props": {
+            "jargon": "Right-sizing",
+            "plain": "Layoffs"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "whoosh",
+          "wordIndex": 65
+        }
+      ]
+    },
+    {
+      "id": "e7",
+      "layout": "hero",
+      "beatId": "payoff",
+      "setting": "graph",
+      "transition": "zoom",
+      "components": [
+        {
+          "type": "Checklist",
+          "slot": "hero",
+          "props": {
+            "title": "Before you share a stat",
+            "items": [
+              {
+                "text": "Check the date",
+                "done": true
+              },
+              {
+                "text": "Check the sample size",
+                "done": true
+              },
+              {
+                "text": "Check who paid",
+                "done": true
+              }
+            ]
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "ping",
+          "wordIndex": 73
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "layout": "hero",
+      "beatId": "cta",
+      "setting": "pastel",
+      "transition": "iris",
+      "components": [
+        {
+          "type": "CtaQuestion",
+          "slot": "hero",
+          "props": {
+            "question": "Which headline fooled you this month?",
+            "cta": "Tell us below"
+          }
+        }
+      ],
+      "soundCues": []
+    }
+  ]
+}
