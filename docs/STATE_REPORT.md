@@ -1,11 +1,9 @@
 Generated from docs/MASTER_TRACKER.json. Do not edit by hand.
-Generated on 2026-12-15
-DONE_VERIFIED: 84 / PARTIAL: 18 / NOT_STARTED: 86 / PARKED_API: 16 / BLOCKED_USER: 1 / BLOCKED_AGENT: 0
+Generated on 2026-12-16
+DONE_VERIFIED: 87 / PARTIAL: 16 / NOT_STARTED: 84 / PARKED_API: 16 / BLOCKED_USER: 1 / BLOCKED_AGENT: 0
 
 ## Status x Phase (same as REMAINING_WORK.md)
 
-| 6.20 | NOT_STARTED | CommentCard | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 6.21 | NOT_STARTED | CtaQuestion | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 6.22 | NOT_STARTED | TranslatorSplit | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 6.23 | NOT_STARTED | Sting (channel intro or outro) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 6.24 | NOT_STARTED | Interactive props: laptop with live content, coffee steam, sticky notes, paper stack, phone notification buzz, calendar flip, org-chart boxes, payslip counter, calculator, clock | interactive props (laptop+phone) implementation not yet frame-verified |
@@ -22,7 +20,6 @@ DONE_VERIFIED: 84 / PARTIAL: 18 / NOT_STARTED: 86 / PARKED_API: 16 / BLOCKED_USE
 | 7.03 | NOT_STARTED | TTS real-time factor measured | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.04 | NOT_STARTED | Alignment real-time factor and accuracy sample | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.05 | PARTIAL | Word timestamps drive scene cuts and caption highlight | step3-timing.txt emits per-word timings in out/timing-episode-d.json, but scene cuts and caption highlight do not consume them yet. |
-| 7.06 | NOT_STARTED | Pronunciation overrides with tests (401(k), RIF, WARN Act, YoY, BLS, Challenger) | pronunciation.json exists; test cases not yet written [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
 | 7.07 | NOT_STARTED | Amplitude envelope export as a pipeline step (not a script) | envelope.json computed from placeholder-narration.wav; not yet a pipeline step [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 7.08 | NOT_STARTED | Music bed: assets/music/, license files, selection, loop, fade | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.09 | PARTIAL | SFX library synthesized in code first (pop, whoosh, ping, typing, paper, soft thud, record-scratch) | code-synthesized SFX list documented in config/audio.json; user confirmed decisions release block; SFX: pop/whoosh/ping/typing/paper/thud/scratch in audio.json |
@@ -30,8 +27,8 @@ DONE_VERIFIED: 84 / PARTIAL: 18 / NOT_STARTED: 86 / PARKED_API: 16 / BLOCKED_USE
 | 7.13 | NOT_STARTED | Voice disclosure metadata in the package | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.14 | NOT_STARTED | Dead-air trim; first sound within 0.3 s | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.16 | NOT_STARTED | Creator voice override import | not applicable yet; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
-| 8.02 | REPORTED_DONE | Analysis of the 8 clips: frames, palette, objects, motions, layout, sound | style reference analysis completed in docs/style-reference-analysis.md; clip measurements saved |
-| 8.03 | PARTIAL | docs/visual-style.md rewritten from the analysis | visual-style.md link added but no new layout rules from clip analysis yet |
+| 8.02 | REPORTED_DONE | Analysis of the 8 clips: frames, palette, objects, motions, layout, sound | style reference analysis completed in docs/style-reference-analysis.md; clip measurements saved; grammar implemented in the kit: circle/bubble framing, silhouette wipe, noise idle/parallax (commit 500cf3f) |
+| 8.03 | PARTIAL | docs/visual-style.md rewritten from the analysis | visual-style.md now documents the implemented framing/wipe/noise devices and links the analysis; the older palette/motion prose has not been rewritten end to end |
 | 8.04 | NOT_STARTED | assets/user/ folder support | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 8.05 | NOT_STARTED | Stock b-roll provider (Pexels, Pixabay) | user decided against live keys; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
 | 8.06 | NOT_STARTED | Asset ledger and credits for every non-generated asset | concept exists; not yet implemented per-asset [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
@@ -70,10 +67,10 @@ DONE_VERIFIED: 84 / PARTIAL: 18 / NOT_STARTED: 86 / PARKED_API: 16 / BLOCKED_USE
 | 13.07 | NOT_STARTED | Docs complete (README, user guide, troubleshooting) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 13.08 | NOT_STARTED | Final state report generated from the tracker | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 14.08 | PARTIAL | Docker build and render with the pinned Remotion image | step7-build.txt: docker build tagged content-workflow/remotion-renderer:4.0.548. step7-run.txt: --network none render reached done with totalFrames=90. step7-probe.txt: h264, 1080x1920, 30/1 fps, 3.000 s, video-only, 20… |
-| 14.09 | NOT_STARTED | Word timings drive scene cuts and caption highlight | step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open. |
+| 14.09 | PARTIAL | Word timings drive scene cuts and caption highlight | Narration now built from script beats, timing keyed to episodeId + spoken-text hash with a stale guard (scripts/episodeLoad.test.ts); word-driven cuts exist, final audit still open. |
 | 14.10 | NOT_STARTED | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
 
-Open rows: 122.
+Open rows: 119.
 
 
 ## Open work
@@ -81,15 +78,12 @@ Open rows: 122.
 Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files under
 `docs/AUDIT_EVIDENCE/` where a measurement exists.
 
-| 7.07 | NOT_STARTED | Amplitude envelope export as a pipeline step (not a script) | envelope.json computed from placeholder-narration.wav; not yet a pipeline step [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
-| 7.08 | NOT_STARTED | Music bed: assets/music/, license files, selection, loop, fade | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 7.09 | PARTIAL | SFX library synthesized in code first (pop, whoosh, ping, typing, paper, soft thud, record-scratch) | code-synthesized SFX list documented in config/audio.json; user confirmed decisions release block; SFX: pop/whoosh/ping/typing/paper/thud/scratch in audio.json |
 | 7.10 | PARTIAL | SFX cue schema in the storyboard (sfx[] at a word or time) | SFX cue schema written but not tied to actual storyboard events in a render |
 | 7.13 | NOT_STARTED | Voice disclosure metadata in the package | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.14 | NOT_STARTED | Dead-air trim; first sound within 0.3 s | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.16 | NOT_STARTED | Creator voice override import | not applicable yet; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
-| 8.02 | REPORTED_DONE | Analysis of the 8 clips: frames, palette, objects, motions, layout, sound | style reference analysis completed in docs/style-reference-analysis.md; clip measurements saved |
-| 8.03 | PARTIAL | docs/visual-style.md rewritten from the analysis | visual-style.md link added but no new layout rules from clip analysis yet |
+| 8.02 | REPORTED_DONE | Analysis of the 8 clips: frames, palette, objects, motions, layout, sound | style reference analysis completed in docs/style-reference-analysis.md; clip measurements saved; grammar implemented in the kit: circle/bubble framing, silhouette wipe, noise idle/parallax (commit 500cf3f) |
+| 8.03 | PARTIAL | docs/visual-style.md rewritten from the analysis | visual-style.md now documents the implemented framing/wipe/noise devices and links the analysis; the older palette/motion prose has not been rewritten end to end |
 | 8.04 | NOT_STARTED | assets/user/ folder support | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 8.05 | NOT_STARTED | Stock b-roll provider (Pexels, Pixabay) | user decided against live keys; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
 | 8.06 | NOT_STARTED | Asset ledger and credits for every non-generated asset | concept exists; not yet implemented per-asset [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
@@ -128,7 +122,7 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 13.07 | NOT_STARTED | Docs complete (README, user guide, troubleshooting) | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 13.08 | NOT_STARTED | Final state report generated from the tracker | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 14.08 | PARTIAL | Docker build and render with the pinned Remotion image | step7-build.txt: docker build tagged content-workflow/remotion-renderer:4.0.548. step7-run.txt: --network none render reached done with totalFrames=90. step7-probe.txt: h264, 1080x1920, 30/1 fps, 3.000 s, video-only, 20… |
-| 14.09 | NOT_STARTED | Word timings drive scene cuts and caption highlight | step3-timing.txt produces word timings and out/timing-episode-d.json, but no cut or caption-highlight consumer is wired yet; tracker rows 6.25 and 7.05 remain open. |
+| 14.09 | PARTIAL | Word timings drive scene cuts and caption highlight | Narration now built from script beats, timing keyed to episodeId + spoken-text hash with a stale guard (scripts/episodeLoad.test.ts); word-driven cuts exist, final audit still open. |
 | 14.10 | NOT_STARTED | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
 
-Open rows: 122.
+Open rows: 119.
