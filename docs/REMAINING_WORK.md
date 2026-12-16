@@ -6,24 +6,24 @@ Rows: 206 across 15 phases.
 
 ## Status x Phase
 
-| Phase | DONE_VERIFIED | REPORTED_DONE | PARTIAL | NOT_STARTED | PARKED_API | BLOCKED_USER | BLOCKED_AGENT | DEFERRED | DROPPED | EXTRA | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Phase 0: Repo, environment, hygiene | 16 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 |
-| Phase 1: Orchestrator, state machine, gates | 8 | 1 | 1 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
-| Phase 2: LLM layer (offline parts) | 1 | 0 | 0 | 7 | 3 | 0 | 0 | 0 | 0 | 0 | 11 |
-| Phase 3: Skills (13) | 16 | 0 | 0 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 21 |
-| Phase 4: Guards | 14 | 0 | 1 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 21 |
-| Phase 5: Research and claims | 2 | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 10 |
-| Phase 6: Visual engine (Remotion) | 8 | 0 | 4 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 36 |
-| Phase 7: Audio | 6 | 0 | 3 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
-| Phase 8: Assets and style reference | 1 | 1 | 1 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
-| Phase 9: Package and QC | 7 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
-| Phase 10: One command and review pages | 1 | 0 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
-| Phase 11: Live tests (PARKED until the API key is ready) | 0 | 0 | 0 | 0 | 9 | 1 | 0 | 0 | 0 | 0 | 10 |
-| Phase 12: Content operations (human) | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
-| Phase 13: Final acceptance | 0 | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
-| Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
-| **Totals** | 87 | 2 | 16 | 84 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
+| Phase | DONE_VERIFIED | PARTIAL | NOT_STARTED | PARKED_API | BLOCKED_USER | BLOCKED_AGENT | DEFERRED | DROPPED | EXTRA | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Phase 0: Repo, environment, hygiene | 16 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 |
+| Phase 1: Orchestrator, state machine, gates | 8 | 2 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
+| Phase 2: LLM layer (offline parts) | 1 | 0 | 7 | 3 | 0 | 0 | 0 | 0 | 0 | 11 |
+| Phase 3: Skills (13) | 16 | 0 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 21 |
+| Phase 4: Guards | 14 | 1 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 21 |
+| Phase 5: Research and claims | 2 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 10 |
+| Phase 6: Visual engine (Remotion) | 8 | 4 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 36 |
+| Phase 7: Audio | 6 | 3 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| Phase 8: Assets and style reference | 1 | 2 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
+| Phase 9: Package and QC | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
+| Phase 10: One command and review pages | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| Phase 11: Live tests (PARKED until the API key is ready) | 0 | 0 | 0 | 9 | 1 | 0 | 0 | 0 | 0 | 10 |
+| Phase 12: Content operations (human) | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
+| Phase 13: Final acceptance | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
+| Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| **Totals** | 87 | 18 | 84 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
 
 ## Open work
 
@@ -38,7 +38,7 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 1.07 | NOT_STARTED | Resume after crash or restart at every state | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 1.09 | NOT_STARTED | E2E test IDEA to PACKAGED offline | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 1.12 | NOT_STARTED | Revision loop: fix scene N or fix line N re-runs only the affected steps | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
-| 1.13 | REPORTED_DONE | Invalidation map documented and tested (claims, script, audio, storyboard, render) | docs/invalidation-map.md maps every render input (script, storyboard, timing, claims, narration, mix, theme, kit) to the hash or guard that blocks reuse; scripts/renderImage.test.ts proves each change makes the video st… |
+| 1.13 | PARTIAL | Invalidation map documented and tested (claims, script, audio, storyboard, render) | invalidation ideas noted; no formal map or test yet |
 | 1.14 | NOT_STARTED | Project folder layout documented | not yet a single doc; projects/ dirs exist under ContentWorkflow/projects/ [status changed from verify to NOT_STARTED per Task 2 approval status fix] |
 | 1.15 | NOT_STARTED | Legacy flow: keep readable or retire (decision) | STATE_REPORT.md still present; decision pending [status changed from PT to NOT_STARTED per Task 2 approval status fix] |
 | 2.01 | NOT_STARTED | Claude client wrapper (structured outputs, retries) | packages/claude-client/src/client.ts exists with retry logic [status changed from RD to NOT_STARTED per Task 2 approval status fix] |
@@ -109,8 +109,8 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 7.13 | NOT_STARTED | Voice disclosure metadata in the package | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.14 | NOT_STARTED | Dead-air trim; first sound within 0.3 s | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 7.16 | NOT_STARTED | Creator voice override import | not applicable yet; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
-| 8.02 | REPORTED_DONE | Analysis of the 8 clips: frames, palette, objects, motions, layout, sound | style reference analysis completed in docs/style-reference-analysis.md; clip measurements saved; grammar implemented in the kit: circle/bubble framing, silhouette wipe, noise idle/parallax (commit 500cf3f) |
-| 8.03 | PARTIAL | docs/visual-style.md rewritten from the analysis | visual-style.md now documents the implemented framing/wipe/noise devices and links the analysis; the older palette/motion prose has not been rewritten end to end |
+| 8.02 | PARTIAL | Analysis of the 8 clips: frames, palette, objects, motions, layout, sound | docs/style-reference-analysis.md exists (agent-written, 256 lines); not independently checked against the clips except my own viewing in docs/style-reference-observations.md |
+| 8.03 | PARTIAL | docs/visual-style.md rewritten from the analysis | visual-style.md link added but no new layout rules from clip analysis yet |
 | 8.04 | NOT_STARTED | assets/user/ folder support | not yet done [status changed from NS to NOT_STARTED per Task 2 approval status fix] |
 | 8.05 | NOT_STARTED | Stock b-roll provider (Pexels, Pixabay) | user decided against live keys; marked deferred [status changed from DF to NOT_STARTED per Task 2 approval status fix] |
 | 8.06 | NOT_STARTED | Asset ledger and credits for every non-generated asset | concept exists; not yet implemented per-asset [status changed from PT to NOT_STARTED per Task 2 approval status fix] |

@@ -248,3 +248,14 @@ if (mainText === "standing") {
     expect(() => renderToStaticMarkup(<StickyNote theme={theme} text={"w".repeat(400)} frame={10} fps={30} />)).not.toThrow();
   });
 });
+
+describe("Character brow from the storyboard props", () => {
+  it("a Character scene accepts brow and renders a different face than the default", async () => {
+    const { Character } = await import("./components");
+    const base = { theme, pose: "standing" as const, box: { left: 0, right: 200, top: 0, bottom: 400 }, seed: 3, localFrame: 5, globalFrame: 5, fps: 30 };
+    const plain = renderToStaticMarkup(<Character {...base} />);
+    const angry = renderToStaticMarkup(<Character {...base} brow="angry" />);
+    expect(angry).not.toBe(plain);
+    expect(angry).not.toContain("NaN");
+  });
+});
