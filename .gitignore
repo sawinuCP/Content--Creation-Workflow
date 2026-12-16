@@ -47,3 +47,7 @@ assests/
 review/*.png
 .venv-earshot/
 review/claims.html
+
+# third-party reference frames must never be tracked
+docs/AUDIT_EVIDENCE/**/clips/*.png
+assets/style-reference/*.mp4
