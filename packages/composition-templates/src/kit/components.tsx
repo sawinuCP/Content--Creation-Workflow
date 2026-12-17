@@ -27,6 +27,8 @@ import {
   type MouthShape,
   type Pose,
 } from "./rig.js";
+import { CinematicLayer, cameraPush } from "./cinematic.js";
+import { UnderFloor } from "./settings.js";
 import { barGrow, enterMotion, seedFrom, type EnterMotion } from "./motion.js";
 import { characterPalette, color, type KitTheme } from "./theme.js";
 import { CAPTION_BAND, type EpisodeBox } from "./episodeLayout.js";
@@ -1545,6 +1547,7 @@ export function OfficeBackdrop(props: { theme: KitTheme; variant: number }) {
     <svg data-layer="bg" viewBox="0 0 1080 1920" width={1080} height={1920} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
       <rect x={0} y={FLOOR_TOP} width={1080} height={FLOOR_BOTTOM - FLOOR_TOP} fill={floor} />
       <rect x={0} y={FLOOR_TOP - 6} width={1080} height={6} fill={line} />
+      <UnderFloor fill={floor} id="office" />
       {v === 0 ? (
         <g stroke={line} strokeWidth={4} fill="none">
           <rect x={800} y={310} width={150} height={190} rx={6} />
@@ -1637,11 +1640,13 @@ export function EpisodeSceneView(props: {
     .filter((effect) => effect.type === "shake")
     .map((effect) => shakeOffset(globalFrame, effect.atFrame, SHAKE_FRAMES, 22, seedFrom(`${scene.id}:shake`)))
     .reduce((acc, o) => ({ x: acc.x + o.x, y: acc.y + o.y, rotate: acc.rotate + o.rotate }), { x: 0, y: 0, rotate: 0 });
+  const cinematic = spec.look === "cinematic";
+  const push = cinematic ? cameraPush(localFrame, scene.endFrame - scene.startFrame, seedFrom(scene.id)) : { scale: 1, x: 0, y: 0 };
   const punch = scene.effects.filter((effect) => effect.type === "punch").reduce((acc, effect) => Math.max(acc, punchScale(globalFrame, effect.atFrame)), 1);
   const pop = scene.effects.filter((effect) => effect.type === "pop").reduce((acc, effect) => acc * popPulse(globalFrame, effect.atFrame), 1);
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", backgroundColor: color(theme, "paper"), fontFamily: FONT }}>
-      <div style={{ position: "absolute", inset: 0, transform: `translate(${shake.x}px, ${shake.y}px) rotate(${shake.rotate}deg) scale(${punch})`, transformOrigin: "50% 42%" }}>
+      <div style={{ position: "absolute", inset: 0, transform: `translate(${shake.x + push.x}px, ${shake.y + push.y}px) rotate(${shake.rotate}deg) scale(${punch * push.scale})`, transformOrigin: "50% 42%" }}>
         <SettingBackdrop theme={theme} setting={scene.setting} variant={seedFrom(scene.id)} frame={localFrame} />
         <SceneFraming theme={theme} scene={scene} localFrame={localFrame} />
         {scene.components.map((component, index) => (
@@ -1652,6 +1657,7 @@ export function EpisodeSceneView(props: {
           </div>
         ))}
       </div>
+      {cinematic ? <CinematicLayer theme={theme} frame={globalFrame} seedPhase={seedFrom(scene.id)} /> : null}
       {scene.effects.filter((effect) => effect.type === "confetti").map((effect, i) => (
         <ConfettiLayer key={i} theme={theme} atFrame={effect.atFrame} frame={globalFrame} seed={seedFrom(`${scene.id}:confetti:${i}`)} />
       ))}

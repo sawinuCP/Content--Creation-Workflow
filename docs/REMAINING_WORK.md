@@ -23,8 +23,8 @@ Rows: 222 across 16 phases.
 | Phase 12: Content operations (human) | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | Phase 13: Final acceptance | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
 | Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
-| Phase 15: Realism and motion master prompt (2026-12-17) | 7 | 1 | 7 | 0 | 1 | 0 | 0 | 0 | 0 | 16 |
-| **Totals** | 94 | 19 | 91 | 16 | 2 | 0 | 0 | 0 | 0 | 222 |
+| Phase 15: Realism and motion master prompt (2026-12-17) | 7 | 3 | 5 | 0 | 1 | 0 | 0 | 0 | 0 | 16 |
+| **Totals** | 94 | 21 | 89 | 16 | 2 | 0 | 0 | 0 | 0 | 222 |
 
 ## Open work
 
@@ -152,8 +152,8 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 14.08 | PARTIAL | Docker build and render with the pinned Remotion image | step7-build.txt: docker build tagged content-workflow/remotion-renderer:4.0.548. step7-run.txt: --network none render reached done with totalFrames=90. step7-probe.txt: h264, 1080x1920, 30/1 fps, 3.000 s, video-only, 20… |
 | 14.09 | PARTIAL | Word timings drive scene cuts and caption highlight | Narration now built from script beats, timing keyed to episodeId + spoken-text hash with a stale guard (scripts/episodeLoad.test.ts); word-driven cuts exist, final audit still open. |
 | 14.10 | NOT_STARTED | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
-| 15.08 | NOT_STARTED | Cinematic layer in Remotion (camera moves, grain, vignette, grade, light leaks) |  |
-| 15.09 | NOT_STARTED | Composition: no accidental empty areas, larger characters, safe areas | Rendered stills show a large empty lower third and small characters in hero-side scenes. |
+| 15.08 | PARTIAL | Cinematic layer in Remotion (camera moves, grain, vignette, grade, light leaks) | cinematic.tsx: slow camera push, vignette, soft light leak, film grain, all from theme colours; storyboard look 'clean'\|'cinematic' (default cinematic). Stills compared clean vs cinematic. Missing: depth parallax camera… |
+| 15.09 | PARTIAL | Composition: no accidental empty areas, larger characters, safe areas | Floor now continues under the captions to the bottom edge (UnderFloor) instead of a flat empty tint; hero-side character column is half the width and taller. Still weak: small text in cards, empty area above hero cards,… |
 | 15.10 | NOT_STARTED | Free stock footage retrieval (Pexels/Pixabay) with provenance file | Needs the user's approval and a free API key. |
 | 15.11 | NOT_STARTED | Local stills + depth parallax (Z-Image/FLUX klein + Depth Anything V2 Small) | Needs the user's GPU details. Research says 15-20 s per still on 8 GB. |
 | 15.12 | NOT_STARTED | Emotion-aware narration and subtitles (emphasis, pauses, prosody) | Kokoro only has speed; engine switch (Chatterbox/Qwen3-TTS) researched but not tested. |
