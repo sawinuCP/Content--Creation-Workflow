@@ -36,3 +36,25 @@ describe("varied fixture episodes", () => {
     expect(transitions.size).toBeGreaterThanOrEqual(4);
   });
 });
+
+import { motionBudgetProblems } from "../packages/composition-templates/src/kit/motionBudget.js";
+
+describe("motion budget", () => {
+  const load = (ep: string, autoPace: boolean) => {
+    const f = loadEpisodeFixtures(root, path.join(root, "tests/fixtures", ep));
+    for (const s of f.storyboard.scenes) s.effects = [];
+    const theme = JSON.parse(readFileSync(path.join(root, "config/themes/paper-office.json"), "utf8")) as KitTheme;
+    return buildEpisodeSpec(f.script, f.storyboard, f.timing, theme, { autoPace });
+  };
+  test("without auto-pacing the fixtures have long still stretches", () => {
+    expect(motionBudgetProblems(load("episode-g-story", false)).length).toBeGreaterThan(0);
+  });
+  test("auto-pacing fills every stretch with a punch-in that lands on a spoken word", () => {
+    for (const ep of EPISODES) {
+      const spec = load(ep, true);
+      expect(motionBudgetProblems(spec)).toEqual([]);
+      const punches = spec.scenes.flatMap((s) => s.effects.filter((e) => e.type === "punch"));
+      expect(punches.length).toBeGreaterThan(0);
+    }
+  });
+});

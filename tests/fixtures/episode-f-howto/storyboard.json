@@ -171,6 +171,11 @@
           "cue": "pop",
           "wordIndex": 85
         }
+      ],
+      "effects": [
+        {
+          "type": "pop"
+        }
       ]
     },
     {
@@ -246,6 +251,11 @@
         {
           "cue": "pop",
           "wordIndex": 105
+        }
+      ],
+      "effects": [
+        {
+          "type": "confetti"
         }
       ]
     },

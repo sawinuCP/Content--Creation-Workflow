@@ -57,6 +57,11 @@
           "cue": "ping",
           "wordIndex": 0
         }
+      ],
+      "effects": [
+        {
+          "type": "shake"
+        }
       ]
     },
     {
@@ -220,6 +225,11 @@
         {
           "cue": "pop",
           "wordIndex": 89
+        }
+      ],
+      "effects": [
+        {
+          "type": "confetti"
         }
       ]
     },

@@ -1928,6 +1928,155 @@
           "depends_on": "14.06"
         }
       ]
+    },
+    {
+      "id": "Phase 15: Realism and motion master prompt (2026-12-17)",
+      "rows": [
+        {
+          "id": "15.01",
+          "task": "Master prompt phase 0: inspect repo and the agent's changes",
+          "status": "DONE_VERIFIED",
+          "evidence": "Reviewed f00ce41, d9ffa64, 500cf3f, 0e87604, c1be4c6; reverted the fabricated tracker rows of 0e87604; fixed brows and dead code. npm run verify green afterwards.",
+          "owner": "claude",
+          "effort": "M",
+          "depends_on": ""
+        },
+        {
+          "id": "15.02",
+          "task": "Master prompt phase 1: research free/open-source realism options",
+          "status": "DONE_VERIFIED",
+          "evidence": "docs/research-open-source-realism.md (230 lines, sources and [unverified] marks). Order: Remotion cinematic layer, free stock footage, local stills + depth parallax, Wan 2.2 only on 12 GB GPUs.",
+          "owner": "claude",
+          "effort": "M",
+          "depends_on": ""
+        },
+        {
+          "id": "15.03",
+          "task": "Spring (bouncy) motion for pop-in cards",
+          "status": "DONE_VERIFIED",
+          "evidence": "effects.ts popSpring used by ArtifactPop, CommentCard, Stamp; effects.test.ts; rendered in Remotion in the sandbox without errors.",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": ""
+        },
+        {
+          "id": "15.04",
+          "task": "Path-drawing arrow component",
+          "status": "DONE_VERIFIED",
+          "evidence": "components.tsx Arrow (stroke-dashoffset draw, arrowGeometry); effects.test.ts; used in episode-e-myth scene e5 and rendered without errors. Not yet viewed by the user.",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": "15.03"
+        },
+        {
+          "id": "15.05",
+          "task": "Count-up numbers (BigNumber, PercentFill)",
+          "status": "DONE_VERIFIED",
+          "evidence": "effects.ts countUpText/countUpNumber ends at the exact original text; unit tests incl. 401(k)-style and K/%/$ forms.",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": ""
+        },
+        {
+          "id": "15.06",
+          "task": "Confetti burst and camera shake effects (storyboard 'effects')",
+          "status": "DONE_VERIFIED",
+          "evidence": "episode.ts EFFECT_TYPES + validation; deterministic confetti/shake in effects.ts with tests; used in fixtures episodes e/f/g.",
+          "owner": "claude",
+          "effort": "M",
+          "depends_on": "15.03"
+        },
+        {
+          "id": "15.07",
+          "task": "Visual-change guard: spec-level budget plus pixel check on the rendered mp4",
+          "status": "DONE_VERIFIED",
+          "evidence": "motionBudget.ts + autoPace punch-ins (episodes.test.ts); scripts/motion-check.ts measures pixels (3% of the picture, caption band ignored) and is run by make. Measured: without motion g-story has 5 runs over 3 s; with it e/f/g longest still 2.7/3.0/2.3 s. First spec model was too optimistic (pops, confetti) and was recalibrated against rendered video.",
+          "owner": "claude",
+          "effort": "L",
+          "depends_on": "15.06"
+        },
+        {
+          "id": "15.08",
+          "task": "Cinematic layer in Remotion (camera moves, grain, vignette, grade, light leaks)",
+          "status": "NOT_STARTED",
+          "evidence": "",
+          "owner": "claude",
+          "effort": "L",
+          "depends_on": "15.07"
+        },
+        {
+          "id": "15.09",
+          "task": "Composition: no accidental empty areas, larger characters, safe areas",
+          "status": "NOT_STARTED",
+          "evidence": "Rendered stills show a large empty lower third and small characters in hero-side scenes.",
+          "owner": "claude",
+          "effort": "L",
+          "depends_on": "15.08"
+        },
+        {
+          "id": "15.10",
+          "task": "Free stock footage retrieval (Pexels/Pixabay) with provenance file",
+          "status": "NOT_STARTED",
+          "evidence": "Needs the user's approval and a free API key.",
+          "owner": "claude",
+          "effort": "L",
+          "depends_on": "15.09"
+        },
+        {
+          "id": "15.11",
+          "task": "Local stills + depth parallax (Z-Image/FLUX klein + Depth Anything V2 Small)",
+          "status": "NOT_STARTED",
+          "evidence": "Needs the user's GPU details. Research says 15-20 s per still on 8 GB.",
+          "owner": "claude",
+          "effort": "XL",
+          "depends_on": "15.09"
+        },
+        {
+          "id": "15.12",
+          "task": "Emotion-aware narration and subtitles (emphasis, pauses, prosody)",
+          "status": "NOT_STARTED",
+          "evidence": "Kokoro only has speed; engine switch (Chatterbox/Qwen3-TTS) researched but not tested.",
+          "owner": "claude",
+          "effort": "XL",
+          "depends_on": ""
+        },
+        {
+          "id": "15.13",
+          "task": "Object placement validation (collisions, bounds, safe areas)",
+          "status": "PARTIAL",
+          "evidence": "scripts/frameChecks.ts layoutCheck covers boxes and caption box; no motion-path or collision-over-time check yet.",
+          "owner": "claude",
+          "effort": "M",
+          "depends_on": "15.09"
+        },
+        {
+          "id": "15.14",
+          "task": "Architecture audit and prioritised backlog",
+          "status": "NOT_STARTED",
+          "evidence": "",
+          "owner": "claude",
+          "effort": "M",
+          "depends_on": "15.08"
+        },
+        {
+          "id": "15.15",
+          "task": "30-video benchmark (offline fixture scripts)",
+          "status": "NOT_STARTED",
+          "evidence": "User chose offline-only fixtures. Blocked until 15.08-15.13 are done.",
+          "owner": "claude",
+          "effort": "XL",
+          "depends_on": "15.14"
+        },
+        {
+          "id": "15.16",
+          "task": "User watches the three new episode videos and reports visual issues",
+          "status": "BLOCKED_USER",
+          "evidence": "Prompt 33 sent to the agent; no videos reported yet.",
+          "owner": "user",
+          "effort": "S",
+          "depends_on": ""
+        }
+      ]
     }
   ]
 }

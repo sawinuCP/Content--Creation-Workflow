@@ -47,6 +47,11 @@
           "cue": "record-scratch",
           "wordIndex": 25
         }
+      ],
+      "effects": [
+        {
+          "type": "shake"
+        }
       ]
     },
     {
@@ -136,18 +141,33 @@
     },
     {
       "id": "e5",
-      "layout": "hero",
+      "layout": "duo",
       "beatId": "gap",
       "setting": "pastel",
       "transition": "silhouette",
       "components": [
         {
           "type": "BigNumber",
-          "slot": "hero",
+          "slot": "top",
           "props": {
             "value": "6 pts",
             "label": "the gap, not a collapse",
             "sub": "TO VERIFY"
+          }
+        },
+        {
+          "type": "Arrow",
+          "slot": "bottom",
+          "props": {
+            "from": [
+              0.1,
+              0.2
+            ],
+            "to": [
+              0.9,
+              0.8
+            ],
+            "label": "smaller than the headline"
           }
         }
       ],
@@ -214,6 +234,11 @@
         {
           "cue": "ping",
           "wordIndex": 106
+        }
+      ],
+      "effects": [
+        {
+          "type": "confetti"
         }
       ]
     },
