@@ -1998,8 +1998,8 @@
         {
           "id": "15.08",
           "task": "Cinematic layer in Remotion (camera moves, grain, vignette, grade, light leaks)",
-          "status": "NOT_STARTED",
-          "evidence": "",
+          "status": "PARTIAL",
+          "evidence": "cinematic.tsx: slow camera push, vignette, soft light leak, film grain, all from theme colours; storyboard look 'clean'|'cinematic' (default cinematic). Stills compared clean vs cinematic. Missing: depth parallax camera moves, colour grading per mood, real-footage grading.",
           "owner": "claude",
           "effort": "L",
           "depends_on": "15.07"
@@ -2007,8 +2007,8 @@
         {
           "id": "15.09",
           "task": "Composition: no accidental empty areas, larger characters, safe areas",
-          "status": "NOT_STARTED",
-          "evidence": "Rendered stills show a large empty lower third and small characters in hero-side scenes.",
+          "status": "PARTIAL",
+          "evidence": "Floor now continues under the captions to the bottom edge (UnderFloor) instead of a flat empty tint; hero-side character column is half the width and taller. Still weak: small text in cards, empty area above hero cards, characters still simple cartoons.",
           "owner": "claude",
           "effort": "L",
           "depends_on": "15.08"

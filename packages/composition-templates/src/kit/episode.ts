@@ -147,6 +147,8 @@ export interface EpisodeStoryboard {
   fixture: boolean;
   schemaVersion: "1.0";
   themePreference: string;
+  /** "cinematic" (default) adds slow camera push, vignette, light leak and grain; "clean" is flat. */
+  look?: "clean" | "cinematic";
   /** Up to four recurring people (none needed if no Character is used); every Character must name one by appearanceId. */
   cast?: EpisodeCast;
   scenes: EpisodeSceneDef[];
@@ -208,6 +210,7 @@ export interface EpisodeSpec {
   episodeId: string;
   title: string;
   fps: number;
+  look: "clean" | "cinematic";
   width: number;
   height: number;
   durationSec: number;
@@ -428,6 +431,11 @@ export function buildEpisodeSpec(
 
   const built: EpisodeSpec = {
     fixture: script.fixture,
+    look: ((): "clean" | "cinematic" => {
+      const look = storyboard.look ?? "cinematic";
+      assert(look === "clean" || look === "cinematic", `storyboard look must be "clean" or "cinematic" (got ${String(look)})`);
+      return look;
+    })(),
     watermark: script.watermark ?? "",
     episodeId: script.episodeId,
     title: script.title,

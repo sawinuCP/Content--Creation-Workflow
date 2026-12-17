@@ -68,14 +68,30 @@ function SkylineLayer(props: { seed: number; baseY: number; fill: string; frame:
   );
 }
 
+/** Floor colour continuing from the floor band to the bottom edge, darker toward the camera. */
+export function UnderFloor(props: { fill: string; id: string }) {
+  return (
+    <>
+      <defs>
+        <linearGradient id={`under-${props.id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={props.fill} />
+          <stop offset="1" stopColor={darkenHex(props.fill, 0.28)} />
+        </linearGradient>
+      </defs>
+      <rect x={0} y={FLOOR_BOTTOM} width={W} height={H - FLOOR_BOTTOM} fill={`url(#under-${props.id})`} />
+      <rect x={0} y={FLOOR_BOTTOM} width={W} height={4} fill={darkenHex(props.fill, 0.12)} />
+    </>
+  );
+}
+
 function Ground(props: { theme: KitTheme; fill: string; line: string }) {
   const paper = color(props.theme, "paper");
   return (
     <>
       <rect x={0} y={FLOOR_TOP} width={W} height={FLOOR_BOTTOM - FLOOR_TOP} fill={props.fill} />
       <rect x={0} y={FLOOR_TOP - 6} width={W} height={6} fill={props.line} />
-      {/* calm, light region under the floor where captions sit */}
-      <rect x={0} y={FLOOR_BOTTOM} width={W} height={H - FLOOR_BOTTOM} fill={mixHex(paper, props.fill, 0.18)} />
+      {/* the floor keeps going under the captions and gets darker toward the camera */}
+      <UnderFloor fill={props.fill} id="ground" />
     </>
   );
 }
@@ -146,7 +162,7 @@ function Graph(props: { theme: KitTheme; frame: number; variant: number }) {
       {ys.map((y, i) => <line key={`y${i}`} x1={0} y1={y} x2={W} y2={y} stroke={grid} strokeWidth={2} />)}
       <line x1={0} y1={FLOOR_TOP} x2={W} y2={FLOOR_TOP} stroke={axis} strokeWidth={6} />
       <rect x={0} y={FLOOR_TOP + 3} width={W} height={FLOOR_BOTTOM - FLOOR_TOP} fill={mixHex(paper, color(theme, "muted"), 0.08)} />
-      <rect x={0} y={FLOOR_BOTTOM} width={W} height={H - FLOOR_BOTTOM} fill={mixHex(paper, color(theme, "muted"), 0.04)} />
+      <UnderFloor fill={mixHex(paper, color(theme, "muted"), 0.08)} id="graph" />
     </svg>
   );
 }
@@ -193,7 +209,7 @@ function Home(props: { theme: KitTheme; frame: number; variant: number }) {
       <rect x={0} y={FLOOR_TOP} width={W} height={FLOOR_BOTTOM - FLOOR_TOP} fill={wood} />
       {[0, 1, 2].map((i) => <line key={i} x1={0} y1={FLOOR_TOP + 42 + i * 42} x2={W} y2={FLOOR_TOP + 42 + i * 42} stroke={darkenHex(wood, 0.15)} strokeWidth={3} />)}
       <rect x={0} y={FLOOR_TOP - 6} width={W} height={6} fill={line} />
-      <rect x={0} y={FLOOR_BOTTOM} width={W} height={H - FLOOR_BOTTOM} fill={mixHex(paper, wood, 0.12)} />
+      <UnderFloor fill={wood} id="home" />
     </svg>
   );
 }

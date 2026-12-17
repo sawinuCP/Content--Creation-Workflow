@@ -88,9 +88,10 @@ export const EPISODE_LAYOUTS: Record<EpisodeLayoutId, Record<string, EpisodeSlot
     top: { x: 0, y: 0.08, width: 1, height: 0.42 },
     bottom: { x: 0, y: 0.54, width: 1, height: 0.38 },
   },
+  // Bigger cast member than the D layouts: the character column is half the width and taller, and the hero card stays left of it.
   "hero-side": {
-    hero: { x: 0, y: 0.14, width: 0.56, height: 0.72 },
-    character: { x: 0.6, y: 0.14, width: 0.4, height: 0.72 },
+    hero: { x: 0, y: 0.12, width: 0.5, height: 0.74 },
+    character: { x: 0.5, y: 0.03, width: 0.5, height: 0.83 },
   },
   "cta-question": {
     question: { x: 0, y: 0.14, width: 0.56, height: 0.44 },
