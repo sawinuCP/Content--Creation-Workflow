@@ -114,6 +114,14 @@ export function captionStabilityCheck(pages: CaptionPage[], durationFrames: numb
   return result("caption stability", issues, `longest empty run ${longestEmpty} frames`, "no movement, empty <=18 frames");
 }
 
+import { motionBudgetProblems, stillGaps } from "../packages/composition-templates/src/kit/motionBudget.js";
+
+export function motionBudgetCheck(spec: EpisodeSpec): CheckResult {
+  const issues = motionBudgetProblems(spec);
+  const worst = stillGaps(spec).reduce((max, gap) => Math.max(max, gap.seconds), 0);
+  return result("motion budget", issues, `longest still stretch ${worst.toFixed(1)}s`, "no >3s without a visual change (>1.5s in the first 3s)");
+}
+
 export function runSpecChecks(spec: EpisodeSpec, measure: Measure): CheckResult[] {
   const pages = buildCaptionPages(spec.words, measure);
   return [
@@ -121,5 +129,6 @@ export function runSpecChecks(spec: EpisodeSpec, measure: Measure): CheckResult[
     castCheckForSpec(spec),
     captionPagesCheck(pages),
     captionStabilityCheck(pages, spec.durationFrames, spec.fps),
+    motionBudgetCheck(spec),
   ];
 }

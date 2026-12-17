@@ -2,6 +2,20 @@ import React from "react";
 import { darkenHex } from "./rig.js";
 import { idleWeight, walkIn } from "./actingMath.js";
 import { spring } from "remotion";
+import {
+  CONFETTI_FRAMES,
+  SHAKE_FRAMES,
+  actionProgress,
+  arrowGeometry,
+  confettiPieces,
+  confettiPose,
+  countUpNumber,
+  countUpText,
+  popPulse,
+  punchScale,
+  popSpring,
+  shakeOffset,
+} from "./effects.js";
 import { measureText } from "@remotion/layout-utils";
 import {
   blinkAt,
@@ -104,7 +118,7 @@ export function BigNumber(props: { theme: KitTheme; value: string; label: string
   return (
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 10, fontFamily: FONT }}>
       <div style={{ fontSize: 178, fontWeight: 800, lineHeight: 0.96, color: color(props.theme, "accent"), letterSpacing: -4 }}>
-        {props.value}
+        {countUpText(props.value, props.frame, props.fps)}
       </div>
       <div style={{ fontSize: 44, fontWeight: 800, lineHeight: 1.08, color: color(props.theme, "ink") }}>{props.label}</div>
       {props.sub ? <div style={{ fontSize: 32, fontWeight: 600, color: color(props.theme, "muted") }}>{props.sub}</div> : null}
@@ -171,7 +185,7 @@ export function PercentFill(props: { theme: KitTheme; percent: number; label: st
   const grow = spring({ frame: props.frame, fps: props.fps, config: { damping: 18, mass: 0.7, stiffness: 110 }, durationInFrames: Math.round(props.fps * 0.5) });
   return (
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 8, fontFamily: FONT }}>
-      <div style={{ fontSize: 184, fontWeight: 800, lineHeight: 0.95, color: color(props.theme, "accent") }}>{props.percent}%</div>
+      <div style={{ fontSize: 184, fontWeight: 800, lineHeight: 0.95, color: color(props.theme, "accent") }}>{Math.round(countUpNumber(props.percent, props.frame, props.fps))}%</div>
       <div style={{ height: 26, borderRadius: 13, backgroundColor: color(props.theme, "line"), overflow: "hidden" }}>
         <div style={{ width: `${props.percent * grow}%`, height: "100%", backgroundColor: color(props.theme, "accent") }} />
       </div>
@@ -777,7 +791,7 @@ export function ArtifactPop(props: {
   fps: number;
 }) {
   const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.4));
-  const scale = 0.88 + 0.12 * progress;
+  const scale = 0.7 + 0.3 * popSpring(props.frame, props.fps);
   const kindLabel = props.kind.toUpperCase();
   const displayedLines = props.lines.slice(0, 4);
   const lineStep = Math.max(1, Math.round(props.fps * 0.18));
@@ -932,7 +946,7 @@ export function CommentCard(props: {
   fps: number;
 }) {
   const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.3));
-  const scale = 0.88 + 0.12 * progress;
+  const scale = 0.7 + 0.3 * popSpring(props.frame, props.fps);
   return (
     <div
       style={{
@@ -1259,7 +1273,7 @@ export function Stamp(props: { theme: KitTheme; text: string; tone?: "good" | "b
       ? color(props.theme, "accent")
       : color(props.theme, "muted");
   const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.2));
-  const scale = 1.6 - 0.6 * progress;
+  const scale = 1.6 - 0.6 * popSpring(props.frame, props.fps);
   return (
     <div
       style={{
@@ -1292,6 +1306,70 @@ export function Stamp(props: { theme: KitTheme; text: string; tone?: "good" | "b
       </div>
     </div>
   );
+}
+
+export function Arrow(props: {
+  theme: KitTheme;
+  from: [number, number];
+  to: [number, number];
+  label?: string;
+  frame: number;
+  fps: number;
+}) {
+  const size = 400;
+  const geometry = arrowGeometry([props.from[0] * size, props.from[1] * size], [props.to[0] * size, props.to[1] * size], 0.2, 34);
+  const draw = actionProgress(props.frame, props.fps, 0.1, 0.7);
+  const stroke = color(props.theme, "accent");
+  return (
+    <div style={{ width: "100%", height: "100%", position: "relative", fontFamily: FONT }}>
+      <svg viewBox={`0 0 ${size} ${size}`} style={{ width: "100%", height: "100%" }}>
+        <path d={geometry.curve} fill="none" stroke={stroke} strokeWidth={12} strokeLinecap="round" pathLength={100} strokeDasharray="100" strokeDashoffset={(1 - draw) * 100} />
+        <path d={geometry.head} fill="none" stroke={stroke} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" opacity={draw >= 0.98 ? 1 : 0} />
+      </svg>
+      {props.label ? (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 0, textAlign: "center", color: color(props.theme, "ink"), fontSize: 40, fontWeight: 800, opacity: Math.min(1, draw * 2) }}>
+          {props.label}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function ConfettiLayer(props: { theme: KitTheme; atFrame: number; frame: number; seed: number }) {
+  const t = props.frame - props.atFrame;
+  if (t < 0 || t > CONFETTI_FRAMES) return null;
+  const palette = [color(props.theme, "accent"), color(props.theme, "highlight"), color(props.theme, "positive"), color(props.theme, "ink")];
+  return (
+    <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
+      {confettiPieces(props.seed).map((piece, i) => {
+        const pose = confettiPose(piece, t);
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: pose.x,
+              top: pose.y,
+              width: piece.size,
+              height: piece.round ? piece.size : piece.size * 0.5,
+              borderRadius: piece.round ? piece.size : 3,
+              backgroundColor: palette[piece.colorIndex],
+              opacity: pose.opacity,
+              transform: `rotate(${pose.rot}deg)`,
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function pointProp(p: Record<string, unknown>, key: string, fallback: [number, number]): [number, number] {
+  const v = p[key];
+  if (Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === "number" && Number.isFinite(n))) {
+    return [Math.min(1, Math.max(0, v[0] as number)), Math.min(1, Math.max(0, v[1] as number))];
+  }
+  return fallback;
 }
 
 function renderComponent(props: {
@@ -1404,6 +1482,15 @@ function renderComponent(props: {
         label={str(p, "label") || ""}
         value={numProp(p, "value")}
         unit={str(p, "unit")}
+        frame={localFrame}
+        fps={fps}
+      />;
+    case "Arrow":
+      return <Arrow
+        theme={theme}
+        from={pointProp(p, "from", [0.1, 0.8])}
+        to={pointProp(p, "to", [0.85, 0.2])}
+        label={str(p, "label")}
         frame={localFrame}
         fps={fps}
       />;
@@ -1546,14 +1633,27 @@ export function EpisodeSceneView(props: {
   withoutOverlay?: boolean;
 }) {
   const { spec, scene, localFrame, globalFrame, fps, theme } = { ...props, theme: props.spec.theme };
+  const shake = scene.effects
+    .filter((effect) => effect.type === "shake")
+    .map((effect) => shakeOffset(globalFrame, effect.atFrame, SHAKE_FRAMES, 22, seedFrom(`${scene.id}:shake`)))
+    .reduce((acc, o) => ({ x: acc.x + o.x, y: acc.y + o.y, rotate: acc.rotate + o.rotate }), { x: 0, y: 0, rotate: 0 });
+  const punch = scene.effects.filter((effect) => effect.type === "punch").reduce((acc, effect) => Math.max(acc, punchScale(globalFrame, effect.atFrame)), 1);
+  const pop = scene.effects.filter((effect) => effect.type === "pop").reduce((acc, effect) => acc * popPulse(globalFrame, effect.atFrame), 1);
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", backgroundColor: color(theme, "paper"), fontFamily: FONT }}>
-      <SettingBackdrop theme={theme} setting={scene.setting} variant={seedFrom(scene.id)} frame={localFrame} />
-      <SceneFraming theme={theme} scene={scene} localFrame={localFrame} />
-      {scene.components.map((component, index) => (
-        <Slot key={`${scene.id}:${component.type}:${component.slot}`} box={component.box} slot={component.slot} motion={motionFor({ theme, frame: localFrame, fps, index, seed: `${scene.id}:${component.slot}` })}>
-          {renderComponent({ component, theme, scene, spec, localFrame, globalFrame, fps })}
-        </Slot>
+      <div style={{ position: "absolute", inset: 0, transform: `translate(${shake.x}px, ${shake.y}px) rotate(${shake.rotate}deg) scale(${punch})`, transformOrigin: "50% 42%" }}>
+        <SettingBackdrop theme={theme} setting={scene.setting} variant={seedFrom(scene.id)} frame={localFrame} />
+        <SceneFraming theme={theme} scene={scene} localFrame={localFrame} />
+        {scene.components.map((component, index) => (
+          <div key={`${scene.id}:${component.type}:${component.slot}`} style={{ position: "absolute", inset: 0, transform: index === 0 ? `scale(${pop})` : undefined, transformOrigin: "50% 45%" }}>
+            <Slot box={component.box} slot={component.slot} motion={motionFor({ theme, frame: localFrame, fps, index, seed: `${scene.id}:${component.slot}` })}>
+              {renderComponent({ component, theme, scene, spec, localFrame, globalFrame, fps })}
+            </Slot>
+          </div>
+        ))}
+      </div>
+      {scene.effects.filter((effect) => effect.type === "confetti").map((effect, i) => (
+        <ConfettiLayer key={i} theme={theme} atFrame={effect.atFrame} frame={globalFrame} seed={seedFrom(`${scene.id}:confetti:${i}`)} />
       ))}
       {props.withoutOverlay ? null : <EpisodeOverlay spec={spec} scene={scene} globalFrame={globalFrame} fps={fps} />}
       <DebugLabel debug={props.debug === true} theme={theme} label={`${scene.id} f${localFrame}`} />

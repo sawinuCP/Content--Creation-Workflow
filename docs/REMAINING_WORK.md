@@ -2,7 +2,7 @@
 
 Generated from `docs/MASTER_TRACKER.json` by `npm run tracker:summary`. Do not edit by hand.
 
-Rows: 206 across 15 phases.
+Rows: 222 across 16 phases.
 
 ## Status x Phase
 
@@ -23,7 +23,8 @@ Rows: 206 across 15 phases.
 | Phase 12: Content operations (human) | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | Phase 13: Final acceptance | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
 | Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
-| **Totals** | 87 | 18 | 84 | 16 | 1 | 0 | 0 | 0 | 0 | 206 |
+| Phase 15: Realism and motion master prompt (2026-12-17) | 7 | 1 | 7 | 0 | 1 | 0 | 0 | 0 | 0 | 16 |
+| **Totals** | 94 | 19 | 91 | 16 | 2 | 0 | 0 | 0 | 0 | 222 |
 
 ## Open work
 
@@ -151,5 +152,14 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 14.08 | PARTIAL | Docker build and render with the pinned Remotion image | step7-build.txt: docker build tagged content-workflow/remotion-renderer:4.0.548. step7-run.txt: --network none render reached done with totalFrames=90. step7-probe.txt: h264, 1080x1920, 30/1 fps, 3.000 s, video-only, 20… |
 | 14.09 | PARTIAL | Word timings drive scene cuts and caption highlight | Narration now built from script beats, timing keyed to episodeId + spoken-text hash with a stale guard (scripts/episodeLoad.test.ts); word-driven cuts exist, final audit still open. |
 | 14.10 | NOT_STARTED | Eight character archetypes and the full layout-template list | step5-table.txt proves the parametric rig and 7 scene-kind templates, but the fixture uses one cast and does not cover dialogue, reaction or translator-split templates; rows 6.04 and 6.27 remain partial. |
+| 15.08 | NOT_STARTED | Cinematic layer in Remotion (camera moves, grain, vignette, grade, light leaks) |  |
+| 15.09 | NOT_STARTED | Composition: no accidental empty areas, larger characters, safe areas | Rendered stills show a large empty lower third and small characters in hero-side scenes. |
+| 15.10 | NOT_STARTED | Free stock footage retrieval (Pexels/Pixabay) with provenance file | Needs the user's approval and a free API key. |
+| 15.11 | NOT_STARTED | Local stills + depth parallax (Z-Image/FLUX klein + Depth Anything V2 Small) | Needs the user's GPU details. Research says 15-20 s per still on 8 GB. |
+| 15.12 | NOT_STARTED | Emotion-aware narration and subtitles (emphasis, pauses, prosody) | Kokoro only has speed; engine switch (Chatterbox/Qwen3-TTS) researched but not tested. |
+| 15.13 | PARTIAL | Object placement validation (collisions, bounds, safe areas) | scripts/frameChecks.ts layoutCheck covers boxes and caption box; no motion-path or collision-over-time check yet. |
+| 15.14 | NOT_STARTED | Architecture audit and prioritised backlog |  |
+| 15.15 | NOT_STARTED | 30-video benchmark (offline fixture scripts) | User chose offline-only fixtures. Blocked until 15.08-15.13 are done. |
+| 15.16 | BLOCKED_USER | User watches the three new episode videos and reports visual issues | Prompt 33 sent to the agent; no videos reported yet. |
 
-Open rows: 119.
+Open rows: 128.

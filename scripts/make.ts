@@ -183,7 +183,10 @@ async function main() {
   }
   console.log(`[make] QC ${qc.passed ? "PASSED" : "FAILED"}: ${qc.findings.map((f) => f.code).join(", ") || "no findings"}`);
   console.log(`[make] total ${stageTimes.reduce((s, x) => s + x.seconds, 0).toFixed(1)} s`);
-  if (!qc.passed) process.exit(1);
+  // Picture must keep changing: measured on the rendered pixels, not on the storyboard.
+  const motion = spawnSync(process.execPath, [path.join(root, "node_modules", "tsx", "dist", "cli.mjs"), "scripts/motion-check.ts", path.join(outDir, "final.mp4")], { encoding: "utf8", cwd: root });
+  console.log(`[make] motion check: ${(motion.stdout || motion.stderr || "").trim().split("\n").slice(-4).join(" | ")}`);
+  if (!qc.passed || motion.status !== 0) process.exit(1);
 }
 
 main().catch((error) => {

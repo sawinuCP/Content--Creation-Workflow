@@ -4,6 +4,7 @@
  * browser-safe: the fixture loader lives in episodeLoad.ts.
  */
 
+import { stillGaps, MAX_STILL_SECONDS, MAX_STILL_SECONDS_IN_HOOK } from "./motionBudget.js";
 import {
   CAPTION_BAND,
   CANVAS_HEIGHT,
@@ -37,6 +38,7 @@ export const EPISODE_COMPONENT_NAMES = [
   "Checklist",
   "Meter",
   "Stamp",
+  "Arrow",
 ] as const;
 export type EpisodeComponentName = (typeof EPISODE_COMPONENT_NAMES)[number];
 
@@ -92,6 +94,20 @@ export interface SoundCue {
   wordIndex: number;
 }
 
+export const EFFECT_TYPES = ["confetti", "shake", "pop", "punch"] as const;
+export type EffectType = (typeof EFFECT_TYPES)[number];
+
+/** A one-off screen effect. `wordIndex` (global word index inside the scene) sets when it fires; default is just after the scene starts. */
+export interface EpisodeEffectDef {
+  type: EffectType;
+  wordIndex?: number;
+}
+
+export interface ResolvedEffect {
+  type: EffectType;
+  atFrame: number;
+}
+
 export interface EpisodeComponentDef {
   type: EpisodeComponentName;
   slot: string;
@@ -110,6 +126,8 @@ export interface EpisodeSceneDef {
   framing?: FramingId;
   components: EpisodeComponentDef[];
   soundCues: SoundCue[];
+  /** Optional one-off effects (confetti burst, camera shake, emphasis pop). */
+  effects?: EpisodeEffectDef[];
 }
 
 /** One recurring on-screen person. Indexes pick colours from the theme's character palette. */
@@ -180,6 +198,7 @@ export interface ResolvedScene {
   caption: string;
   components: ResolvedComponent[];
   soundCues: ResolvedCue[];
+  effects: ResolvedEffect[];
   words: TimingWord[];
 }
 
@@ -297,6 +316,10 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
     for (const type of required) {
       assert(types.has(type), `scene ${scene.id} (${scene.layout}) is missing ${type}`);
     }
+    for (const effect of scene.effects ?? []) {
+      assert((EFFECT_TYPES as readonly string[]).includes(effect.type), `scene ${scene.id} has unknown effect ${effect.type}`);
+      assert(effect.wordIndex === undefined || (Number.isInteger(effect.wordIndex) && effect.wordIndex >= 0), `scene ${scene.id} has an invalid effect wordIndex`);
+    }
     for (const cue of scene.soundCues) {
       assert(CUE_NAMES.includes(cue.cue), `scene ${scene.id} has unknown cue ${cue.cue}`);
       assert(Number.isInteger(cue.wordIndex) && cue.wordIndex >= 0, `scene ${scene.id} has an invalid wordIndex`);
@@ -309,7 +332,7 @@ export function buildEpisodeSpec(
   storyboard: EpisodeStoryboard,
   timing: TimingData,
   theme: KitTheme,
-  options: { mouthFrames?: number[] } = {},
+  options: { mouthFrames?: number[]; /** Add emphasis pops where nothing would change for too long. Default true. */ autoPace?: boolean } = {},
 ): EpisodeSpec {
   validateScript(script);
   validateStoryboard(storyboard);
@@ -362,6 +385,16 @@ export function buildEpisodeSpec(
     }
 
     const startFrame = sceneIndex === 0 ? 0 : Math.round(startSec * fps);
+    const effects: ResolvedEffect[] = (scene.effects ?? []).map((effect) => {
+      if (effect.wordIndex === undefined) return { type: effect.type, atFrame: startFrame + Math.round(fps * 0.3) };
+      const target = timing.words[effect.wordIndex];
+      assert(target, `scene ${scene.id} effect wordIndex ${effect.wordIndex} is out of range`);
+      assert(
+        target.startSec >= startSec - 1e-6 && target.endSec <= endSec + 1e-6,
+        `scene ${scene.id} effect wordIndex ${effect.wordIndex} ("${target.word}") is outside the scene`,
+      );
+      return { type: effect.type, atFrame: Math.round(target.startSec * fps) };
+    });
     scenes.push({
       id: scene.id,
       layout: scene.layout,
@@ -376,6 +409,7 @@ export function buildEpisodeSpec(
       endFrame: Math.round(endSec * fps),
       caption: beat.onScreenText,
       components,
+      effects,
       soundCues: scene.soundCues.map((cue) => ({
         ...cue,
         timeSec: timing.words[cue.wordIndex].startSec,
@@ -392,7 +426,7 @@ export function buildEpisodeSpec(
   const covered = scenes[scenes.length - 1].endSec - scenes[0].startSec;
   assert(Math.abs(covered - timing.durationSec) <= 0.1, `scene seconds sum ${covered} != narration ${timing.durationSec}`);
 
-  return {
+  const built: EpisodeSpec = {
     fixture: script.fixture,
     watermark: script.watermark ?? "",
     episodeId: script.episodeId,
@@ -409,4 +443,32 @@ export function buildEpisodeSpec(
     words: timing.words,
     mouthFrames: options.mouthFrames,
   };
+  if (options.autoPace !== false) autoPace(built);
+  return built;
+}
+
+/**
+ * Fills stretches where nothing would change on screen with punch-in zooms (a quick snap-in of the whole frame) that land on spoken words,
+ * so any script (including model-written storyboards) meets the motion budget without hand-tuning.
+ * Authored effects, count-ups and entrances are kept; pops are only added inside the gaps that remain.
+ */
+export function autoPace(spec: EpisodeSpec): void {
+  for (let guard = 0; guard < 200; guard += 1) {
+    const gap = stillGaps(spec).find((g) => g.seconds > (g.inHook ? MAX_STILL_SECONDS_IN_HOOK : MAX_STILL_SECONDS));
+    if (!gap) return;
+    const limit = gap.inHook ? MAX_STILL_SECONDS_IN_HOOK : MAX_STILL_SECONDS;
+    const targetSec = gap.fromSec + Math.min(limit - 0.4, gap.inHook ? 1.1 : 2.2);
+    const scene = spec.scenes.find((candidate) => targetSec >= candidate.startSec && targetSec < candidate.endSec) ?? spec.scenes[spec.scenes.length - 1];
+    // Land on the spoken word closest to the target time, inside this scene.
+    const candidates = scene.words.filter((word) => word.startSec >= gap.fromSec + 0.2);
+    const best = candidates.reduce<TimingWord | undefined>(
+      (pick, word) => (pick === undefined || Math.abs(word.startSec - targetSec) < Math.abs(pick.startSec - targetSec) ? word : pick),
+      undefined,
+    );
+    const atSec = best && Math.abs(best.startSec - targetSec) <= 0.7 ? best.startSec : targetSec;
+    const atFrame = Math.round(atSec * spec.fps);
+    if (scene.effects.some((effect) => effect.atFrame === atFrame && effect.type === "punch")) return;
+    scene.effects.push({ type: "punch", atFrame });
+    scene.effects.sort((a, b) => a.atFrame - b.atFrame);
+  }
 }
