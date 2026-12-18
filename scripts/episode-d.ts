@@ -8,15 +8,19 @@
  *   npm run episode-d -- --skip-build     # reuse the pinned image
  */
 import { episodeDirFromArgv, finalVideoName } from "./episodeArgs.js";
-import { episodeInputsHash, imageTagFor, renderInputsHash } from "./renderImage.js";
+import { episodeInputsHash, imageTagFor, renderInputsHash, runRecordPath } from "./renderImage.js";
+import { stageEpisodeMedia } from "./episodeMedia.js";
+import { snapshotEpisodeAudio } from "./audioSnapshot.js";
+import { acquireWorkflowLock } from "./workflowLock.js";
 import { audioIsAudible, parseVolumeDetect } from "./audioProbe.js";
+import { parseEbur128 } from "./makeLib.js";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { decodePcm16Wav } from "@content-workflow/media-production-tool";
 import { buildEpisodeSpec, type EpisodeSpec } from "../packages/composition-templates/src/kit/episode.js";
-import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
+import { loadEpisodeFixtures, spokenSha256 } from "../packages/composition-templates/src/kit/episodeLoad.js";
 import { makeEnvelope, mouthFramesFromEnvelope } from "../packages/composition-templates/src/kit/rig.js";
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
 
@@ -63,13 +67,12 @@ function dockerPath(p: string): string {
   return p.replace(/\\/g, "/");
 }
 
-function buildSpec(options: Options): { spec: EpisodeSpec; timingSource: string } {
+function buildSpec(options: Options, narration: string): { spec: EpisodeSpec; timingSource: string } {
   const { script, storyboard, timing, timingSource } = loadEpisodeFixtures(root, options.episodeDir);
   if (!timing.accuracyBasis) throw new Error("timing.json is missing accuracyBasis");
   const themeJson = JSON.parse(
     readFileSync(path.join(root, "config", "themes", `${options.theme}.json`), "utf8"),
   ) as KitTheme;
-  const narration = path.join(out, "narration-seg.wav");
   if (!existsSync(narration)) throw new Error(`Missing ${narration}; regenerate segmented narration first.`);
   const wav = decodePcm16Wav(readFileSync(narration));
   const envelope = makeEnvelope(wav.samples, wav.sampleRate, script.fps);
@@ -100,32 +103,30 @@ function writeJob(spec: EpisodeSpec, theme: ThemeId): { jobPath: string; renderD
   return { jobPath, renderDir };
 }
 
-function mux(theme: ThemeId, visual: string, episodeId: string, buildNote: string): string {
+function mux(theme: ThemeId, visual: string, episodeId: string, buildNote: string, mix: string): string {
   const finalPath = path.join(out, finalVideoName(episodeId, theme));
-  const mix = path.join(out, "mix-final.wav");
   if (!existsSync(mix)) throw new Error(`Missing ${mix}; run the Step 1 mixer first.`);
-  run(
-    FFMPEG,
-    [
-      "-y",
-      "-i", visual,
-      "-i", mix,
-      "-map", "0:v:0",
-      "-map", "1:a:0",
-      "-c:v", "copy",
-      "-c:a", "aac",
-      "-profile:a", "aac_low",
-      "-ar", "48000",
-      "-ac", "2",
-      "-b:a", "192k",
-      "-shortest",
-      "-metadata", `comment=${buildNote}`,
-      "-movflags", "+faststart",
-      finalPath,
-    ],
-    "mux",
-  );
-  return finalPath;
+  const ceiling = (JSON.parse(readFileSync(path.join(root, "config", "audio.json"), "utf8")) as { truePeakDb: number }).truePeakDb;
+  // Limit transients before AAC: the encoder can overshoot a compliant WAV by
+  // several dB. Lowering the whole track instead would fail integrated LUFS.
+  let limiterCeiling = 0.7;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    run(FFMPEG, [
+      "-y", "-hide_banner", "-loglevel", "error",
+      "-i", visual, "-i", mix,
+      "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
+      "-profile:a", "aac_low", "-ar", "48000", "-ac", "2", "-b:a", "192k",
+      "-af", `alimiter=limit=${limiterCeiling.toFixed(4)}:attack=5:release=50:level=false`,
+      "-shortest", "-metadata", `comment=${buildNote}`, "-movflags", "+faststart", finalPath,
+    ], "mux");
+    const measured = spawnSync(FFMPEG, ["-hide_banner", "-nostats", "-i", finalPath, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+    const truePeakDb = parseEbur128(measured.stderr ?? "")?.truePeakDb;
+    if (measured.status !== 0 || truePeakDb === undefined) throw new Error("Could not measure the final AAC true peak");
+    log("mux", `decoded AAC true peak ${truePeakDb.toFixed(1)} dBTP (limit ${ceiling})`);
+    if (truePeakDb <= ceiling - 0.1) return finalPath;
+    limiterCeiling *= 10 ** (-Math.max(0.5, truePeakDb - ceiling + 0.5) / 20);
+  }
+  throw new Error(`AAC true peak still exceeds ${ceiling} dBTP after limiting`);
 }
 
 function contactSheet(theme: ThemeId, spec: EpisodeSpec, finalPath: string): void {
@@ -179,6 +180,7 @@ function narrationIsCurrent(): boolean {
 }
 
 function main(): void {
+  acquireWorkflowLock(root);
   const options = parseArgs();
   mkdirSync(out, { recursive: true });
   log("stage", `episode-d theme=${options.theme}`);
@@ -198,7 +200,10 @@ function main(): void {
   }
 
   const runId = new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14);
-  const { spec, timingSource } = buildSpec(options);
+  const prepared = loadEpisodeFixtures(root, options.episodeDir);
+  const audio = snapshotEpisodeAudio(root, prepared.script.episodeId, spokenSha256(prepared.script));
+  const { spec, timingSource } = buildSpec(options, audio.narration);
+  stageEpisodeMedia(spec, options.episodeDir, path.join(out, `docker-render-${options.theme}`), process.env.FFPROBE_PATH ?? "ffprobe");
   log("fixtures", `timing=${timingSource} scenes=${spec.scenes.length} frames=${spec.durationFrames} mouthFrames=${spec.mouthFrames?.length ?? 0}`);
   log("captions", "rendered inside the composition (62-78% band)");
 
@@ -226,6 +231,7 @@ function main(): void {
   rmSync(path.join(renderDir, "visual.mp4"), { force: true });
   rmSync(path.join(out, finalVideoName(spec.episodeId, options.theme)), { force: true });
   rmSync(path.join(out, "last-run.json"), { force: true });
+  rmSync(runRecordPath(root, path.join(out, finalVideoName(spec.episodeId, options.theme))), { force: true });
   const workDir = path.join(out, "docker-work");
   mkdirSync(workDir, { recursive: true });
   const visual = path.join(renderDir, "visual.mp4");
@@ -244,7 +250,7 @@ function main(): void {
   if (!existsSync(visual)) throw new Error(`Docker render did not produce ${visual}`);
   log("docker-render", `visual.mp4 ready (job ${path.relative(root, jobPath)})`);
 
-  const finalPath = mux(options.theme, visual, spec.episodeId, `build=${runId} kit=${kitHash.slice(0, 12)}`);
+  const finalPath = mux(options.theme, visual, spec.episodeId, `build=${runId} kit=${kitHash.slice(0, 12)}`, audio.mix);
   log("mux", path.relative(root, finalPath));
   const gitHead = spawnSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" }).stdout?.trim() ?? "unknown";
   const gitDirty = (spawnSync("git", ["status", "--porcelain"], { encoding: "utf8" }).stdout ?? "").trim().length > 0;
@@ -261,13 +267,13 @@ function main(): void {
     kitHash,
     episodeDir: path.relative(root, options.episodeDir).replace(/\\/g, "/"),
     inputsSha256,
+    audioScoped: true,
     gitCommit: gitHead,
     gitDirty,
     scenes: spec.scenes.length,
     durationSec: Math.round((spec.durationFrames / spec.fps) * 10) / 10,
   };
-  writeFileSync(path.join(out, "last-run.json"), `${JSON.stringify(record, null, 2)}\n`, "utf8");
-  log("BUILT", `${record.video} | ${record.builtAt} | commit ${gitHead}${gitDirty ? "+local changes" : ""} | image ${IMAGE}`);
+  log("rendered", `${record.video} | ${record.builtAt} | commit ${gitHead}${gitDirty ? "+local changes" : ""} | image ${IMAGE}`);
   const probe = spawnSync(FFMPEG, ["-hide_banner", "-i", finalPath, "-vn", "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" });
   const volume = parseVolumeDetect(probe.stderr ?? "");
   log("audio", volume ? `mean ${volume.meanDb} dB, max ${volume.maxDb} dB` : "volumedetect failed");
@@ -282,6 +288,14 @@ function main(): void {
     [path.join(root, "node_modules", "tsx", "dist", "cli.mjs"), "scripts/check-frames.ts", "--video", finalPath, "--spec", specPath],
     "check-frames",
   );
+
+  // A render is current only after all required checks have passed. A failed
+  // check leaves no last-run record, so make/which-video cannot certify it.
+  writeFileSync(path.join(out, "last-run.json"), `${JSON.stringify(record, null, 2)}\n`, "utf8");
+  const scopedRecord = runRecordPath(root, finalPath);
+  mkdirSync(path.dirname(scopedRecord), { recursive: true });
+  writeFileSync(scopedRecord, `${JSON.stringify(record, null, 2)}\n`, "utf8");
+  log("BUILT", `${record.video} passed frame checks`);
 
   const report = {
     theme: options.theme,

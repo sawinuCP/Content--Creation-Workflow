@@ -30,6 +30,14 @@ npm run make -- --dry
 
 **Where things land:** `out/final-episode-d.mp4`, the package in `out/runs/episode-d-fixture/output/`, stills for review in `review/index.html` (`npm run review-pack`).
 
+**Mock idea path (no AI key):** `npm run make -- --dry --idea "How to compare job offers" --plan-only` writes an editable draft under `out/mock-episodes/`. Remove `--plan-only` to synthesize narration and render a local, watermarked MP4. The rule-based draft prioritizes US jobs, pay, layoffs and AI, with a general structure for other topics. It is a test scaffold, not factual research or an AI-written script, and its package is marked `doNotPublish`.
+
+For human review, add `--require-claim-approval` and put `claim-approval.json` beside the draft's `claims.json`. It needs the current `claimLedgerSha256`, `approvedBy`, `approvedAt`, and a decision for each claim; the command prints the required hash if the file is missing. Add `--require-preview-approval` to stop after rendering until you watch the MP4 and create `preview-approval.json` beside the draft with `approved: true`, the printed `videoSha256`, and `reviewedBy`. Resume packaging with `--skip-render` and the same approval flags. The ordinary `--dry` route still uses fixture approvals for automated testing.
+
+To use creator-owned or licensed local footage, add a `media` object to a scene in `storyboard.json`, for example `{"kind":"video","file":"media/office.mp4","source":"Original camera","license":"Owned by creator"}`. Images accept PNG/JPEG/WebP. Video accepts MP4/MOV/WebM and must cover the scene duration. The asset is copied into the offline Remotion bundle and recorded in the package ledger; its source audio is muted. This adds real imagery when supplied but does not generate photorealistic people from the existing SVG rig.
+
+`node node_modules/tsx/dist/cli.mjs scripts/benchmark-mock.ts --plan` validates 30 distinct mock drafts. Add `--render` to render and QC them sequentially; `--indices 1,13,19,25` selects a pilot across jobs, layoffs, AI and a general topic. Add `--resume` to reuse an existing QC-passing output only when its recorded inputs are still fresh. Reports land under `out/benchmarks/mock-30/`. Planning is not counted as a rendered-video benchmark; the report leaves `visualReview` pending for a person to watch each video.
+
 **Environment variables (all optional offline):** `ANTHROPIC_API_KEY` (live Claude only), `CONTENT_WORKFLOW_LIVE_CLAUDE`, `FFMPEG_PATH`, `FFPROBE_PATH`, `REMOTION_IMAGE`.
 
 **Which video is this?** After a run, `npm run which-video` prints the video, when and from which commit it was built, and warns if the code changed after it was rendered. `out/last-run.json` has the details. A failed run deletes the old video instead of leaving it behind. The renderer image is rebuilt automatically whenever the kit changes (its tag carries a hash of the code), so a stale image can no longer be reused.

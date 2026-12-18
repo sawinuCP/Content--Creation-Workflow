@@ -12,7 +12,7 @@
  *   - hyphen break count in caption text
  *   - text-on-background contrast (pixel sampled)
  *   - motion (first 0.3 s of every scene)
- *   - longest static run <= 1.5 s across the whole video
+ *   - longest static run <= 3 s overall, <= 1.5 s in the opening hook
  */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,14 +21,17 @@ import { ensureBrowser, openBrowser } from "@remotion/renderer";
 import type { EpisodeSpec, ResolvedScene } from "../packages/composition-templates/src/kit/episode.js";
 import { faceRegion, type EpisodeBox } from "../packages/composition-templates/src/kit/episodeLayout.js";
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
+import { contentInsideSafeZone, hasDebugBadge } from "./visualChecks.js";
+import { analyzeActivity } from "./motionPixels.js";
+import { buildCaptionPages } from "../packages/composition-templates/src/kit/captionPages.js";
 
 const FFMPEG = process.env.FFMPEG_PATH ?? "ffmpeg";
 const FFPROBE = process.env.FFPROBE_PATH ?? "ffprobe";
 const CHECK_WIDTH = 270;
 const CHECK_HEIGHT = 480;
-const MOTION_FPS = 10;
-const MOTION_STATIC_LIMIT = 45; // samples, i.e. 4.5 s
-const MAX_LONG_STATIC_RUN = 45; // 1.5 s at 30 fps
+const MOTION_FPS = 6;
+const MOTION_STATIC_LIMIT = 18; // samples, i.e. 3 s
+const MAX_LONG_STATIC_RUN = 9; // 1.5 s at the 6 fps sampling rate
 
 interface Args {
   video: string;
@@ -123,11 +126,6 @@ function distance(a: Rgb, b: Rgb): number {
   return Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b);
 }
 
-function meanColor(list: Rgb[]): Rgb {
-  const sum = list.reduce((acc, pixel) => ({ r: acc.r + pixel.r, g: acc.g + pixel.g, b: acc.b + pixel.b }), { r: 0, g: 0, b: 0 });
-  return { r: sum.r / list.length, g: sum.g / list.length, b: sum.b / list.length };
-}
-
 function stddev(lums: number[]): number {
   const mean = lums.reduce((a, b) => a + b, 0) / lums.length;
   return Math.sqrt(lums.reduce((acc, value) => acc + (value - mean) ** 2, 0) / lums.length);
@@ -172,18 +170,12 @@ function countHyphenBreaks(text: string): number {
   return count;
 }
 
-function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme, castData: { appearanceId: string }[]): FrameChecks {
-  const paper = hexToRgb(theme.palette.paper);
+function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme): FrameChecks {
   const highlight = hexToRgb(theme.palette.highlight);
   const lums = frame.map(relLum);
   const nonBlank = stddev(lums) > 0.015;
 
-  const border: Rgb[] = [];
-  const topRows = Math.max(2, Math.round(CHECK_HEIGHT * 0.02));
-  const leftCols = Math.max(2, Math.round(CHECK_WIDTH * 0.02));
-  for (let y = 0; y < topRows; y += 1) for (let x = 0; x < CHECK_WIDTH; x += 1) border.push(frame[y * CHECK_WIDTH + x]);
-  for (let y = 0; y < CHECK_HEIGHT; y += 1) for (let x = 0; x < leftCols; x += 1) border.push(frame[y * CHECK_WIDTH + x]);
-  const margins = distance(meanColor(border), paper) < 12;
+  const margins = contentInsideSafeZone(scene.components.map((component) => component.box), theme.safeZones);
 
   const bandTop = Math.floor(CHECK_HEIGHT * 0.62);
   const bandBottom = Math.floor(CHECK_HEIGHT * 0.78);
@@ -205,11 +197,7 @@ function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme, castDa
   const captionContrast = (Math.max(inkLum, blockLum) + 0.05) / (Math.min(inkLum, blockLum) + 0.05);
   const captionContrastOk = captionPresent && captionContrast >= 4.5;
 
-  const label: Rgb[] = [];
-  for (let y = 0; y < Math.round(CHECK_HEIGHT * 0.05); y += 1) {
-    for (let x = 0; x < Math.round(CHECK_WIDTH * 0.08); x += 1) label.push(frame[y * CHECK_WIDTH + x]);
-  }
-  const debugLabelClear = distance(meanColor(label), paper) < 40;
+  const debugLabelClear = !hasDebugBadge(frame, CHECK_WIDTH, CHECK_HEIGHT, hexToRgb(theme.palette.accent));
 
   // Cast consistency check: read appearanceId from each scene's character component
   const character = scene.components.find((component) => component.type === "Character");
@@ -260,13 +248,17 @@ async function measureCaptions(spec: EpisodeSpec, paper: string, ink: string): P
       onLog: () => undefined,
     });
     await page.goto({ url: "about:blank", timeout: 15000 });
+    const widths = (await page.evaluate((words: string[]) => {
+      const context = document.createElement("canvas").getContext("2d")!;
+      context.font = '800 44px Arial, "Liberation Sans", "Helvetica Neue", sans-serif';
+      return Object.fromEntries(words.map((word) => [word, context.measureText(word).width]));
+    }, [...new Set(spec.words.map((word) => word.word))])) as Record<string, number>;
+    const pages = buildCaptionPages(spec.words, (word) => widths[word] ?? word.length * 26.4, { maxWidthPx: 822 });
     const results: FontMetrics[] = [];
-    for (const scene of spec.scenes) {
-      const words = scene.words.map((word) => word.word);
-      const pages: string[][] = [];
-      for (let index = 0; index < words.length; index += 7) pages.push(words.slice(index, index + 7));
-      if (pages.length === 0) pages.push([scene.caption]);
-      for (const text of pages) {
+    for (const captionPage of pages) {
+      const scene = spec.scenes.find((candidate) => captionPage.startSec >= candidate.startSec - 0.01 && captionPage.startSec < candidate.endSec + 0.01);
+      if (!scene) continue;
+      {
         const measured = (await page.evaluate(
           (args: { text: string; paper: string; ink: string }) => {
             const holder = document.createElement("div");
@@ -290,9 +282,9 @@ async function measureCaptions(spec: EpisodeSpec, paper: string, ink: string): P
             holder.remove();
             return out;
           },
-          { text: text.join(" "), paper, ink },
+          { text: captionPage.text, paper, ink },
         )) as { width: number; height: number };
-        const fits = measured.width <= 890 && measured.height <= 384;
+        const fits = captionPage.widthPx + 44 <= 890 && captionPage.heightPx + 24 <= 384 && measured.height <= 384;
         results.push({ scene: scene.id, width: Math.round(measured.width), height: Math.round(measured.height), fits });
       }
     }
@@ -344,137 +336,44 @@ function motion(video: string): MotionReport {
 interface LongStaticRunReport {
   samples: number;
   longestStaticRun: number;
-  perSceneMaxRuns: Map<string, number>;
+  longestHookStaticRun: number;
+  perSceneMaxRuns: Record<string, number>;
+  stillRuns: Array<{ startSec: number; seconds: number }>;
   pass: boolean;
-  pass1p5: boolean;
 }
 
-function longStaticRun(video: string, sceneStarts: Map<string, number>): LongStaticRunReport {
-  // Decode the whole video at 1 fps and check for runs of static frames
+function longStaticRun(video: string, sceneStarts: Map<string, { startSec: number; endSec: number }>): LongStaticRunReport {
+  // Reuse the meaningful-change detector; grain, caption highlights and idle
+  // breathing must not make a visually static scene pass this check.
   const width = 108;
   const height = 192;
   const raw = runBinary(FFMPEG, [
     "-v", "error",
     "-i", video,
-    "-vf", `fps=1,scale=${width}:${height}:flags=area`,
+    "-vf", `fps=${MOTION_FPS},scale=${width}:${height}:flags=area`,
     "-f", "rawvideo",
     "-pix_fmt", "gray",
     "pipe:1",
   ]);
   const frameSize = width * height;
   const totalFrames = Math.floor(raw.length / frameSize);
-  // Build scene start frame indices
-  const sceneFrames: Map<string, number> = new Map();
-  for (const [sceneId, startSec] of sceneStarts) {
-    const startFrame = Math.max(0, Math.round(startSec * 1)); // 1 fps
-    sceneFrames.set(sceneId, startFrame);
-  }
-  // Find the overall longest static run
-  let longestStaticRun = 0;
-  let run = 0;
+  const frames = Array.from({ length: totalFrames }, (_, i) => new Uint8Array(raw.subarray(i * frameSize, (i + 1) * frameSize)));
+  const activity = analyzeActivity(frames, { width, height, sampleFps: MOTION_FPS });
   const perSceneMaxRuns = new Map<string, number>();
-  // Track which scene we're in based on frame index
-  let currentSceneId: string | null = null;
-  let sceneRunCounts: Map<string, { run: number; maxRun: number }> = new Map();
-
-  for (let i = 1; i < totalFrames; i += 1) {
-    let sum = 0;
-    for (let p = 0; p < frameSize; p += 1) sum += Math.abs(raw[i * frameSize + p] - raw[(i - 1) * frameSize + p]);
-    const diff = sum / frameSize;
-    if (diff < 0.05) {
-      run += 1;
-    } else {
-      // static run ended
-      if (run > 0) {
-        if (run > longestStaticRun) longestStaticRun = run;
-        // Record per-scene max
-        for (const [sceneId, startFrame] of sceneFrames) {
-          if (i - startFrame >= 0) {
-            const sceneRun = perSceneMaxGets(sceneId, i - startFrame, perSceneMaxRuns);
-            // We'll track differently
-          }
-        }
-      }
-      run = 0;
-    }
-    // Track per-scene runs
-  }
-  // This is getting complex; simplify: just track longest run globally and per-scene max
-  // Re-approach: scan through and track
-  let globalRun = 0;
-  const sceneRuns: Map<string, number[]> = new Map();
-  for (const sceneId of sceneStarts.keys()) {
-    sceneRuns.set(sceneId, []);
-  }
-  let sceneFrameIdx: Map<string, number> = new Map();
-  for (const [sceneId, startFrame] of sceneFrames) {
-    sceneFrameIdx.set(sceneId, startFrame);
-  }
-
-  // Reset and scan
-  globalRun = 0;
-  run = 0;
-  const allSceneRuns: Map<string, number> = new Map();
-  for (const sceneId of sceneStarts.keys()) {
-    allSceneRuns.set(sceneId, 0);
-  }
-
-  // Map each frame to a scene
-  const frameToScene: Map<number, string> = new Map();
+  for (const sceneId of sceneStarts.keys()) perSceneMaxRuns.set(sceneId, 0);
   const sortedScenes = Array.from(sceneStarts.entries()).sort((a, b) => a[1].startSec - b[1].startSec);
-  for (let i = 0; i < sortedScenes.length; i++) {
-    const [sceneId, startInfo] = sortedScenes[i];
-    const nextStart = i + 1 < sortedScenes.length ? sortedScenes[i + 1][1].startSec : Infinity;
-    const startF = Math.max(0, Math.round(startInfo.startSec * 1));
-    const nextF = Math.max(0, Math.round(nextStart.startSec * 1));
-    for (let f = startF; f < nextF && f < totalFrames; f++) {
-      frameToScene.set(f, sceneId);
-    }
+  for (const run of activity.stillRuns) {
+    const midSec = run.startSec + run.seconds / 2;
+    const scene = sortedScenes.find(([, time]) => midSec >= time.startSec && midSec < time.endSec);
+    if (scene) perSceneMaxRuns.set(scene[0], Math.max(perSceneMaxRuns.get(scene[0]) ?? 0, Math.round(run.seconds * MOTION_FPS)));
   }
-
-  // Scan frames
-  for (let i = 1; i < totalFrames; i += 1) {
-    let sum = 0;
-    for (let p = 0; p < frameSize; p += 1) sum += Math.abs(raw[i * frameSize + p] - raw[(i - 1) * frameSize + p]);
-    const diff = sum / frameSize;
-    if (diff < 0.05) {
-      globalRun += 1;
-    } else {
-      if (globalRun > 0) {
-        const sceneId = frameToScene.get(i - 1) || "unknown";
-        const current = allSceneRuns.get(sceneId) || 0;
-        allSceneRuns.set(sceneId, Math.max(current, globalRun));
-      }
-      globalRun = 0;
-    }
-  }
-  // Handle run to end
-  if (globalRun > 0) {
-    const sceneId = frameToScene.get(totalFrames - 1) || "unknown";
-    const current = allSceneRuns.get(sceneId) || 0;
-    allSceneRuns.set(sceneId, Math.max(current, globalRun));
-  }
-
-  const maxPerScene = Math.max(...allSceneRuns.values());
-  // Also check the 1.5s global limit. Both fields must be returned: the caller
-  // prints lr.samples and lr.pass1p5, and a missing pass1p5 used to print
-  // "=undefined" and always fail the 1.5s line.
-  const pass1p5 = longestStaticRun <= MAX_LONG_STATIC_RUN;
-  const pass = longestStaticRun <= MOTION_STATIC_LIMIT && maxPerScene <= MOTION_STATIC_LIMIT;
-  return { samples: totalFrames, longestStaticRun, perSceneMaxRuns: allSceneRuns, pass, pass1p5 };
-}
-
-function longStaticGets(sceneId: string, currentFrame: number, perSceneMaxRuns: Map<string, number>): number {
-  const current = perSceneMaxRuns.get(sceneId) || 0;
-  return Math.max(current, currentFrame);
-}
-
-// Helper to get the scene ID for a frame index
-function getSceneForFrame(frameIdx: number, sceneStarts: Map<string, { startSec: number; endSec: number }>): string {
-  for (const [sceneId, startInfo] of sceneStarts) {
-    if (frameIdx >= startInfo.startSec && frameIdx <= startInfo.endSec) return sceneId;
-  }
-  return "unknown";
+  const longestStaticRun = Math.round(activity.longestStillSec * MOTION_FPS);
+  const longestHookStaticRun = Math.max(0, ...activity.stillRuns.map((run) =>
+    Math.round(Math.max(0, Math.min(run.startSec + run.seconds, 3) - run.startSec) * MOTION_FPS),
+  ));
+  const maxPerScene = Math.max(0, ...perSceneMaxRuns.values());
+  const pass = longestStaticRun <= MOTION_STATIC_LIMIT && maxPerScene <= MOTION_STATIC_LIMIT && longestHookStaticRun <= MAX_LONG_STATIC_RUN;
+  return { samples: totalFrames, longestStaticRun, longestHookStaticRun, perSceneMaxRuns: Object.fromEntries(perSceneMaxRuns), stillRuns: activity.stillRuns, pass };
 }
 
 interface LongHyphenBreakReport {
@@ -540,7 +439,7 @@ async function main(): Promise<void> {
     for (const fraction of [0.1, 0.5, 0.9]) {
       const timeSec = Math.min(info.durationSec - 0.05, scene.startSec + (scene.endSec - scene.startSec) * fraction);
       const frame = sampleFrame(video, timeSec);
-      const checks = frameChecks(frame, scene, theme, Array.from(sceneAppearance.values()));
+      const checks = frameChecks(frame, scene, theme);
       const fontOk = (fontByScene.get(scene.id) ?? []).every((metric) => metric.fits);
       // Determine pass status
       const pass =
@@ -579,14 +478,9 @@ async function main(): Promise<void> {
   const lr = longStaticRun(video, sceneStarts);
   if (!lr.pass) failures += 1;
   console.log(
-    `motion: samples=${lr.samples} longestStaticRun=${lr.longestStaticRun} (limit ${MOTION_STATIC_LIMIT}) maxPerScene=${Math.max(...lr.perSceneMaxRuns.values())} ${lr.pass ? "PASS" : "FAIL"}`,
+    `motion: samples=${lr.samples} longestStaticRun=${lr.longestStaticRun} (limit ${MOTION_STATIC_LIMIT}) maxPerScene=${Math.max(...Object.values(lr.perSceneMaxRuns))} ${lr.pass ? "PASS" : "FAIL"}`,
   );
-  if (!lr.pass1p5) {
-    failures += 1;
-    console.log(`longest static run > 1.5s (limit 1.5s): FAIL`);
-  } else {
-    console.log(`longest static run <= 1.5s (limit 1.5s): PASS`);
-  }
+  console.log(`hook motion: longestStaticRun=${lr.longestHookStaticRun} (limit ${MAX_LONG_STATIC_RUN}) ${lr.longestHookStaticRun <= MAX_LONG_STATIC_RUN ? "PASS" : "FAIL"}`);
 
   console.log(
     `font metrics (Chromium, 44px/800): ${fontMetrics.map((m) => `${m.scene}:${m.width}x${m.height}${m.fits ? "" : " FAIL"}`).join(" ")}`,

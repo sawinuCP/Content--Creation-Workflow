@@ -123,7 +123,16 @@ describe("caption pages", () => {
     expect(max).toBeLessThanOrEqual(1);
   });
 
-  it("never leaves the band empty while words are being spoken and never overlaps pages for more than 3 frames", () => {
+  it("keeps the active word readable when accent text lacks contrast on yellow", () => {
+    const theme = paperOffice as KitTheme;
+    const frame = Math.round(words[0].startSec * FPS);
+    const markup = renderToStaticMarkup(React.createElement(CaptionTrack, { theme, words, globalFrame: frame, fps: FPS, fallback: "" }));
+    const activeStyle = markup.match(/data-word="0" style="([^"]+)"/)?.[1];
+    expect(activeStyle).toContain(`color:${theme.palette.ink.toLowerCase()}`);
+    expect(activeStyle).toContain("text-decoration:underline");
+  });
+
+  it("never leaves the band empty while words are being spoken or doubles caption pages", () => {
     const lastFrame = Math.round(timing.words[timing.words.length - 1].endSec * FPS);
     let emptyRun = 0;
     let maxEmpty = 0;
@@ -137,6 +146,6 @@ describe("caption pages", () => {
       maxOverlap = Math.max(maxOverlap, overlapRun);
     }
     expect(maxEmpty).toBeLessThanOrEqual(Math.floor(0.4 * FPS));
-    expect(maxOverlap).toBeLessThanOrEqual(3);
+    expect(maxOverlap).toBe(0);
   });
 });

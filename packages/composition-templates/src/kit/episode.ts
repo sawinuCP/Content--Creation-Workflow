@@ -114,6 +114,16 @@ export interface EpisodeComponentDef {
   props: Record<string, unknown>;
 }
 
+/** A local asset supplied with the episode. The renderer fills `src` after staging it. */
+export interface EpisodeMedia {
+  kind: "image" | "video";
+  file: string;
+  source: string;
+  license: string;
+  attribution?: string;
+  src?: string;
+}
+
 export interface EpisodeSceneDef {
   id: string;
   layout: EpisodeLayoutId;
@@ -125,6 +135,8 @@ export interface EpisodeSceneDef {
   /** Optional framing device behind the content. Default "none". */
   framing?: FramingId;
   components: EpisodeComponentDef[];
+  /** Real footage or photography behind the scene's graphic overlays. */
+  media?: EpisodeMedia;
   soundCues: SoundCue[];
   /** Optional one-off effects (confetti burst, camera shake, emphasis pop). */
   effects?: EpisodeEffectDef[];
@@ -199,6 +211,7 @@ export interface ResolvedScene {
   endFrame: number;
   caption: string;
   components: ResolvedComponent[];
+  media?: EpisodeMedia;
   soundCues: ResolvedCue[];
   effects: ResolvedEffect[];
   words: TimingWord[];
@@ -285,6 +298,14 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
   }
   const seen = new Set<string>();
   for (const scene of storyboard.scenes) {
+    if (scene.media) {
+      const media = scene.media;
+      assert(media.kind === "image" || media.kind === "video", `scene ${scene.id} has unknown media kind`);
+      assert(/^media\/[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(media.file) && !media.file.split("/").includes(".."), `scene ${scene.id} media must be a relative file under media/`);
+      const extension = media.file.toLowerCase().split(".").pop();
+      assert(media.kind === "image" ? ["png", "jpg", "jpeg", "webp"].includes(extension ?? "") : ["mp4", "mov", "webm"].includes(extension ?? ""), `scene ${scene.id} media file type does not match ${media.kind}`);
+      assert(media.source.trim().length > 0 && media.license.trim().length > 0, `scene ${scene.id} media needs source and license`);
+    }
     for (const component of scene.components) {
       if (component.type !== "Character") continue;
       const id = component.props.appearanceId;
@@ -412,6 +433,7 @@ export function buildEpisodeSpec(
       endFrame: Math.round(endSec * fps),
       caption: beat.onScreenText,
       components,
+      media: scene.media,
       effects,
       soundCues: scene.soundCues.map((cue) => ({
         ...cue,

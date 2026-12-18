@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
+import { mediaContentHash } from "./episodeMedia.js";
+import { episodeAudioDir } from "./audioSnapshot.js";
 
 export const REMOTION_VERSION = "4.0.548";
 export const IMAGE_REPO = "content-workflow/remotion-renderer";
@@ -69,7 +71,6 @@ function hashFile(h: ReturnType<typeof createHash>, label: string, abs: string):
 export function episodeInputsHash(root: string, episodeDir: string, theme: string): string {
   // episodeDir may be relative to the repo root (as stored in last-run.json).
   const fixtures = loadEpisodeFixtures(root, path.resolve(root, episodeDir));
-  const out = path.join(root, "out");
   // Resolve the effective timing file: loadEpisodeFixtures already picked it, and its
   // content (not its path) is what the spec depends on, so hashing the JSON is enough.
   const h = createHash("sha256");
@@ -80,9 +81,12 @@ export function episodeInputsHash(root: string, episodeDir: string, theme: strin
     timing: fixtures.timing,
   }));
   h.update("\0");
+  h.update(mediaContentHash(path.resolve(root, episodeDir), fixtures.storyboard.scenes.flatMap((scene) => scene.media ? [scene.media.file] : [])));
+  h.update("\0");
   hashFile(h, "theme", path.join(root, "config", "themes", `${theme}.json`));
-  hashFile(h, "narration", path.join(out, "narration-seg.wav"));
-  hashFile(h, "mix", path.join(out, "mix-final.wav"));
+  const audio = episodeAudioDir(root, fixtures.script.episodeId);
+  hashFile(h, "narration", path.join(audio, "narration.wav"));
+  hashFile(h, "mix", path.join(audio, "mix.wav"));
   return h.digest("hex");
 }
 
@@ -99,11 +103,17 @@ export interface LastRun {
   theme?: string;
   episodeDir?: string;
   inputsSha256?: string;
+  audioScoped?: boolean;
+}
+
+export function runRecordPath(root: string, videoAbs: string): string {
+  return path.join(root, "out", "run-records", `${path.basename(videoAbs, ".mp4")}.json`);
 }
 
 /** Problems that mean "the video you are about to open may not match the current code". Empty list = fresh. */
 export function lastRunProblems(root: string, videoAbs: string): string[] {
-  const rec = path.join(root, "out", "last-run.json");
+  const scopedRecord = runRecordPath(root, videoAbs);
+  const rec = existsSync(scopedRecord) ? scopedRecord : path.join(root, "out", "last-run.json");
   if (!existsSync(rec)) return ["out/last-run.json is missing: the render did not finish, so any video on disk is OLD"];
   const run = JSON.parse(readFileSync(rec, "utf8")) as LastRun;
   const problems: string[] = [];
@@ -111,10 +121,14 @@ export function lastRunProblems(root: string, videoAbs: string): string[] {
   const sha = createHash("sha256").update(readFileSync(videoAbs)).digest("hex");
   if (sha !== run.videoSha256) problems.push("the video on disk is not the one the last run recorded (it was replaced or edited)");
   if (run.kitHash !== renderInputsHash(root)) problems.push("the kit or renderer changed after this video was rendered: the video is OLD, render again");
+  if (run.audioScoped !== true) problems.push("the run predates episode-scoped audio, so freshness cannot be proven: render again");
   if (!run.episodeDir || !run.inputsSha256) {
     problems.push("the run record does not say which script/storyboard/timing it rendered, so freshness cannot be proven: render again");
   } else {
     try {
+      const fixture = loadEpisodeFixtures(root, path.resolve(root, run.episodeDir));
+      const audio = episodeAudioDir(root, fixture.script.episodeId);
+      if (!existsSync(path.join(audio, "narration.wav")) || !existsSync(path.join(audio, "mix.wav"))) problems.push("episode-scoped narration or mix is missing: render again");
       const expected = episodeInputsHash(root, run.episodeDir, run.theme ?? "paper-office");
       if (expected !== run.inputsSha256) {
         problems.push("the script, storyboard, timing, narration, mix or theme changed after this video was rendered: the video is OLD, render again");

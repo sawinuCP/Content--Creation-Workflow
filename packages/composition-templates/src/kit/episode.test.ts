@@ -71,6 +71,20 @@ describe("episode D fixtures", () => {
     }
   });
 
+  it("requires local, credited scene media with a matching file type", () => {
+    const { storyboard } = loadEpisodeFixtures();
+    const scene = storyboard.scenes[0];
+    scene.media = { kind: "video", file: "media/office.mp4", source: "Original camera", license: "Owned by creator" };
+    expect(() => validateStoryboard(storyboard)).not.toThrow();
+    scene.media.file = "media/../private.mp4";
+    expect(() => validateStoryboard(storyboard)).toThrow(/relative file/);
+    scene.media.file = "media/office.png";
+    expect(() => validateStoryboard(storyboard)).toThrow(/does not match/);
+    scene.media.file = "media/office.mp4";
+    scene.media.license = "";
+    expect(() => validateStoryboard(storyboard)).toThrow(/source and license/);
+  });
+
   it("builds seven scene ranges that sum to the narration length", () => {
     const { script, storyboard, timing } = loadEpisodeFixtures();
     const spec = buildEpisodeSpec(script, storyboard, timing, paperOffice as KitTheme);

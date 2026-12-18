@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, test } from "vitest";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { imageTagFor, renderInputsHash } from "./renderImage";
@@ -23,6 +23,9 @@ function fakeRepo(): string {
   writeFileSync(path.join(episode, "timing.json"), JSON.stringify({ durationSec: 1, words: [] }));
   mkdirSync(path.join(root, "config", "themes"), { recursive: true });
   writeFileSync(path.join(root, "config", "themes", "paper-office.json"), JSON.stringify({ paper: "#ffffff" }));
+  mkdirSync(path.join(root, "out", "audio", "e"), { recursive: true });
+  writeFileSync(path.join(root, "out", "audio", "e", "narration.wav"), "voice");
+  writeFileSync(path.join(root, "out", "audio", "e", "mix.wav"), "mix");
   return root;
 }
 
@@ -55,14 +58,14 @@ describe("renderer image tag", () => {
 });
 
 import { createHash } from "node:crypto";
-import { episodeInputsHash, lastRunProblems } from "./renderImage";
+import { episodeInputsHash, lastRunProblems, runRecordPath } from "./renderImage";
 
 const EPISODE = "tests/fixtures/episode-d";
 
 describe("lastRunProblems", () => {
   function withRun(content: string, over: Record<string, unknown> = {}) {
     const r = fakeRepo();
-    mkdirSync(path.join(r, "out"));
+    mkdirSync(path.join(r, "out"), { recursive: true });
     writeFileSync(path.join(r, "out", "v.mp4"), content);
     const rec = {
       runId: "1",
@@ -76,6 +79,7 @@ describe("lastRunProblems", () => {
       theme: "paper-office",
       episodeDir: EPISODE,
       inputsSha256: episodeInputsHash(r, EPISODE, "paper-office"),
+      audioScoped: true,
       ...over,
     };
     writeFileSync(path.join(r, "out", "last-run.json"), JSON.stringify(rec));
@@ -85,9 +89,18 @@ describe("lastRunProblems", () => {
     const r = withRun("video-bytes");
     expect(lastRunProblems(r, path.join(r, "out", "v.mp4"))).toEqual([]);
   });
+  test("an earlier episode uses its own run record after a later render", () => {
+    const r = withRun("first-video");
+    const first = path.join(r, "out", "v.mp4");
+    const scoped = runRecordPath(r, first);
+    mkdirSync(path.dirname(scoped), { recursive: true });
+    writeFileSync(scoped, readFileSync(path.join(r, "out", "last-run.json")));
+    writeFileSync(path.join(r, "out", "last-run.json"), JSON.stringify({ videoSha256: "newest episode" }));
+    expect(lastRunProblems(r, first)).toEqual([]);
+  });
   test("missing record means the video is old", () => {
     const r = fakeRepo();
-    mkdirSync(path.join(r, "out"));
+    mkdirSync(path.join(r, "out"), { recursive: true });
     writeFileSync(path.join(r, "out", "v.mp4"), "x");
     expect(lastRunProblems(r, path.join(r, "out", "v.mp4"))[0]).toMatch(/OLD/);
   });
@@ -108,11 +121,11 @@ describe("lastRunProblems", () => {
   });
   test("narration or mix changed after render is flagged", () => {
     const narration = withRun("video-bytes");
-    writeFileSync(path.join(narration, "out", "narration-seg.wav"), "new narration");
+    writeFileSync(path.join(narration, "out", "audio", "e", "narration.wav"), "new narration");
     expect(lastRunProblems(narration, path.join(narration, "out", "v.mp4")).join(" ")).toMatch(/narration.*OLD/);
 
     const mix = withRun("video-bytes");
-    writeFileSync(path.join(mix, "out", "mix-final.wav"), "new mix");
+    writeFileSync(path.join(mix, "out", "audio", "e", "mix.wav"), "new mix");
     expect(lastRunProblems(mix, path.join(mix, "out", "v.mp4")).join(" ")).toMatch(/mix.*OLD/);
   });
   test("a record that predates input tracking cannot prove freshness", () => {

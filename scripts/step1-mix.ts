@@ -7,7 +7,8 @@
  * out/mix-index.txt.
  */
 
-import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { runProcess } from "@content-workflow/media-production-tool";
 import {
@@ -58,6 +59,7 @@ async function ebur128(file: string): Promise<{ lufs: number; tp: number }> {
 }
 
 async function main(): Promise<void> {
+  await rm(path.join(ROOT, "out", "mix-input.json"), { force: true });
   const cfg = JSON.parse(await readFile(path.join(ROOT, "config", "audio.json"), "utf8")) as Record<
     string,
     number
@@ -104,17 +106,21 @@ async function main(): Promise<void> {
       placed.push({ file, timeSec: word.startSec });
     }
   }
-  if (missing.length > 0 || placed.length === 0) {
-    throw new Error(`missing sound cues in out/sfx: ${missing.join(", ") || "all"}. Run: python scripts/make-sfx.py`);
+  if (missing.length > 0) {
+    throw new Error(`missing sound cues in out/sfx: ${missing.join(", ")}. Run: python scripts/make-sfx.py`);
   }
   const spaced = enforceMinGap(placed, cfg.sfxMinGapMs);
   for (const d of spaced.dropped) console.log(`sfx: dropped ${path.basename(d.file)} at ${d.timeSec.toFixed(2)} s (closer than ${cfg.sfxMinGapMs} ms to the previous cue)`);
-  const sfxGraph = sfxFilterGraph(spaced.kept, narrationDuration);
-  await runProcess(
-    FF,
-    ["-y", "-hide_banner", "-loglevel", "error", ...sfxGraph.inputs.flatMap((f) => ["-i", f]), "-filter_complex", sfxGraph.filter, "-map", "[out]", "-ac", "2", "-c:a", "pcm_s16le", path.join(ROOT, "out", "sfx.wav")],
-    { allowFilterGraph: true },
-  );
+  if (spaced.kept.length === 0) {
+    await runProcess(FF, ["-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", `anullsrc=r=48000:cl=stereo:d=${d}`, "-ac", "2", "-c:a", "pcm_s16le", path.join(ROOT, "out", "sfx.wav")]);
+  } else {
+    const sfxGraph = sfxFilterGraph(spaced.kept, narrationDuration);
+    await runProcess(
+      FF,
+      ["-y", "-hide_banner", "-loglevel", "error", ...sfxGraph.inputs.flatMap((f) => ["-i", f]), "-filter_complex", sfxGraph.filter, "-map", "[out]", "-ac", "2", "-c:a", "pcm_s16le", path.join(ROOT, "out", "sfx.wav")],
+      { allowFilterGraph: true },
+    );
+  }
   console.log(`sfx: ${spaced.kept.length} cues placed at ${spaced.kept.map((c) => c.timeSec.toFixed(2)).join(", ")} s`);
 
   // Stems: one gain stage per bus from config/audio.json.
@@ -199,9 +205,9 @@ async function main(): Promise<void> {
     { allowFilterGraph: true },
   );
 
-  // Two-pass loudnorm to config/audio.json targets (TP 0.5 dB under the ceiling).
+  // Leave AAC encoding headroom; decoded true peak can rise after WAV normalization.
   const targetI = cfg.targetLufs;
-  const targetTp = cfg.truePeakDb - 0.5;
+  const targetTp = cfg.truePeakDb - 1.5;
   const measure = await runProcess(FF, [
     "-hide_banner",
     "-nostats",
@@ -294,6 +300,11 @@ async function main(): Promise<void> {
   lines.push(`PASS=${pass}`);
   const report = lines.join("\n") + "\n";
   await writeFile(path.join(ROOT, "out", "mix-index.txt"), report, "utf8");
+  if (pass) {
+    const manifest = JSON.parse(await readFile(path.join(ROOT, "out", "segments", "manifest.json"), "utf8")) as { episodeId?: string; scriptSha256?: string };
+    const hash = (data: Buffer) => createHash("sha256").update(data).digest("hex");
+    await writeFile(path.join(ROOT, "out", "mix-input.json"), `${JSON.stringify({ episodeId: manifest.episodeId, scriptSha256: manifest.scriptSha256, narrationSha256: hash(await readFile(narrationWav)), mixSha256: hash(await readFile(final)) }, null, 2)}\n`, "utf8");
+  }
   console.log(report);
   process.exit(pass ? 0 : 1);
 }

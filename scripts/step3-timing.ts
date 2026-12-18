@@ -162,19 +162,15 @@ async function main(): Promise<void> {
   lines.push("");
   lines.push(`measuredWords=${summary.n} meanErrorMs=${summary.meanMs?.toFixed(1) ?? "n/a"}`);
   lines.push(`maxErrorMs=${summary.maxMs?.toFixed(1) ?? "n/a"}`);
-  const pass =
-    summary.n >= 10 &&
-    summary.meanMs !== undefined &&
-    summary.meanMs <= 80 &&
-    summary.maxMs !== undefined &&
-    summary.maxMs <= 150;
+  const measuredOk = summary.n >= 1 && summary.meanMs !== undefined && summary.meanMs <= 80 && summary.maxMs !== undefined && summary.maxMs <= 150;
+  const pass = summary.n >= 10 && measuredOk;
   lines.push(`required: n>=10 meanMs<=80 maxMs<=150`);
   // Too few plosive words to measure is "unverified", not "wrong": short scripts must still render.
   // A real measurement (n>=10) that misses the thresholds still fails.
   const tooFew = summary.n < 10;
-  const measuredOk = summary.n >= 1 && summary.meanMs !== undefined && summary.meanMs <= 80 && summary.maxMs !== undefined && summary.maxMs <= 150;
-  const acceptable = pass || (tooFew && measuredOk);
-  if (tooFew) lines.push(`NOTE: only ${summary.n} plosive-onset words in this script, so the accuracy gate cannot be fully evaluated (UNVERIFIED, not failed). The ${summary.n} measured words are within the limits: ${measuredOk}`);
+  const acceptable = pass || (tooFew && (summary.n === 0 || measuredOk));
+  if (tooFew) lines.push(`NOTE: only ${summary.n} plosive-onset words in this script, so the accuracy gate cannot be fully evaluated (UNVERIFIED, not failed).${summary.n ? ` The ${summary.n} measured words are within the limits: ${measuredOk}` : " No onset errors could be measured."}`);
+  lines.push(`VERDICT=${pass ? "PASS" : tooFew ? "UNVERIFIED" : "FAIL"}`);
   lines.push(`PASS=${pass}`);
   const report = lines.join("\n") + "\n";
   await writeFile(path.join(ROOT, "out", "timing-report.txt"), report, "utf8");

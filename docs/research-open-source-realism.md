@@ -1,6 +1,179 @@
 # Research: free / open-source routes to more realistic, cinematic visuals
 
-Date of research: 2026-12-17. Scope: web research only, no repo changes.
+## Decision update — 2026-12-17: Remotion-first, no new AI models
+
+The original survey below is retained as background research. Its proposed image,
+video, face, depth and speech models are **out of scope for the current work**.
+The owner wants to improve the existing Remotion workflow with simple, locally
+executable tools, and to keep the hand-written fixture inputs until an AI key is
+available. This update supersedes the adoption order in section 10.
+
+| Actual need | Use now | Add another framework? |
+| --- | --- | --- |
+| Scene timing, captions, camera moves, springs, paths, grading, overlays and transitions | Remotion and the existing TypeScript kit. Remotion documents `spring()`, `interpolate()`, SVG path interpolation, transitions and motion blur. | No. Improve the scene plan and implementation before adding packages. |
+| Real-world video or photography | User-supplied local media, licensed footage, or original camera footage, composited in Remotion. Its video component can render exact source frames; FFmpeg already handles probing, normalization and final mux. | No new framework. Realism requires real source imagery; a CSS effect on SVG people cannot create photorealistic actors. |
+| 3D objects, perspective and physically plausible lighting | Prototype with Three.js through `@remotion/three` **only for a scene that needs actual 3D**. Its canvas is synchronized to `useCurrentFrame()`. | Conditional. Three.js is MIT; its additional dependencies and software-GL render cost must be measured in the pinned Docker worker. Do not add it globally yet. |
+| Complex hand-authored 3D character performance or product shots | Pre-rendered Blender assets can be imported as footage if such shots become a repeated requirement. | Conditional and later. Blender has a headless render CLI, but asset authoring, rigging and render time add a separate production pipeline. |
+| Deterministic 2D animation or vector characters | Keep the existing Remotion components. | No GSAP, Rive, Motion Canvas or MoviePy now: each duplicates timing or rendering ownership without solving the current visual-source gap. |
+
+**Implementation order for this repo:** (1) make render/QC truthfully accept or reject
+the current cinematic look; (2) validate composition and motion against actual
+scene content, excluding decorative motion; (3) support local footage/stills with
+provenance and a deliberate per-scene choice; (4) improve narration-led emotion
+and visual selection in fixture data; (5) test varied episodes. Keep the renderer
+in Remotion and the audio/QC steps in FFmpeg. Do not promise photorealistic humans
+from the present SVG rig. A 30-video benchmark should follow a passing small
+offline sample and should measure each distinct output rather than just count MP4s.
+
+Primary documentation checked for this update:
+[Remotion animation](https://www.remotion.dev/docs/interpolate),
+[SVG paths](https://www.remotion.dev/docs/paths/interpolate-paths),
+[motion blur](https://www.remotion.dev/docs/motion-blur),
+[video import](https://www.remotion.dev/docs/media/video),
+[Three.js integration](https://www.remotion.dev/docs/three),
+[Three.js license](https://threejs.org/license/), and
+[Blender command-line render](https://docs.blender.org/manual/en/latest/advanced/command_line/render.html).
+
+### Current architecture and implementation backlog
+
+The offline route is `scripts/make.ts` -> `scripts/episode-d.ts` -> fixture
+script/storyboard/timing -> Kokoro WAV -> Remotion Docker episode composition ->
+FFmpeg audio mux -> decoded-frame checks -> local package. `scripts/make.ts`
+still refuses an original idea without `--dry`; the old local API mock path does
+not produce a Remotion episode. The fixtures are deterministic stand-ins for
+model outputs. Existing spring, arrows, count-ups, confetti, shake and a
+3-second spec motion budget are present. Actual video pixels are also checked
+by `scripts/motionPixels.ts`; decorative grain and captions are excluded.
+
+| ID | Priority | Finding and root cause | Next acceptance condition |
+| --- | --- | --- | --- |
+| R1 | Critical | The previous frame checker compared full-frame cinematic backgrounds and the fixture watermark to plain paper, falsely failing most samples. | Foreground safe zones and a real debug badge are checked independently; validate on exported fixtures. |
+| R2 | High | Caption page crossfades centered two text blocks over each other. The how-to fixture shows unreadable doubled words at 19.24 s. | At most one caption page is visible per frame; first-word highlight stays within one frame of speech. |
+| R3 | High | `Sting` uses 72 px text in a half-width hero slot and lays its underline beside the text. The how-to fixture clips “conversation” at 39.65 s. | Text wraps inside the slot without clipping in a new MP4. |
+| R4 | High | The quality report's old static detector treated subtle grain as meaningful motion. The semantic pixel detector finds a 2.8 s unchanged stretch in the how-to fixture, around 27.7 s. A separate 1.5 s whole-video gate contradicted the task's 3 s guard and the planner's 3 s budget. | Enforce 3 s over the video and 1.5 s in the opening hook on decoded pixels. Treat shorter still stretches as an editorial improvement opportunity; use a contextual scene change, action or graphic reveal rather than constant random shake. |
+| R5 | High | The current SVG rig cannot satisfy a photorealistic-human target. More camera and grade effects will not change its anatomy or material detail. | Add an optional local, licensed real-footage/still shot type to the Remotion scene contract with source provenance and deliberate storyboard selection. |
+| R6 | High | Idea-to-video in `make.ts` is fixture-only; `--dry` simulates gate-0 approval, so human review and arbitrary-script capability are unproven. | Connect the existing mock stage output to the Remotion episode schema, then retain gate 0 and preview approval as real stop points. |
+| R7 | Medium | Caption and font checks use hand-built seven-word chunks instead of the exact pages Remotion renders. | Chromium measures the same caption pages and font settings used by the renderer. |
+| R8 | Medium | Global `out/narration-seg.wav` and `out/mix-final.wav` are shared between episodes. Hash checks help freshness, but concurrent runs can still interfere. | Give each run episode-scoped audio paths and test two alternating fixtures. |
+| R9 | Later | A 30-video benchmark would currently amplify the same defects and cost substantial local render time. | First pass three varied offline fixtures and inspect each output; then run 30 unique fixture scripts with per-video QC and review records. |
+
+No new runtime framework is required for R1-R4, R6-R8. R5 needs source media;
+the first adapter can be implemented with existing Remotion and FFmpeg. Three.js
+is justified only if a concrete scene needs a true 3D object or depth mesh.
+
+### Verified implementation checkpoint
+
+The offline `episode-f-howto` fixture was rendered through `scripts/episode-d.ts`
+with mock inputs and no AI key. Its final 1080x1920, 30 fps, 47.5 s MP4 passed
+all 24 decoded-frame samples, including caption, contrast and safe-zone checks.
+Pixel motion analysis found a maximum 17 still samples at 6 fps (under the
+18-sample / 3 s general limit) and 7 still samples in the hook (under the
+9-sample / 1.5 s hook limit). The run was certified in `out/last-run.json`.
+This establishes R1-R3 and the motion-check correction in R4 for one fixture;
+it does not establish the realism target or broad script coverage.
+
+### 2026-12-18 implementation and animation assessment
+
+The episode contract now accepts optional per-scene `media` under an episode's
+`media/` directory. Each asset must declare its source and license, is staged
+into the network-isolated Remotion bundle, and contributes its bytes to the
+freshness hash and package asset ledger. Video sources must cover the scene's
+duration; source audio is muted so the authored narration and mix retain timing.
+The asset layer sits behind graphic overlays and captions. This enables real
+photography or footage when the creator supplies a usable, licensed source;
+it cannot synthesize a realistic actor on its own. Existing iStock style
+references are not treated as publishable episode media.
+
+`make.ts --dry --idea "..."` can now create an editable rule-based mock script,
+storyboard and claim ledger. Its priority families are US jobs, pay, layoffs
+and AI; unrelated topics use a general explanatory structure. The planner
+makes no factual research claims and every output remains watermarked and
+`doNotPublish`. `--plan-only` stops after creating the draft. The full path
+passed one 36.8 s job-offer episode with 18 decoded-frame samples, a 2.8 s
+longest still stretch, a 1080x1920 H.264/AAC MP4, loudness QC and a ten-file
+local package. Thirty distinct ideas, including six general topics, pass
+script/storyboard/narration-contract planning; this is **not** a 30-video
+benchmark. The sequential renderer is available in `scripts/benchmark-mock.ts
+--render`, with individual logs and frame reports.
+
+The contact sheet for that first mock episode is readable but still resembles
+an illustrated explainer. Better spring curves or more frequent zooms would
+not fix that style gap. The useful Remotion improvements are: choose footage
+or photography deliberately at the storyboard level; tie reveals and camera
+changes to spoken beats; vary the actual subject, setting and shot scale; and
+keep captions stable. Remotion's frame-driven `spring()` and `interpolate()`
+provide deterministic movement; `TransitionSeries` and custom presentations
+can improve cuts; `OffthreadVideo` extracts exact frames from local footage.
+Motion blur should be limited to short transitions or hero movements because
+multi-sample effects add render work and do not create missing visual detail.
+Current custom transitions and camera push already cover the basic use case,
+so no extra animation framework is justified now. True depth, complex actor
+performance and photorealism require source assets (or a later 3D production
+pipeline), not a new 2D animation library.
+
+A subsequent frame review of the 36 s resume fixture confirms the composition
+limit: at roughly 20-24 s the two comparison labels occupy the left side of a
+mostly empty grid, and the closing question retains large areas of uninformative
+background. The caption band stays legible, but neither the generic mock prose
+nor those labels create a context-specific visual story. This is a storyboard
+and source-asset problem. The batch render can validate technical robustness;
+it cannot certify cinematic quality or factual suitability.
+
+Sources checked for this animation decision:
+[frame-driven animation](https://www.remotion.dev/docs/troubleshooting/css-animations),
+[spring](https://www.remotion.dev/docs/spring),
+[TransitionSeries](https://www.remotion.dev/docs/transitions/transitionseries),
+[custom presentations](https://www.remotion.dev/docs/transitions/presentations/custom),
+[motion blur](https://www.remotion.dev/docs/motion-blur), and
+[exact-frame video import](https://www.remotion.dev/docs/offthreadvideo).
+
+R5 has a media adapter and a one-second synthetic video import test, but still
+needs creator-selected real assets and a reviewed shot plan. R6 has an honest
+mock idea path and optional file-backed claim and preview review stops, not
+model-level semantic understanding. R7 measures the renderer's caption page
+algorithm with browser font widths. R8 now snapshots checked narration and mix
+under `out/audio/<episodeId>/`, serializes workflow entry points while the
+preparation scripts use shared scratch files, and retains a per-video run
+record. An alternating-episode regression test confirms that a later audio
+preparation cannot change an earlier snapshot. R9 remains open until 30 final
+MP4s have individual QC and human visual review. The mock package and frame
+checks are technical gates, not a substitute for watching each video for
+narrative quality.
+
+The three-topic render pilot covered a layoff question, workplace AI, and a
+community garden. The AI and garden videos passed export and technical QC. The
+first layoff export exposed an AAC true-peak overshoot (-0.8 dBTP against a
+-1.0 dBTP ceiling), even though the pre-mux WAV met its target. The mixer now
+leaves more peak headroom and the mux measures the decoded AAC. A later
+job-offer render showed that whole-track attenuation could pass peak QC but
+fail loudness QC; the mux now applies a lookahead limiter before AAC instead.
+An MP4 remux test of that episode measured -2.9 dBTP and -14.3 LUFS; a full
+workflow rerender then passed QC with the same measurements. The
+layoff rerender passed final QC at -3.1 dBTP and
+-15 LUFS. The 30-topic planner validation remains separate from the final
+video benchmark. All mock drafts use cautious, generic explanatory text; they
+are useful for render regression but require factual scripting and shot review
+before publication.
+The measurement follows FFmpeg's
+[EBU R128 filter](https://ffmpeg.org/ffmpeg-filters.html#ebur128) on the
+decoded final file, rather than trusting the WAV measurement alone.
+The first expanded jobs fixture also found a 3.17 s static interval in its
+question scene, one sample beyond the 3 s limit. `QuestionCard` now gains a
+framed focus beat midway through the scene, and the frame report serializes
+per-scene still counts and still-run timestamps so the visual failure can be
+located. The resume rerender passed with a longest still stretch of 17 samples
+at 6 fps, down from 19; its contact sheet was reviewed for placement and
+readability. These pilot results do not establish 30-video coverage.
+
+---
+
+## Archived survey (superseded for implementation decisions)
+
+The material below records the earlier broad survey. Its adoption sequence and
+model recommendations are not the current project plan. Use the Remotion-first
+decision and backlog above for implementation.
+
+Date of original research: 2026-12-17. Scope of original survey: web research only.
 Audience: solo creator, no budget, Windows 10/11, GPU unknown (probably consumer or none), TypeScript + Remotion 4.0.548 + Docker render + Kokoro TTS, 1080x1920 shorts of 15-55 s for a US audience, public repo (no weights, no big media).
 
 ## 0. How to read this document, and its limits

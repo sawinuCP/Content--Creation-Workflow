@@ -22,6 +22,7 @@ async function renderEpisode(job: RenderJobContract): Promise<void> {
   emit({ type: "progress", progress: 0, message: "bundling", totalFrames: Math.round((job.durationMs / 1000) * job.fps) });
   const serveUrl = await bundle({
     entryPoint: path.join(here, "EpisodeRoot.js"),
+    publicDir: path.join(path.dirname(job.outputPath), "public"),
     onProgress: (progress: number) => {
       emit({ type: "progress", progress: Math.min(0.15, progress * 0.15), message: "bundling" });
     },

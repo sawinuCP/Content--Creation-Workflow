@@ -1,7 +1,7 @@
 import React from "react";
 import { darkenHex } from "./rig.js";
 import { idleWeight, walkIn } from "./actingMath.js";
-import { spring } from "remotion";
+import { Freeze, Img, OffthreadVideo, spring, staticFile } from "remotion";
 import {
   CONFETTI_FRAMES,
   SHAKE_FRAMES,
@@ -30,7 +30,7 @@ import {
 import { CinematicLayer, cameraPush } from "./cinematic.js";
 import { UnderFloor } from "./settings.js";
 import { barGrow, enterMotion, seedFrom, type EnterMotion } from "./motion.js";
-import { characterPalette, color, type KitTheme } from "./theme.js";
+import { characterPalette, color, contrastRatio, TEXT_CONTRAST_MIN, type KitTheme } from "./theme.js";
 import { CAPTION_BAND, type EpisodeBox } from "./episodeLayout.js";
 import {
   buildCaptionPages,
@@ -592,6 +592,9 @@ export function CaptionTrack(props: {
   const centerX = (band.left + band.right) / 2;
   const centerY = (band.top + band.bottom) / 2;
   const lineHeightPx = CAPTION_FONT_SIZE * 1.12;
+  const highlightText = contrastRatio(color(props.theme, "accent"), color(props.theme, "highlight")) >= TEXT_CONTRAST_MIN
+    ? color(props.theme, "accent")
+    : color(props.theme, "ink");
   return (
     <div data-slot="caption-layer" style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
       {states.map((state) => {
@@ -633,9 +636,10 @@ export function CaptionTrack(props: {
                     fontFamily: FONT,
                     fontSize: CAPTION_FONT_SIZE,
                     fontWeight: CAPTION_FONT_WEIGHT,
-                    color: active ? color(props.theme, "accent") : color(props.theme, "ink"),
+                    color: active ? highlightText : color(props.theme, "ink"),
                     transform: `scale(${active ? 1.06 : 1})`,
                     transformOrigin: "50% 60%",
+                    textDecoration: active ? "underline" : "none",
                     display: "inline-block",
                   }}
                 >
@@ -735,12 +739,17 @@ export function FixtureWatermark(props: { theme: KitTheme; text: string }) {
   );
 }
 
-export function QuestionCard(props: { theme: KitTheme; question: string; frame: number; fps: number }) {
+export function QuestionCard(props: { theme: KitTheme; question: string; frame: number; fps: number; durationFrames?: number }) {
   const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.5));
   const scale = 0.9 + 0.1 * progress;
+  // The question becomes a framed decision point halfway through the beat.
+  // This is a substantive visual beat, timed to narration instead of idle drift.
+  const focusStart = Math.round((props.durationFrames ?? props.fps * 6) * 0.48);
+  const focus = Math.min(1, Math.max(0, (props.frame - focusStart) / Math.max(1, props.fps * 0.35)));
   return (
     <div
       style={{
+        position: "relative",
         width: "100%",
         height: "100%",
         display: "flex",
@@ -750,8 +759,10 @@ export function QuestionCard(props: { theme: KitTheme; question: string; frame: 
         overflow: "hidden",
       }}
     >
+      <div style={{ position: "absolute", width: "82%", height: "58%", borderRadius: 28, backgroundColor: color(props.theme, "card"), border: `5px solid ${color(props.theme, "line")}`, boxShadow: "0 18px 44px rgba(31, 29, 24, 0.16)", opacity: focus, transform: `scale(${0.96 + 0.04 * focus})` }} />
       <div
         style={{
+          position: "relative",
           width: 80,
           height: 80,
           borderRadius: 50,
@@ -769,6 +780,7 @@ export function QuestionCard(props: { theme: KitTheme; question: string; frame: 
       </div>
       <div
         style={{
+          position: "relative",
           marginLeft: 24,
           maxWidth: 300,
           color: color(props.theme, "ink"),
@@ -1076,7 +1088,7 @@ export function TranslatorSplit(props: {
 
 export function Sting(props: { theme: KitTheme; text: string; frame: number; fps: number }) {
   const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.5));
-  const underlineLength = progress * 360;
+  const underlineLength = progress * 180;
   return (
     <div
       style={{
@@ -1084,8 +1096,11 @@ export function Sting(props: { theme: KitTheme; text: string; frame: number; fps
         height: "100%",
         backgroundColor: color(props.theme, "accent"),
         display: "flex",
+        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
+        boxSizing: "border-box",
+        padding: "24px",
         fontFamily: FONT,
         color: color(props.theme, "white"),
         overflow: "hidden",
@@ -1094,8 +1109,11 @@ export function Sting(props: { theme: KitTheme; text: string; frame: number; fps
       <div
         style={{
           textAlign: "center",
-          fontSize: 72,
+          width: "100%",
+          fontSize: 48,
           fontWeight: 900,
+          lineHeight: 1.08,
+          overflowWrap: "anywhere",
         }}
       >
         {props.text}
@@ -1437,7 +1455,7 @@ function renderComponent(props: {
     case "CtaQuestion":
       return <CtaQuestion theme={theme} question={str(p, "question")} cta={str(p, "cta")} frame={localFrame} fps={fps} />;
     case "QuestionCard":
-      return <QuestionCard theme={theme} question={str(p, "question")} frame={localFrame} fps={fps} />;
+      return <QuestionCard theme={theme} question={str(p, "question")} frame={localFrame} fps={fps} durationFrames={props.scene.endFrame - props.scene.startFrame} />;
     case "ArtifactPop":
       return (
         <ArtifactPop
@@ -1647,7 +1665,15 @@ export function EpisodeSceneView(props: {
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", backgroundColor: color(theme, "paper"), fontFamily: FONT }}>
       <div style={{ position: "absolute", inset: 0, transform: `translate(${shake.x + push.x}px, ${shake.y + push.y}px) rotate(${shake.rotate}deg) scale(${punch * push.scale})`, transformOrigin: "50% 42%" }}>
-        <SettingBackdrop theme={theme} setting={scene.setting} variant={seedFrom(scene.id)} frame={localFrame} />
+        {scene.media?.src ? (
+          scene.media.kind === "image" ? (
+            <Img src={staticFile(scene.media.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+          ) : (
+            <Freeze frame={localFrame}>
+              <OffthreadVideo src={staticFile(scene.media.src)} muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+            </Freeze>
+          )
+        ) : <SettingBackdrop theme={theme} setting={scene.setting} variant={seedFrom(scene.id)} frame={localFrame} />}
         <SceneFraming theme={theme} scene={scene} localFrame={localFrame} />
         {scene.components.map((component, index) => (
           <div key={`${scene.id}:${component.type}:${component.slot}`} style={{ position: "absolute", inset: 0, transform: index === 0 ? `scale(${pop})` : undefined, transformOrigin: "50% 45%" }}>

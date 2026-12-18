@@ -11,14 +11,17 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
-  FIXTURE_WATERMARK, bannedPhraseGuard, chooseFormat, gate0Findings, hasErrors, loadV3Configs,
+  FIXTURE_WATERMARK, bannedPhraseGuard, chooseFormat, claimLedgerSha256, gate0Findings, hasErrors, loadV3Configs,
   numberGuard, wordingGuard, wpmGuard, writeClaimApproval, writePackage, PackageRefused,
 } from "@content-workflow/shorts-v3";
-import type { ClaimLedger, PublishPack, RiskFinding } from "@content-workflow/domain-schemas";
+import type { ClaimApproval, ClaimLedger, PublishPack, RiskFinding } from "@content-workflow/domain-schemas";
 import { buildCaptionPages } from "../packages/composition-templates/src/kit/captionPages.js";
 import { lastRunProblems } from "./renderImage.js";
 import { episodeDirFromArgv, finalVideoName } from "./episodeArgs.js";
 import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
+import { topicFamily, writeMockIdea } from "./mockIdea.js";
+import { episodeAudioDir } from "./audioSnapshot.js";
+import { acquireWorkflowLock } from "./workflowLock.js";
 import {
   DEFAULT_QC_LIMITS, evaluateQc, parseEbur128, parseFraction, sha256, srtFromPages, transcriptFromBeats, type ProbeFacts,
 } from "./makeLib.js";
@@ -84,9 +87,33 @@ async function main() {
     console.error('npm run make needs --dry for now. Shortcuts that need no extra flags: npm run make:dry, make:g-story, make:e-myth, make:f-howto. The idea -> script stages call the model API (parked until the key is ready).\nUsage: npm run make -- --dry [--theme paper-office] [--skip-render]');
     process.exit(2);
   }
+  acquireWorkflowLock(root);
   const theme = value("theme", "paper-office");
   const cfg = await loadV3Configs(root);
-  const episodeDir = episodeDirFromArgv(process.argv.slice(2), root);
+  const idea = value("idea", "");
+  if (idea && args.includes("--episode")) fail("Use either --idea or --episode, not both");
+  const episodeDir = idea ? writeMockIdea(root, idea) : episodeDirFromArgv(process.argv.slice(2), root);
+  if (flag("plan-only")) {
+    if (!idea) fail("--plan-only needs --idea");
+    console.log(`[make] editable mock draft: ${path.relative(root, episodeDir)}`);
+    return;
+  }
+  if (idea) {
+    const ep = ["--episode", episodeDir];
+    const tsx = path.join(root, "node_modules", "tsx", "dist", "cli.mjs");
+    stage("mock narration and timing", () => {
+      run(process.execPath, [tsx, "scripts/prepare-narration.ts", ...ep], "prepare narration");
+      const input = JSON.parse(readFileSync(path.join(root, "out", "narration-input.json"), "utf8")) as { episodeId: string; scriptSha256: string; speed: number };
+      const manifestPath = path.join(root, "out", "segments", "manifest.json");
+      const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, "utf8")) as { episodeId?: string; scriptSha256?: string; speed?: number } : null;
+      if (!manifest || manifest.episodeId !== input.episodeId || manifest.scriptSha256 !== input.scriptSha256 || manifest.speed !== input.speed || !existsSync(path.join(root, "out", "narration-seg.wav"))) {
+        const venvPython = process.platform === "win32" ? path.join(root, ".venv-earshot", "Scripts", "python.exe") : path.join(root, ".venv-earshot", "bin", "python");
+        run(existsSync(venvPython) ? venvPython : "python", ["scripts/kokoro-segment.py"], "Kokoro narration");
+      }
+      run(process.execPath, [tsx, "scripts/step3-timing.ts", ...ep], "word timing");
+      run(process.execPath, [tsx, "scripts/step1-mix.ts", ...ep], "audio mix");
+    });
+  }
   const fx = loadEpisodeFixtures(root, episodeDir);
   const episodeId = fx.script.episodeId as string;
   const runDir = path.join(root, "out", "runs", episodeId);
@@ -97,9 +124,17 @@ async function main() {
   const spoken = beats.map((b) => b.spokenText).join(" ");
 
   // 1. Gate 0 (dry: a fixture approval is written and clearly labelled)
-  const gate = await stage("gate 0 (claims)", async () =>
-    writeClaimApproval(runDir, ledger, ledger.claims.map((c) => ({ claimId: c.id, decision: "approved" as const, note: "dry run: fixture approval" }))),
-  ).then((x) => x);
+  const gate = await stage("gate 0 (claims)", async () => {
+    if (!flag("require-claim-approval")) {
+      return writeClaimApproval(runDir, ledger, ledger.claims.map((c) => ({ claimId: c.id, decision: "approved" as const, note: "dry run: fixture approval" })));
+    }
+    const file = path.join(episodeDir, "claim-approval.json");
+    if (!existsSync(file)) fail(`Human claim review required. Create ${path.relative(root, file)} with the current claimLedgerSha256 (${claimLedgerSha256(ledger)}), approvedBy, approvedAt, and per-claim decisions.`);
+    const approval = JSON.parse(readFileSync(file, "utf8")) as ClaimApproval;
+    if (!approval.approvedBy?.trim() || !approval.approvedAt?.trim()) fail("claim-approval.json needs approvedBy and approvedAt");
+    const findings = gate0Findings(ledger, approval);
+    return { approval, findings, passed: !hasErrors(findings) };
+  });
   if (!gate.passed) fail("gate 0 refused the claim ledger", gate.findings);
 
   // 2. Deterministic guards on the spoken script
@@ -126,11 +161,19 @@ async function main() {
   } else {
     stage("render (episode-d: narration, mix, Docker render, mux)", () => {
       const tsx = path.join(root, "node_modules", "tsx", "dist", "cli.mjs");
-      const r = spawnSync(process.execPath, [tsx, "scripts/episode-d.ts", "--theme", theme, "--episode", episodeDir], { cwd: root, stdio: "inherit" });
+      const r = spawnSync(process.execPath, [tsx, "scripts/episode-d.ts", "--theme", theme, "--episode", episodeDir, ...(idea ? ["--skip-prep"] : [])], { cwd: root, stdio: "inherit" });
       if (r.status !== 0) fail("episode-d failed (see output above)");
     });
     const stale = lastRunProblems(root, finalMp4);
     if (stale.length) fail("render finished but the video is not fresh", stale.map((message) => ({ severity: "error", code: "STALE_VIDEO", message }) as RiskFinding));
+  }
+
+  if (flag("require-preview-approval")) {
+    const file = path.join(episodeDir, "preview-approval.json");
+    const videoSha256 = sha256(readFileSync(finalMp4));
+    if (!existsSync(file)) fail(`Human preview review required. Watch ${path.relative(root, finalMp4)}, then create ${path.relative(root, file)} with {"approved":true,"videoSha256":"${videoSha256}","reviewedBy":"your name"}. Re-run with --skip-render.`);
+    const review = JSON.parse(readFileSync(file, "utf8")) as { approved?: boolean; videoSha256?: string; reviewedBy?: string };
+    if (review.approved !== true || review.videoSha256 !== videoSha256 || !review.reviewedBy?.trim()) fail("preview approval is missing, denied, or for a different video");
   }
 
   // 4. Files that sit next to the video
@@ -147,23 +190,34 @@ async function main() {
   const qc = evaluateQc(facts, { ...DEFAULT_QC_LIMITS, minDurationMs: cfg.formats.formats[format].minDurationMs, maxDurationMs: cfg.formats.formats[format].maxDurationMs });
 
   // 6. Asset ledger from the real files used by the mix
-  const assets: Array<{ id: string; kind: "sfx" | "music" | "generated"; path: string; sha256: string; source: string; license: string; retrievedAt: string; attribution?: string }> = [];
+  const assets: Array<{ id: string; kind: "sfx" | "music" | "generated" | "image" | "video"; path: string; sha256: string; source: string; license: string; retrievedAt: string; attribution?: string }> = [];
   const now = new Date().toISOString();
   const sfxDir = path.join(root, "out", "sfx");
+  const usedCues = new Set(fx.storyboard.scenes.flatMap((scene) => scene.soundCues.map((cue) => `${cue.cue}.wav`)));
   if (existsSync(sfxDir)) {
-    for (const f of readdirSync(sfxDir).filter((n) => n.endsWith(".wav")).sort()) {
+    for (const f of readdirSync(sfxDir).filter((n) => usedCues.has(n)).sort()) {
       assets.push({ id: `sfx-${f.replace(".wav", "")}`, kind: "sfx", path: `out/sfx/${f}`, sha256: sha256(readFileSync(path.join(sfxDir, f))), source: "Earshot (github.com/Leonxlnx/earshot), seed 1", license: "Generated locally; tool is MIT", retrievedAt: now });
     }
   }
   const bed = path.join(root, "out", "music-bed.wav");
   if (existsSync(bed)) assets.push({ id: "music-bed", kind: "music", path: "out/music-bed.wav", sha256: sha256(readFileSync(bed)), source: "scripts/sfxTrack.ts padGraph (synthetic Cmaj7 pad)", license: "Generated locally; no third-party material", retrievedAt: now });
-  assets.push({ id: "narration", kind: "generated", path: "out/narration-seg.wav", sha256: existsSync(path.join(root, "out/narration-seg.wav")) ? sha256(readFileSync(path.join(root, "out/narration-seg.wav"))) : "missing", source: "Kokoro-82M via kokoro-onnx (voice af_sarah)", license: "Apache-2.0 model; synthetic voice disclosed", retrievedAt: now });
+  const narration = path.join(episodeAudioDir(root, episodeId), "narration.wav");
+  assets.push({ id: "narration", kind: "generated", path: path.relative(root, narration).replace(/\\/g, "/"), sha256: existsSync(narration) ? sha256(readFileSync(narration)) : "missing", source: "Kokoro-82M via kokoro-onnx (voice af_sarah)", license: "Apache-2.0 model; synthetic voice disclosed", retrievedAt: now });
+  for (const scene of fx.storyboard.scenes) {
+    if (!scene.media) continue;
+    const file = path.join(episodeDir, ...scene.media.file.split("/"));
+    assets.push({ id: `scene-media-${scene.id}`, kind: scene.media.kind, path: path.relative(root, file).replace(/\\/g, "/"), sha256: sha256(readFileSync(file)), source: scene.media.source, license: scene.media.license, retrievedAt: now, ...(scene.media.attribution ? { attribution: scene.media.attribution } : {}) });
+  }
 
   // 7. Package
+  const family = idea ? topicFamily(idea) : "general";
+  const hashtags = {
+    jobs: ["#jobs", "#careers"], pay: ["#pay", "#careers"], layoffs: ["#layoffs", "#careers"], ai: ["#AI", "#technology"], general: ["#explainer"],
+  }[family];
   const publish: PublishPack = {
     schemaVersion: "1.0", episodeId, title: fx.script.title as string, format, fixture: true, doNotPublish: true,
-    caption: `${fx.script.title as string} (fixture, not for publishing)`, hashtags: ["#jobs", "#AI", "#economy"],
-    disclosures: ["Synthetic voice (Kokoro). Illustrated characters. Fixture data: do not publish."],
+    caption: `${fx.script.title as string} (fixture, not for publishing)`, hashtags,
+    disclosures: ["Synthetic voice (Kokoro). Fixture graphics and data: do not publish."],
     sources: ledger.claims.flatMap((c) => c.sources.map((s) => ({ claimId: c.id, publisher: s.publisher, title: s.title, ...(s.url ? { url: s.url } : {}) }))),
     artifacts: Object.fromEntries(["final.mp4", "final.srt", "cover.png", "transcript.txt"].map((n) => [n, `output/${n}`])),
     watermark: FIXTURE_WATERMARK, createdAt: now,

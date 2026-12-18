@@ -258,7 +258,8 @@ export const RISE_PX = 12;
 
 /**
  * Show/hide frames per page. Neighbouring pages (inside a sentence or across
- * a short sentence gap) cross-fade over 3 frames, so the band is never empty
+ * a short sentence gap) have overlapping visibility windows; the state function
+ * selects one page at a time so centered text never doubles
  * while words follow each other; after a pause of 0.5 s or more the next page
  * leads its first word by 3 frames and the previous one lingers 2 frames.
  */
@@ -313,5 +314,14 @@ export function captionStateAtFrame(
     });
     states.push({ page, opacity, translateY: (1 - enter) * RISE_PX, activeWord: active });
   });
+  // Two centered pages composited at once create unreadable doubled text.
+  // Hand off on the incoming page's first highlighted word instead. Keep the
+  // selected page fully opaque during that short handoff.
+  if (states.length > 1) {
+    const incoming = states[states.length - 1];
+    const handoffFrame = Math.round(incoming.page.startSec * fps) - leadFrames;
+    const selected = frame >= handoffFrame ? incoming : states[0];
+    return [{ ...selected, opacity: 1, translateY: 0 }];
+  }
   return states;
 }
