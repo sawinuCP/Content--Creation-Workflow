@@ -3,6 +3,13 @@ import { interpolate, spring } from "remotion";
 import type { KitTheme } from "./theme.js";
 import { color } from "./theme.js";
 
+/** Card text must not break inside a word: the longest word has to fit one card (about 300 px of text width). */
+export function cardFontSize(value: string): number {
+  const byLength = value.length > 28 ? 41 : value.length > 18 ? 47 : 53;
+  const longest = Math.max(...value.split(/\s+/).map((word) => word.length), 1);
+  return Math.max(30, Math.min(byLength, Math.floor(300 / (longest * 0.62))));
+}
+
 export interface ComparisonStageProps {
   theme: KitTheme;
   title: string;
@@ -26,7 +33,7 @@ export function ComparisonStage({ theme, title, left, right, takeaway, source, f
   const card = (label: string, value: string, progress: number, accent: boolean): React.ReactNode => (
     <div style={{ flex: 1, minWidth: 0, height: 270, boxSizing: "border-box", padding: "26px 24px", borderRadius: 24, background: color(theme, "card"), border: `5px solid ${accent ? color(theme, "accent") : color(theme, "line")}`, boxShadow: "0 16px 36px rgba(28,25,20,0.12)", opacity: progress, transform: `translateY(${Math.round((1 - progress) * 38)}px)`, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
       <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: 2, color: color(theme, "accent") }}>{label}</div>
-      <div style={{ fontSize: value.length > 28 ? 41 : value.length > 18 ? 47 : 53, fontWeight: 800, lineHeight: 1.05, color: color(theme, "ink"), overflowWrap: "anywhere" }}>{value}</div>
+      <div style={{ fontSize: cardFontSize(value), fontWeight: 800, lineHeight: 1.05, color: color(theme, "ink"), overflowWrap: "anywhere" }}>{value}</div>
     </div>
   );
   return (

@@ -1,7 +1,13 @@
 import React from "react";
 import { darkenHex } from "./rig.js";
 import { idleWeight, walkIn } from "./actingMath.js";
-import { Freeze, Img, OffthreadVideo, spring, staticFile } from "remotion";
+import { Freeze, Img, OffthreadVideo, interpolate, spring, staticFile } from "remotion";
+import { mediaFramingStyle } from "./mediaFraming.js";
+import { mediaLayerStyle } from "./mediaLayerMotion.js";
+export { EvidenceFocus, TimelineReveal, BeforeAfter } from "./editorialShots.js";
+import { EvidenceFocus, TimelineReveal, BeforeAfter, type TimelineItem } from "./editorialShots.js";
+export { ComparisonStage } from "./comparisonStage.js";
+import { ComparisonStage } from "./comparisonStage.js";
 import {
   CONFETTI_FRAMES,
   SHAKE_FRAMES,
@@ -70,6 +76,9 @@ function motionFor(props: { theme: KitTheme; frame: number; fps: number; index: 
 function fullContentScale(layout: string, slot: string, type: string): number {
   if (!isFullLayout(layout as never) || type === "Character") return 1;
   if (slot === "footer") return 1.3;
+  // Wide, text-heavy templates are designed for the full box width: a smaller boost keeps their words from breaking.
+  if (["ComparisonStage", "EvidenceFocus", "TimelineReveal", "BeforeAfter"].includes(type)) return 1.12;
+  if (type === "TranslatorSplit") return 1.25;
   return layout === "hero" ? 1.6 : 1.4;
 }
 
@@ -1421,6 +1430,10 @@ function renderComponent(props: {
 }): React.ReactNode {
   const { component, theme, localFrame, globalFrame, fps, spec } = props;
   const p = component.props;
+  const partFrame = (part: string): number | undefined => {
+    const action = props.scene.actions?.find((item) => item.kind === "reveal" && item.target === `${component.slot}.${part}`);
+    return action ? action.atFrame - props.scene.startFrame : undefined;
+  };
   switch (component.type) {
     case "BigNumber":
       return <BigNumber theme={theme} value={str(p, "value")} label={str(p, "label")} sub={str(p, "sub") || undefined} frame={localFrame} fps={fps} />;
@@ -1470,6 +1483,14 @@ function renderComponent(props: {
       );
     case "Callout":
       return <Callout theme={theme} text={str(p, "text")} sub={str(p, "sub") || undefined} frame={localFrame} fps={fps} />;
+    case "ComparisonStage":
+      return <ComparisonStage theme={theme} title={str(p, "title")} left={str(p, "left")} right={str(p, "right")} takeaway={str(p, "takeaway")} source={str(p, "source") || undefined} frame={localFrame} fps={fps} durationFrames={props.scene.endFrame - props.scene.startFrame} revealFrames={Object.fromEntries(props.scene.actions.filter((action) => action.kind === "reveal" && action.target.startsWith(`${component.slot}.`)).map((action) => [action.target.slice(component.slot.length + 1), action.atFrame - props.scene.startFrame]))} />;
+    case "EvidenceFocus":
+      return <EvidenceFocus theme={theme} title={str(p, "title")} excerpt={str(p, "excerpt")} highlight={str(p, "highlight")} source={str(p, "source")} frame={localFrame} fps={fps} durationFrames={props.scene.endFrame - props.scene.startFrame} highlightAt={partFrame("highlight")} />;
+    case "TimelineReveal":
+      return <TimelineReveal theme={theme} title={str(p, "title")} items={p.items as TimelineItem[]} frame={localFrame} fps={fps} durationFrames={props.scene.endFrame - props.scene.startFrame} stepFrames={(p.items as TimelineItem[]).map((_, index) => partFrame(`step${index + 1}`) ?? Math.round((index / (p.items as TimelineItem[]).length) * (props.scene.endFrame - props.scene.startFrame)))} />;
+    case "BeforeAfter":
+      return <BeforeAfter theme={theme} title={str(p, "title")} label={str(p, "label")} before={str(p, "before")} after={str(p, "after")} source={str(p, "source") || undefined} frame={localFrame} fps={fps} durationFrames={props.scene.endFrame - props.scene.startFrame} afterAt={partFrame("after")} />;
     case "CtaQuestion":
       return <CtaQuestion theme={theme} question={str(p, "question")} cta={str(p, "cta")} frame={localFrame} fps={fps} />;
     case "QuestionCard":
@@ -1661,6 +1682,16 @@ export function EpisodeOverlay(props: { spec: EpisodeSpec; scene: ResolvedScene;
   );
 }
 
+function shotActionMotion(scene: ResolvedScene, slot: string, globalFrame: number): { opacity: number; scale: number } {
+  const reveal = scene.actions?.find((action) => action.kind === "reveal" && action.target === slot);
+  const focus = scene.actions?.find((action) => action.kind === "focus" && action.target === slot);
+  return {
+    opacity: reveal ? interpolate(globalFrame, [reveal.atFrame, reveal.atFrame + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1,
+    scale: focus ? interpolate(globalFrame, [focus.atFrame, focus.atFrame + 6, focus.atFrame + 18], [1, 1.08, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1,
+  };
+}
+
+
 export function EpisodeSceneView(props: {
   spec: EpisodeSpec;
   scene: ResolvedScene;
@@ -1679,16 +1710,18 @@ export function EpisodeSceneView(props: {
   const cinematic = spec.look === "cinematic";
   const push = cinematic ? cameraPush(localFrame, scene.endFrame - scene.startFrame, seedFrom(scene.id)) : { scale: 1, x: 0, y: 0 };
   const punch = scene.effects.filter((effect) => effect.type === "punch").reduce((acc, effect) => Math.max(acc, punchScale(globalFrame, effect.atFrame)), 1);
+  // Unless the storyboard directs the crop, photos get a slow push-in so a still never sits frozen.
+  const mediaStyle = scene.media ? mediaFramingStyle(scene.media.kind === "image" && !scene.media.startCrop && !scene.media.endCrop ? { ...scene.media, endCrop: { x: 0, y: 0, scale: 1.08 } } : scene.media, localFrame, scene.endFrame - scene.startFrame) : undefined;
   const pop = scene.effects.filter((effect) => effect.type === "pop").reduce((acc, effect) => acc * popPulse(globalFrame, effect.atFrame), 1);
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", backgroundColor: color(theme, "paper"), fontFamily: FONT }}>
       <div style={{ position: "absolute", inset: 0, transform: `translate(${shake.x + push.x}px, ${shake.y + push.y}px) rotate(${shake.rotate}deg) scale(${punch * push.scale})`, transformOrigin: "50% 42%" }}>
         {scene.media?.src ? (
           scene.media.kind === "image" ? (
-            <Img src={staticFile(scene.media.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1 + 0.08 * Math.min(1, localFrame / Math.max(1, (scene.endFrame - scene.startFrame)))})`, transformOrigin: scene.id.length % 2 === 0 ? "40% 40%" : "60% 55%" }} />
+            <Img src={staticFile(scene.media.src)} style={mediaStyle} />
           ) : (
             <Freeze frame={localFrame}>
-              <OffthreadVideo src={staticFile(scene.media.src)} muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+              <OffthreadVideo src={staticFile(scene.media.src)} muted trimBefore={Math.round((scene.media.trimStartSec ?? 0) * fps)} style={mediaStyle} />
             </Freeze>
           )
         ) : (
@@ -1696,17 +1729,19 @@ export function EpisodeSceneView(props: {
             <SettingBackdrop theme={theme} setting={scene.setting} variant={seedFrom(scene.id)} frame={localFrame} />
           </div>
         )}
+        {(scene.mediaLayers ?? []).map((layer, layerIndex) => layer.src ? <Img key={`${scene.id}:layer:${layerIndex}`} src={staticFile(layer.src)} style={mediaLayerStyle(layer, localFrame, scene.endFrame - scene.startFrame)} /> : null)}
         {scene.media?.src ? (
           <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to bottom, ${color(theme, "paper")}b3 0%, ${color(theme, "paper")}59 40%, ${color(theme, "paper")}b3 100%)` }} />
         ) : null}
         <SceneFraming theme={theme} scene={scene} localFrame={localFrame} />
-        {scene.components.map((component, index) => (
-          <div key={`${scene.id}:${component.type}:${component.slot}`} style={{ position: "absolute", inset: 0, transform: index === 0 ? `scale(${pop})` : undefined, transformOrigin: "50% 45%" }}>
+        {scene.components.map((component, index) => {
+          const actionMotion = shotActionMotion(scene, component.slot, globalFrame);
+          return <div key={`${scene.id}:${component.type}:${component.slot}`} style={{ position: "absolute", inset: 0, opacity: actionMotion.opacity, transform: `scale(${(index === 0 ? pop : 1) * actionMotion.scale})`, transformOrigin: "50% 45%" }}>
             <Slot contentScale={fullContentScale(scene.layout, component.slot, component.type)} box={component.box} slot={component.slot} motion={motionFor({ theme, frame: localFrame, fps, index, seed: `${scene.id}:${component.slot}` })}>
               {renderComponent({ component, theme, scene, spec, localFrame, globalFrame, fps })}
             </Slot>
-          </div>
-        ))}
+          </div>;
+        })}
       </div>
       {cinematic ? <CinematicLayer theme={theme} frame={globalFrame} seedPhase={seedFrom(scene.id)} /> : null}
       {scene.effects.filter((effect) => effect.type === "confetti").map((effect, i) => (

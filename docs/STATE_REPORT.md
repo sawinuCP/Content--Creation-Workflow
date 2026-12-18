@@ -1,6 +1,6 @@
 Generated from docs/MASTER_TRACKER.json. Do not edit by hand.
 Generated on 2026-12-18
-DONE_VERIFIED: 94 / PARTIAL: 25 / NOT_STARTED: 89 / PARKED_API: 16 / BLOCKED_USER: 2 / BLOCKED_AGENT: 0
+DONE_VERIFIED: 94 / PARTIAL: 26 / NOT_STARTED: 89 / PARKED_API: 16 / BLOCKED_USER: 2 / BLOCKED_AGENT: 0
 
 ## Status x Phase (same as REMAINING_WORK.md)
 
@@ -83,8 +83,9 @@ DONE_VERIFIED: 94 / PARTIAL: 25 / NOT_STARTED: 89 / PARKED_API: 16 / BLOCKED_USE
 | 15.18 | PARTIAL | Silent tail (1.2 s) + end fade, tailSec in timing | Unit tests pass; fixture timing regenerated. Rendered-video check of the tail not yet done. |
 | 15.19 | PARTIAL | Pixabay fetcher scripts/pixabay.ts (env key, 24h cache, provenance, --apply to storyboard) + media scrim and Ken Burns in renderer | pixabay.test.ts 5 passed; renderer still with a synthetic local image shows photo behind graphics. Not run against the live API (key not yet used). |
 | 15.20 | PARTIAL | Shot planner: six narrative structures (story, myth, process, compare, evidence, qa) with different layouts/settings/themes/cast for the mock planner | mockIdea.test.ts: 30 benchmark ideas give >=5 structures, >=4 themes, no layout signature >10 times, and all 30 pass spec checks with estimated timing; stills of three structures reviewed. Scripts (spoken lines) are sti… |
+| 15.21 | PARTIAL | Restore the other agent's renderer wiring lost in its merge commit b8c70e3 (ComparisonStage/EvidenceFocus/TimelineReveal/BeforeAfter cases, timed reveal/focus actions, media framing + trim, media layers) on top of full-… | components.tsx re-wired; npm run verify green; stills of ComparisonStage scenes checked in full-screen hero layout (scale 1.12; word-fit fix cardFontSize). Real MP4 render not yet re-run. |
 
-Open rows: 132.
+Open rows: 133.
 
 
 ## Open work
@@ -152,5 +153,6 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 15.18 | PARTIAL | Silent tail (1.2 s) + end fade, tailSec in timing | Unit tests pass; fixture timing regenerated. Rendered-video check of the tail not yet done. |
 | 15.19 | PARTIAL | Pixabay fetcher scripts/pixabay.ts (env key, 24h cache, provenance, --apply to storyboard) + media scrim and Ken Burns in renderer | pixabay.test.ts 5 passed; renderer still with a synthetic local image shows photo behind graphics. Not run against the live API (key not yet used). |
 | 15.20 | PARTIAL | Shot planner: six narrative structures (story, myth, process, compare, evidence, qa) with different layouts/settings/themes/cast for the mock planner | mockIdea.test.ts: 30 benchmark ideas give >=5 structures, >=4 themes, no layout signature >10 times, and all 30 pass spec checks with estimated timing; stills of three structures reviewed. Scripts (spoken lines) are sti… |
+| 15.21 | PARTIAL | Restore the other agent's renderer wiring lost in its merge commit b8c70e3 (ComparisonStage/EvidenceFocus/TimelineReveal/BeforeAfter cases, timed reveal/focus actions, media framing + trim, media layers) on top of full-… | components.tsx re-wired; npm run verify green; stills of ComparisonStage scenes checked in full-screen hero layout (scale 1.12; word-fit fix cardFontSize). Real MP4 render not yet re-run. |
 
-Open rows: 132.
+Open rows: 133.

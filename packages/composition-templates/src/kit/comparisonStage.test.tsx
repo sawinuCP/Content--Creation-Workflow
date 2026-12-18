@@ -26,3 +26,12 @@ describe("ComparisonStage", () => {
     expect(afterCue).not.toBe(beforeCue);
   });
 });
+
+import { cardFontSize } from "./comparisonStage.js";
+describe("cardFontSize", () => {
+  it("shrinks long single words so they never break mid-word", () => {
+    expect(cardFontSize("pay range")).toBeGreaterThan(cardFontSize("total compensation"));
+    expect(cardFontSize("compensation") * 12 * 0.62).toBeLessThanOrEqual(300);
+    expect(cardFontSize("a")).toBe(53);
+  });
+});

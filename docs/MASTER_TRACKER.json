@@ -2111,6 +2111,15 @@
           "owner": "claude",
           "effort": "M",
           "depends_on": ""
+        },
+        {
+          "id": "15.21",
+          "task": "Restore the other agent's renderer wiring lost in its merge commit b8c70e3 (ComparisonStage/EvidenceFocus/TimelineReveal/BeforeAfter cases, timed reveal/focus actions, media framing + trim, media layers) on top of full-screen layouts; mock planner uses ComparisonStage",
+          "status": "PARTIAL",
+          "evidence": "components.tsx re-wired; npm run verify green; stills of ComparisonStage scenes checked in full-screen hero layout (scale 1.12; word-fit fix cardFontSize). Real MP4 render not yet re-run.",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": ""
         }
       ]
     }

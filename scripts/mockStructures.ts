@@ -27,6 +27,7 @@ export function pickStructure(idea: string, hashByte: number): Structure {
 type Scene = EpisodeStoryboard["scenes"][number];
 export interface StructureContext { short: string; focus: [string, string, string]; question: string }
 
+const clip = (t: string): string => (t.length > 40 ? `${t.slice(0, 37).trimEnd()}...` : t);
 const footer = (text: string, sub?: string) => ({ type: "Callout" as const, slot: "footer", props: sub ? { text, sub } : { text } });
 const sting = (short: string) => ({ type: "Sting" as const, slot: "hero", props: { text: short } });
 const cta = (c: StructureContext, cta = "Tell us below") => ({ type: "CtaQuestion" as const, slot: "hero", props: { question: c.question, cta } });
@@ -54,7 +55,7 @@ export function structureScenes(kind: Structure, c: StructureContext): { scenes:
           S(0, "hero", "void", undefined, [{ type: "QuestionCard", slot: "hero", props: { question: `Is it true about ${c.short}?` } }, footer("The claim going around")]),
           S(1, "hero", "void", "zoom", [{ type: "Stamp", slot: "hero", props: { text: "MYTH?", tone: "bad" } }, footer("Check before you share")]),
           S(2, "hero", "graph", "slide", [{ type: "TranslatorSplit", slot: "hero", props: { jargon: "What it says", plain: "What it means" } }, footer("Read the wording")]),
-          S(3, "duo", "graph", "cut", [{ type: "Callout", slot: "top", props: { text: c.focus[1] } }, { type: "Callout", slot: "bottom", props: { text: c.focus[2] } }, footer("Two things to separate")]),
+          S(3, "hero", "graph", "cut", [{ type: "ComparisonStage", slot: "hero", props: { title: "Two things to separate", left: clip(c.focus[1]), right: clip(c.focus[2]), takeaway: "Check both before you decide." } }, footer("Two things to separate")]),
           S(4, "hero", "void", "iris", [{ type: "Stamp", slot: "hero", props: { text: "CHECK IT", tone: "good" } }, footer("Fact beats headline")]),
           S(5, "hero", "void", "silhouette", [cta(c), footer("Your turn", "Comment below")]),
         ],
@@ -78,7 +79,7 @@ export function structureScenes(kind: Structure, c: StructureContext): { scenes:
           S(0, "hero", "city", undefined, [sting(c.short), footer("Two paths, one question")]),
           S(1, "duo", "graph", "slide", [{ type: "Callout", slot: "top", props: { text: c.focus[0], sub: "Path A" } }, { type: "Callout", slot: "bottom", props: { text: c.focus[1], sub: "Path B" } }, footer("Side by side")]),
           S(2, "hero", "graph", "zoom", [{ type: "TranslatorSplit", slot: "hero", props: { jargon: c.focus[1], plain: c.focus[2] } }, footer("Same words, different meaning")]),
-          S(3, "duo", "graph", "cut", [{ type: "QuestionCard", slot: "top", props: { question: "What changes?" } }, { type: "Arrow", slot: "bottom", props: { from: [0.1, 0.8], to: [0.9, 0.2], label: "weigh the tradeoff" } }, footer("Compare, then decide")]),
+          S(3, "hero", "graph", "cut", [{ type: "ComparisonStage", slot: "hero", props: { title: "What changes?", left: clip(c.focus[1]), right: clip(c.focus[2]), takeaway: "Weigh the tradeoff, then decide." } }, footer("What changes?")]),
           S(4, "hero", "office", "iris", [{ type: "ArtifactPop", slot: "hero", props: { kind: "document", title: "Write it down", lines: [c.focus[1], c.focus[2]] } }, footer("Keep uncertainty visible")]),
           S(5, "hero", "graph", "silhouette", [cta(c), footer("Which would you pick?")]),
         ],
@@ -90,7 +91,7 @@ export function structureScenes(kind: Structure, c: StructureContext): { scenes:
           S(0, "hero", "office", undefined, [sting(c.short), footer("Start with the source")]),
           S(1, "hero", "office", "slide", [{ type: "ArtifactPop", slot: "hero", props: { kind: "document", title: "The document", lines: ["Who wrote it?", "When?", "What does it say?"] } }, { type: "SourceCard", slot: "footer", props: { label: "Source", publisher: "TO VERIFY", title: c.short } }]),
           S(2, "hero", "home", "zoom", [{ type: "Checklist", slot: "hero", props: { title: "Check the context", items: [{ text: "Source", done: true }, { text: "Date", done: true }, { text: "Unknowns", done: false }] } }, footer("Fact or opinion?")]),
-          S(3, "duo", "graph", "cut", [{ type: "Callout", slot: "top", props: { text: c.focus[1] } }, { type: "Callout", slot: "bottom", props: { text: c.focus[2] } }, footer("Separate the two")]),
+          S(3, "hero", "graph", "cut", [{ type: "ComparisonStage", slot: "hero", props: { title: "Separate the two", left: clip(c.focus[1]), right: clip(c.focus[2]), takeaway: "Facts first, then opinion." } }, footer("Separate the two")]),
           S(4, "hero", "park", "iris", [{ type: "CommentCard", slot: "hero", props: { author: "@viewer", text: "What can I actually verify?", likes: 0 } }, footer("Ask the question")]),
           S(5, "hero", "pastel", "silhouette", [cta(c), footer("Your turn", "Comment below")]),
         ],
