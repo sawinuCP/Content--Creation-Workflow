@@ -28,6 +28,8 @@
     "spec-checks": "tsx scripts/spec-checks.ts",
     "make": "tsx scripts/make.ts",
     "make:dry": "tsx scripts/make.ts --dry",
+    "make:idea": "tsx scripts/make.ts --dry --idea",
+    "make:idea-stock": "tsx scripts/make.ts --dry --stock --idea",
     "make:g-story": "tsx scripts/make.ts --dry --episode tests/fixtures/episode-g-story",
     "make:e-myth": "tsx scripts/make.ts --dry --episode tests/fixtures/episode-e-myth",
     "make:f-howto": "tsx scripts/make.ts --dry --episode tests/fixtures/episode-f-howto",

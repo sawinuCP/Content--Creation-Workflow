@@ -170,3 +170,6 @@ Do not commit API keys, model weights, generated projects, or voice samples.
 ### Shortcuts (no `--` needed; useful when a shell swallows flags)
 
 `npm run make:dry` (Episode D), `npm run make:g-story`, `npm run make:e-myth`, `npm run make:f-howto`. All run with `--dry`, so no API key is needed.
+
+### Real footage backgrounds (optional)
+Put `PIXABAY_API_KEY=...` in the git-ignored `.env`, then `npm run make:idea-stock "Reading a severance notice"` adds two Pixabay clips (scenes 2 and 4) with the source and licence recorded in the package. Without a key the plain illustrated scenes are used. Single scene: `npx tsx scripts/pixabay.ts --episode <dir> --scene s1 --query "office meeting" --video --apply`.

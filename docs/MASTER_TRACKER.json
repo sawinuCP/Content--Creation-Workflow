@@ -2098,7 +2098,7 @@
           "id": "15.19",
           "task": "Pixabay fetcher scripts/pixabay.ts (env key, 24h cache, provenance, --apply to storyboard) + media scrim and Ken Burns in renderer",
           "status": "PARTIAL",
-          "evidence": "pixabay.test.ts 5 passed; renderer still with a synthetic local image shows photo behind graphics. Not run against the live API (key not yet used).",
+          "evidence": "pixabay.test.ts 5 passed; renderer still with a synthetic local image shows photo behind graphics. Not run against the live API (key not yet used). Live fetch verified on user machine (Prompt 35): scripts/pixabay.ts returned a Pixabay video (#273922) with provenance; file git-ignored; key not printed.",
           "owner": "claude",
           "effort": "M",
           "depends_on": ""
@@ -2124,11 +2124,20 @@
         {
           "id": "15.22",
           "task": "check-frames: margin rule is layout-aware (full-screen safe area) and short caption pages count as present",
-          "status": "PARTIAL",
-          "evidence": "Agent run of make:g-story failed all 21 margin rows because check-frames still used the old 290-1166 px safe zone; fixed in visualChecks/check-frames with unit tests for all 4 episodes. Needs a real make:g-story run to confirm.",
+          "status": "DONE_VERIFIED",
+          "evidence": "Agent Prompt 35 run on user machine: make:g-story, e-myth, f-howto all check-frames RESULT: PASS (21 rows for g-story), QC PASSED, motion-check PASS; 5 mock ideas rendered, all PASS. (Visual quality still needs human review.)",
           "owner": "claude",
           "effort": "S",
           "depends_on": "15.17"
+        },
+        {
+          "id": "15.23",
+          "task": "make --idea ... --stock: fail-soft Pixabay footage for scenes s1 and s3 of a mock idea (npm run make:idea-stock \"idea\")",
+          "status": "PARTIAL",
+          "evidence": "stock.test.ts: fake-fetch download, provenance in storyboard, soft skip without key. Not yet rendered with real footage; legibility over footage needs human review.",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": "15.19"
         }
       ]
     }
