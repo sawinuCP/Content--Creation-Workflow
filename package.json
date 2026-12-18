@@ -36,7 +36,8 @@
     "secrets-scan": "tsx scripts/secrets-scan.ts",
     "claims-page": "tsx scripts/claims-page.ts",
     "which-video": "tsx scripts/which-video.ts",
-    "motion-check": "tsx scripts/motion-check.ts"
+    "motion-check": "tsx scripts/motion-check.ts",
+    "pixabay": "tsx scripts/pixabay.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
