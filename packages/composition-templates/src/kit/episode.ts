@@ -26,6 +26,10 @@ export const EPISODE_COMPONENT_NAMES = [
   "CoffeeMug",
   "StatCompare",
   "Callout",
+  "ComparisonStage",
+  "EvidenceFocus",
+  "TimelineReveal",
+  "BeforeAfter",
   "CtaQuestion",
   "Character",
   "QuestionCard",
@@ -121,13 +125,52 @@ export interface EpisodeMedia {
   source: string;
   license: string;
   attribution?: string;
+  /** Source in-point for a video. The selected interval must still cover the whole scene. */
+  trimStartSec?: number;
+  /** Normalized position of the important subject within the source. */
+  focalPoint?: { x: number; y: number };
+  /** Camera offsets are fractions of the portrait frame; scale starts at 1. */
+  startCrop?: { x: number; y: number; scale: number };
+  endCrop?: { x: number; y: number; scale: number };
   src?: string;
+}
+
+/** A transparent portrait image placed above the base media or setting and below the kit graphics. */
+export interface EpisodeMediaLayer {
+  kind: "image";
+  file: string;
+  source: string;
+  license: string;
+  attribution?: string;
+  opacity?: number;
+  /** x/y are fractions of the portrait frame; individual layers may move independently. */
+  startTransform?: { x: number; y: number; scale: number };
+  endTransform?: { x: number; y: number; scale: number };
+  src?: string;
+}
+
+/** A script-timed visual change. target is a scene slot, or a named part of a supported component. */
+export interface EpisodeShotAction {
+  kind: "reveal" | "focus";
+  target: string;
+  /** Global index in TimingData.words, matching soundCues and effects. */
+  wordIndex: number;
+}
+
+export interface ResolvedShotAction extends EpisodeShotAction {
+  atFrame: number;
 }
 
 export interface EpisodeSceneDef {
   id: string;
   layout: EpisodeLayoutId;
   beatId: string;
+  /** Claim IDs supporting numeric values displayed in this scene. */
+  claimIds?: string[];
+  /** Editorial direction for human review; never rendered as a claim. */
+  shotPurpose?: string;
+  subject?: string;
+  actions?: EpisodeShotAction[];
   /** Background. Default "office". */
   setting?: SettingId;
   /** How this scene comes in. Default "cut". */
@@ -137,6 +180,8 @@ export interface EpisodeSceneDef {
   components: EpisodeComponentDef[];
   /** Real footage or photography behind the scene's graphic overlays. */
   media?: EpisodeMedia;
+  /** Ordered back-to-front transparent PNG/WebP overlays. */
+  mediaLayers?: EpisodeMediaLayer[];
   soundCues: SoundCue[];
   /** Optional one-off effects (confetti burst, camera shake, emphasis pop). */
   effects?: EpisodeEffectDef[];
@@ -200,10 +245,14 @@ export interface ResolvedCue extends SoundCue {
 export interface ResolvedScene {
   id: string;
   layout: EpisodeLayoutId;
+  claimIds: string[];
   setting: SettingId;
   transition: TransitionId;
   framing: FramingId;
   beatId: string;
+  shotPurpose?: string;
+  subject?: string;
+  actions: ResolvedShotAction[];
   kind: ScriptBeat["kind"];
   startSec: number;
   endSec: number;
@@ -212,6 +261,7 @@ export interface ResolvedScene {
   caption: string;
   components: ResolvedComponent[];
   media?: EpisodeMedia;
+  mediaLayers: EpisodeMediaLayer[];
   soundCues: ResolvedCue[];
   effects: ResolvedEffect[];
   words: TimingWord[];
@@ -298,6 +348,11 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
   }
   const seen = new Set<string>();
   for (const scene of storyboard.scenes) {
+    assert(scene.claimIds === undefined || (Array.isArray(scene.claimIds) && scene.claimIds.every((id) => typeof id === "string" && id.trim().length > 0) && new Set(scene.claimIds).size === scene.claimIds.length), `scene ${scene.id} claimIds must be unique nonempty IDs`);
+    for (const field of ["shotPurpose", "subject"] as const) {
+      const value = scene[field];
+      assert(value === undefined || (typeof value === "string" && value.trim().length > 0 && value.length <= 180), `scene ${scene.id} ${field} must be 1-180 characters`);
+    }
     if (scene.media) {
       const media = scene.media;
       assert(media.kind === "image" || media.kind === "video", `scene ${scene.id} has unknown media kind`);
@@ -305,6 +360,27 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
       const extension = media.file.toLowerCase().split(".").pop();
       assert(media.kind === "image" ? ["png", "jpg", "jpeg", "webp"].includes(extension ?? "") : ["mp4", "mov", "webm"].includes(extension ?? ""), `scene ${scene.id} media file type does not match ${media.kind}`);
       assert(media.source.trim().length > 0 && media.license.trim().length > 0, `scene ${scene.id} media needs source and license`);
+      assert(media.trimStartSec === undefined || (media.kind === "video" && Number.isFinite(media.trimStartSec) && media.trimStartSec >= 0), `scene ${scene.id} media trimStartSec needs a non-negative video offset`);
+      if (media.focalPoint) {
+        assert([media.focalPoint.x, media.focalPoint.y].every((value) => Number.isFinite(value) && value >= 0 && value <= 1), `scene ${scene.id} media focalPoint must be within 0-1`);
+      }
+      for (const crop of [media.startCrop, media.endCrop]) {
+        if (!crop) continue;
+        assert(Number.isFinite(crop.scale) && crop.scale >= 1 && crop.scale <= 2 && [crop.x, crop.y].every((value) => Number.isFinite(value) && value >= -0.35 && value <= 0.35), `scene ${scene.id} media crop is outside the safe range`);
+        const focus = media.focalPoint ?? { x: 0.5, y: 0.5 };
+        const epsilon = 1e-6;
+        assert(crop.x >= -(crop.scale - 1) * (1 - focus.x) - epsilon && crop.x <= (crop.scale - 1) * focus.x + epsilon && crop.y >= -(crop.scale - 1) * (1 - focus.y) - epsilon && crop.y <= (crop.scale - 1) * focus.y + epsilon, `scene ${scene.id} media crop would reveal a frame edge`);
+      }
+    }
+    assert((scene.mediaLayers ?? []).length <= 3, `scene ${scene.id} supports at most three media layers`);
+    for (const layer of scene.mediaLayers ?? []) {
+      assert(layer.kind === "image" && /^media\/[A-Za-z0-9][A-Za-z0-9._/-]*\.(png|webp)$/i.test(layer.file) && !layer.file.split("/").includes(".."), `scene ${scene.id} media layer must be a local PNG/WebP under media/`);
+      assert(typeof layer.source === "string" && layer.source.trim().length > 0 && typeof layer.license === "string" && layer.license.trim().length > 0, `scene ${scene.id} media layer needs source and license`);
+      assert(layer.opacity === undefined || (Number.isFinite(layer.opacity) && layer.opacity > 0 && layer.opacity <= 1), `scene ${scene.id} media layer opacity must be within (0,1]`);
+      for (const transform of [layer.startTransform, layer.endTransform]) {
+        if (!transform) continue;
+        assert(Number.isFinite(transform.scale) && transform.scale >= 0.8 && transform.scale <= 1.3 && [transform.x, transform.y].every((value) => Number.isFinite(value) && value >= -0.15 && value <= 0.15), `scene ${scene.id} media layer transform is outside the safe range`);
+      }
     }
     for (const component of scene.components) {
       if (component.type !== "Character") continue;
@@ -333,9 +409,59 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
         (EPISODE_COMPONENT_NAMES as readonly string[]).includes(component.type),
         `scene ${scene.id} uses unknown component ${component.type}`,
       );
+      if (component.type === "ComparisonStage") {
+        for (const field of ["title", "left", "right", "takeaway"] as const) {
+          const value = component.props[field];
+          const limit = field === "left" || field === "right" ? 40 : 90;
+          assert(typeof value === "string" && value.trim().length > 0 && value.length <= limit, `scene ${scene.id} ComparisonStage needs ${field} (1-${limit} characters)`);
+        }
+        const source = component.props.source;
+        assert(source === undefined || (typeof source === "string" && source.length <= 100), `scene ${scene.id} ComparisonStage source is too long`);
+      }
+      if (component.type === "EvidenceFocus") {
+        for (const field of ["title", "excerpt", "highlight", "source"] as const) {
+          const value = component.props[field];
+          const limit = field === "excerpt" ? 220 : field === "highlight" ? 80 : 100;
+          assert(typeof value === "string" && value.trim().length > 0 && value.length <= limit, `scene ${scene.id} EvidenceFocus needs ${field} (1-${limit} characters)`);
+        }
+        assert((component.props.excerpt as string).toLocaleLowerCase().includes((component.props.highlight as string).toLocaleLowerCase()), `scene ${scene.id} EvidenceFocus highlight must occur in excerpt`);
+      }
+      if (component.type === "TimelineReveal") {
+        assert(typeof component.props.title === "string" && component.props.title.trim().length > 0 && component.props.title.length <= 90, `scene ${scene.id} TimelineReveal needs a short title`);
+        const items = component.props.items;
+        assert(Array.isArray(items) && items.length >= 2 && items.length <= 4, `scene ${scene.id} TimelineReveal needs 2-4 items`);
+        for (const item of items) {
+          assert(item && typeof item.label === "string" && item.label.trim().length > 0 && item.label.length <= 36 && typeof item.detail === "string" && item.detail.trim().length > 0 && item.detail.length <= 75, `scene ${scene.id} TimelineReveal has an invalid item`);
+        }
+      }
+      if (component.type === "BeforeAfter") {
+        for (const field of ["title", "label", "before", "after"] as const) {
+          const value = component.props[field];
+          const limit = field === "label" ? 40 : 90;
+          assert(typeof value === "string" && value.trim().length > 0 && value.length <= limit, `scene ${scene.id} BeforeAfter needs ${field} (1-${limit} characters)`);
+        }
+        assert(component.props.source === undefined || (typeof component.props.source === "string" && component.props.source.length <= 100), `scene ${scene.id} BeforeAfter source is too long`);
+      }
       assert(!slots.has(component.slot), `scene ${scene.id} reuses slot ${component.slot}`);
       slots.add(component.slot);
       types.add(component.type);
+    }
+    const actionKeys = new Set<string>();
+    for (const action of scene.actions ?? []) {
+      assert(action.kind === "reveal" || action.kind === "focus", `scene ${scene.id} has unknown shot action ${action.kind}`);
+      assert(Number.isInteger(action.wordIndex) && action.wordIndex >= 0, `scene ${scene.id} has invalid action wordIndex`);
+      const [slot, part, extra] = action.target.split(".");
+      const component = scene.components.find((item) => item.slot === slot);
+      assert(component && !extra, `scene ${scene.id} action target ${action.target} has no component slot`);
+      const supportedParts = component.type === "ComparisonStage" ? ["left", "right", "takeaway"] : component.type === "EvidenceFocus" ? ["highlight"] : component.type === "BeforeAfter" ? ["after"] : component.type === "TimelineReveal" ? ["step1", "step2", "step3", "step4"] : [];
+      assert(part === undefined || (action.kind === "reveal" && supportedParts.includes(part)), `scene ${scene.id} action target ${action.target} is unsupported`);
+      if (part?.startsWith("step")) {
+        const items = component.props.items;
+        assert(Array.isArray(items) && Number(part.slice(4)) <= items.length, `scene ${scene.id} action target ${action.target} has no timeline step`);
+      }
+      const key = `${action.kind}:${action.target}`;
+      assert(!actionKeys.has(key), `scene ${scene.id} repeats action ${key}`);
+      actionKeys.add(key);
     }
     for (const type of required) {
       assert(types.has(type), `scene ${scene.id} (${scene.layout}) is missing ${type}`);
@@ -409,6 +535,12 @@ export function buildEpisodeSpec(
     }
 
     const startFrame = sceneIndex === 0 ? 0 : Math.round(startSec * fps);
+    const actions: ResolvedShotAction[] = (scene.actions ?? []).map((action) => {
+      const target = timing.words[action.wordIndex];
+      assert(target, `scene ${scene.id} action wordIndex ${action.wordIndex} is out of range`);
+      assert(target.startSec >= startSec - 1e-6 && target.endSec <= endSec + 1e-6, `scene ${scene.id} action wordIndex ${action.wordIndex} ("${target.word}") is outside the scene`);
+      return { ...action, atFrame: Math.round(target.startSec * fps) };
+    });
     const effects: ResolvedEffect[] = (scene.effects ?? []).map((effect) => {
       if (effect.wordIndex === undefined) return { type: effect.type, atFrame: startFrame + Math.round(fps * 0.3) };
       const target = timing.words[effect.wordIndex];
@@ -422,10 +554,14 @@ export function buildEpisodeSpec(
     scenes.push({
       id: scene.id,
       layout: scene.layout,
+      claimIds: scene.claimIds ?? [],
       setting: scene.setting ?? "office",
       transition: scene.transition ?? "cut",
       framing: scene.framing ?? "none",
       beatId: beat.id,
+      shotPurpose: scene.shotPurpose,
+      subject: scene.subject,
+      actions,
       kind: beat.kind,
       startSec,
       endSec,
@@ -434,6 +570,7 @@ export function buildEpisodeSpec(
       caption: beat.onScreenText,
       components,
       media: scene.media,
+      mediaLayers: scene.mediaLayers ?? [],
       effects,
       soundCues: scene.soundCues.map((cue) => ({
         ...cue,

@@ -81,7 +81,7 @@ export function episodeInputsHash(root: string, episodeDir: string, theme: strin
     timing: fixtures.timing,
   }));
   h.update("\0");
-  h.update(mediaContentHash(path.resolve(root, episodeDir), fixtures.storyboard.scenes.flatMap((scene) => scene.media ? [scene.media.file] : [])));
+  h.update(mediaContentHash(path.resolve(root, episodeDir), fixtures.storyboard.scenes.flatMap((scene) => [scene.media?.file, ...(scene.mediaLayers ?? []).map((layer) => layer.file)].filter((file): file is string => Boolean(file)))));
   h.update("\0");
   hashFile(h, "theme", path.join(root, "config", "themes", `${theme}.json`));
   const audio = episodeAudioDir(root, fixtures.script.episodeId);

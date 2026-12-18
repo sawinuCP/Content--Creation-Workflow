@@ -22,6 +22,7 @@ import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/e
 import { topicFamily, writeMockIdea } from "./mockIdea.js";
 import { episodeAudioDir } from "./audioSnapshot.js";
 import { acquireWorkflowLock } from "./workflowLock.js";
+import { auditVisualClaims } from "./visualClaims.js";
 import {
   DEFAULT_QC_LIMITS, evaluateQc, parseEbur128, parseFraction, sha256, srtFromPages, transcriptFromBeats, type ProbeFacts,
 } from "./makeLib.js";
@@ -122,6 +123,8 @@ async function main() {
   const ledger = JSON.parse(readFileSync(path.join(episodeDir, "claims.json"), "utf8")) as ClaimLedger;
   const beats = fx.script.beats as Array<{ spokenText: string }>;
   const spoken = beats.map((b) => b.spokenText).join(" ");
+  const visualFindings = auditVisualClaims(fx.script, fx.storyboard, ledger);
+  if (visualFindings.length) fail("visible numbers are not bound to approved claims", visualFindings.map((item) => ({ severity: "error", code: "VISUAL_CLAIM", message: `${item.sceneId}: ${item.message}` }) as RiskFinding));
 
   // 1. Gate 0 (dry: a fixture approval is written and clearly labelled)
   const gate = await stage("gate 0 (claims)", async () => {
@@ -204,9 +207,12 @@ async function main() {
   const narration = path.join(episodeAudioDir(root, episodeId), "narration.wav");
   assets.push({ id: "narration", kind: "generated", path: path.relative(root, narration).replace(/\\/g, "/"), sha256: existsSync(narration) ? sha256(readFileSync(narration)) : "missing", source: "Kokoro-82M via kokoro-onnx (voice af_sarah)", license: "Apache-2.0 model; synthetic voice disclosed", retrievedAt: now });
   for (const scene of fx.storyboard.scenes) {
-    if (!scene.media) continue;
-    const file = path.join(episodeDir, ...scene.media.file.split("/"));
-    assets.push({ id: `scene-media-${scene.id}`, kind: scene.media.kind, path: path.relative(root, file).replace(/\\/g, "/"), sha256: sha256(readFileSync(file)), source: scene.media.source, license: scene.media.license, retrievedAt: now, ...(scene.media.attribution ? { attribution: scene.media.attribution } : {}) });
+    const sceneMedia = scene.media ? [{ media: scene.media, id: `scene-media-${scene.id}` }] : [];
+    const layers = (scene.mediaLayers ?? []).map((media, index) => ({ media, id: `scene-media-${scene.id}-layer-${index}` }));
+    for (const { media, id } of [...sceneMedia, ...layers]) {
+      const file = path.join(episodeDir, ...media.file.split("/"));
+      assets.push({ id, kind: media.kind, path: path.relative(root, file).replace(/\\/g, "/"), sha256: sha256(readFileSync(file)), source: media.source, license: media.license, retrievedAt: now, ...(media.attribution ? { attribution: media.attribution } : {}) });
+    }
   }
 
   // 7. Package

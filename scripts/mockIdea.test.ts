@@ -16,6 +16,7 @@ describe("mock idea planner", () => {
       validateStoryboard(storyboard);
       expect(buildNarrationInput(script, []).sentences.length).toBeGreaterThanOrEqual(6);
       expect(script.beats.length).toBe(storyboard.scenes.length);
+      expect(storyboard.scenes[3].components[0].type).toBe("ComparisonStage");
       expect(script.fixture).toBe(true);
       expect(claims.fixture).toBe(true);
       ids.add(script.episodeId);

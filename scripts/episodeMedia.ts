@@ -35,19 +35,31 @@ export function stageEpisodeMedia(spec: EpisodeSpec, episodeDir: string, renderD
   rmSync(mediaDir, { recursive: true, force: true });
   mkdirSync(mediaDir, { recursive: true });
   for (const [index, scene] of spec.scenes.entries()) {
-    if (!scene.media) continue;
-    const source = mediaSourcePath(episodeDir, scene.media.file);
-    if (statSync(source).size > 250 * 1024 * 1024) throw new Error(`Episode media exceeds 250 MB: ${scene.media.file}`);
-    if (scene.media.kind === "video") {
+    const stage = (media: NonNullable<typeof scene.media>, name: string, layer: boolean): void => {
+      const source = mediaSourcePath(episodeDir, media.file);
+      if (statSync(source).size > 250 * 1024 * 1024) throw new Error(`Episode media exceeds 250 MB: ${media.file}`);
+      if (layer) {
+        const probe = spawnSync(ffprobe, ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,pix_fmt", "-of", "json", source], { encoding: "utf8" });
+        const stream = probe.status === 0 ? (JSON.parse(probe.stdout || "{}") as { streams?: Array<{ width?: number; height?: number; pix_fmt?: string }> }).streams?.[0] : undefined;
+        const { width, height, pix_fmt: pixelFormat } = stream ?? {};
+        if (probe.status !== 0 || !Number.isFinite(width) || !Number.isFinite(height) || width < 540 || height < 960 || Math.abs(width / height - 9 / 16) > 0.01) {
+          throw new Error(`Episode media layer ${media.file} must be a portrait 9:16 image at least 540x960`);
+        }
+        if (!pixelFormat || !/^(?:rgba|bgra|argb|abgr|yuva\w*|gbrap\w*|ya\d+)$/.test(pixelFormat)) throw new Error(`Episode media layer ${media.file} needs an alpha channel`);
+      }
+      if (media.kind === "video") {
       const probe = spawnSync(ffprobe, ["-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", source], { encoding: "utf8" });
       const duration = Number(probe.stdout?.trim());
-      if (probe.status !== 0 || !Number.isFinite(duration) || duration + 0.05 < scene.endSec - scene.startSec) {
-        throw new Error(`Episode video ${scene.media.file} must cover scene ${scene.id} (${(scene.endSec - scene.startSec).toFixed(2)} s)`);
+      const needed = (media.trimStartSec ?? 0) + scene.endSec - scene.startSec;
+      if (probe.status !== 0 || !Number.isFinite(duration) || duration + 0.05 < needed) {
+        throw new Error(`Episode video ${media.file} must cover selected interval for scene ${scene.id} (through ${needed.toFixed(2)} s)`);
       }
-    }
-    const extension = path.extname(source).toLowerCase();
-    const name = `scene-${index}${extension}`;
-    copyFileSync(source, path.join(mediaDir, name));
-    scene.media.src = `episode-media/${name}`;
+      }
+      const filename = `${name}${path.extname(source).toLowerCase()}`;
+      copyFileSync(source, path.join(mediaDir, filename));
+      media.src = `episode-media/${filename}`;
+    };
+    if (scene.media) stage(scene.media, `scene-${index}`, false);
+    for (const [layerIndex, layer] of (scene.mediaLayers ?? []).entries()) stage(layer, `scene-${index}-layer-${layerIndex}`, true);
   }
 }

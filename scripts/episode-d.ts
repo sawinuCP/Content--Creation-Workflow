@@ -14,6 +14,7 @@ import { snapshotEpisodeAudio } from "./audioSnapshot.js";
 import { acquireWorkflowLock } from "./workflowLock.js";
 import { audioIsAudible, parseVolumeDetect } from "./audioProbe.js";
 import { parseEbur128 } from "./makeLib.js";
+import { auditVisualClaims } from "./visualClaims.js";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -201,6 +202,8 @@ function main(): void {
 
   const runId = new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14);
   const prepared = loadEpisodeFixtures(root, options.episodeDir);
+  const visualFindings = auditVisualClaims(prepared.script, prepared.storyboard, prepared.claims as Parameters<typeof auditVisualClaims>[2]);
+  if (visualFindings.length) throw new Error(`Visible-number claim audit failed: ${visualFindings.map((item) => `${item.sceneId}: ${item.message}`).join("; ")}`);
   const audio = snapshotEpisodeAudio(root, prepared.script.episodeId, spokenSha256(prepared.script));
   const { spec, timingSource } = buildSpec(options, audio.narration);
   stageEpisodeMedia(spec, options.episodeDir, path.join(out, `docker-render-${options.theme}`), process.env.FFPROBE_PATH ?? "ffprobe");

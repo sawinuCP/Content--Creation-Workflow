@@ -6,6 +6,8 @@ Source of truth: `SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md`.
 
 ## Make one video (offline fixture run)
 
+**Supplying a complete script to a coding agent:** follow the [full-script-to-MP4 agent guide](docs/full-script-to-mp4-agent-guide.md). The agent first creates a [reviewable script brief](docs/templates/video-script-brief.md) for your approval, then prepares the Episode D inputs, preview, render and QC. The `decoder` and `job_check` guards now allow up to 60 seconds; a full 55–60 second episode still needs measured narration and final-MP4 review.
+
 Nothing here publishes anything. Output stays on your disk.
 
 **Prerequisites:** Node 20+, Python 3.11+, Docker Desktop, ffmpeg and ffprobe on PATH.
@@ -31,6 +33,8 @@ npm run make -- --dry
 **Where things land:** `out/final-episode-d.mp4`, the package in `out/runs/episode-d-fixture/output/`, stills for review in `review/index.html` (`npm run review-pack`).
 
 **Mock idea path (no AI key):** `npm run make -- --dry --idea "How to compare job offers" --plan-only` writes an editable draft under `out/mock-episodes/`. Remove `--plan-only` to synthesize narration and render a local, watermarked MP4. The rule-based draft prioritizes US jobs, pay, layoffs and AI, with a general structure for other topics. It is a test scaffold, not factual research or an AI-written script, and its package is marked `doNotPublish`.
+
+**Advanced Remotion shots:** The Episode D storyboard accepts optional `shotPurpose`, `subject`, phrase-timed `actions`, and local-media trim/crop controls. The kit includes `ComparisonStage`, `EvidenceFocus`, `TimelineReveal`, and `BeforeAfter`. See the [agent guide](docs/full-script-to-mp4-agent-guide.md) and [implementation progress](docs/advanced-remotion-implementation-progress.md). After rendering an episode, use `npm run audit-cuts -- --video <mp4> --spec <episode-spec.json>` for decoded boundary stills and `npm run episode-review -- --video <mp4> --spec <episode-spec.json>` for a beat-seekable review page. `npm run serve-review -- out` serves the local review page with video seeking support.
 
 For human review, add `--require-claim-approval` and put `claim-approval.json` beside the draft's `claims.json`. It needs the current `claimLedgerSha256`, `approvedBy`, `approvedAt`, and a decision for each claim; the command prints the required hash if the file is missing. Add `--require-preview-approval` to stop after rendering until you watch the MP4 and create `preview-approval.json` beside the draft with `approved: true`, the printed `videoSha256`, and `reviewedBy`. Resume packaging with `--skip-render` and the same approval flags. The ordinary `--dry` route still uses fixture approvals for automated testing.
 
@@ -65,7 +69,7 @@ idea → claims draft → human gate 0 (claim ledger approved)
   → preview gate → final render → QC → local PACKAGED folder
 ```
 
-- Three formats: `decoder` (35–55 s), `job_check` (35–55 s), `translator` (15–30 s).
+- Three formats: `decoder` (35–60 s), `job_check` (35–60 s), `translator` (15–30 s).
   The same format never runs three episodes in a row.
 - Claim ledger + gate 0: every number is a claim with a source, and a human records
   approve / rephrase / remove before scripting. Editing the ledger invalidates the gate.

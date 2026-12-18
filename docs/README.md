@@ -10,6 +10,8 @@
 | [STATE_REPORT.json](STATE_REPORT.json) |  |
 | [STATE_REPORT.md](STATE_REPORT.md) | Generated from docs/MASTER_TRACKER.json. Do not edit by hand. |
 | [animation-language.md](animation-language.md) | All values below are **default tunable values** in `config/animation.json`. The artist may adjust timing, easi |
+| [advanced-remotion-shot-research.md](advanced-remotion-shot-research.md) | Research-backed shot system and implementation order for stronger Remotion videos. |
+| [advanced-remotion-implementation-progress.md](advanced-remotion-implementation-progress.md) | Verified implementation status and remaining visual pilots. |
 | [benchmarks.md](benchmarks.md) | Measured on the development laptop unless a row says otherwise. Re-run after any renderer or |
 | [cost.md](cost.md) | Date: 2026-12-12 |
 | [guard-map.md](guard-map.md) | For each of the 11 deterministic guards in `packages/shorts-v3/src/guards.ts`, the exact state or function whe |

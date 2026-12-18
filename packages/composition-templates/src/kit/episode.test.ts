@@ -85,6 +85,68 @@ describe("episode D fixtures", () => {
     expect(() => validateStoryboard(storyboard)).toThrow(/source and license/);
   });
 
+  it("validates media trim and camera crop values", () => {
+    const { storyboard } = loadEpisodeFixtures();
+    const scene = storyboard.scenes[0];
+    scene.media = { kind: "video", file: "media/office.mp4", source: "Creator", license: "Owned", trimStartSec: 1, focalPoint: { x: 0.7, y: 0.4 }, endCrop: { x: -0.03, y: 0.02, scale: 1.15 } };
+    expect(() => validateStoryboard(storyboard)).not.toThrow();
+    scene.media.trimStartSec = -1;
+    expect(() => validateStoryboard(storyboard)).toThrow(/trimStartSec/);
+    scene.media.trimStartSec = 1;
+    scene.media.focalPoint = { x: 1.2, y: 0.4 };
+    expect(() => validateStoryboard(storyboard)).toThrow(/focalPoint/);
+    scene.media.focalPoint = { x: 0.7, y: 0.4 };
+    scene.media.endCrop = { x: 0, y: 0, scale: 3 };
+    expect(() => validateStoryboard(storyboard)).toThrow(/crop/);
+    scene.media.endCrop = { x: -0.2, y: 0, scale: 1.15 };
+    expect(() => validateStoryboard(storyboard)).toThrow(/frame edge/);
+  });
+
+  it("accepts credited transparent layers and rejects unsafe layer definitions", () => {
+    const { storyboard } = loadEpisodeFixtures();
+    const scene = storyboard.scenes[0];
+    scene.mediaLayers = [{ kind: "image", file: "media/foreground.png", source: "Creator", license: "Owned", startTransform: { x: 0, y: 0, scale: 1 }, endTransform: { x: 0.03, y: -0.02, scale: 1.08 } }];
+    expect(() => validateStoryboard(storyboard)).not.toThrow();
+    scene.mediaLayers[0].file = "media/../foreground.png";
+    expect(() => validateStoryboard(storyboard)).toThrow(/local PNG\/WebP/);
+    scene.mediaLayers[0].file = "media/foreground.png";
+    scene.mediaLayers[0].opacity = 1.5;
+    expect(() => validateStoryboard(storyboard)).toThrow(/opacity/);
+    scene.mediaLayers[0].opacity = 1;
+    scene.mediaLayers[0].endTransform = { x: 0.5, y: 0, scale: 1 };
+    expect(() => validateStoryboard(storyboard)).toThrow(/transform/);
+  });
+
+  it("resolves visual actions to words in their own scene", () => {
+    const { script, storyboard, timing } = loadEpisodeFixtures();
+    const slot = storyboard.scenes[0].components[0].slot;
+    storyboard.scenes[0].shotPurpose = "Reveal the documented number as it is spoken";
+    storyboard.scenes[0].actions = [{ kind: "reveal", target: slot, wordIndex: 0 }];
+    const spec = buildEpisodeSpec(script, storyboard, timing, paperOffice as KitTheme);
+    expect(spec.scenes[0].actions[0].atFrame).toBe(Math.round(timing.words[0].startSec * script.fps));
+    expect(spec.scenes[0].shotPurpose).toBe(storyboard.scenes[0].shotPurpose);
+    storyboard.scenes[0].actions[0].wordIndex = timing.words.length - 1;
+    expect(() => buildEpisodeSpec(script, storyboard, timing, paperOffice as KitTheme)).toThrow(/outside the scene/);
+    storyboard.scenes[0].actions[0].target = "missing";
+    expect(() => validateStoryboard(storyboard)).toThrow(/no component slot/);
+  });
+
+  it("validates editorial shot content and named action parts", () => {
+    const { storyboard } = loadEpisodeFixtures();
+    const scene = storyboard.scenes[0];
+    scene.layout = "hero";
+    scene.components = [{ type: "EvidenceFocus", slot: "hero", props: { title: "Read the notice", excerpt: "Benefits end Friday.", highlight: "Friday", source: "Creator notice" } }];
+    scene.actions = [{ kind: "reveal", target: "hero.highlight", wordIndex: 0 }];
+    expect(() => validateStoryboard(storyboard)).not.toThrow();
+    scene.components[0].props.highlight = "Monday";
+    expect(() => validateStoryboard(storyboard)).toThrow(/must occur in excerpt/);
+    scene.components[0] = { type: "TimelineReveal", slot: "hero", props: { title: "Steps", items: [{ label: "One", detail: "Read" }, { label: "Two", detail: "Ask" }] } };
+    scene.actions = [{ kind: "reveal", target: "hero.step2", wordIndex: 0 }];
+    expect(() => validateStoryboard(storyboard)).not.toThrow();
+    scene.actions[0].target = "hero.step3";
+    expect(() => validateStoryboard(storyboard)).toThrow(/no timeline step/);
+  });
+
   it("builds seven scene ranges that sum to the narration length", () => {
     const { script, storyboard, timing } = loadEpisodeFixtures();
     const spec = buildEpisodeSpec(script, storyboard, timing, paperOffice as KitTheme);

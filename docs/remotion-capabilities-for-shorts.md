@@ -2,6 +2,8 @@
 
 Research date: 2026-12-18. Scope: capabilities relevant to this repository's 9:16, narration-led MP4s. This is a research catalog, not a claim that every feature should appear in every short. The Docker renderer pins Remotion **4.0.548**; check the documented minimum version and render cost before adopting a newer API. No AI key or new generative model is assumed.
 
+For a repo-specific architecture, shot schema and adoption order, see [Advanced Remotion shots](advanced-remotion-shot-research.md).
+
 ## What Remotion can and cannot supply
 
 Remotion is a frame-addressable React composition and rendering system. It can time, animate, layer, mask, color, and export imagery and audio; it can make a supplied shot feel more cinematic. It cannot infer the right shot from an arbitrary script, provide licensed footage, or turn the current SVG character rig into a photorealistic performance. Those are content and asset decisions. [Remotion's video guide](https://www.remotion.dev/docs/videos/), [parameterized videos](https://www.remotion.dev/docs/parameterized-rendering).
