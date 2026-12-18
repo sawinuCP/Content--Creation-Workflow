@@ -66,6 +66,13 @@ function motionFor(props: { theme: KitTheme; frame: number; fps: number; index: 
   return enterMotion(Math.max(0, props.frame - start), props.fps, seedFrom(props.seed));
 }
 
+/** Full-screen layouts hand big boxes to components, so they are drawn at 1/k size and scaled up. The lone hero gets the most. */
+function fullContentScale(layout: string, slot: string, type: string): number {
+  if (!isFullLayout(layout as never) || type === "Character") return 1;
+  if (slot === "footer") return 1.3;
+  return layout === "hero" ? 1.6 : 1.4;
+}
+
 function Slot(props: { box: EpisodeBox; motion: EnterMotion; children: React.ReactNode; slot?: string; contentScale?: number }) {
   const { box, motion } = props;
   const k = props.contentScale ?? 1;
@@ -1692,7 +1699,7 @@ export function EpisodeSceneView(props: {
         <SceneFraming theme={theme} scene={scene} localFrame={localFrame} />
         {scene.components.map((component, index) => (
           <div key={`${scene.id}:${component.type}:${component.slot}`} style={{ position: "absolute", inset: 0, transform: index === 0 ? `scale(${pop})` : undefined, transformOrigin: "50% 45%" }}>
-            <Slot contentScale={isFullLayout(scene.layout) && component.type !== "Character" ? 1.3 : 1} box={component.box} slot={component.slot} motion={motionFor({ theme, frame: localFrame, fps, index, seed: `${scene.id}:${component.slot}` })}>
+            <Slot contentScale={fullContentScale(scene.layout, component.slot, component.type)} box={component.box} slot={component.slot} motion={motionFor({ theme, frame: localFrame, fps, index, seed: `${scene.id}:${component.slot}` })}>
               {renderComponent({ component, theme, scene, spec, localFrame, globalFrame, fps })}
             </Slot>
           </div>
