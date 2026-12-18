@@ -25,7 +25,25 @@ export interface EpisodeSlotDef {
   y: number;
   width: number;
   height: number;
+  /** Full-screen layouts give top/bottom as canvas pixels (y and height are then ignored). */
+  topPx?: number;
+  bottomPx?: number;
 }
+
+/**
+ * Full-screen layouts use the whole 1080x1920 canvas: content above the caption band,
+ * a footer strip below it, and (hero-side) a large character whose legs pass behind the captions.
+ * The D layouts keep the older "content above captions only" arrangement.
+ */
+export const FULL_LAYOUT_IDS: EpisodeLayoutId[] = ["hero", "duo", "hero-side"];
+export const isFullLayout = (layout: string): boolean => (FULL_LAYOUT_IDS as string[]).includes(layout);
+/** The scene art is moved down by this much for full layouts so the floor sits near the bottom of the frame. */
+export const FULL_FLOOR_SHIFT = 520;
+/** Content in full layouts starts below the platform's top UI. */
+export const FULL_TOP_PX = 160;
+/** Footer strip sits under the caption band and above the platform's bottom UI. */
+export const FOOTER_TOP_PX = 1540;
+export const FOOTER_BOTTOM_PX = 1790;
 
 export const EPISODE_LAYOUT_IDS: EpisodeLayoutId[] = [
   "hook-number",
@@ -82,16 +100,18 @@ export const EPISODE_LAYOUTS: Record<EpisodeLayoutId, Record<string, EpisodeSlot
   },
   // Generic layouts: no character is required. "hero" is one big piece; "duo" stacks two; "hero-side" has an optional character.
   hero: {
-    hero: { x: 0, y: 0.1, width: 1, height: 0.8 },
+    hero: { x: 0, y: 0, width: 1, height: 0, topPx: FULL_TOP_PX, bottomPx: 1150 },
+    footer: { x: 0, y: 0, width: 1, height: 0, topPx: FOOTER_TOP_PX, bottomPx: FOOTER_BOTTOM_PX },
   },
   duo: {
-    top: { x: 0, y: 0.08, width: 1, height: 0.42 },
-    bottom: { x: 0, y: 0.54, width: 1, height: 0.38 },
+    top: { x: 0, y: 0, width: 1, height: 0, topPx: FULL_TOP_PX, bottomPx: 640 },
+    bottom: { x: 0, y: 0, width: 1, height: 0, topPx: 680, bottomPx: 1150 },
+    footer: { x: 0, y: 0, width: 1, height: 0, topPx: FOOTER_TOP_PX, bottomPx: FOOTER_BOTTOM_PX },
   },
-  // Bigger cast member than the D layouts: the character column is half the width and taller, and the hero card stays left of it.
+  // Card across the top, big character below it; the character's legs pass behind the captions.
   "hero-side": {
-    hero: { x: 0, y: 0.12, width: 0.5, height: 0.74 },
-    character: { x: 0.5, y: 0.03, width: 0.5, height: 0.83 },
+    hero: { x: 0, y: 0, width: 1, height: 0, topPx: FULL_TOP_PX, bottomPx: 640 },
+    character: { x: 0.2, y: 0, width: 0.6, height: 0, topPx: 640, bottomPx: 1700 },
   },
   "cta-question": {
     question: { x: 0, y: 0.14, width: 0.56, height: 0.44 },
@@ -136,6 +156,9 @@ export function episodeSlotBoxes(layout: EpisodeLayoutId, zones: KitSafeZones): 
   const height = CAPTION_BAND.top - CAPTION_CLEARANCE - zones.topPx;
   return Object.entries(defs).map(([id, def]) => {
     const left = Math.round(zones.leftPx + def.x * width);
+    if (def.topPx !== undefined && def.bottomPx !== undefined) {
+      return { id, layout, left, right: left + Math.round(def.width * width), top: def.topPx, bottom: def.bottomPx };
+    }
     const top = Math.round(zones.topPx + def.y * height);
     return {
       id,

@@ -18,7 +18,7 @@ export interface EpisodePlayerProps {
 }
 
 /** Plays one episode spec; scene lengths come from timing, never a fixed block. */
-export const EpisodePlayer: React.FC<EpisodePlayerProps> = ({ spec, debug = false }) => {
+const EpisodePlayerInner: React.FC<EpisodePlayerProps> = ({ spec, debug = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (!spec) {
@@ -113,4 +113,25 @@ export const EpisodePlayer: React.FC<EpisodePlayerProps> = ({ spec, debug = fals
     );
   }
   return <EpisodeSceneView spec={spec} scene={scene} localFrame={localFrame} globalFrame={frame} fps={fps} debug={debug} />;
+};
+
+/** Fade length at the very end of the video. The narration keeps a silent tail, so the picture settles instead of cutting off. */
+export const END_FADE_FRAMES = 18;
+
+export function endFadeOpacity(frame: number, durationFrames: number): number {
+  const start = durationFrames - END_FADE_FRAMES;
+  if (!Number.isFinite(frame) || frame <= start) return 0;
+  return Math.min(1, (frame - start) / END_FADE_FRAMES) * 0.85;
+}
+
+export const EpisodePlayer: React.FC<EpisodePlayerProps> = (props) => {
+  const frame = useCurrentFrame();
+  const { spec } = props;
+  const fade = spec ? endFadeOpacity(frame, spec.durationFrames) : 0;
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <EpisodePlayerInner {...props} />
+      {spec && fade > 0 ? <div style={{ position: "absolute", inset: 0, backgroundColor: color(spec.theme, "ink"), opacity: fade }} /> : null}
+    </div>
+  );
 };

@@ -31,7 +31,7 @@ import { CinematicLayer, cameraPush } from "./cinematic.js";
 import { UnderFloor } from "./settings.js";
 import { barGrow, enterMotion, seedFrom, type EnterMotion } from "./motion.js";
 import { characterPalette, color, contrastRatio, TEXT_CONTRAST_MIN, type KitTheme } from "./theme.js";
-import { CAPTION_BAND, type EpisodeBox } from "./episodeLayout.js";
+import { CAPTION_BAND, FULL_FLOOR_SHIFT, isFullLayout, type EpisodeBox } from "./episodeLayout.js";
 import {
   buildCaptionPages,
   captionStateAtFrame,
@@ -66,8 +66,9 @@ function motionFor(props: { theme: KitTheme; frame: number; fps: number; index: 
   return enterMotion(Math.max(0, props.frame - start), props.fps, seedFrom(props.seed));
 }
 
-function Slot(props: { box: EpisodeBox; motion: EnterMotion; children: React.ReactNode; slot?: string }) {
+function Slot(props: { box: EpisodeBox; motion: EnterMotion; children: React.ReactNode; slot?: string; contentScale?: number }) {
   const { box, motion } = props;
+  const k = props.contentScale ?? 1;
   return (
     <div
       data-slot={props.slot}
@@ -82,7 +83,14 @@ function Slot(props: { box: EpisodeBox; motion: EnterMotion; children: React.Rea
         transformOrigin: "center center",
       }}
     >
-      {props.children}
+      {k === 1 ? (
+        props.children
+      ) : (
+        // Full-screen layouts give big boxes: render the component at 1/k of the box and scale it up so type and padding grow with it.
+        <div style={{ width: (box.right - box.left) / k, height: (box.bottom - box.top) / k, transform: `scale(${k})`, transformOrigin: "top left", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          {props.children}
+        </div>
+      )}
     </div>
   );
 }
@@ -813,7 +821,8 @@ export function ArtifactPop(props: {
     <div
       style={{
         width: "100%",
-        height: "100%",
+        height: "auto",
+        maxHeight: "100%",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -965,7 +974,8 @@ export function CommentCard(props: {
     <div
       style={{
         width: "100%",
-        height: "100%",
+        height: "auto",
+        maxHeight: "100%",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -1183,7 +1193,8 @@ export function Checklist(props: { theme: KitTheme; title: string; items: Array<
     <div
       style={{
         width: "100%",
-        height: "100%",
+        height: "auto",
+        maxHeight: "100%",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -1562,7 +1573,7 @@ export function OfficeBackdrop(props: { theme: KitTheme; variant: number }) {
   const floor = darkenHex(paper, 0.07);
   const v = ((props.variant % 7) + 7) % 7;
   return (
-    <svg data-layer="bg" viewBox="0 0 1080 1920" width={1080} height={1920} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
+    <svg data-layer="bg" viewBox="0 0 1080 1920" width={1080} height={1920} aria-hidden style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       <rect x={0} y={FLOOR_TOP} width={1080} height={FLOOR_BOTTOM - FLOOR_TOP} fill={floor} />
       <rect x={0} y={FLOOR_TOP - 6} width={1080} height={6} fill={line} />
       <UnderFloor fill={floor} id="office" />
@@ -1673,11 +1684,15 @@ export function EpisodeSceneView(props: {
               <OffthreadVideo src={staticFile(scene.media.src)} muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
             </Freeze>
           )
-        ) : <SettingBackdrop theme={theme} setting={scene.setting} variant={seedFrom(scene.id)} frame={localFrame} />}
+        ) : (
+          <div style={{ position: "absolute", inset: 0, transform: `translateY(${isFullLayout(scene.layout) ? FULL_FLOOR_SHIFT : 0}px)` }}>
+            <SettingBackdrop theme={theme} setting={scene.setting} variant={seedFrom(scene.id)} frame={localFrame} />
+          </div>
+        )}
         <SceneFraming theme={theme} scene={scene} localFrame={localFrame} />
         {scene.components.map((component, index) => (
           <div key={`${scene.id}:${component.type}:${component.slot}`} style={{ position: "absolute", inset: 0, transform: index === 0 ? `scale(${pop})` : undefined, transformOrigin: "50% 45%" }}>
-            <Slot box={component.box} slot={component.slot} motion={motionFor({ theme, frame: localFrame, fps, index, seed: `${scene.id}:${component.slot}` })}>
+            <Slot contentScale={isFullLayout(scene.layout) && component.type !== "Character" ? 1.3 : 1} box={component.box} slot={component.slot} motion={motionFor({ theme, frame: localFrame, fps, index, seed: `${scene.id}:${component.slot}` })}>
               {renderComponent({ component, theme, scene, spec, localFrame, globalFrame, fps })}
             </Slot>
           </div>

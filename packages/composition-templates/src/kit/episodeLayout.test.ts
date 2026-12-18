@@ -9,6 +9,7 @@ import {
   captionBox,
   episodeSlotBoxes,
   faceRegion,
+  isFullLayout,
 } from "./episodeLayout.js";
 import { DECLARED_OVERLAPS, slotBoxes } from "./slots.js";
 import type { KitTheme } from "./theme.js";
@@ -43,7 +44,7 @@ describe("episode layout rules", () => {
   });
 
   it("passes every episode layout with no findings", () => {
-    for (const layout of EPISODE_LAYOUT_IDS) {
+    for (const layout of EPISODE_LAYOUT_IDS.filter((id) => !isFullLayout(id))) {
       const result = episodeLayoutGuard(() => episodeBoxes(layout), [0, 30, 90], {
         safe,
         canvasHeight: CANVAS_HEIGHT,
@@ -53,6 +54,20 @@ describe("episode layout rules", () => {
       expect(Math.abs(result.topBandPx - result.bottomBandPx), layout).toBeLessThanOrEqual(
         0.15 * (safe.bottom - safe.top),
       );
+    }
+  });
+
+  it("full-screen layouts reach from the top margin to the footer and stay inside the safe area", () => {
+    for (const layout of EPISODE_LAYOUT_IDS.filter((id) => isFullLayout(id))) {
+      const boxes = episodeBoxes(layout).filter((b) => !b.caption);
+      const top = Math.min(...boxes.map((b) => b.box.top));
+      const bottom = Math.max(...boxes.map((b) => b.box.bottom));
+      expect(top, layout).toBeLessThanOrEqual(200);
+      expect(bottom, layout).toBeGreaterThanOrEqual(1500);
+      for (const b of boxes) {
+        expect(b.box.left, layout).toBeGreaterThanOrEqual(60);
+        expect(b.box.right, layout).toBeLessThanOrEqual(1020);
+      }
     }
   });
 

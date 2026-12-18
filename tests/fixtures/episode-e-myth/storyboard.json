@@ -17,6 +17,14 @@
           "props": {
             "question": "Is every entry-level job about to disappear?"
           }
+        },
+        {
+          "type": "Callout",
+          "slot": "footer",
+          "props": {
+            "text": "The claim going around",
+            "sub": "Shared a lot this week"
+          }
         }
       ],
       "soundCues": [
@@ -39,6 +47,14 @@
           "props": {
             "text": "MYTH",
             "tone": "bad"
+          }
+        },
+        {
+          "type": "Callout",
+          "slot": "footer",
+          "props": {
+            "text": "Why it spreads",
+            "sub": "Simple, scary, easy to repeat"
           }
         }
       ],
@@ -90,6 +106,15 @@
               }
             ]
           }
+        },
+        {
+          "type": "SourceCard",
+          "slot": "footer",
+          "props": {
+            "label": "Source",
+            "publisher": "Fixture survey (TO VERIFY)",
+            "title": "Entry-level postings index"
+          }
         }
       ],
       "soundCues": [
@@ -130,6 +155,15 @@
             "value": 60,
             "unit": "%"
           }
+        },
+        {
+          "type": "SourceCard",
+          "slot": "footer",
+          "props": {
+            "label": "Source",
+            "publisher": "Fixture survey (TO VERIFY)",
+            "title": "Postings change by level"
+          }
         }
       ],
       "soundCues": [
@@ -169,6 +203,14 @@
             ],
             "label": "smaller than the headline"
           }
+        },
+        {
+          "type": "Callout",
+          "slot": "footer",
+          "props": {
+            "text": "Smaller than it sounds",
+            "sub": "A drop is not a disappearance"
+          }
         }
       ],
       "soundCues": [
@@ -191,6 +233,14 @@
           "props": {
             "jargon": "Right-sizing",
             "plain": "Layoffs"
+          }
+        },
+        {
+          "type": "Callout",
+          "slot": "footer",
+          "props": {
+            "text": "Watch the wording",
+            "sub": "Soft words, hard news"
           }
         }
       ],
@@ -228,6 +278,14 @@
               }
             ]
           }
+        },
+        {
+          "type": "Callout",
+          "slot": "footer",
+          "props": {
+            "text": "Takes 30 seconds",
+            "sub": "Do it before you share"
+          }
         }
       ],
       "soundCues": [
@@ -255,6 +313,14 @@
           "props": {
             "question": "Which headline fooled you this month?",
             "cta": "Tell us below"
+          }
+        },
+        {
+          "type": "Callout",
+          "slot": "footer",
+          "props": {
+            "text": "Comment below",
+            "sub": "Your answer helps others"
           }
         }
       ],

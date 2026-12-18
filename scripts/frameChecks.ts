@@ -5,7 +5,7 @@
  */
 import { episodeLayoutGuard, type EpisodeLayoutBox } from "../packages/layout-engine/src/layoutEngine.js";
 import type { EpisodeSpec } from "../packages/composition-templates/src/kit/episode.js";
-import { captionBox, faceRegion } from "../packages/composition-templates/src/kit/episodeLayout.js";
+import { CAPTION_CLEARANCE, captionBox, faceRegion, isFullLayout } from "../packages/composition-templates/src/kit/episodeLayout.js";
 import {
   buildCaptionPages,
   captionStateAtFrame,
@@ -26,16 +26,63 @@ function result(name: string, issues: string[], measured: string, threshold: str
   return { name, pass: issues.length === 0, measured, threshold, details: issues.slice(0, 8) };
 }
 
+const FULL_SAFE = { left: 60, right: 950, top: 150, bottom: 1800 };
+
+/** Guard for full-screen layouts: inside the safe rectangle, clear of captions (except the character), face kept clear, no overlaps, vertical span used. */
+export function fullLayoutIssues(scene: EpisodeSpec["scenes"][number]): string[] {
+  const issues: string[] = [];
+  const band = captionBox();
+  const boxes = scene.components.map((c) => ({ id: `${scene.id}:${c.type}`, box: c.box, isCharacter: c.type === "Character" }));
+  for (const { id, box, isCharacter } of boxes) {
+    if (box.left < FULL_SAFE.left || box.right > FULL_SAFE.right || box.top < FULL_SAFE.top || box.bottom > FULL_SAFE.bottom) {
+      issues.push(`${id} leaves the safe area (${box.left},${box.top})-(${box.right},${box.bottom})`);
+    }
+    const touchesBand = box.bottom > band.top - CAPTION_CLEARANCE && box.top < band.bottom + CAPTION_CLEARANCE;
+    if (touchesBand && !isCharacter) issues.push(`${id} is closer than ${CAPTION_CLEARANCE}px to the caption band`);
+  }
+  const character = boxes.find((b) => b.isCharacter);
+  if (character) {
+    const face = faceRegion(character.box);
+    if (face.bottom > band.top) issues.push(`${character.id} face region reaches the caption band`);
+    for (const other of boxes) {
+      if (other === character) continue;
+      if (Math.min(face.right, other.box.right) - Math.max(face.left, other.box.left) > 0 && Math.min(face.bottom, other.box.bottom) - Math.max(face.top, other.box.top) > 0) {
+        issues.push(`${other.id} covers the face of ${character.id}`);
+      }
+    }
+  }
+  for (let i = 0; i < boxes.length; i += 1) {
+    for (let j = i + 1; j < boxes.length; j += 1) {
+      const a = boxes[i].box;
+      const b = boxes[j].box;
+      const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (w > 0 && h > 0) issues.push(`${boxes[i].id} overlaps ${boxes[j].id}`);
+    }
+  }
+  const top = Math.min(...boxes.map((b) => b.box.top));
+  const bottom = Math.max(...boxes.map((b) => b.box.bottom));
+  if (top > FULL_SAFE.top + 200) issues.push(`content starts ${top - FULL_SAFE.top}px below the top (empty top band)`);
+  // Either content reaches the lower part of the frame, or the scene has a character/footer there.
+  if (bottom < 1500) issues.push(`content ends at ${bottom}px; the lower part of the frame is empty (use a footer component or a character)`);
+  return issues;
+}
+
 /** Layout guard on every scene's real resolved boxes plus the caption box. */
 export function layoutCheck(spec: EpisodeSpec): CheckResult {
   const issues: string[] = [];
   for (const scene of spec.scenes) {
+    if (isFullLayout(scene.layout)) {
+      for (const problem of fullLayoutIssues(scene)) issues.push(`${scene.id}: ${problem}`);
+      continue;
+    }
     const boxes: EpisodeLayoutBox[] = [
       ...scene.components.map((component) => {
         const isFace = component.type === "Character";
         return {
           id: `${scene.id}:${component.type}`,
-          box: component.box,
+          // In full layouts the character's legs pass behind the captions on purpose; only the part above the band is a content box.
+          box: isFace && isFullLayout(scene.layout) ? { ...component.box, bottom: Math.min(component.box.bottom, captionBox().top - CAPTION_CLEARANCE) } : component.box,
           face: isFace,
           faceBox: isFace ? faceRegion(component.box) : undefined,
           

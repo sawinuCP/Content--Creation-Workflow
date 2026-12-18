@@ -39,6 +39,8 @@ interface Manifest {
   speed: number;
   sampleRate: number;
   gapMs: number;
+  /** Silence appended after the last word (included in durationSec). */
+  tailSec?: number;
   sentences: ManifestSentence[];
   output: string;
   durationSec: number;
@@ -82,9 +84,10 @@ async function main(): Promise<void> {
     manifest.sentences.map((sentence) => sentence.seconds),
     { gapMs: manifest.gapMs },
   );
-  if (Math.abs(timings.durationSec - manifest.durationSec) > 0.001) {
+  const tailSec = manifest.tailSec ?? 0;
+  if (Math.abs(timings.durationSec + tailSec - manifest.durationSec) > 0.001) {
     throw new Error(
-      `timing duration ${timings.durationSec} != narration duration ${manifest.durationSec}`,
+      `timing duration ${timings.durationSec} + tail ${tailSec} != narration duration ${manifest.durationSec}`,
     );
   }
 
@@ -113,7 +116,8 @@ async function main(): Promise<void> {
     speed: manifest.speed,
     sampleRate: manifest.sampleRate,
     gapMs: manifest.gapMs,
-    durationSec: timings.durationSec,
+    durationSec: manifest.durationSec,
+    tailSec,
     narration: manifest.output,
     narrationSha256: manifest.outputSha256,
     sentences: manifest.sentences.map((sentence, index) => ({

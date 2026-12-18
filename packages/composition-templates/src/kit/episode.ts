@@ -183,6 +183,8 @@ export interface TimingWord {
 
 export interface TimingData {
   durationSec: number;
+  /** Silence after the last word; included in durationSec. */
+  tailSec?: number;
   sentences: TimingSentence[];
   words: TimingWord[];
   accuracyBasis?: string;
@@ -449,7 +451,7 @@ export function buildEpisodeSpec(
   for (let i = 1; i < scenes.length; i += 1) scenes[i].startFrame = scenes[i - 1].endFrame;
   assert(scenes[0].startFrame === 0, "first scene must start at frame 0");
   const covered = scenes[scenes.length - 1].endSec - scenes[0].startSec;
-  assert(Math.abs(covered - timing.durationSec) <= 0.1, `scene seconds sum ${covered} != narration ${timing.durationSec}`);
+  assert(Math.abs(covered - (timing.durationSec - (timing.tailSec ?? 0))) <= 0.1, `scene seconds sum ${covered} != narration ${timing.durationSec}`);
 
   const built: EpisodeSpec = {
     fixture: script.fixture,
