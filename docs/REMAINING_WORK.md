@@ -2,7 +2,7 @@
 
 Generated from `docs/MASTER_TRACKER.json` by `npm run tracker:summary`. Do not edit by hand.
 
-Rows: 225 across 16 phases.
+Rows: 226 across 16 phases.
 
 ## Status x Phase
 
@@ -23,8 +23,8 @@ Rows: 225 across 16 phases.
 | Phase 12: Content operations (human) | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | Phase 13: Final acceptance | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
 | Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
-| Phase 15: Realism and motion master prompt (2026-12-17) | 7 | 6 | 5 | 0 | 1 | 0 | 0 | 0 | 0 | 19 |
-| **Totals** | 94 | 24 | 89 | 16 | 2 | 0 | 0 | 0 | 0 | 225 |
+| Phase 15: Realism and motion master prompt (2026-12-17) | 7 | 7 | 5 | 0 | 1 | 0 | 0 | 0 | 0 | 20 |
+| **Totals** | 94 | 25 | 89 | 16 | 2 | 0 | 0 | 0 | 0 | 226 |
 
 ## Open work
 
@@ -164,5 +164,6 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 15.17 | PARTIAL | Full-screen layouts: content from top margin to footer, 100 px side margin surviving punch-in/push, hero 1.6x / duo 1.4x scale | Stills of e-myth and f-howto checked visually; npm run verify 591 passed. Not yet re-rendered as MP4 or motion-checked; some scenes still leave a gap above the footer. |
 | 15.18 | PARTIAL | Silent tail (1.2 s) + end fade, tailSec in timing | Unit tests pass; fixture timing regenerated. Rendered-video check of the tail not yet done. |
 | 15.19 | PARTIAL | Pixabay fetcher scripts/pixabay.ts (env key, 24h cache, provenance, --apply to storyboard) + media scrim and Ken Burns in renderer | pixabay.test.ts 5 passed; renderer still with a synthetic local image shows photo behind graphics. Not run against the live API (key not yet used). |
+| 15.20 | PARTIAL | Shot planner: six narrative structures (story, myth, process, compare, evidence, qa) with different layouts/settings/themes/cast for the mock planner | mockIdea.test.ts: 30 benchmark ideas give >=5 structures, >=4 themes, no layout signature >10 times, and all 30 pass spec checks with estimated timing; stills of three structures reviewed. Scripts (spoken lines) are sti… |
 
-Open rows: 131.
+Open rows: 132.

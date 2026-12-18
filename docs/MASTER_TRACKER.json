@@ -2102,6 +2102,15 @@
           "owner": "claude",
           "effort": "M",
           "depends_on": ""
+        },
+        {
+          "id": "15.20",
+          "task": "Shot planner: six narrative structures (story, myth, process, compare, evidence, qa) with different layouts/settings/themes/cast for the mock planner",
+          "status": "PARTIAL",
+          "evidence": "mockIdea.test.ts: 30 benchmark ideas give >=5 structures, >=4 themes, no layout signature >10 times, and all 30 pass spec checks with estimated timing; stills of three structures reviewed. Scripts (spoken lines) are still one generic template; only real model-written scripts will make content specific.",
+          "owner": "claude",
+          "effort": "M",
+          "depends_on": ""
         }
       ]
     }
