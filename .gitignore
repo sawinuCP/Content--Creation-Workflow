@@ -51,3 +51,8 @@ review/claims.html
 # third-party reference frames must never be tracked
 docs/AUDIT_EVIDENCE/**/clips/*.png
 assets/style-reference/*.mp4
+
+# Pixabay stock downloads and cached API responses (licence recorded in each storyboard)
+tests/fixtures/*/media/
+episodes/*/media/
+out/pixabay-cache/

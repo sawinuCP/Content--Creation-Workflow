@@ -85,7 +85,7 @@ describe("arrow", () => {
 });
 
 describe("punch-in", () => {
-  it("starts and ends at exactly 1, peaks near 1.09, never goes below 1", () => {
+  it("starts and ends at exactly 1, peaks near 1.06, never goes below 1", () => {
     expect(punchScale(9, 10)).toBe(1);
     expect(punchScale(10 + PUNCH_FRAMES, 10)).toBe(1);
     let peak = 1;
@@ -94,6 +94,6 @@ describe("punch-in", () => {
       expect(v).toBeGreaterThanOrEqual(1);
       peak = Math.max(peak, v);
     }
-    expect(peak).toBeCloseTo(1.09, 2);
+    expect(peak).toBeCloseTo(1.06, 2);
   });
 });

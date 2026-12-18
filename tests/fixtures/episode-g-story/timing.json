@@ -9,9 +9,10 @@
   "speed": 0.78,
   "sampleRate": 24000,
   "gapMs": 180,
-  "durationSec": 44.19108299999999,
+  "durationSec": 45.391083,
+  "tailSec": 1.2,
   "narration": "out/narration-seg.wav",
-  "narrationSha256": "36f8a7d97c6fdc224704f18a8c2918d6d128d39002b0789fd1e15fa9af826466",
+  "narrationSha256": "6b2a64cd2f183bbf5c54737af5ba84840c6466affaa960feec595f0ee8606a9d",
   "sentences": [
     {
       "index": 0,

@@ -122,6 +122,9 @@ def main():
         if i < len(chunks) - 1:
             joined.append(gap)
     audio = np.concatenate(joined)
+    # Keep a little silence after the last word so the video does not stop on the final syllable.
+    TAIL_SEC = float(os.environ.get("NARRATION_TAIL_SEC", "1.2"))
+    audio = np.concatenate([audio, np.zeros(int(TAIL_SEC * sample_rate), dtype=np.float32)])
     write_wav(OUTPUT, audio, sample_rate)
 
     manifest = {
@@ -133,6 +136,7 @@ def main():
         "speed": INPUT_SPEED,
         "sampleRate": sample_rate,
         "gapMs": GAP_MS,
+        "tailSec": TAIL_SEC,
         "sentences": entries,
         "output": os.path.relpath(OUTPUT, ROOT).replace("\\", "/"),
         "durationSec": round(len(audio) / sample_rate, 6),

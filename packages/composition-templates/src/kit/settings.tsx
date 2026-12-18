@@ -78,7 +78,7 @@ export function UnderFloor(props: { fill: string; id: string }) {
           <stop offset="1" stopColor={darkenHex(props.fill, 0.28)} />
         </linearGradient>
       </defs>
-      <rect x={0} y={FLOOR_BOTTOM} width={W} height={H - FLOOR_BOTTOM} fill={`url(#under-${props.id})`} />
+      <rect x={0} y={FLOOR_BOTTOM} width={W} height={H - FLOOR_BOTTOM + 1000} fill={`url(#under-${props.id})`} />
       <rect x={0} y={FLOOR_BOTTOM} width={W} height={4} fill={darkenHex(props.fill, 0.12)} />
     </>
   );
@@ -106,8 +106,8 @@ function Park(props: { theme: KitTheme; frame: number; variant: number }) {
   const white = color(theme, "white");
   const bob = Math.sin(frame / 40) * 6;
   return (
-    <svg data-layer="bg" data-setting="park" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
-      <rect x={0} y={0} width={W} height={FLOOR_TOP} fill={sky} />
+    <svg data-layer="bg" data-setting="park" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <rect x={0} y={-1000} width={W} height={FLOOR_TOP + 1000} fill={sky} />
       <circle cx={850} cy={380 + bob + organicAmp("park-sun", frame, 8, 0.009, 2)} r={64} fill={color(theme, "highlight")} />
       <Cloud x={drift(200, frame, 0.5, W) + organicAmp("park-cloud-a", frame, 18, 0.007, 0)} y={420 + organicAmp("park-cloud-a", frame, 10, 0.006, 1)} scale={1.2} fill={white} />
       <Cloud x={drift(620, frame, 0.3, W) + organicAmp("park-cloud-b", frame, 14, 0.008, 0)} y={560 + organicAmp("park-cloud-b", frame, 8, 0.005, 1)} scale={0.9} fill={white} />
@@ -134,8 +134,8 @@ function City(props: { theme: KitTheme; frame: number; variant: number }) {
   const hedge = mixHex(paper, color(theme, "positive"), 0.45);
   const street = mixHex(paper, color(theme, "muted"), 0.3);
   return (
-    <svg data-layer="bg" data-setting="city" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
-      <rect x={0} y={0} width={W} height={FLOOR_TOP} fill={sky} />
+    <svg data-layer="bg" data-setting="city" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <rect x={0} y={-1000} width={W} height={FLOOR_TOP + 1000} fill={sky} />
       <Cloud x={drift(300, frame, 0.35, W) + organicAmp("city-cloud-a", frame, 16, 0.007, 0)} y={380 + organicAmp("city-cloud-a", frame, 9, 0.006, 1)} scale={1} fill={color(theme, "white")} />
       <SkylineLayer seed={21} baseY={FLOOR_TOP - 40} fill={far} frame={frame} speed={0.3} minH={220} maxH={560} />
       <SkylineLayer seed={22} baseY={FLOOR_TOP - 10} fill={near} frame={frame} speed={0.7} minH={120} maxH={360} />
@@ -156,8 +156,8 @@ function Graph(props: { theme: KitTheme; frame: number; variant: number }) {
   const xs = Array.from({ length: 19 }, (_, i) => i * 60 - slide);
   const ys = Array.from({ length: 32 }, (_, i) => i * 60);
   return (
-    <svg data-layer="bg" data-setting="graph" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
-      <rect x={0} y={0} width={W} height={H} fill={paper} />
+    <svg data-layer="bg" data-setting="graph" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <rect x={-10} y={-1000} width={W + 20} height={H + 2000} fill={paper} />
       {xs.map((x, i) => <line key={`x${i}`} x1={x} y1={0} x2={x} y2={H} stroke={grid} strokeWidth={2} />)}
       {ys.map((y, i) => <line key={`y${i}`} x1={0} y1={y} x2={W} y2={y} stroke={grid} strokeWidth={2} />)}
       <line x1={0} y1={FLOOR_TOP} x2={W} y2={FLOOR_TOP} stroke={axis} strokeWidth={6} />
@@ -175,8 +175,8 @@ function Pastel(props: { theme: KitTheme; frame: number; variant: number }) {
   const blobB = mixHex(base, color(theme, "white"), 0.5);
   const phase = (variant % 7) * 0.9;
   return (
-    <svg data-layer="bg" data-setting="pastel" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
-      <rect x={0} y={0} width={W} height={H} fill={base} />
+    <svg data-layer="bg" data-setting="pastel" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <rect x={-10} y={-1000} width={W + 20} height={H + 2000} fill={base} />
       <circle cx={220 + Math.sin(frame / 60 + phase) * 30 + organicAmp("pastel-a", frame, 16, 0.006, 0)} cy={520 + organicAmp("pastel-a", frame, 12, 0.005, 1)} r={260} fill={blobB} />
       <circle cx={860 + Math.cos(frame / 70 + phase) * 30 + organicAmp("pastel-b", frame, 16, 0.007, 0)} cy={760 + organicAmp("pastel-b", frame, 12, 0.004, 1)} r={200} fill={blobA} />
       <circle cx={540} cy={1700} r={380} fill={blobB} />
@@ -193,8 +193,8 @@ function Home(props: { theme: KitTheme; frame: number; variant: number }) {
   const wood = darkenHex(mixHex(paper, color(theme, "highlight"), 0.5), 0.12);
   const sky = mixHex(paper, color(theme, "accent"), 0.2);
   return (
-    <svg data-layer="bg" data-setting="home" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
-      <rect x={0} y={0} width={W} height={FLOOR_TOP} fill={wall} />
+    <svg data-layer="bg" data-setting="home" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <rect x={0} y={-1000} width={W} height={FLOOR_TOP + 1000} fill={wall} />
       <rect x={120} y={330} width={240} height={300} fill={sky} stroke={line} strokeWidth={8} />
       <line x1={240} y1={330} x2={240} y2={630} stroke={line} strokeWidth={6} />
       <line x1={120} y1={480} x2={360} y2={480} stroke={line} strokeWidth={6} />
@@ -220,8 +220,8 @@ function Void(props: { theme: KitTheme; frame: number; variant: number }) {
   const dot = mixHex(paper, color(theme, "muted"), 0.22);
   const off = (frame * 0.3) % 80;
   return (
-    <svg data-layer="bg" data-setting="void" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0 }}>
-      <rect x={0} y={0} width={W} height={H} fill={paper} />
+    <svg data-layer="bg" data-setting="void" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <rect x={-10} y={-1000} width={W + 20} height={H + 2000} fill={paper} />
       {Array.from({ length: 14 }, (_, r) =>
         Array.from({ length: 14 }, (_, c) => <circle key={`${r}-${c}`} cx={c * 80 + 40 - off} cy={r * 80 + 300} r={3} fill={dot} />),
       )}

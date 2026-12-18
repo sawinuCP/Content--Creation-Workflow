@@ -247,6 +247,14 @@
             "question": "Have you ever gotten that email?",
             "cta": "Tell us"
           }
+        },
+        {
+          "type": "Callout",
+          "slot": "footer",
+          "props": {
+            "text": "Be honest",
+            "sub": "No judgment here"
+          }
         }
       ],
       "soundCues": []
