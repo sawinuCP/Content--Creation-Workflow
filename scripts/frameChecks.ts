@@ -5,7 +5,7 @@
  */
 import { episodeLayoutGuard, type EpisodeLayoutBox } from "../packages/layout-engine/src/layoutEngine.js";
 import type { EpisodeSpec } from "../packages/composition-templates/src/kit/episode.js";
-import { CAPTION_CLEARANCE, captionBox, faceRegion, isFullLayout } from "../packages/composition-templates/src/kit/episodeLayout.js";
+import { CAPTION_CLEARANCE, FULL_SAFE_AREA, captionBox, faceRegion, isFullLayout } from "../packages/composition-templates/src/kit/episodeLayout.js";
 import {
   buildCaptionPages,
   captionStateAtFrame,
@@ -26,7 +26,7 @@ function result(name: string, issues: string[], measured: string, threshold: str
   return { name, pass: issues.length === 0, measured, threshold, details: issues.slice(0, 8) };
 }
 
-const FULL_SAFE = { left: 100, right: 980, top: 150, bottom: 1800 };
+const FULL_SAFE = FULL_SAFE_AREA;
 
 /** Guard for full-screen layouts: inside the safe rectangle, clear of captions (except the character), face kept clear, no overlaps, vertical span used. */
 export function fullLayoutIssues(scene: EpisodeSpec["scenes"][number]): string[] {

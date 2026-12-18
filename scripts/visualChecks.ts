@@ -1,11 +1,15 @@
 import type { EpisodeBox } from "../packages/composition-templates/src/kit/episodeLayout.js";
-import { CAPTION_BAND, CAPTION_CLEARANCE, CANVAS_WIDTH } from "../packages/composition-templates/src/kit/episodeLayout.js";
+import { CAPTION_BAND, CAPTION_CLEARANCE, CANVAS_WIDTH, FULL_SAFE_AREA } from "../packages/composition-templates/src/kit/episodeLayout.js";
 import type { KitSafeZones } from "../packages/composition-templates/src/kit/theme.js";
 
 export interface Rgb { r: number; g: number; b: number }
 
 /** Artwork may fill the canvas; only foreground components must respect safe areas. */
-export function contentInsideSafeZone(boxes: EpisodeBox[], zones: KitSafeZones): boolean {
+export function contentInsideSafeZone(boxes: EpisodeBox[], zones: KitSafeZones, fullScreen = false): boolean {
+  if (fullScreen) {
+    // Full-screen layouts use the whole height down to the footer; the caption band is crossed on purpose (characters stand behind it).
+    return boxes.every((box) => box.left >= FULL_SAFE_AREA.left && box.right <= FULL_SAFE_AREA.right && box.top >= FULL_SAFE_AREA.top && box.bottom <= FULL_SAFE_AREA.bottom);
+  }
   return boxes.every((box) =>
     box.left >= zones.leftPx && box.right <= CANVAS_WIDTH - zones.rightPx &&
     box.top >= zones.topPx && box.bottom <= CAPTION_BAND.top - CAPTION_CLEARANCE,

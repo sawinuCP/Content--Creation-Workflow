@@ -28,4 +28,10 @@ describe("debug badge detection", () => {
     for (let y = 1; y < 4; y += 1) for (let x = 3; x < 20; x += 1) pixels[y * width + x] = accent;
     expect(hasDebugBadge(pixels, width, height, accent)).toBe(true);
   });
+
+  it("full-screen layouts may use the whole height but keep the side margin", () => {
+    expect(contentInsideSafeZone([{ left: 100, right: 980, top: 160, bottom: 1700 }], zones, true)).toBe(true);
+    expect(contentInsideSafeZone([{ left: 60, right: 980, top: 160, bottom: 1700 }], zones, true)).toBe(false);
+    expect(contentInsideSafeZone([{ left: 100, right: 980, top: 160, bottom: 1700 }], zones, false)).toBe(false);
+  });
 });

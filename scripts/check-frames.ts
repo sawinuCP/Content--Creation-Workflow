@@ -19,7 +19,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { ensureBrowser, openBrowser } from "@remotion/renderer";
 import type { EpisodeSpec, ResolvedScene } from "../packages/composition-templates/src/kit/episode.js";
-import { faceRegion, type EpisodeBox } from "../packages/composition-templates/src/kit/episodeLayout.js";
+import { faceRegion, isFullLayout, type EpisodeBox } from "../packages/composition-templates/src/kit/episodeLayout.js";
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
 import { contentInsideSafeZone, hasDebugBadge } from "./visualChecks.js";
 import { analyzeActivity } from "./motionPixels.js";
@@ -175,7 +175,7 @@ function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme): Frame
   const lums = frame.map(relLum);
   const nonBlank = stddev(lums) > 0.015;
 
-  const margins = contentInsideSafeZone(scene.components.map((component) => component.box), theme.safeZones);
+  const margins = contentInsideSafeZone(scene.components.map((component) => component.box), theme.safeZones, isFullLayout(scene.layout));
 
   const bandTop = Math.floor(CHECK_HEIGHT * 0.62);
   const bandBottom = Math.floor(CHECK_HEIGHT * 0.78);
@@ -187,7 +187,8 @@ function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme): Frame
   const inkPixels = band.filter((pixel) => relLum(pixel) < 0.2);
   const bandHighlight = blockPixels.length / band.length;
   const bandInk = inkPixels.length / band.length;
-  const captionPresent = bandHighlight > 0.05 && bandInk > 0.005;
+  // A two- or three-word caption page is a small block, so the thresholds are low; the contrast check below still needs real ink.
+  const captionPresent = bandHighlight > 0.015 && bandInk > 0.002;
   // Contrast the caption's own ink against the highlight block behind it. The old
   // 2%/98% luminance percentiles compared paper to block, so a short caption (few
   // ink pixels) reported ~1.6 and failed even though the text was perfectly legible.

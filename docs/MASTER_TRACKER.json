@@ -2120,6 +2120,15 @@
           "owner": "claude",
           "effort": "S",
           "depends_on": ""
+        },
+        {
+          "id": "15.22",
+          "task": "check-frames: margin rule is layout-aware (full-screen safe area) and short caption pages count as present",
+          "status": "PARTIAL",
+          "evidence": "Agent run of make:g-story failed all 21 margin rows because check-frames still used the old 290-1166 px safe zone; fixed in visualChecks/check-frames with unit tests for all 4 episodes. Needs a real make:g-story run to confirm.",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": "15.17"
         }
       ]
     }

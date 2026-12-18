@@ -42,6 +42,8 @@ export const FULL_FLOOR_SHIFT = 520;
 /** Content in full layouts starts below the platform's top UI. */
 /** Side margin of full-screen slots: 1.09x punch about the centre moves a 100 px edge to about 45 px. */
 export const FULL_SIDE_MARGIN = 100;
+/** Safe rectangle for foreground boxes in full-screen layouts (artwork may still fill the canvas). */
+export const FULL_SAFE_AREA = { left: FULL_SIDE_MARGIN, right: 1080 - FULL_SIDE_MARGIN, top: 150, bottom: 1800 } as const;
 export const FULL_TOP_PX = 160;
 /** Footer strip sits under the caption band and above the platform's bottom UI. */
 export const FOOTER_TOP_PX = 1540;

@@ -37,6 +37,8 @@ describe("varied fixture episodes", () => {
   });
 });
 
+import { contentInsideSafeZone } from "./visualChecks.js";
+import { isFullLayout } from "../packages/composition-templates/src/kit/episodeLayout.js";
 import { motionBudgetProblems } from "../packages/composition-templates/src/kit/motionBudget.js";
 
 describe("motion budget", () => {
@@ -57,4 +59,16 @@ describe("motion budget", () => {
       expect(punches.length).toBeGreaterThan(0);
     }
   });
+});
+
+describe("check-frames margin rule on real episode boxes", () => {
+  for (const ep of EPISODES) {
+    test(`${ep}: every scene passes the margin check that check-frames runs on the final video`, () => {
+      const f = loadEpisodeFixtures(root, path.join(root, "tests/fixtures", ep));
+      const theme = JSON.parse(readFileSync(path.join(root, "config/themes", "paper-office.json"), "utf8"));
+      const spec = buildEpisodeSpec(f.script, f.storyboard, f.timing, theme);
+      const bad = spec.scenes.filter((s) => !contentInsideSafeZone(s.components.map((c) => c.box), theme.safeZones, isFullLayout(s.layout)));
+      expect(bad.map((s) => s.id)).toEqual([]);
+    });
+  }
 });
