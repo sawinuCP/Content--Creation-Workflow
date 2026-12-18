@@ -165,8 +165,8 @@ export const PUNCH_HOLD_FRAMES = 18;
 export const PUNCH_OUT_FRAMES = 10;
 export const PUNCH_FRAMES = PUNCH_IN_FRAMES + PUNCH_HOLD_FRAMES + PUNCH_OUT_FRAMES;
 
-/** Editor-style punch-in: the whole frame snaps in to ~1.09x, holds briefly, then eases back. Returns 1 outside its window. */
-export function punchScale(frame: number, atFrame: number, strength = 0.09): number {
+/** Editor-style punch-in: the whole frame snaps in to ~1.06x, holds briefly, then eases back. Returns 1 outside its window. */
+export function punchScale(frame: number, atFrame: number, strength = 0.06): number {
   const t = frame - atFrame;
   if (!Number.isFinite(t) || t < 0 || t >= PUNCH_FRAMES) return 1;
   if (t < PUNCH_IN_FRAMES) return 1 + strength * (1 - (1 - t / PUNCH_IN_FRAMES) ** 3);

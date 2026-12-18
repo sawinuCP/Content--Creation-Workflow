@@ -26,7 +26,7 @@ function result(name: string, issues: string[], measured: string, threshold: str
   return { name, pass: issues.length === 0, measured, threshold, details: issues.slice(0, 8) };
 }
 
-const FULL_SAFE = { left: 60, right: 950, top: 150, bottom: 1800 };
+const FULL_SAFE = { left: 100, right: 980, top: 150, bottom: 1800 };
 
 /** Guard for full-screen layouts: inside the safe rectangle, clear of captions (except the character), face kept clear, no overlaps, vertical span used. */
 export function fullLayoutIssues(scene: EpisodeSpec["scenes"][number]): string[] {

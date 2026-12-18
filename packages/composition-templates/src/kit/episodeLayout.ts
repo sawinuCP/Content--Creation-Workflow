@@ -40,6 +40,8 @@ export const isFullLayout = (layout: string): boolean => (FULL_LAYOUT_IDS as str
 /** The scene art is moved down by this much for full layouts so the floor sits near the bottom of the frame. */
 export const FULL_FLOOR_SHIFT = 520;
 /** Content in full layouts starts below the platform's top UI. */
+/** Side margin of full-screen slots: 1.09x punch about the centre moves a 100 px edge to about 45 px. */
+export const FULL_SIDE_MARGIN = 100;
 export const FULL_TOP_PX = 160;
 /** Footer strip sits under the caption band and above the platform's bottom UI. */
 export const FOOTER_TOP_PX = 1540;
@@ -157,7 +159,10 @@ export function episodeSlotBoxes(layout: EpisodeLayoutId, zones: KitSafeZones): 
   return Object.entries(defs).map(([id, def]) => {
     const left = Math.round(zones.leftPx + def.x * width);
     if (def.topPx !== undefined && def.bottomPx !== undefined) {
-      return { id, layout, left, right: left + Math.round(def.width * width), top: def.topPx, bottom: def.bottomPx };
+      // Full-screen slots keep a margin that survives the punch-in and camera push (about 1.1x about the centre).
+      const fullWidth = CANVAS_WIDTH - 2 * FULL_SIDE_MARGIN;
+      const fullLeft = Math.round(FULL_SIDE_MARGIN + def.x * fullWidth);
+      return { id, layout, left: fullLeft, right: fullLeft + Math.round(def.width * fullWidth), top: def.topPx, bottom: def.bottomPx };
     }
     const top = Math.round(zones.topPx + def.y * height);
     return {

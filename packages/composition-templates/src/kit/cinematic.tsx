@@ -9,7 +9,7 @@ export function cameraPush(localFrame: number, sceneFrames: number, seedPhase: n
   const t = Math.min(1, Math.max(0, localFrame / Math.max(1, sceneFrames)));
   const eased = t * t * (3 - 2 * t);
   const dir = seedPhase % 2 === 0 ? 1 : -1;
-  return { scale: 1 + 0.045 * eased, x: dir * 14 * eased, y: -10 * eased };
+  return { scale: 1 + 0.03 * eased, x: dir * 14 * eased, y: -10 * eased };
 }
 
 /** Vignette, soft light leak and film grain. Everything is derived from theme colours; it sits above the picture and below captions. */

@@ -65,8 +65,8 @@ describe("episode layout rules", () => {
       expect(top, layout).toBeLessThanOrEqual(200);
       expect(bottom, layout).toBeGreaterThanOrEqual(1500);
       for (const b of boxes) {
-        expect(b.box.left, layout).toBeGreaterThanOrEqual(60);
-        expect(b.box.right, layout).toBeLessThanOrEqual(1020);
+        expect(b.box.left, layout).toBeGreaterThanOrEqual(100);
+        expect(b.box.right, layout).toBeLessThanOrEqual(980);
       }
     }
   });
