@@ -2,7 +2,7 @@
 
 Generated from `docs/MASTER_TRACKER.json` by `npm run tracker:summary`. Do not edit by hand.
 
-Rows: 222 across 16 phases.
+Rows: 225 across 16 phases.
 
 ## Status x Phase
 
@@ -23,8 +23,8 @@ Rows: 222 across 16 phases.
 | Phase 12: Content operations (human) | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | Phase 13: Final acceptance | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
 | Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
-| Phase 15: Realism and motion master prompt (2026-12-17) | 7 | 3 | 5 | 0 | 1 | 0 | 0 | 0 | 0 | 16 |
-| **Totals** | 94 | 21 | 89 | 16 | 2 | 0 | 0 | 0 | 0 | 222 |
+| Phase 15: Realism and motion master prompt (2026-12-17) | 7 | 6 | 5 | 0 | 1 | 0 | 0 | 0 | 0 | 19 |
+| **Totals** | 94 | 24 | 89 | 16 | 2 | 0 | 0 | 0 | 0 | 225 |
 
 ## Open work
 
@@ -161,5 +161,8 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 15.14 | NOT_STARTED | Architecture audit and prioritised backlog |  |
 | 15.15 | NOT_STARTED | 30-video benchmark (offline fixture scripts) | User chose offline-only fixtures. Blocked until 15.08-15.13 are done. |
 | 15.16 | BLOCKED_USER | User watches the three new episode videos and reports visual issues | Prompt 33 sent to the agent; no videos reported yet. |
+| 15.17 | PARTIAL | Full-screen layouts: content from top margin to footer, 100 px side margin surviving punch-in/push, hero 1.6x / duo 1.4x scale | Stills of e-myth and f-howto checked visually; npm run verify 591 passed. Not yet re-rendered as MP4 or motion-checked; some scenes still leave a gap above the footer. |
+| 15.18 | PARTIAL | Silent tail (1.2 s) + end fade, tailSec in timing | Unit tests pass; fixture timing regenerated. Rendered-video check of the tail not yet done. |
+| 15.19 | PARTIAL | Pixabay fetcher scripts/pixabay.ts (env key, 24h cache, provenance, --apply to storyboard) + media scrim and Ken Burns in renderer | pixabay.test.ts 5 passed; renderer still with a synthetic local image shows photo behind graphics. Not run against the live API (key not yet used). |
 
-Open rows: 128.
+Open rows: 131.

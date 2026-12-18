@@ -2075,6 +2075,33 @@
           "owner": "user",
           "effort": "S",
           "depends_on": ""
+        },
+        {
+          "id": "15.17",
+          "task": "Full-screen layouts: content from top margin to footer, 100 px side margin surviving punch-in/push, hero 1.6x / duo 1.4x scale",
+          "status": "PARTIAL",
+          "evidence": "Stills of e-myth and f-howto checked visually; npm run verify 591 passed. Not yet re-rendered as MP4 or motion-checked; some scenes still leave a gap above the footer.",
+          "owner": "claude",
+          "effort": "M",
+          "depends_on": ""
+        },
+        {
+          "id": "15.18",
+          "task": "Silent tail (1.2 s) + end fade, tailSec in timing",
+          "status": "PARTIAL",
+          "evidence": "Unit tests pass; fixture timing regenerated. Rendered-video check of the tail not yet done.",
+          "owner": "claude",
+          "effort": "M",
+          "depends_on": ""
+        },
+        {
+          "id": "15.19",
+          "task": "Pixabay fetcher scripts/pixabay.ts (env key, 24h cache, provenance, --apply to storyboard) + media scrim and Ken Burns in renderer",
+          "status": "PARTIAL",
+          "evidence": "pixabay.test.ts 5 passed; renderer still with a synthetic local image shows photo behind graphics. Not run against the live API (key not yet used).",
+          "owner": "claude",
+          "effort": "M",
+          "depends_on": ""
         }
       ]
     }

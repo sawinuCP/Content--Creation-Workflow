@@ -1685,7 +1685,7 @@ export function EpisodeSceneView(props: {
       <div style={{ position: "absolute", inset: 0, transform: `translate(${shake.x + push.x}px, ${shake.y + push.y}px) rotate(${shake.rotate}deg) scale(${punch * push.scale})`, transformOrigin: "50% 42%" }}>
         {scene.media?.src ? (
           scene.media.kind === "image" ? (
-            <Img src={staticFile(scene.media.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+            <Img src={staticFile(scene.media.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1 + 0.08 * Math.min(1, localFrame / Math.max(1, (scene.endFrame - scene.startFrame)))})`, transformOrigin: scene.id.length % 2 === 0 ? "40% 40%" : "60% 55%" }} />
           ) : (
             <Freeze frame={localFrame}>
               <OffthreadVideo src={staticFile(scene.media.src)} muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
@@ -1696,6 +1696,9 @@ export function EpisodeSceneView(props: {
             <SettingBackdrop theme={theme} setting={scene.setting} variant={seedFrom(scene.id)} frame={localFrame} />
           </div>
         )}
+        {scene.media?.src ? (
+          <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to bottom, ${color(theme, "paper")}b3 0%, ${color(theme, "paper")}59 40%, ${color(theme, "paper")}b3 100%)` }} />
+        ) : null}
         <SceneFraming theme={theme} scene={scene} localFrame={localFrame} />
         {scene.components.map((component, index) => (
           <div key={`${scene.id}:${component.type}:${component.slot}`} style={{ position: "absolute", inset: 0, transform: index === 0 ? `scale(${pop})` : undefined, transformOrigin: "50% 45%" }}>
