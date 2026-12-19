@@ -2,7 +2,7 @@
 
 Generated from `docs/MASTER_TRACKER.json` by `npm run tracker:summary`. Do not edit by hand.
 
-Rows: 228 across 16 phases.
+Rows: 229 across 16 phases.
 
 ## Status x Phase
 
@@ -23,8 +23,8 @@ Rows: 228 across 16 phases.
 | Phase 12: Content operations (human) | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | Phase 13: Final acceptance | 0 | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 8 |
 | Phase 14: Prompt 13 repairs (audio, timing, themes, visual kit, Docker) | 7 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
-| Phase 15: Realism and motion master prompt (2026-12-17) | 7 | 9 | 5 | 0 | 1 | 0 | 0 | 0 | 0 | 22 |
-| **Totals** | 94 | 27 | 89 | 16 | 2 | 0 | 0 | 0 | 0 | 228 |
+| Phase 15: Realism and motion master prompt (2026-12-17) | 8 | 9 | 5 | 0 | 1 | 0 | 0 | 0 | 0 | 23 |
+| **Totals** | 95 | 27 | 89 | 16 | 2 | 0 | 0 | 0 | 0 | 229 |
 
 ## Open work
 
@@ -163,9 +163,9 @@ Rows not marked DONE_VERIFIED, in tracker order. Evidence strings cite files und
 | 15.16 | BLOCKED_USER | User watches the three new episode videos and reports visual issues | Prompt 33 sent to the agent; no videos reported yet. |
 | 15.17 | PARTIAL | Full-screen layouts: content from top margin to footer, 100 px side margin surviving punch-in/push, hero 1.6x / duo 1.4x scale | Stills of e-myth and f-howto checked visually; npm run verify 591 passed. Not yet re-rendered as MP4 or motion-checked; some scenes still leave a gap above the footer. |
 | 15.18 | PARTIAL | Silent tail (1.2 s) + end fade, tailSec in timing | Unit tests pass; fixture timing regenerated. Rendered-video check of the tail not yet done. |
-| 15.19 | PARTIAL | Pixabay fetcher scripts/pixabay.ts (env key, 24h cache, provenance, --apply to storyboard) + media scrim and Ken Burns in renderer | pixabay.test.ts 5 passed; renderer still with a synthetic local image shows photo behind graphics. Not run against the live API (key not yet used). |
+| 15.19 | PARTIAL | Pixabay fetcher scripts/pixabay.ts (env key, 24h cache, provenance, --apply to storyboard) + media scrim and Ken Burns in renderer | pixabay.test.ts 5 passed; renderer still with a synthetic local image shows photo behind graphics. Not run against the live API (key not yet used). Live fetch verified on user machine (Prompt 35): scripts/pixabay.ts ret… |
 | 15.20 | PARTIAL | Shot planner: six narrative structures (story, myth, process, compare, evidence, qa) with different layouts/settings/themes/cast for the mock planner | mockIdea.test.ts: 30 benchmark ideas give >=5 structures, >=4 themes, no layout signature >10 times, and all 30 pass spec checks with estimated timing; stills of three structures reviewed. Scripts (spoken lines) are sti… |
 | 15.21 | PARTIAL | Restore the other agent's renderer wiring lost in its merge commit b8c70e3 (ComparisonStage/EvidenceFocus/TimelineReveal/BeforeAfter cases, timed reveal/focus actions, media framing + trim, media layers) on top of full-… | components.tsx re-wired; npm run verify green; stills of ComparisonStage scenes checked in full-screen hero layout (scale 1.12; word-fit fix cardFontSize). Real MP4 render not yet re-run. |
-| 15.22 | PARTIAL | check-frames: margin rule is layout-aware (full-screen safe area) and short caption pages count as present | Agent run of make:g-story failed all 21 margin rows because check-frames still used the old 290-1166 px safe zone; fixed in visualChecks/check-frames with unit tests for all 4 episodes. Needs a real make:g-story run to … |
+| 15.23 | PARTIAL | make --idea ... --stock: fail-soft Pixabay footage for scenes s1 and s3 of a mock idea (npm run make:idea-stock "idea") | stock.test.ts: fake-fetch download, provenance in storyboard, soft skip without key. Not yet rendered with real footage; legibility over footage needs human review. |
 
 Open rows: 134.

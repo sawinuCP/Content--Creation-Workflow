@@ -22,6 +22,7 @@ import { lastRunProblems } from "./renderImage.js";
 import { episodeDirFromArgv, finalVideoPath } from "./episodeArgs.js";
 import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
 import { topicFamily, writeMockIdea } from "./mockIdea.js";
+import { applyStock } from "./stock.js";
 import { episodeAudioDir } from "./audioSnapshot.js";
 import { acquireWorkflowLock } from "./workflowLock.js";
 import { auditVisualClaims } from "./visualClaims.js";
@@ -100,6 +101,11 @@ async function main() {
   const idea = value("idea", "");
   if (idea && args.includes("--episode")) fail("Use either --idea or --episode, not both");
   const episodeDir = idea ? writeMockIdea(root, idea) : episodeDirFromArgv(process.argv.slice(2), root);
+  if (idea && flag("stock")) {
+    const { applied, skipped } = await applyStock(root, episodeDir, topicFamily(idea));
+    for (const line of applied) console.log(`[make] stock footage ${line}`);
+    for (const line of skipped) console.log(`[make] stock footage skipped (${line}); the illustrated scene is used instead`);
+  }
   if (flag("plan-only")) {
     if (!idea) fail("--plan-only needs --idea");
     console.log(`[make] editable mock draft: ${path.relative(root, episodeDir)}`);
