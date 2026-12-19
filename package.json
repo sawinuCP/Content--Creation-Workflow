@@ -39,6 +39,7 @@
     "claims-page": "tsx scripts/claims-page.ts",
     "which-video": "tsx scripts/which-video.ts",
     "motion-check": "tsx scripts/motion-check.ts",
+    "scene-frames": "tsx scripts/scene-frames.ts",
     "pixabay": "tsx scripts/pixabay.ts",
     "topic-radar": "tsx scripts/topicRadar.ts"
   },

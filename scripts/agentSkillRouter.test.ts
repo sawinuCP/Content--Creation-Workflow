@@ -27,7 +27,7 @@ describe("coding-agent skill routing", () => {
   it.each([
     ["Find recent trending AI topics", "discover_topics", ["trending-topic-discovery"]],
     ["Write a script about a salary negotiation", "write_script", ["expert-short-scriptwriter"]],
-    ["Create an MP4 from this approved script", "create_video", ["professional-video-production", "professional-video-graphic-design", "remotion-best-practices"]],
+    ["Create an MP4 from this approved script", "create_video", ["professional-video-production", "professional-video-graphic-design"]],
     ["Make the animation more cinematic", "improve_animation", ["professional-video-graphic-design", "remotion-best-practices"]],
     ["Fix the render error", "fix_render", ["remotion-best-practices"]],
     ["Prepare the YouTube publishing handoff", "publish_handoff", ["youtube-publishing-handoff"]],

@@ -10,7 +10,7 @@ import type {
 } from "@content-workflow/domain-schemas";
 import { canvasForMode, REMOTION_CONTRACT_VERSION } from "@content-workflow/composition-templates";
 import { PathSafetyError, writeFileAtomic, writeJsonAtomic } from "@content-workflow/local-storage";
-import { loadProject, markFailed, recordArtifact, reviseArtifact, transitionTo, WorkflowError } from "@content-workflow/workflow-engine";
+import { loadProject, recordArtifact, reviseArtifact, transitionTo, WorkflowError } from "@content-workflow/workflow-engine";
 import { captionsToAss } from "./ass.js";
 import { burnCaptions, extractCover, wipeDir } from "./compose.js";
 import { inspectAssets } from "./inspect.js";

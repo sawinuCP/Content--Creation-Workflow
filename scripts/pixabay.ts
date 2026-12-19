@@ -1,7 +1,7 @@
 /**
  * Pixabay stock fetcher (free photos and videos, Pixabay Content License).
  *
- *   npx tsx scripts/pixabay.ts --episode <dir> --scene <id> --query "office meeting" --list [--video]
+ *   npx tsx scripts/pixabay.ts --episode <dir> --scene <id> --query "office meeting" --list [--video] [--reject "ID:reason;ID:reason"]
  *   npx tsx scripts/pixabay.ts --episode <dir> --scene <id> --query "office meeting" --id <reviewed-id> --apply [--video]
  *
  * The key is read from the PIXABAY_API_KEY environment variable or from a git-ignored .env file; it is never written anywhere.
@@ -217,11 +217,38 @@ export async function fetchForScene(o: FetchOptions): Promise<ReturnType<typeof 
   return media;
 }
 
+export interface MediaReviewEntry { scene: string; query: string; video: boolean; shortlisted: number[]; rejected: Array<{ id: number; reason: string }>; chosen?: { id: number; purpose: string } }
+
+/** Keeps a small per-episode review log (Pixabay IDs and reasons only, no key) so a later agent does not repeat a rejected choice. */
+export function recordMediaReview(episodeDir: string, entry: MediaReviewEntry): string {
+  const file = path.join(episodeDir, "media-review.json");
+  const log: { entries: MediaReviewEntry[] } = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { entries: [] };
+  const i = log.entries.findIndex((e) => e.scene === entry.scene && e.query === entry.query && e.video === entry.video);
+  if (i >= 0) {
+    const prev = log.entries[i]!;
+    const rejected = [...prev.rejected];
+    for (const r of entry.rejected) if (!rejected.some((x) => x.id === r.id)) rejected.push(r);
+    log.entries[i] = { ...prev, ...entry, shortlisted: entry.shortlisted.length ? entry.shortlisted : prev.shortlisted, rejected, chosen: entry.chosen ?? prev.chosen };
+  } else log.entries.push(entry);
+  writeFileSync(file, JSON.stringify(log, null, 2) + "\n");
+  return file;
+}
+
+/** "123:too generic office;456:landscape crop loses the subject" -> [{id,reason}] */
+export function parseRejects(text: string | undefined): Array<{ id: number; reason: string }> {
+  if (!text) return [];
+  return text.split(";").map((part) => part.trim()).filter(Boolean).map((part) => {
+    const m = /^(\d+)\s*:\s*(.{8,200})$/.exec(part);
+    if (!m) throw new Error(`--reject entries must look like "<pixabay id>:<reason of at least 8 characters>" separated by ';' (got "${part}")`);
+    return { id: Number(m[1]), reason: m[2]!.trim() };
+  });
+}
+
 function arg(name: string): string | undefined { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1] : undefined; }
 
 if (process.argv[1]?.endsWith("pixabay.ts")) {
   const episode = arg("episode"); const scene = arg("scene"); const query = arg("query");
-  if (!episode || !scene || !query) { console.error("Usage: tsx scripts/pixabay.ts --episode <dir> --scene <id> --query <text> [--video] [--list | --id N --apply --purpose <reason>] [--allow-landscape --focal x,y] [--min-seconds N] [--wash 0.5] [--blur 3] [--grade neutral]"); process.exit(2); }
+  if (!episode || !scene || !query) { console.error("Usage: tsx scripts/pixabay.ts --episode <dir> --scene <id> --query <text> [--video] [--list [--reject ID:reason;ID:reason] | --id N --apply --purpose <reason> [--reject ID:reason]] [--allow-landscape --focal x,y] [--min-seconds N] [--wash 0.5] [--blur 3] [--grade neutral]"); process.exit(2); }
   const focal = arg("focal")?.split(",").map(Number);
   const options: FetchOptions = {
     root: process.cwd(), episodeDir: path.resolve(episode), sceneId: scene, query,
@@ -237,7 +264,15 @@ if (process.argv[1]?.endsWith("pixabay.ts")) {
   };
   if (options.selectedId !== undefined && (!Number.isSafeInteger(options.selectedId) || options.selectedId <= 0)) { console.error("--id must be a positive Pixabay asset ID"); process.exit(2); }
   if (focal && focal.length !== 2) { console.error("--focal must be x,y, for example 0.7,0.5"); process.exit(2); }
-  const action = process.argv.includes("--list") ? listForScene(options) : fetchForScene(options);
+  const rejected = parseRejects(arg("reject"));
+  const isList = process.argv.includes("--list");
+  const action = isList ? listForScene(options).then((r) => {
+    recordMediaReview(options.episodeDir, { scene, query, video: options.video ?? false, shortlisted: r.candidates.map((c) => c.id), rejected });
+    return r;
+  }) : fetchForScene(options).then((p) => {
+    if (options.apply && options.selectedId !== undefined) recordMediaReview(options.episodeDir, { scene, query, video: options.video ?? false, shortlisted: [], rejected, chosen: { id: options.selectedId, purpose: options.selectionRationale ?? "" } });
+    return p;
+  });
   action.then((p) => console.log(JSON.stringify(p, null, 2)))
     .catch((e) => { console.error(String(e.message ?? e)); process.exit(1); });
 }

@@ -1,4 +1,4 @@
-import { copyFile, readFile } from "node:fs/promises";
+import { copyFile } from "node:fs/promises";
 import path from "node:path";
 import { writeFileAtomic, writeJsonAtomic } from "@content-workflow/local-storage";
 import { loadProject, transitionTo, WorkflowError } from "@content-workflow/workflow-engine";

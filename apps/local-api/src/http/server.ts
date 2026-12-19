@@ -64,7 +64,6 @@ import {
 } from "@content-workflow/shorts-v3";
 import type { ClaimDecision, ClaimLedger, CreativeBrief, ScriptVersion } from "@content-workflow/domain-schemas";
 
-type Json = Record<string, unknown> | unknown[];
 
 function send(res: ServerResponse, status: number, body: unknown, headers?: Record<string, string>): void {
   const payload = typeof body === "string" ? body : JSON.stringify(body, null, 2);

@@ -26,10 +26,10 @@
       "tools": ["Remotion kit", "frame review"], "context": "SKILL.md; inspect relevant component code only for changes", "approval": "creator preview review", "status": "ready"
     },
     {
-      "id": "remotion-best-practices", "intents": ["create_video", "revise_video", "improve_animation", "fix_render"],
+      "id": "remotion-best-practices", "intents": ["improve_animation", "fix_render"],
       "tasks": ["frame-driven animation", "render debugging", "Remotion implementation"], "triggers": ["Remotion", "render error", "new component"],
       "inputs": ["specific renderer task"], "outputs": ["tested Remotion code or diagnosis"], "dependencies": [], "conflicts": [],
-      "tools": ["Remotion docs", "render CLI"], "context": "router SKILL.md; load only relevant Remotion reference", "approval": "none beyond video review", "status": "ready"
+      "tools": ["Remotion docs", "render CLI"], "context": "Only when editing composition code (packages/composition-templates, containers/remotion-renderer) or debugging a render. It is vendored upstream text for standalone Remotion projects: never use it to create a new Remotion project for a video request (Episode D is the pipeline), and do not load its create, saas, studio, upgrade, license, maps, elements or interactivity references", "approval": "none beyond video review", "status": "ready"
     },
     {
       "id": "youtube-publishing-handoff", "intents": ["publish_handoff"],

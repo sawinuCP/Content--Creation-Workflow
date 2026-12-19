@@ -7,7 +7,7 @@ import { loadProject } from "@content-workflow/workflow-engine";
 import { containsSecret, redactSecrets } from "./redact.js";
 import { buildComplianceFlags, renderComplianceMarkdown } from "./compliance.js";
 import { archiveProject, checksumTree, preflightDisk, restoreProject, softDeleteProject } from "./archive.js";
-import { deliverProject, writeCompliancePackage } from "./packager.js";
+import { deliverProject } from "./packager.js";
 import { REQUIRED_OUTPUT } from "./inventory.js";
 import { sampleVisionQc } from "./vision.js";
 import { appendUsage } from "@content-workflow/usage-ledger";

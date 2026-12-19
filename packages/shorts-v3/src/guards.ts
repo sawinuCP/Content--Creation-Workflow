@@ -6,7 +6,7 @@ import type {
   RiskFinding,
   RiskReport,
 } from "@content-workflow/domain-schemas";
-import type { FormatConfig, SafeZones, ThemeConfig } from "./config.js";
+import type { FormatConfig, SafeZones } from "./config.js";
 import { CANVAS } from "./config.js";
 import { contrastRatio } from "./color.js";
 

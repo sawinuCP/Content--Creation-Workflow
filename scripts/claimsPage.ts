@@ -63,7 +63,7 @@ function claimHtml(claim: Claim): string {
 }
 
 /** Build the full HTML string for a ledger's claims review page. */
-export function claimsPageHtml(ledger: Ledger, opts: Options): string {
+export function claimsPageHtml(ledger: Ledger, _opts: Options): string {
   const banner = ledger.fixture
     ? `<div style="background:#b22;color:#fff;padding:12px;font-weight:bold">
         FIXTURE: DO NOT PUBLISH

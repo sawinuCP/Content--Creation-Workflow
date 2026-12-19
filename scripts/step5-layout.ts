@@ -15,7 +15,7 @@ import {
   episodeSlotBoxes,
   faceRegion,
 } from "../packages/composition-templates/src/kit/episodeLayout.js";
-import { DECLARED_OVERLAPS, SCENE_SLOTS, slotBoxes } from "../packages/composition-templates/src/kit/slots.js";
+import { DECLARED_OVERLAPS, slotBoxes } from "../packages/composition-templates/src/kit/slots.js";
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
 
 const root = process.cwd();

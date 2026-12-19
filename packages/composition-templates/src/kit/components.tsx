@@ -49,7 +49,6 @@ import {
   type Measure,
 } from "./captionPages.js";
 import type { EpisodeSpec, ResolvedComponent, ResolvedScene, TimingWord } from "./episode.js";
-import { sceneAtFrame } from "./episodeTimeline.js";
 import { SettingBackdrop } from "./settings.js";
 import { SceneFraming } from "./frames.js";
 import { organicAmp } from "./noise.js";
@@ -110,14 +109,6 @@ function Slot(props: { box: EpisodeBox; motion: EnterMotion; children: React.Rea
           {props.children}
         </div>
       )}
-    </div>
-  );
-}
-
-function Kicker(props: { theme: KitTheme; text: string }) {
-  return (
-    <div style={{ fontFamily: FONT, fontSize: 24, fontWeight: 800, letterSpacing: 3, color: color(props.theme, "accent") }}>
-      {props.text}
     </div>
   );
 }
@@ -1250,7 +1241,6 @@ export function Checklist(props: { theme: KitTheme; title: string; items: Array<
 
 export function Meter(props: { theme: KitTheme; label: string; value: number; unit?: string; frame: number; fps: number }) {
   const clampedValue = Math.max(0, Math.min(100, props.value));
-  const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.8));
   const fillWidth = `${clampedValue}%`;
   return (
     <div

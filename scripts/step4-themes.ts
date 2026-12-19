@@ -3,7 +3,6 @@
  * config/theme.json alias, and exercise the deterministic selector.
  */
 
-import path from "node:path";
 import {
   THEME_PACKS,
   contrastRatio,

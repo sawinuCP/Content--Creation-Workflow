@@ -1,6 +1,6 @@
 /**
- * npx tsx scripts/make.ts --dry [--theme paper-office] [--skip-render]
- * npx tsx scripts/make.ts --episode <approved-real-dir> [--theme paper-office] [--skip-render]
+ * npx tsx scripts/make.ts --dry [--theme <any config/themes name>] [--skip-render]
+ * npx tsx scripts/make.ts --episode <approved-real-dir> [--theme <any config/themes name>] [--skip-render]
  *
  * Offline, deterministic run of the finished-episode path: fixture claims ->
  * gate 0 -> guards -> render (episode-d) -> subtitles, transcript, cover -> QC -> package.
@@ -28,6 +28,7 @@ import { auditVisualClaims } from "./visualClaims.js";
 import { resolveMakeMode } from "./makeMode.js";
 import { checkEpisodeProductionPlan } from "./productionPlan.js";
 import { currentThumbnail } from "./thumbnail.js";
+import { resolveTheme } from "./themes.js";
 import { validateScript } from "../packages/composition-templates/src/kit/episode.js";
 import {
   DEFAULT_QC_LIMITS, evaluateQc, parseEbur128, parseFraction, sha256, srtFromPages, transcriptFromBeats, type ProbeFacts,
@@ -95,11 +96,11 @@ async function main() {
     process.exit(2);
   }
   acquireWorkflowLock(root);
-  const theme = value("theme", "paper-office");
   const cfg = await loadV3Configs(root);
   const idea = value("idea", "");
   if (idea && args.includes("--episode")) fail("Use either --idea or --episode, not both");
   const episodeDir = idea ? writeMockIdea(root, idea) : episodeDirFromArgv(process.argv.slice(2), root);
+  const theme = resolveTheme(root, args.includes("--theme") ? value("theme", "") : undefined, episodeDir);
   if (flag("plan-only")) {
     if (!idea) fail("--plan-only needs --idea");
     console.log(`[make] editable mock draft: ${path.relative(root, episodeDir)}`);

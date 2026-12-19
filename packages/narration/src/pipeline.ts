@@ -9,7 +9,7 @@ import type {
   ScriptVersion,
   VoiceConsent,
 } from "@content-workflow/domain-schemas";
-import { writeFileAtomic, writeJsonAtomic } from "@content-workflow/local-storage";
+import { writeFileAtomic } from "@content-workflow/local-storage";
 import { loadProject, recordArtifact, transitionTo } from "@content-workflow/workflow-engine";
 import { buildCaptionTrack } from "./captions.js";
 import { toSrt } from "./captions.js";

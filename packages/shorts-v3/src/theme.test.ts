@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadV3Configs, type V3Configs } from "./config.js";
-import { ConfigError } from "./config.js";
+import { loadV3Configs } from "./config.js";
 
 describe("theme single source of truth", () => {
   it("theme.json safeZones match the configured values", async () => {

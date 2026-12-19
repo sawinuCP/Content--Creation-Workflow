@@ -2138,6 +2138,60 @@
           "owner": "claude",
           "effort": "S",
           "depends_on": "15.19"
+        },
+        {
+          "id": "15.24",
+          "task": "Theme selection: any config/themes file via --theme or storyboard themePreference (episode-d, make, spec-checks, benchmark)",
+          "status": "PARTIAL",
+          "evidence": "themes.test.ts; episodes/mockIdea tests green. Dark themes (midnight-data, sunny-pop, teal-office) not yet check-frames-verified on a real render.",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": ""
+        },
+        {
+          "id": "15.25",
+          "task": "Agent context discipline: remotion-best-practices removed from create_video/revise_video routes, AGENTS.md loading map, vendored files untouched",
+          "status": "DONE_VERIFIED",
+          "evidence": "agentSkillRouter.test.ts updated and passing; vendored skills and skills-lock.json unchanged.",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": ""
+        },
+        {
+          "id": "15.26",
+          "task": "Real-frame review: scripts/scene-frames.ts extracts start/mid/end frames per scene plus a contact sheet and scene-frames.md checklist; episode-d runs it after the thumbnail",
+          "status": "DONE_VERIFIED",
+          "evidence": "sceneFramesLib.test.ts passes; manually verified on a synthetic mp4 and stale-video error. Agent must still open the images and fill scene-frames.md.",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": ""
+        },
+        {
+          "id": "15.27",
+          "task": "Footer rule: no generic footer/header text; footer only for a real source or necessary context. Removed footer callouts from fixtures and mock planner",
+          "status": "DONE_VERIFIED",
+          "evidence": "fixtures and mockStructures have no footer Callouts; mockIdea/episodes tests green; stills of two mock ideas inspected.",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": ""
+        },
+        {
+          "id": "15.28",
+          "task": "Realism gap: media-review.json log of shortlisted/rejected/chosen stock with reasons (--reject), shot-type guidance, capabilities for document close-up, quote card, map and phone capture",
+          "status": "PARTIAL",
+          "evidence": "pixabayReview.test.ts passes. Map and phone-screen shots remain requires-implementation; no photoreal generation (external provider).",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": ""
+        },
+        {
+          "id": "15.29",
+          "task": "Housekeeping: unused-variable lint warnings fixed (81 to 3), vendored .agents skills excluded from eslint",
+          "status": "PARTIAL",
+          "evidence": "Remaining: 3 any-type warnings; leftover ContentWorkflow/, latest news/, downgrades.ps1 await the owner's decision; no render-level golden-frame test without Docker.",
+          "owner": "claude",
+          "effort": "S",
+          "depends_on": ""
         }
       ]
     }

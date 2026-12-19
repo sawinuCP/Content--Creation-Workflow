@@ -1,5 +1,4 @@
 import { interpolate, spring } from "remotion";
-import type { EpisodeBox } from "./episodeLayout.js";
 
 /** Deterministic 32-bit string hash (FNV-1a). */
 export function seedFrom(text: string): number {

@@ -4,7 +4,7 @@
  *
  * Usage:
  *   npm run episode-d                     # paper-office -> videos/episode-d-fixture/final-episode-d.mp4
- *   npm run episode-d -- --theme evidence-navy
+ *   npm run episode-d -- --theme evidence-navy   # any file in config/themes; omitted = the storyboard themePreference
  *   npm run episode-d -- --skip-build     # reuse the pinned image
  */
 import { episodeDirFromArgv, finalVideoPath } from "./episodeArgs.js";
@@ -26,17 +26,17 @@ import { makeEnvelope, mouthFramesFromEnvelope } from "../packages/composition-t
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
 import { checkEpisodeProductionPlan } from "./productionPlan.js";
 import { writeThumbnail } from "./thumbnail.js";
+import { resolveTheme } from "./themes.js";
 
 const FFMPEG = process.env.FFMPEG_PATH ?? "ffmpeg";
 const CONTRACT = "4.0.548";
 const root = process.cwd();
 const out = path.join(root, "out");
 
-type ThemeId = "paper-office" | "evidence-navy";
 
 interface Options {
   episodeDir: string;
-  theme: ThemeId;
+  theme: string;
   skipBuild: boolean;
   skipPrep: boolean;
 }
@@ -44,11 +44,9 @@ interface Options {
 function parseArgs(): Options {
   const args = process.argv.slice(2);
   const themeIndex = args.indexOf("--theme");
-  const theme = (themeIndex >= 0 ? args[themeIndex + 1] : "paper-office") as ThemeId;
-  if (theme !== "paper-office" && theme !== "evidence-navy") {
-    throw new Error(`Unknown theme "${theme}" (expected paper-office or evidence-navy)`);
-  }
-  return { episodeDir: episodeDirFromArgv(args, root), theme, skipBuild: args.includes("--skip-build"), skipPrep: args.includes("--skip-prep") };
+  const episodeDir = episodeDirFromArgv(args, root);
+  const theme = resolveTheme(root, themeIndex >= 0 ? args[themeIndex + 1] : undefined, episodeDir);
+  return { episodeDir, theme, skipBuild: args.includes("--skip-build"), skipPrep: args.includes("--skip-prep") };
 }
 
 function log(stage: string, message: string): void {
@@ -304,6 +302,12 @@ function main(): void {
   const thumbSec = Math.max(0.1, Math.min(2, spec.scenes[0].endSec * 0.45));
   writeThumbnail(finalPath, thumbSec, FFMPEG, process.env.FFPROBE_PATH ?? "ffprobe");
   log("thumbnail", `thumbnail.png from ${thumbSec.toFixed(2)}s; review or select another frame with scripts/thumbnail.ts`);
+
+  // The agent must look at the pixels: first/middle/last frame of every scene plus a one-page sheet. Not a gate; a missing decode only warns.
+  const framesDir = path.join(out, "scene-frames");
+  const framesRun = spawnSync(process.execPath, [path.join(root, "node_modules", "tsx", "dist", "cli.mjs"), "scripts/scene-frames.ts", "--video", finalPath, "--spec", specPath, "--out", framesDir], { cwd: root, encoding: "utf8" });
+  if (framesRun.status === 0) log("scene-frames", `open ${path.relative(root, path.join(framesDir, "sheet.png"))} and each frame, then fill ${path.relative(root, path.join(framesDir, "scene-frames.md"))}`);
+  else log("scene-frames", `WARNING could not decode scene frames: ${(framesRun.stderr || framesRun.stdout || "").trim().split("\n").slice(-1)[0]}`);
 
   // A render is current only after all required checks have passed. A failed
   // check leaves no last-run record, so make/which-video cannot certify it.

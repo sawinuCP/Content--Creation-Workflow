@@ -85,7 +85,6 @@ export function UnderFloor(props: { fill: string; id: string }) {
 }
 
 function Ground(props: { theme: KitTheme; fill: string; line: string }) {
-  const paper = color(props.theme, "paper");
   return (
     <>
       <rect x={0} y={FLOOR_TOP} width={W} height={FLOOR_BOTTOM - FLOOR_TOP} fill={props.fill} />

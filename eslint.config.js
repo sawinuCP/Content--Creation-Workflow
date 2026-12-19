@@ -2,7 +2,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "node_modules/**", "out/**", "review/**", "docs/**", "assets/**", "models/**", "**/*.mjs", "containers/**/node_modules/**", "scripts/*.js", "scripts/check-frames.ts", "scripts/sample-render.ts"] },
+  { ignores: [".agents/**", "**/dist/**", "node_modules/**", "out/**", "review/**", "docs/**", "assets/**", "models/**", "**/*.mjs", "containers/**/node_modules/**", "scripts/*.js", "scripts/check-frames.ts", "scripts/sample-render.ts"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

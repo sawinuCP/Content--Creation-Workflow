@@ -273,14 +273,6 @@
             "question": "What would you add as step six?",
             "cta": "Comment it"
           }
-        },
-        {
-          "type": "Callout",
-          "slot": "footer",
-          "props": {
-            "text": "Add yours below",
-            "sub": "Best step six wins a pin"
-          }
         }
       ],
       "soundCues": []

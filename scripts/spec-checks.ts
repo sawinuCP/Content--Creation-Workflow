@@ -10,11 +10,13 @@ import { episodeDirFromArgv } from "./episodeArgs.js";
 import { runSpecChecks } from "./frameChecks.js";
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
 import { checkEpisodeProductionPlan } from "./productionPlan.js";
+import { resolveTheme } from "./themes.js";
 
 const root = process.cwd();
 const episodeDir = episodeDirFromArgv(process.argv, root);
-const themeArg = process.argv.slice(2).find((a, i, all) => !a.startsWith("--") && all[i - 1] !== "--episode");
-const themeId = themeArg ?? "paper-office";
+const themeFlag = process.argv.indexOf("--theme");
+const themeArg = themeFlag >= 0 ? process.argv[themeFlag + 1] : process.argv.slice(2).find((a, i, all) => !a.startsWith("--") && all[i - 1] !== "--episode");
+const themeId = resolveTheme(root, themeArg, episodeDir);
 const theme = JSON.parse(readFileSync(path.join(root, "config/themes", `${themeId}.json`), "utf8")) as KitTheme;
 const f = loadEpisodeFixtures(root, episodeDir);
 if (checkEpisodeProductionPlan(episodeDir, f.script, f.storyboard)) {

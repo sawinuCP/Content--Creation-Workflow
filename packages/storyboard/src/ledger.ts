@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import type { AssetLedger, AssetRecord } from "@content-workflow/domain-schemas";
-import { assertProjectRelative, sha256Buffer, writeFileAtomic, writeJsonAtomic } from "@content-workflow/local-storage";
+import { assertProjectRelative, writeFileAtomic, writeJsonAtomic } from "@content-workflow/local-storage";
 
 const LEDGER = "assets/asset-ledger.json";
 const MIN_PNG = Buffer.from(
