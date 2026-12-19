@@ -2133,8 +2133,8 @@
         {
           "id": "15.23",
           "task": "make --idea ... --stock: fail-soft Pixabay footage for scenes s1 and s3 of a mock idea (npm run make:idea-stock \"idea\")",
-          "status": "PARTIAL",
-          "evidence": "stock.test.ts: fake-fetch download, provenance in storyboard, soft skip without key. Not yet rendered with real footage; legibility over footage needs human review.",
+          "status": "DROPPED",
+          "evidence": "Dropped 2026-12-19: the creator's editorial rule is that stock media is chosen shot by shot after review (pixabay.ts --list/--id/--apply --purpose, docs/full-script-to-mp4-agent-guide.md section 6). An automatic --stock mode contradicts that rule and its test failed against the new pixabay.ts. Removed stock.ts, the make flag and the npm script.",
           "owner": "claude",
           "effort": "S",
           "depends_on": "15.19"
