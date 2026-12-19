@@ -45,6 +45,7 @@ assets/style-reference/*
 !assets/style-reference/README.md
 assests/
 review/*.png
+videos/*/review/*.png
 .venv-earshot/
 review/claims.html
 
@@ -55,4 +56,7 @@ assets/style-reference/*.mp4
 # Pixabay stock downloads and cached API responses (licence recorded in each storyboard)
 tests/fixtures/*/media/
 episodes/*/media/
+videos/*/media/
+videos/*/thumbnail.png
+videos/*/thumbnail.json
 out/pixabay-cache/

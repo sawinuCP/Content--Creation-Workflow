@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "rutgers-human-instructors-2026-12",
+  "title": "Would You Pay Tuition for an AI-Taught Class?",
+  "fixture": false,
+  "createdAt": "2026-12-19T04:33:38Z",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Rutgers and its faculty union are in contract talks covering AI and teaching.",
+      "kind": "definition",
+      "numbers": [],
+      "sources": [
+        { "sourceId": "union-nov", "title": "Bargaining Update #35", "publisher": "Rutgers AAUP-AFT", "url": "https://rutgersaaup.org/bargaining-update-35-november-12-2026/", "excerpt": "The union reports negotiations over educational technology and management's response to its proposal.", "untrusted": true },
+        { "sourceId": "ihe-dec", "title": "Rutgers Faculty Union Demands Human Instructors Only", "publisher": "Inside Higher Ed", "url": "https://www.insidehighered.com/news/quick-takes/2026/12/16/rutgers-faculty-union-demands-human-instructors-only", "excerpt": "The December 16 report describes ongoing faculty contract negotiations and the AI teaching language.", "untrusted": true }
+      ],
+      "status": "supported",
+      "risk": "low",
+      "usedInScript": true
+    },
+    {
+      "id": "c2",
+      "text": "In April 2026, the union proposed that every course be taught by a human instructor.",
+      "kind": "definition",
+      "numbers": [],
+      "sources": [
+        { "sourceId": "union-apr", "title": "Bargaining Update #4", "publisher": "Rutgers AAUP-AFT", "url": "https://rutgersaaup.org/bargaining-update-4-april-30-2026/", "excerpt": "The union says it presented an educational technology and AI article to management on April 30.", "untrusted": true },
+        { "sourceId": "ihe-dec", "title": "Rutgers Faculty Union Demands Human Instructors Only", "publisher": "Inside Higher Ed", "url": "https://www.insidehighered.com/news/quick-takes/2026/12/16/rutgers-faculty-union-demands-human-instructors-only", "excerpt": "The report states the union sought language requiring human instructors to teach every course.", "untrusted": true }
+      ],
+      "status": "supported",
+      "risk": "low",
+      "usedInScript": true
+    },
+    {
+      "id": "c3",
+      "text": "Rutgers' November response put courses under human direction and responsibility but did not adopt the union's human-teaching guarantee.",
+      "kind": "comparison",
+      "numbers": [],
+      "sources": [
+        { "sourceId": "union-nov", "title": "Bargaining Update #35", "publisher": "Rutgers AAUP-AFT", "url": "https://rutgersaaup.org/bargaining-update-35-november-12-2026/", "excerpt": "The union criticizes management's side letter as allowing human oversight rather than requiring human teaching.", "untrusted": true },
+        { "sourceId": "ihe-dec", "title": "Rutgers Faculty Union Demands Human Instructors Only", "publisher": "Inside Higher Ed", "url": "https://www.insidehighered.com/news/quick-takes/2026/12/16/rutgers-faculty-union-demands-human-instructors-only", "excerpt": "The university letter places courses under the direction and responsibility of a human instructor of record or other human instructional personnel.", "untrusted": true }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Show the university wording as a paraphrase; do not imply it has announced AI-taught classes."
+    },
+    {
+      "id": "c4",
+      "text": "The union worries Rutgers' wording could permit more AI instruction under human oversight.",
+      "kind": "prediction",
+      "numbers": [],
+      "sources": [
+        { "sourceId": "union-nov", "title": "Bargaining Update #35", "publisher": "Rutgers AAUP-AFT", "url": "https://rutgersaaup.org/bargaining-update-35-november-12-2026/", "excerpt": "The union argues the response could justify human oversight over multiple courses.", "untrusted": true },
+        { "sourceId": "ihe-dec", "title": "Rutgers Faculty Union Demands Human Instructors Only", "publisher": "Inside Higher Ed", "url": "https://www.insidehighered.com/news/quick-takes/2026/12/16/rutgers-faculty-union-demands-human-instructors-only", "excerpt": "The report attributes concern about possible AI substitution to faculty and union representatives.", "untrusted": true }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "This is explicitly the union's concern, not a documented current practice."
+    },
+    {
+      "id": "c5",
+      "text": "Rutgers has not announced plans to replace professors with chatbots; the contract negotiations are ongoing.",
+      "kind": "definition",
+      "numbers": [],
+      "sources": [
+        { "sourceId": "ihe-dec", "title": "Rutgers Faculty Union Demands Human Instructors Only", "publisher": "Inside Higher Ed", "url": "https://www.insidehighered.com/news/quick-takes/2026/12/16/rutgers-faculty-union-demands-human-instructors-only", "excerpt": "The report describes proposed contract terms and ongoing negotiations, not an announced professor replacement program.", "untrusted": true },
+        { "sourceId": "theprint-dec", "title": "Teachers push back against AI takeover of classrooms", "publisher": "ThePrint", "url": "https://theprint.in/feature/rutgers-university-ai-faculty-demand/3130102/", "excerpt": "The December 18 follow-up reports the union demand remains unresolved and discusses a potential future outcome.", "untrusted": true }
+      ],
+      "status": "supported",
+      "risk": "medium",
+      "usedInScript": true,
+      "notes": "Time-sensitive absence-of-announcement claim; recheck before the render and again before publication."
+    }
+  ]
+}

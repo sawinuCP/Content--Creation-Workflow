@@ -10,6 +10,7 @@ import {
   EPISODE_COMPONENT_NAMES,
   EPISODE_FPS,
   FIXTURE_WATERMARK,
+  validateScript,
   validateStoryboard,
   type TimingData,
 } from "./episode.js";
@@ -19,6 +20,10 @@ import type { KitTheme } from "./theme.js";
 const CLAIMS_SHA256 = "1c603974ebe6673414e942561dd70371d535ae26a1f488a5a556b81727681fa4";
 
 describe("episode D fixtures", () => {
+  it("rejects episode IDs that could escape output folders", () => {
+    const { script } = loadEpisodeFixtures();
+    expect(() => validateScript({ ...script, episodeId: "../../outside" })).toThrow(/episodeId/);
+  });
   it("loads script, storyboard, claims and timing from sentence boundaries", () => {
     const { script, storyboard, timing, timingSource } = loadEpisodeFixtures();
     expect(script.fixture).toBe(true);
@@ -147,6 +152,20 @@ describe("episode D fixtures", () => {
     expect(() => validateStoryboard(storyboard)).toThrow(/no timeline step/);
   });
 
+  it("validates a narration-cued editorial headline", () => {
+    const { storyboard } = loadEpisodeFixtures();
+    const scene = storyboard.scenes[0];
+    scene.layout = "hero";
+    scene.components = [{ type: "EditorialHeadline", slot: "hero", props: { eyebrow: "Research", headline: "One result changed the question", emphasis: "Look closer", detail: "The record tells a narrower story" } }, { type: "EditorialFootnote", slot: "footer", props: { text: "Read the source" } }];
+    scene.actions = [{ kind: "reveal", target: "hero.emphasis", wordIndex: 0 }];
+    expect(() => validateStoryboard(storyboard)).not.toThrow();
+    scene.components[0].props.headline = "";
+    expect(() => validateStoryboard(storyboard)).toThrow(/EditorialHeadline needs headline/);
+    scene.components[0].props.headline = "One result changed the question";
+    scene.components[1].props.text = "";
+    expect(() => validateStoryboard(storyboard)).toThrow(/EditorialFootnote needs text/);
+  });
+
   it("builds seven scene ranges that sum to the narration length", () => {
     const { script, storyboard, timing } = loadEpisodeFixtures();
     const spec = buildEpisodeSpec(script, storyboard, timing, paperOffice as KitTheme);
@@ -156,7 +175,7 @@ describe("episode D fixtures", () => {
     expect(spec.scenes[0].startFrame).toBe(0);
     expect(spec.scenes[6].endFrame).toBe(spec.durationFrames);
     const sum = spec.scenes[6].endSec - spec.scenes[0].startSec;
-    expect(Math.abs(sum - timing.durationSec)).toBeLessThanOrEqual(0.1);
+    expect(Math.abs(sum - (timing.durationSec - (timing.tailSec ?? 0)))).toBeLessThanOrEqual(0.1);
     for (let index = 1; index < spec.scenes.length; index += 1) {
       expect(spec.scenes[index].startFrame).toBe(spec.scenes[index - 1].endFrame);
     }
@@ -208,6 +227,16 @@ describe("episode D fixture text encoding", () => {
 });
 
 describe("cast", () => {
+  it("limits production storyboards to one character identity", () => {
+    const bad = JSON.parse(JSON.stringify(storyboardFixture));
+    bad.fixture = false;
+    expect(() => validateStoryboard(bad)).toThrow(/only one human character identity/);
+  });
+  it("rejects an unknown human character profile", () => {
+    const bad = JSON.parse(JSON.stringify(storyboardFixture));
+    bad.characterProfile = "robot";
+    expect(() => validateStoryboard(bad)).toThrow(/unknown characterProfile/);
+  });
   it("rejects a Character that names an unknown appearanceId", () => {
     const bad = JSON.parse(JSON.stringify(storyboardFixture));
     bad.scenes[0].components.find((c: { type: string }) => c.type === "Character").props.appearanceId = "nobody";

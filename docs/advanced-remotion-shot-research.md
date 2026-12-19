@@ -2,6 +2,8 @@
 
 Research date: 2026-12-18. Scope: stronger 55–60 second, 9:16, narration-led videos made from an approved script and local media. This is a research and implementation design, not a claim that the listed features are already implemented. It complements [the capability catalog](remotion-capabilities-for-shorts.md) and [the MP4 review](video-generation-enhancement-plan.md). No AI model key, new generative model, or Pixabay integration is assumed.
 
+Implementation status and subsequent Pixabay/media/caption decisions are tracked in [advanced Remotion implementation progress](advanced-remotion-implementation-progress.md). The original candidate descriptions below record the research starting point; use the progress file for current behavior.
+
 ## Decision
 
 The most valuable Remotion extension is a **shot system**: a scene should specify its focal subject, visual action, source asset, and timed reveals, rather than only a layout and an entrance animation. Remotion already supplies the frame-accurate building blocks. The agent or human director still chooses what the viewer needs to see. Build the shot vocabulary around the approved script, then use effects selectively.

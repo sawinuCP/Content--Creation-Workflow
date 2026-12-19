@@ -2,7 +2,7 @@ import { afterAll, describe, expect, test } from "vitest";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { imageTagFor, renderInputsHash } from "./renderImage";
+import { imageMatchesKit, imageTagFor, renderInputsHash } from "./renderImage";
 
 const dirs: string[] = [];
 afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })));
@@ -34,11 +34,14 @@ describe("renderer image tag", () => {
     const r = fakeRepo();
     expect(renderInputsHash(r)).toBe(renderInputsHash(r));
   });
-  test("changes when a kit file changes (so an old image is never reused)", () => {
+  test("keeps one tag but changes the kit hash when renderer code changes", () => {
     const r = fakeRepo();
-    const before = imageTagFor(renderInputsHash(r));
+    const before = renderInputsHash(r);
     writeFileSync(path.join(r, "packages/composition-templates/src/kit/components.tsx"), "export const a = 2;");
-    expect(imageTagFor(renderInputsHash(r))).not.toBe(before);
+    const after = renderInputsHash(r);
+    expect(after).not.toBe(before);
+    expect(imageTagFor(after)).toBe(imageTagFor(before));
+    expect(imageMatchesKit(before, after)).toBe(false);
   });
   test("changes when a new kit file is added", () => {
     const r = fakeRepo();
@@ -53,7 +56,7 @@ describe("renderer image tag", () => {
     expect(renderInputsHash(r)).toBe(before);
   });
   test("tag keeps the pinned Remotion version", () => {
-    expect(imageTagFor("a".repeat(64))).toBe("content-workflow/remotion-renderer:4.0.548-aaaaaaaaaaaa");
+    expect(imageTagFor("a".repeat(64))).toBe("content-workflow/remotion-renderer:4.0.548-local");
   });
 });
 

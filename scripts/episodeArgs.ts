@@ -20,3 +20,9 @@ export function finalVideoName(episodeId: string, theme: string): string {
   const stem = videoStem(episodeId);
   return theme === "paper-office" ? `final-${stem}.mp4` : `final-${stem}-${theme}.mp4`;
 }
+
+/** Final MP4s live in one per-topic folder; out/ remains scratch/build output. */
+export function finalVideoPath(root: string, episodeId: string, theme: string): string {
+  if (!/^[a-z0-9][a-z0-9_-]{0,100}$/i.test(episodeId)) throw new Error("episodeId must be a safe folder name");
+  return path.join(root, "videos", episodeId, finalVideoName(episodeId, theme));
+}

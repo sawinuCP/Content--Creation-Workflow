@@ -39,6 +39,11 @@ describe("timing", () => {
     expect(words[0].startSec).toBeCloseTo(0, 6);
     expect(words.at(-1)!.endSec).toBeCloseTo(3.68, 6);
   });
+  it("places a directed pause at the exact next-sentence boundary", () => {
+    const timing = buildSentenceTimings(["Wait.", "Look again."], [0.5, 1], { gapMsBySentence: [600, 180] });
+    expect(timing.sentences[1].startSec).toBeCloseTo(1.1, 6);
+    expect(timing.durationSec).toBeCloseTo(2.1, 6);
+  });
 
   it("keeps word times monotonic, non-overlapping and inside their sentence", () => {
     const { sentences, words } = buildSentenceTimings(

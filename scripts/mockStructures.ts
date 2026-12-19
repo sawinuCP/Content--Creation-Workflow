@@ -33,7 +33,9 @@ const sting = (short: string) => ({ type: "Sting" as const, slot: "hero", props:
 const cta = (c: StructureContext, cta = "Tell us below") => ({ type: "CtaQuestion" as const, slot: "hero", props: { question: c.question, cta } });
 
 export function structureScenes(kind: Structure, c: StructureContext): { scenes: Scene[]; theme: string; cast?: EpisodeStoryboard["cast"] } {
-  const S = (id: number, layout: Scene["layout"], setting: Scene["setting"], transition: Scene["transition"], components: Scene["components"]): Scene => ({ id: `s${id}`, beatId: `b${id}`, layout, setting, transition, components, soundCues: [] });
+  // The offline mock used to add a repeated Callout footer to nearly every shot.
+  // Keep evidence/source footers, but let the rest of the frame breathe.
+  const S = (id: number, layout: Scene["layout"], setting: Scene["setting"], transition: Scene["transition"], components: Scene["components"]): Scene => ({ id: `s${id}`, beatId: `b${id}`, layout, setting, transition, components: components.filter((item) => !(item.slot === "footer" && item.type === "Callout")), soundCues: [] });
   switch (kind) {
     case "story":
       return {

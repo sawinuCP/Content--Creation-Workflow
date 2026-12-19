@@ -10,7 +10,7 @@ const arg = (name: string): string | undefined => { const at = args.indexOf(name
 const video = arg("--video");
 const specFile = arg("--spec");
 if (!video || !specFile) throw new Error("Usage: tsx scripts/episode-review.ts --video <mp4> --spec <episode-spec.json> [--out <dir>]");
-const outDir = path.resolve(arg("--out") ?? "out/episode-review");
+const outDir = path.resolve(arg("--out") ?? path.join(path.dirname(path.resolve(video)), "review"));
 const spec = JSON.parse(readFileSync(specFile, "utf8")) as EpisodeSpec;
 const videoSha256 = createHash("sha256").update(readFileSync(video)).digest("hex");
 const videoHref = path.relative(outDir, path.resolve(video)).replaceAll("\\", "/");

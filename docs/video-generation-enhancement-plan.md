@@ -6,7 +6,7 @@ Research and visual review: 2026-12-18. This is an implementation plan, not an i
 
 I inspected the MP4 timelines for `episode-f-howto`, `mock-comparing-salary-ranges`, and `mock-writing-a-clearer-resume`, plus contact sheets for the older `evidence-navy` fixture and representative pay/layoff/job-loss benchmark entries. I also checked the mock storyboard generator and benchmark report to establish which shots are repeated. The sampled MP4s are 1080x1920 at 30 fps with audio tracks. Audio was **not auditioned** in this review; the existing loudness/peak reports are technical evidence only. The benchmark report at review time had 15 passing entries; it is still a technical benchmark, and its `visualReview` fields remain pending.
 
-Representative files: [how-to fixture](../out/final-episode-f-howto-fixture.mp4), [salary mock](../out/runs/mock-comparing-salary-ranges-a6b159df/output/final.mp4), [resume mock](../out/runs/mock-writing-a-clearer-resume-ebff3176/output/final.mp4), [benchmark report](../out/benchmarks/mock-30/report.json).
+Representative files: [how-to fixture](../out/final-episode-f-howto-fixture.mp4), [salary mock](../out/final-mock-comparing-salary-ranges-a6b159df.mp4), [resume mock](../out/final-mock-writing-a-clearer-resume-ebff3176.mp4); the benchmark report can be regenerated with `npx tsx scripts/benchmark-mock.ts --plan`.
 
 ### Strong points to preserve
 

@@ -43,6 +43,15 @@ describe("loadEpisodeFixtures timing choice", () => {
     expect(() => loadEpisodeFixtures(root, dir)).toThrow(/different version/);
   });
 
+  test("a directed script cannot reuse undirected fixture timing", () => {
+    const { root, dir } = sandbox();
+    const scriptPath = path.join(dir, "script.json");
+    const script = JSON.parse(readFileSync(scriptPath, "utf8"));
+    script.narrationDirection = { voice: "af_sarah", sentences: Array.from({ length: 10 }, () => ({ speed: 1, pauseAfterMs: 180 })) };
+    writeFileSync(scriptPath, JSON.stringify(script));
+    expect(() => loadEpisodeFixtures(root, dir)).toThrow(/predates the current narration direction/);
+  });
+
   test("missing timing everywhere is an error with the fix commands", () => {
     const { root, dir } = sandbox();
     rmSync(path.join(dir, "timing.json"));

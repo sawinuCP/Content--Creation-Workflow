@@ -1,5 +1,5 @@
 /**
- * Review pack: real stills cut from out/final-episode-d.mp4 with ffmpeg.
+ * Review pack: real stills cut from the Episode D fixture MP4 with ffmpeg.
  * Never writes placeholder images: if the video or ffmpeg is missing it exits 1.
  * Usage: npx tsx scripts/review-pack.ts
  */
@@ -9,8 +9,8 @@ import path from "node:path";
 import { isValidStill, reviewHtml } from "./reviewPackLib.js";
 
 const root = process.cwd();
-const video = path.join(root, "out", "final-episode-d.mp4");
-const dir = path.join(root, "review");
+const video = path.join(root, "videos", "episode-d-fixture", "final-episode-d.mp4");
+const dir = path.join(root, "videos", "episode-d-fixture", "review");
 const SECONDS = [1, 4, 8, 12, 16, 20, 24, 28, 32, 36];
 const ffmpeg = process.env.FFMPEG_PATH ?? "ffmpeg";
 
@@ -29,5 +29,5 @@ for (const s of SECONDS) {
     bad++;
   } else console.log(`ok ${s}s`);
 }
-writeFileSync(path.join(dir, "index.html"), reviewHtml(SECONDS, "../out/final-episode-d.mp4"));
+writeFileSync(path.join(dir, "index.html"), reviewHtml(SECONDS, "../final-episode-d.mp4"));
 process.exit(bad ? 1 : 0);

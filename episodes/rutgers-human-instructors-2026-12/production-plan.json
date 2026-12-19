@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "rutgers-human-instructors-2026-12",
+  "audience": "U.S. college students and prospective students, with parents and educators as a secondary audience",
+  "storyArc": "Hypothetical tuition question, real contract language, union concern, factual boundary, and a looping viewer decision about AI teaching with human signoff",
+  "scenes": [
+    {
+      "sceneId": "s1-tuition-question",
+      "beatId": "hook",
+      "purpose": "Make tuition the immediate personal stake",
+      "emotion": "curiosity",
+      "viewerSees": "A hypothetical AI course on a tuition receipt; the same illustrated presenter enters from the left, beside a separate detail card",
+      "shotSize": "close",
+      "bindings": [
+        {
+          "kind": "component",
+          "target": "ArtifactPop"
+        },
+        {
+          "kind": "component",
+          "target": "QuestionCard"
+        },
+        {
+          "kind": "cue",
+          "target": "paper"
+        },
+        {
+          "kind": "component",
+          "target": "Character"
+        }
+      ]
+    },
+    {
+      "sceneId": "s2-contract-context",
+      "beatId": "context",
+      "purpose": "Identify the actual contract dispute",
+      "emotion": "orientation",
+      "viewerSees": "A contract-talks document graphic; the same illustrated presenter enters from the right, beside a separate detail card",
+      "shotSize": "medium",
+      "bindings": [
+        {
+          "kind": "component",
+          "target": "ArtifactPop"
+        },
+        {
+          "kind": "setting",
+          "target": "office"
+        },
+        {
+          "kind": "component",
+          "target": "Character"
+        }
+      ]
+    },
+    {
+      "sceneId": "s3-union-proposal",
+      "beatId": "union_ask",
+      "purpose": "Show the union's wording",
+      "emotion": "clarity",
+      "viewerSees": "The human-teaching sentence receives a timed highlight; the same illustrated presenter enters from the left, beside a separate detail card",
+      "shotSize": "detail",
+      "bindings": [
+        {
+          "kind": "component",
+          "target": "EvidenceFocus"
+        },
+        {
+          "kind": "action",
+          "target": "hero.highlight"
+        },
+        {
+          "kind": "component",
+          "target": "Character"
+        }
+      ]
+    },
+    {
+      "sceneId": "s4-rutgers-response",
+      "beatId": "university_reply",
+      "purpose": "Compare the two different commitments",
+      "emotion": "tension",
+      "viewerSees": "Human teaches and human responsible cards appear in sequence; the same illustrated presenter enters from the right, beside a separate detail card",
+      "shotSize": "graphic",
+      "bindings": [
+        {
+          "kind": "component",
+          "target": "ComparisonStage"
+        },
+        {
+          "kind": "action",
+          "target": "hero.right"
+        },
+        {
+          "kind": "action",
+          "target": "hero.takeaway"
+        },
+        {
+          "kind": "component",
+          "target": "Character"
+        }
+      ]
+    },
+    {
+      "sceneId": "s5-union-concern",
+      "beatId": "why_it_matters",
+      "purpose": "Explain the union's hypothetical future concern",
+      "emotion": "concern",
+      "viewerSees": "Teaching changes to overseeing AI instruction under a possible-future label; the same illustrated presenter enters from the left, beside a separate detail card",
+      "shotSize": "graphic",
+      "bindings": [
+        {
+          "kind": "component",
+          "target": "BeforeAfter"
+        },
+        {
+          "kind": "action",
+          "target": "hero.after"
+        },
+        {
+          "kind": "component",
+          "target": "Character"
+        }
+      ]
+    },
+    {
+      "sceneId": "s6-status-boundary",
+      "beatId": "boundary",
+      "purpose": "Clarify what has not been announced",
+      "emotion": "measured",
+      "viewerSees": "A neutral current-status card; the same illustrated presenter enters from the right, beside a separate detail card",
+      "shotSize": "close",
+      "bindings": [
+        {
+          "kind": "component",
+          "target": "Callout"
+        },
+        {
+          "kind": "component",
+          "target": "ArtifactPop"
+        },
+        {
+          "kind": "component",
+          "target": "Character"
+        }
+      ]
+    },
+    {
+      "sceneId": "s7-final-question",
+      "beatId": "payoff",
+      "purpose": "Invite a grounded decision about human teaching",
+      "emotion": "open",
+      "viewerSees": "Tuition receipt and final human-teacher question; the same illustrated presenter enters from the left, beside a separate detail card",
+      "shotSize": "close",
+      "bindings": [
+        {
+          "kind": "component",
+          "target": "QuestionCard"
+        },
+        {
+          "kind": "component",
+          "target": "ArtifactPop"
+        },
+        {
+          "kind": "component",
+          "target": "Character"
+        }
+      ]
+    }
+  ]
+}

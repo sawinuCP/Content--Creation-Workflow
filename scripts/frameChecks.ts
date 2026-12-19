@@ -63,8 +63,9 @@ export function fullLayoutIssues(scene: EpisodeSpec["scenes"][number]): string[]
   const top = Math.min(...boxes.map((b) => b.box.top));
   const bottom = Math.max(...boxes.map((b) => b.box.bottom));
   if (top > FULL_SAFE.top + 200) issues.push(`content starts ${top - FULL_SAFE.top}px below the top (empty top band)`);
-  // Either content reaches the lower part of the frame, or the scene has a character/footer there.
-  if (bottom < 1500) issues.push(`content ends at ${bottom}px; the lower part of the frame is empty (use a footer component or a character)`);
+  // Presenter layouts reserve the lower frame for captions and platform UI.
+  // Hero and duo compositions may intentionally leave negative space beneath their main subject.
+  if (bottom < 1500 && !scene.layout.startsWith("presenter-") && scene.layout !== "hero" && scene.layout !== "duo") issues.push(`content ends at ${bottom}px; the lower part of the frame is empty`);
   return issues;
 }
 

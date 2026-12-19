@@ -10,6 +10,14 @@ export interface NarrationSentence {
   text: string;
   /** What the TTS engine is given (pronunciation overrides applied). */
   synthText: string;
+  /** Kokoro speed for this sentence; tone is a review note, not a TTS emotion control. */
+  speed: number;
+  pauseAfterMs: number;
+  tone?: string;
+  blendVoice?: string;
+  blendWeight?: number;
+  /** Full Kokoro phoneme sequence, not inline [word](/ipa/) markup. */
+  phonemes?: string;
 }
 
 export interface NarrationInput {
@@ -17,12 +25,15 @@ export interface NarrationInput {
   scriptSha256: string;
   /** Kokoro speaking speed; 1 is the engine default. Set by script.narrationSpeed. */
   speed: number;
+  voice: string;
+  inputSha256: string;
   sentences: NarrationSentence[];
 }
 
 interface ScriptLike {
   episodeId: string;
   narrationSpeed?: number;
+  narrationDirection?: { voice?: string; sentences: Array<{ tone?: string; speed?: number; pauseAfterMs?: number; blendVoice?: string; blendWeight?: number; phonemes?: string }> };
   beats: Array<{ id: string; spokenText: string; sentenceIndexes: number[] }>;
 }
 
@@ -77,10 +88,29 @@ export function buildNarrationInput(script: ScriptLike, overrides: Pronunciation
   }
   const speed = script.narrationSpeed ?? 1;
   if (!(speed >= 0.7 && speed <= 1.2)) throw new Error(`narrationSpeed must be between 0.7 and 1.2 (got ${speed})`);
-  return {
+  const direction = script.narrationDirection;
+  if (direction && (!Array.isArray(direction.sentences) || direction.sentences.length !== sentences.length)) throw new Error(`narrationDirection needs one entry per sentence (${sentences.length})`);
+  const voice = direction?.voice ?? "af_sarah";
+  if (!/^[a-z][a-z0-9_]{1,40}$/.test(voice)) throw new Error("narrationDirection.voice must be a Kokoro voice ID");
+  const directed = sentences.map((text, index) => {
+    const item = direction?.sentences[index];
+    const sentenceSpeed = item?.speed ?? speed;
+    const pauseAfterMs = item?.pauseAfterMs ?? 360;
+    if (!(sentenceSpeed >= 0.7 && sentenceSpeed <= 1.2)) throw new Error(`sentence ${index} speed must be 0.7–1.2`);
+    if (!Number.isInteger(pauseAfterMs) || pauseAfterMs < 0 || pauseAfterMs > 1200) throw new Error(`sentence ${index} pauseAfterMs must be an integer 0–1200`);
+    if (item?.tone !== undefined && (typeof item.tone !== "string" || item.tone.length > 80)) throw new Error(`sentence ${index} tone must be a short review note`);
+    if (item?.blendVoice !== undefined && !/^[a-z][a-z0-9_]{1,40}$/.test(item.blendVoice)) throw new Error(`sentence ${index} blendVoice must be a Kokoro voice ID`);
+    if (item?.blendWeight !== undefined && (!item.blendVoice || !(item.blendWeight > 0 && item.blendWeight <= 0.35))) throw new Error(`sentence ${index} blendWeight needs blendVoice and must be >0–0.35`);
+    if (item?.blendVoice && item.blendWeight === undefined) throw new Error(`sentence ${index} blendVoice needs blendWeight`);
+    if (item?.phonemes !== undefined && (typeof item.phonemes !== "string" || !item.phonemes.trim() || item.phonemes.length > 500 || /\[[^\]]+\]\(\//.test(item.phonemes))) throw new Error(`sentence ${index} phonemes must be a full Kokoro phoneme sequence, not inline markup`);
+    return { text, synthText: applyPronunciations(text, overrides), speed: sentenceSpeed, pauseAfterMs, ...(item?.tone ? { tone: item.tone } : {}), ...(item?.blendVoice ? { blendVoice: item.blendVoice, blendWeight: item.blendWeight } : {}), ...(item?.phonemes ? { phonemes: item.phonemes } : {}) };
+  });
+  const input = {
     episodeId: script.episodeId,
     speed,
+    voice,
     scriptSha256: spokenTextSha256(script),
-    sentences: sentences.map((text) => ({ text, synthText: applyPronunciations(text, overrides) })),
+    sentences: directed,
   };
+  return { ...input, inputSha256: createHash("sha256").update(JSON.stringify(input)).digest("hex") };
 }

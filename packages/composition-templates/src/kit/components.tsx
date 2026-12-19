@@ -2,12 +2,14 @@ import React from "react";
 import { darkenHex } from "./rig.js";
 import { idleWeight, walkIn } from "./actingMath.js";
 import { Freeze, Img, OffthreadVideo, interpolate, spring, staticFile } from "remotion";
-import { mediaFramingStyle } from "./mediaFraming.js";
+import { mediaFramingStyle, mediaWashGradient } from "./mediaFraming.js";
 import { mediaLayerStyle } from "./mediaLayerMotion.js";
 export { EvidenceFocus, TimelineReveal, BeforeAfter } from "./editorialShots.js";
 import { EvidenceFocus, TimelineReveal, BeforeAfter, type TimelineItem } from "./editorialShots.js";
 export { ComparisonStage } from "./comparisonStage.js";
 import { ComparisonStage } from "./comparisonStage.js";
+export { EditorialHeadline, EditorialFootnote } from "./editorialHeadline.js";
+import { EditorialHeadline, EditorialFootnote } from "./editorialHeadline.js";
 import {
   CONFETTI_FRAMES,
   SHAKE_FRAMES,
@@ -28,6 +30,7 @@ import {
   characterParts,
   makeEnvelope,
   mouthAt,
+  type CharacterProfile,
   BROW_STATES,
   type BrowState,
   type MouthShape,
@@ -36,7 +39,7 @@ import {
 import { CinematicLayer, cameraPush } from "./cinematic.js";
 import { UnderFloor } from "./settings.js";
 import { barGrow, enterMotion, seedFrom, type EnterMotion } from "./motion.js";
-import { characterPalette, color, contrastRatio, TEXT_CONTRAST_MIN, type KitTheme } from "./theme.js";
+import { characterPalette, color, type KitTheme } from "./theme.js";
 import { CAPTION_BAND, FULL_FLOOR_SHIFT, isFullLayout, type EpisodeBox } from "./episodeLayout.js";
 import {
   buildCaptionPages,
@@ -198,10 +201,10 @@ export function ChartBar(props: {
 export function SourceCard(props: { theme: KitTheme; label?: string; publisher: string; title: string }) {
   return (
     <Panel theme={props.theme} dashed>
-      <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 6 }}>
-        <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 2, color: color(props.theme, "accent") }}>{props.label ?? "SOURCE"}</div>
-        <div style={{ fontSize: 34, fontWeight: 800, color: color(props.theme, "ink") }}>{props.publisher}</div>
-        <div style={{ fontSize: 26, fontWeight: 600, color: color(props.theme, "muted") }}>{props.title}</div>
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 3, height: "100%", minHeight: 0, overflowWrap: "anywhere" }}>
+        <div style={{ fontSize: 18, lineHeight: 1.1, fontWeight: 800, letterSpacing: 1.5, color: color(props.theme, "accent") }}>{props.label ?? "SOURCE"}</div>
+        <div style={{ fontSize: 24, lineHeight: 1.1, fontWeight: 800, color: color(props.theme, "ink") }}>{props.publisher}</div>
+        <div style={{ fontSize: 20, lineHeight: 1.1, fontWeight: 600, color: color(props.theme, "muted") }}>{props.title}</div>
       </div>
     </Panel>
   );
@@ -413,7 +416,6 @@ export function StatCompare(props: {
 export function Callout(props: { theme: KitTheme; text: string; sub?: string; frame: number; fps: number }) {
   return (
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 10, fontFamily: FONT }}>
-      <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 2, color: color(props.theme, "accent") }}>THE POINT</div>
       <div
         style={{
           alignSelf: "flex-start",
@@ -489,6 +491,7 @@ function RigPartView(props: { part: ReturnType<typeof characterParts>[number] })
 
 export function Character(props: {
   theme: KitTheme;
+  profile?: CharacterProfile;
   pose: Pose;
   box: EpisodeBox;
   seed: number;
@@ -540,6 +543,7 @@ export function Character(props: {
   const organicShift = organicAmp(`idle:${props.seed}`, props.localFrame, 1.8, 0.011, 1);
   const walk = walkIn(props.enter, props.localFrame, { centerX: (props.box.left + props.box.right) / 2, halfWidth: height * 0.25 });
   const parts = characterParts({
+    profile: props.profile,
     handTargets,
     lookTarget: props.lookTarget,
     legSwingDeg: walk.leftLegDeg,
@@ -592,9 +596,8 @@ export function makeCaptionMeasure(fontSize: number = CAPTION_FONT_SIZE): Measur
 }
 
 /**
- * Pages are computed once per spec (useMemo); a page never reflows. Only the
- * active word changes colour and scale (transform), so the yellow box keeps the
- * same size and every word keeps the same x/y while the voice moves along it.
+ * Pages are computed once per spec (useMemo); a page never reflows.
+ * The spoken word changes color while every word keeps its fixed position.
  */
 export function CaptionTrack(props: {
   theme: KitTheme;
@@ -616,9 +619,6 @@ export function CaptionTrack(props: {
   const centerX = (band.left + band.right) / 2;
   const centerY = (band.top + band.bottom) / 2;
   const lineHeightPx = CAPTION_FONT_SIZE * 1.12;
-  const highlightText = contrastRatio(color(props.theme, "accent"), color(props.theme, "highlight")) >= TEXT_CONTRAST_MIN
-    ? color(props.theme, "accent")
-    : color(props.theme, "ink");
   return (
     <div data-slot="caption-layer" style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
       {states.map((state) => {
@@ -636,8 +636,6 @@ export function CaptionTrack(props: {
               top: Math.round(centerY - boxHeight / 2),
               width: boxWidth,
               height: boxHeight,
-              backgroundColor: color(props.theme, "highlight"),
-              borderRadius: 12,
               opacity: state.opacity,
               transform: `translateY(${state.translateY}px)`,
             }}
@@ -660,10 +658,8 @@ export function CaptionTrack(props: {
                     fontFamily: FONT,
                     fontSize: CAPTION_FONT_SIZE,
                     fontWeight: CAPTION_FONT_WEIGHT,
-                    color: active ? highlightText : color(props.theme, "ink"),
-                    transform: `scale(${active ? 1.06 : 1})`,
-                    transformOrigin: "50% 60%",
-                    textDecoration: active ? "underline" : "none",
+                    color: active ? color(props.theme, "highlight") : color(props.theme, "white"),
+                    textShadow: "0 2px 5px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.8)",
                     display: "inline-block",
                   }}
                 >
@@ -742,26 +738,6 @@ export function CharacterSheet(props: { theme: KitTheme }) {
   );
 }
 
-export function FixtureWatermark(props: { theme: KitTheme; text: string }) {
-  return (
-    <div
-      data-fixture-watermark="true"
-      style={{
-        position: "absolute",
-        left: 60,
-        top: 60,
-        fontFamily: FONT,
-        fontSize: 20,
-        fontWeight: 800,
-        letterSpacing: 1,
-        color: color(props.theme, "muted"),
-        opacity: 0.8,
-      }}
-    >
-      {props.text}
-    </div>
-  );
-}
 
 export function QuestionCard(props: { theme: KitTheme; question: string; frame: number; fps: number; durationFrames?: number }) {
   const progress = Math.min(1, props.frame / Math.max(1, props.fps * 0.5));
@@ -800,7 +776,7 @@ export function QuestionCard(props: { theme: KitTheme; question: string; frame: 
           transform: `scale(${scale})`,
         }}
       >
-        ❓
+        ?
       </div>
       <div
         style={{
@@ -1485,6 +1461,10 @@ function renderComponent(props: {
       return <Callout theme={theme} text={str(p, "text")} sub={str(p, "sub") || undefined} frame={localFrame} fps={fps} />;
     case "ComparisonStage":
       return <ComparisonStage theme={theme} title={str(p, "title")} left={str(p, "left")} right={str(p, "right")} takeaway={str(p, "takeaway")} source={str(p, "source") || undefined} frame={localFrame} fps={fps} durationFrames={props.scene.endFrame - props.scene.startFrame} revealFrames={Object.fromEntries(props.scene.actions.filter((action) => action.kind === "reveal" && action.target.startsWith(`${component.slot}.`)).map((action) => [action.target.slice(component.slot.length + 1), action.atFrame - props.scene.startFrame]))} />;
+    case "EditorialHeadline":
+      return <EditorialHeadline theme={theme} eyebrow={str(p, "eyebrow") || undefined} headline={str(p, "headline")} emphasis={str(p, "emphasis")} detail={str(p, "detail") || undefined} frame={localFrame} fps={fps} emphasisAt={partFrame("emphasis")} />;
+    case "EditorialFootnote":
+      return <EditorialFootnote theme={theme} text={str(p, "text")} frame={localFrame} fps={fps} />;
     case "EvidenceFocus":
       return <EvidenceFocus theme={theme} title={str(p, "title")} excerpt={str(p, "excerpt")} highlight={str(p, "highlight")} source={str(p, "source")} frame={localFrame} fps={fps} durationFrames={props.scene.endFrame - props.scene.startFrame} highlightAt={partFrame("highlight")} />;
     case "TimelineReveal":
@@ -1567,6 +1547,7 @@ function renderComponent(props: {
       return (
         <Character
           theme={theme}
+          profile={spec.characterProfile}
           pose={(str(p, "pose", "standing") as Pose)}
           box={component.box}
           seed={member.seed}
@@ -1670,14 +1651,13 @@ function reachFor(p: Record<string, unknown>, scene: ResolvedScene, _spec: Episo
   return { hand: interact.hand ?? "left", x: box.left + w * 0.5, y };
 }
 
-/** Captions plus the fixture watermark. Drawn once, on top, even while two scenes overlap in a transition. */
+/** Captions stay on top even while two scenes overlap in a transition. */
 export function EpisodeOverlay(props: { spec: EpisodeSpec; scene: ResolvedScene; globalFrame: number; fps: number }) {
   const { spec, scene, globalFrame, fps } = props;
   const theme = spec.theme;
   return (
     <>
       <CaptionTrack theme={theme} words={spec.words} globalFrame={globalFrame} fps={fps} fallback={scene.caption} />
-      {spec.fixture ? <FixtureWatermark theme={theme} text={spec.watermark} /> : null}
     </>
   );
 }
@@ -1690,6 +1670,7 @@ function shotActionMotion(scene: ResolvedScene, slot: string, globalFrame: numbe
     scale: focus ? interpolate(globalFrame, [focus.atFrame, focus.atFrame + 6, focus.atFrame + 18], [1, 1.08, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1,
   };
 }
+
 
 
 export function EpisodeSceneView(props: {
@@ -1731,7 +1712,7 @@ export function EpisodeSceneView(props: {
         )}
         {(scene.mediaLayers ?? []).map((layer, layerIndex) => layer.src ? <Img key={`${scene.id}:layer:${layerIndex}`} src={staticFile(layer.src)} style={mediaLayerStyle(layer, localFrame, scene.endFrame - scene.startFrame)} /> : null)}
         {scene.media?.src ? (
-          <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to bottom, ${color(theme, "paper")}b3 0%, ${color(theme, "paper")}59 40%, ${color(theme, "paper")}b3 100%)` }} />
+          <div style={{ position: "absolute", inset: 0, background: mediaWashGradient(color(theme, "paper"), scene.media.washOpacity ?? 0.7) }} />
         ) : null}
         <SceneFraming theme={theme} scene={scene} localFrame={localFrame} />
         {scene.components.map((component, index) => {

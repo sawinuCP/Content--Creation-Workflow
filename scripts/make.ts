@@ -1,11 +1,13 @@
 /**
- * npm run make -- --dry [--theme paper-office] [--skip-render]
+ * npx tsx scripts/make.ts --dry [--theme paper-office] [--skip-render]
+ * npx tsx scripts/make.ts --episode <approved-real-dir> [--theme paper-office] [--skip-render]
  *
  * Offline, deterministic run of the finished-episode path: fixture claims ->
  * gate 0 -> guards -> render (episode-d) -> subtitles, transcript, cover -> QC -> package.
  * The result is a folder in out/runs/<episode>/output with the 10 required files.
- * Nothing is published or uploaded. Without --dry the idea-to-script stages need the
- * model API key and are not wired yet, so the command refuses instead of guessing.
+ * Nothing is published or uploaded. Real episodes require current claim and preview
+ * approvals. The live idea-to-script model route is not wired, so only an explicit
+ * episode directory can run without --dry.
  */
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -17,12 +19,16 @@ import {
 import type { ClaimApproval, ClaimLedger, PublishPack, RiskFinding } from "@content-workflow/domain-schemas";
 import { buildCaptionPages } from "../packages/composition-templates/src/kit/captionPages.js";
 import { lastRunProblems } from "./renderImage.js";
-import { episodeDirFromArgv, finalVideoName } from "./episodeArgs.js";
+import { episodeDirFromArgv, finalVideoPath } from "./episodeArgs.js";
 import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/episodeLoad.js";
 import { topicFamily, writeMockIdea } from "./mockIdea.js";
 import { episodeAudioDir } from "./audioSnapshot.js";
 import { acquireWorkflowLock } from "./workflowLock.js";
 import { auditVisualClaims } from "./visualClaims.js";
+import { resolveMakeMode } from "./makeMode.js";
+import { checkEpisodeProductionPlan } from "./productionPlan.js";
+import { currentThumbnail } from "./thumbnail.js";
+import { validateScript } from "../packages/composition-templates/src/kit/episode.js";
 import {
   DEFAULT_QC_LIMITS, evaluateQc, parseEbur128, parseFraction, sha256, srtFromPages, transcriptFromBeats, type ProbeFacts,
 } from "./makeLib.js";
@@ -84,8 +90,8 @@ function probe(file: string): ProbeFacts {
 }
 
 async function main() {
-  if (!flag("dry")) {
-    console.error('npm run make needs --dry for now. Shortcuts that need no extra flags: npm run make:dry, make:g-story, make:e-myth, make:f-howto. The idea -> script stages call the model API (parked until the key is ready).\nUsage: npm run make -- --dry [--theme paper-office] [--skip-render]');
+  if (!flag("dry") && !args.includes("--episode")) {
+    console.error("No live idea-to-script model route is connected. Supply --episode <dir> for an approved real episode, or --dry for a mock fixture.");
     process.exit(2);
   }
   acquireWorkflowLock(root);
@@ -104,10 +110,10 @@ async function main() {
     const tsx = path.join(root, "node_modules", "tsx", "dist", "cli.mjs");
     stage("mock narration and timing", () => {
       run(process.execPath, [tsx, "scripts/prepare-narration.ts", ...ep], "prepare narration");
-      const input = JSON.parse(readFileSync(path.join(root, "out", "narration-input.json"), "utf8")) as { episodeId: string; scriptSha256: string; speed: number };
+      const input = JSON.parse(readFileSync(path.join(root, "out", "narration-input.json"), "utf8")) as { episodeId: string; scriptSha256: string; speed: number; inputSha256?: string };
       const manifestPath = path.join(root, "out", "segments", "manifest.json");
-      const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, "utf8")) as { episodeId?: string; scriptSha256?: string; speed?: number } : null;
-      if (!manifest || manifest.episodeId !== input.episodeId || manifest.scriptSha256 !== input.scriptSha256 || manifest.speed !== input.speed || !existsSync(path.join(root, "out", "narration-seg.wav"))) {
+      const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, "utf8")) as { episodeId?: string; scriptSha256?: string; speed?: number; inputSha256?: string } : null;
+      if (!manifest || !input.inputSha256 || manifest.episodeId !== input.episodeId || manifest.scriptSha256 !== input.scriptSha256 || manifest.speed !== input.speed || manifest.inputSha256 !== input.inputSha256 || !existsSync(path.join(root, "out", "narration-seg.wav"))) {
         const venvPython = process.platform === "win32" ? path.join(root, ".venv-earshot", "Scripts", "python.exe") : path.join(root, ".venv-earshot", "bin", "python");
         run(existsSync(venvPython) ? venvPython : "python", ["scripts/kokoro-segment.py"], "Kokoro narration");
       }
@@ -116,6 +122,12 @@ async function main() {
     });
   }
   const fx = loadEpisodeFixtures(root, episodeDir);
+  validateScript(fx.script);
+  const mode = resolveMakeMode({
+    dry: flag("dry"), idea: Boolean(idea), episodeProvided: args.includes("--episode"),
+    scriptFixture: fx.script.fixture, claimFlag: flag("require-claim-approval"), previewFlag: flag("require-preview-approval"),
+  });
+  checkEpisodeProductionPlan(episodeDir, fx.script, fx.storyboard);
   const episodeId = fx.script.episodeId as string;
   const runDir = path.join(root, "out", "runs", episodeId);
   rmSync(runDir, { recursive: true, force: true });
@@ -126,9 +138,9 @@ async function main() {
   const visualFindings = auditVisualClaims(fx.script, fx.storyboard, ledger);
   if (visualFindings.length) fail("visible numbers are not bound to approved claims", visualFindings.map((item) => ({ severity: "error", code: "VISUAL_CLAIM", message: `${item.sceneId}: ${item.message}` }) as RiskFinding));
 
-  // 1. Gate 0 (dry: a fixture approval is written and clearly labelled)
+  // 1. Gate 0 (mock fixtures only use a labelled automatic approval)
   const gate = await stage("gate 0 (claims)", async () => {
-    if (!flag("require-claim-approval")) {
+    if (!mode.requireClaimApproval) {
       return writeClaimApproval(runDir, ledger, ledger.claims.map((c) => ({ claimId: c.id, decision: "approved" as const, note: "dry run: fixture approval" })));
     }
     const file = path.join(episodeDir, "claim-approval.json");
@@ -153,7 +165,7 @@ async function main() {
   if (hasErrors(findings)) fail("a deterministic guard blocked the script", findings.filter((f) => f.severity === "error"));
 
   // 3. Render
-  const finalMp4 = path.join(root, "out", finalVideoName(episodeId, theme));
+  const finalMp4 = finalVideoPath(root, episodeId, theme);
   if (flag("skip-render")) {
     if (!existsSync(finalMp4)) fail(`--skip-render but ${finalMp4} does not exist`);
     // --skip-render is not a licence to package a stale video: verify it still
@@ -171,7 +183,7 @@ async function main() {
     if (stale.length) fail("render finished but the video is not fresh", stale.map((message) => ({ severity: "error", code: "STALE_VIDEO", message }) as RiskFinding));
   }
 
-  if (flag("require-preview-approval")) {
+  if (mode.requirePreviewApproval) {
     const file = path.join(episodeDir, "preview-approval.json");
     const videoSha256 = sha256(readFileSync(finalMp4));
     if (!existsSync(file)) fail(`Human preview review required. Watch ${path.relative(root, finalMp4)}, then create ${path.relative(root, file)} with {"approved":true,"videoSha256":"${videoSha256}","reviewedBy":"your name"}. Re-run with --skip-render.`);
@@ -186,11 +198,16 @@ async function main() {
   copyFileSync(finalMp4, path.join(outDir, "final.mp4"));
   writeFileSync(path.join(outDir, "final.srt"), srtFromPages(pages));
   writeFileSync(path.join(outDir, "transcript.txt"), transcriptFromBeats(beats));
-  stage("cover", () => run(FFMPEG, ["-y", "-v", "error", "-ss", "1.0", "-i", finalMp4, "-frames:v", "1", path.join(outDir, "cover.png")], "cover"));
+  stage("cover", () => {
+    const thumbnail = path.join(path.dirname(finalMp4), "thumbnail.png");
+    if (currentThumbnail(finalMp4, thumbnail)) copyFileSync(thumbnail, path.join(outDir, "cover.png"));
+    else run(FFMPEG, ["-y", "-v", "error", "-ss", "1.0", "-i", finalMp4, "-frames:v", "1", path.join(outDir, "cover.png")], "cover");
+  });
 
   // 5. QC on the real file
   const facts = stage("QC (ffprobe + loudness)", () => probe(path.join(outDir, "final.mp4")));
   const qc = evaluateQc(facts, { ...DEFAULT_QC_LIMITS, minDurationMs: cfg.formats.formats[format].minDurationMs, maxDurationMs: cfg.formats.formats[format].maxDurationMs });
+  if (!qc.passed) fail("final MP4 failed QC", qc.findings);
 
   // 6. Asset ledger from the real files used by the mix
   const assets: Array<{ id: string; kind: "sfx" | "music" | "generated" | "image" | "video"; path: string; sha256: string; source: string; license: string; retrievedAt: string; attribution?: string }> = [];
@@ -211,7 +228,7 @@ async function main() {
     const layers = (scene.mediaLayers ?? []).map((media, index) => ({ media, id: `scene-media-${scene.id}-layer-${index}` }));
     for (const { media, id } of [...sceneMedia, ...layers]) {
       const file = path.join(episodeDir, ...media.file.split("/"));
-      assets.push({ id, kind: media.kind, path: path.relative(root, file).replace(/\\/g, "/"), sha256: sha256(readFileSync(file)), source: media.source, license: media.license, retrievedAt: now, ...(media.attribution ? { attribution: media.attribution } : {}) });
+      assets.push({ id, kind: media.kind, path: path.relative(root, file).replace(/\\/g, "/"), sha256: sha256(readFileSync(file)), source: media.source, license: media.license, retrievedAt: media.retrievedAt ?? now, ...(media.attribution ? { attribution: media.attribution } : {}) });
     }
   }
 
@@ -221,20 +238,24 @@ async function main() {
     jobs: ["#jobs", "#careers"], pay: ["#pay", "#careers"], layoffs: ["#layoffs", "#careers"], ai: ["#AI", "#technology"], general: ["#explainer"],
   }[family];
   const publish: PublishPack = {
-    schemaVersion: "1.0", episodeId, title: fx.script.title as string, format, fixture: true, doNotPublish: true,
-    caption: `${fx.script.title as string} (fixture, not for publishing)`, hashtags,
-    disclosures: ["Synthetic voice (Kokoro). Fixture graphics and data: do not publish."],
+    schemaVersion: "1.0", episodeId, title: fx.script.title as string, format, fixture: mode.fixture, doNotPublish: mode.fixture,
+    caption: mode.fixture ? `${fx.script.title as string} (fixture, not for publishing)` : fx.script.title as string, hashtags,
+    disclosures: mode.fixture ? ["Synthetic voice (Kokoro). Fixture graphics and data: do not publish."] : ["Synthetic voice (Kokoro)."],
     sources: ledger.claims.flatMap((c) => c.sources.map((s) => ({ claimId: c.id, publisher: s.publisher, title: s.title, ...(s.url ? { url: s.url } : {}) }))),
     artifacts: Object.fromEntries(["final.mp4", "final.srt", "cover.png", "transcript.txt"].map((n) => [n, `output/${n}`])),
-    watermark: FIXTURE_WATERMARK, createdAt: now,
+    ...(mode.fixture ? { watermark: FIXTURE_WATERMARK } : {}), createdAt: now,
   };
   const manifest = {
-    schemaVersion: "1.0", episodeId, theme, format, fixture: true, createdAt: now, dryRun: true,
+    schemaVersion: "1.0", episodeId, theme, format, fixture: mode.fixture, createdAt: now, dryRun: mode.dryRun,
     files: Object.fromEntries(["final.mp4", "final.srt", "cover.png", "transcript.txt"].map((n) => [n, { bytes: statSync(path.join(outDir, n)).size, sha256: sha256(readFileSync(path.join(outDir, n))) }])),
     stageSeconds: stageTimes,
   };
+  // A failed pixel-motion check must stop a real package before it is labelled ready.
+  const motion = spawnSync(process.execPath, [path.join(root, "node_modules", "tsx", "dist", "cli.mjs"), "scripts/motion-check.ts", path.join(outDir, "final.mp4")], { encoding: "utf8", cwd: root });
+  console.log(`[make] motion check: ${(motion.stdout || motion.stderr || "").trim().split("\n").slice(-4).join(" | ")}`);
+  if (motion.status !== 0) fail("final MP4 failed pixel-motion check");
   try {
-    const result = await writePackage({ projectRoot: runDir, publish, qc, manifest, ledger: { schemaVersion: "1.0", assets }, findings, fixture: true, allowFixture: true });
+    const result = await writePackage({ projectRoot: runDir, publish, qc, manifest, ledger: { schemaVersion: "1.0", assets }, findings, fixture: mode.fixture, allowFixture: mode.fixture });
     console.log(`\n[make] package written: ${path.relative(root, outDir)}`);
     console.log(`[make] files: ${result.files.join(", ")}`);
   } catch (error) {
@@ -243,10 +264,6 @@ async function main() {
   }
   console.log(`[make] QC ${qc.passed ? "PASSED" : "FAILED"}: ${qc.findings.map((f) => f.code).join(", ") || "no findings"}`);
   console.log(`[make] total ${stageTimes.reduce((s, x) => s + x.seconds, 0).toFixed(1)} s`);
-  // Picture must keep changing: measured on the rendered pixels, not on the storyboard.
-  const motion = spawnSync(process.execPath, [path.join(root, "node_modules", "tsx", "dist", "cli.mjs"), "scripts/motion-check.ts", path.join(outDir, "final.mp4")], { encoding: "utf8", cwd: root });
-  console.log(`[make] motion check: ${(motion.stdout || motion.stderr || "").trim().split("\n").slice(-4).join(" | ")}`);
-  if (!qc.passed || motion.status !== 0) process.exit(1);
 }
 
 main().catch((error) => {

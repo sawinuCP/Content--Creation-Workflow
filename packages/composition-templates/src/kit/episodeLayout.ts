@@ -17,7 +17,9 @@ export type EpisodeLayoutId =
   | "cta-question"
   | "hero"
   | "duo"
-  | "hero-side";
+  | "hero-side"
+  | "presenter-left"
+  | "presenter-right";
 
 export interface EpisodeSlotDef {
   /** Fractions of the safe rectangle, except the caption box. */
@@ -35,7 +37,7 @@ export interface EpisodeSlotDef {
  * a footer strip below it, and (hero-side) a large character whose legs pass behind the captions.
  * The D layouts keep the older "content above captions only" arrangement.
  */
-export const FULL_LAYOUT_IDS: EpisodeLayoutId[] = ["hero", "duo", "hero-side"];
+export const FULL_LAYOUT_IDS: EpisodeLayoutId[] = ["hero", "duo", "hero-side", "presenter-left", "presenter-right"];
 export const isFullLayout = (layout: string): boolean => (FULL_LAYOUT_IDS as string[]).includes(layout);
 /** The scene art is moved down by this much for full layouts so the floor sits near the bottom of the frame. */
 export const FULL_FLOOR_SHIFT = 520;
@@ -60,6 +62,8 @@ export const EPISODE_LAYOUT_IDS: EpisodeLayoutId[] = [
   "hero",
   "duo",
   "hero-side",
+  "presenter-left",
+  "presenter-right",
 ];
 
 /**
@@ -116,6 +120,16 @@ export const EPISODE_LAYOUTS: Record<EpisodeLayoutId, Record<string, EpisodeSlot
   "hero-side": {
     hero: { x: 0, y: 0, width: 1, height: 0, topPx: FULL_TOP_PX, bottomPx: 640 },
     character: { x: 0.2, y: 0, width: 0.6, height: 0, topPx: 640, bottomPx: 1700 },
+  },
+  "presenter-left": {
+    hero: { x: 0, y: 0, width: 1, height: 0, topPx: FULL_TOP_PX, bottomPx: 580 },
+    character: { x: 0, y: 0, width: 0.43, height: 0, topPx: 590, bottomPx: 1150 },
+    detail: { x: 0.48, y: 0, width: 0.52, height: 0, topPx: 650, bottomPx: 1110 },
+  },
+  "presenter-right": {
+    hero: { x: 0, y: 0, width: 1, height: 0, topPx: FULL_TOP_PX, bottomPx: 580 },
+    detail: { x: 0, y: 0, width: 0.52, height: 0, topPx: 650, bottomPx: 1110 },
+    character: { x: 0.57, y: 0, width: 0.43, height: 0, topPx: 590, bottomPx: 1150 },
   },
   "cta-question": {
     question: { x: 0, y: 0.14, width: 0.56, height: 0.44 },

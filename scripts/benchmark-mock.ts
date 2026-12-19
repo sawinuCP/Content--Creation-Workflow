@@ -5,7 +5,7 @@ import path from "node:path";
 import { validateScript, validateStoryboard } from "../packages/composition-templates/src/kit/episode.js";
 import { buildNarrationInput } from "./narrationInput.js";
 import { planMockIdea, writeMockIdea } from "./mockIdea.js";
-import { finalVideoName } from "./episodeArgs.js";
+import { finalVideoPath } from "./episodeArgs.js";
 import { lastRunProblems } from "./renderImage.js";
 
 const root = process.cwd();
@@ -35,7 +35,7 @@ for (const [index, idea] of ideas.entries()) {
     const video = path.join(output, "final.mp4");
     const qcPath = path.join(output, "qc-report.json");
     const qcBefore = existsSync(qcPath) ? JSON.parse(readFileSync(qcPath, "utf8")) as { passed?: boolean } : null;
-    const sourceVideo = path.join(root, "out", finalVideoName(planned.script.episodeId, "paper-office"));
+    const sourceVideo = finalVideoPath(root, planned.script.episodeId, "paper-office");
     if (process.argv.includes("--resume") && existsSync(video) && qcBefore?.passed === true && lastRunProblems(root, sourceVideo).length === 0) {
       Object.assign(entry, { status: "passed", reused: true, video: path.relative(root, video).replace(/\\/g, "/"), bytes: statSync(video).size, qcPassed: true });
       save();

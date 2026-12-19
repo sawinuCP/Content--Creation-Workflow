@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "gate": 0,
+  "claimLedgerSha256": "600bd5d9bc85204efb6aca4595600a3cfe65c7ac236dc2dae6f1c71c04fc0d91",
+  "approvedAt": "2026-12-19T05:08:56Z",
+  "approvedBy": "local-user",
+  "decisions": [
+    { "claimId": "c1", "decision": "approved" },
+    { "claimId": "c2", "decision": "approved" },
+    { "claimId": "c3", "decision": "approved" },
+    { "claimId": "c4", "decision": "approved" },
+    { "claimId": "c5", "decision": "approved" }
+  ]
+}

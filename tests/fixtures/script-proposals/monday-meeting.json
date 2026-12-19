@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "status": "DRAFT",
+  "episodeId": "monday-meeting-example",
+  "title": "The meeting that could have been an email",
+  "topic": "A funny Monday workplace situation",
+  "audience": "Office workers",
+  "angle": "What happens when a meeting about saving time wastes everyone's morning?",
+  "storytellingStyle": "observational workplace comedy",
+  "tone": "dry, escalating, affectionate",
+  "hook": "This meeting could have been an email.",
+  "takeaway": "The simplest message was buried under an elaborate meeting.",
+  "targetDurationSec": 58,
+  "narrationWpm": 110,
+  "pauseSeconds": 4,
+  "sources": [],
+  "claims": [],
+  "scenes": [
+    {
+      "id": "hook", "kind": "hook",
+      "narration": "This meeting could have been an email. I know because the first agenda item is: should we send an email?",
+      "onScreenText": "Monday, 9:00 a.m.", "purpose": "Make the familiar premise specific",
+      "visualIdea": "One worker opens a calendar invite that fills the screen", "motionIdea": "Snap from quiet desk to crowded calendar",
+      "emotionalTone": "recognition", "emphasis": "an email", "soundIdea": "calendar ping", "claimIds": []
+    },
+    {
+      "id": "escalation", "kind": "story",
+      "narration": "Someone shares a slide called communication efficiency. Then we spend ten minutes deciding who should write the subject line. The subject line is: quick update.",
+      "onScreenText": "Communication efficiency", "purpose": "Escalate the contradiction",
+      "visualIdea": "A slide deck grows while the actual message stays tiny", "motionIdea": "Stack unnecessary slides faster than the speaker can read them",
+      "emotionalTone": "increasing disbelief", "emphasis": "quick update", "claimIds": []
+    },
+    {
+      "id": "turn", "kind": "punchline",
+      "narration": "At this point, the coffee has gone cold, the chat has gone silent, and someone asks if we need a follow-up meeting. We absolutely do not.",
+      "onScreenText": "Follow-up meeting?", "purpose": "Give the scene its turning point",
+      "visualIdea": "Cold mug, muted chat, a second calendar invite approaching", "motionIdea": "Pause on the invite before rejecting it",
+      "emotionalTone": "comic alarm", "emphasis": "absolutely do not", "soundIdea": "restrained record scratch", "claimIds": []
+    },
+    {
+      "id": "payoff", "kind": "payoff",
+      "narration": "Finally, the organiser says, please send the update by email. We all nod like we have discovered fire. The email arrives before anyone leaves the call.",
+      "onScreenText": "Please send an email", "purpose": "Pay off the opening without a lecture",
+      "visualIdea": "An email arrives over the still-open meeting window", "motionIdea": "Reveal the email first, then the unchanged call timer",
+      "emotionalTone": "wry relief", "emphasis": "by email", "claimIds": []
+    }
+  ]
+}

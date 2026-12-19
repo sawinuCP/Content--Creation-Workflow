@@ -89,7 +89,7 @@ describe("visual kit", () => {
     expect(markup).toContain('data-slot="number"');
     expect(markup).toContain('data-slot="character"');
     expect(markup).toContain('data-slot="caption-layer"');
-    expect(markup).toContain("FIXTURE: DO NOT PUBLISH");
+    expect(markup).not.toContain("FIXTURE: DO NOT PUBLISH");
     expect(markup).not.toContain("data-debug");
 
     const loud = renderToStaticMarkup(

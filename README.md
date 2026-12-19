@@ -4,13 +4,21 @@ Local-first automation for **~60 second, 1080×1920 vertical shorts**. The workf
 
 Source of truth: `SOCIAL_MEDIA_SHORTS_AUTOMATION_BLUEPRINT.md`.
 
-## Make one video (offline fixture run)
+## Make one video with a coding agent
 
-**Supplying a complete script to a coding agent:** follow the [full-script-to-MP4 agent guide](docs/full-script-to-mp4-agent-guide.md). The agent first creates a [reviewable script brief](docs/templates/video-script-brief.md) for your approval, then prepares the Episode D inputs, preview, render and QC. The `decoder` and `job_check` guards now allow up to 60 seconds; a full 55–60 second episode still needs measured narration and final-MP4 review.
+Give the agent a complete narration script in chat or Markdown, or ask it to research a topic and draft one. It first gives you a [reviewable script brief](docs/templates/video-script-brief.md) or sourced script proposal. After you approve the words and factual claims, it directs the shots, optionally selects Pixabay or supplied assets, generates local Kokoro narration, renders the Remotion MP4, and gives you a preview to review. The agent handles the JSON and commands in the [full-script-to-MP4 guide](docs/full-script-to-mp4-agent-guide.md). **No AI model API key is needed when the coding agent performs the research and planning.** Docker Desktop, Node 22.16+, Python/Kokoro and FFmpeg are needed locally for the Episode D render.
+
+See [Create a video now](docs/create-video-now.md) for example requests you can send to the agent.
+
+A real episode has `fixture: false` and needs current claim and preview approval files before the local package is marked ready. Its direct command is `npx tsx scripts/make.ts --episode <dir> --theme paper-office --skip-render` after the reviewed render. The mock `--dry` path stays marked do-not-publish in metadata and packaging. The repository creates local files; it does not upload to social platforms.
+
+**Finding a current topic first:** run `npx tsx scripts/topicRadar.ts --area all --region US --hours 48 --limit 12` for a dated, key-free lead report under `latest news/YYYY-MM-DD/`. The agent then verifies promising leads with live web research and prepares a [reviewable idea brief](docs/templates/topic-ideas-brief.md). See the [topic discovery guide](docs/topic-discovery-agent-guide.md) for sources, limits and the path into the video workflow.
+
+**Optional Pixabay media:** after timing and storyboard review, the agent can run `npx tsx scripts/pixabay.ts --episode <dir> --scene <id> --query "specific visual" --list`, inspect the candidate source page, then repeat with `--id <id> --apply --purpose "how this subject depicts the spoken beat"`. Add `--video` for footage. The CLI prefers portrait assets, checks the measured scene length, and stages files locally for Remotion. Fixture `make:*` commands do not fetch media automatically; see the [agent procedure](docs/full-script-to-mp4-agent-guide.md#6-optional-pixabay-assets-agent-procedure).
 
 Nothing here publishes anything. Output stays on your disk.
 
-**Prerequisites:** Node 20+, Python 3.11+, Docker Desktop, ffmpeg and ffprobe on PATH.
+**Prerequisites:** Node 22.16+, Python 3.11+, Docker Desktop, ffmpeg and ffprobe on PATH.
 
 **One-time setup**
 
@@ -21,18 +29,16 @@ curl.exe -L -C - -o models/kokoro/kokoro-v1.0.onnx <release url>
 python -m venv .venv-earshot ; .venv-earshot\Scripts\pip install kokoro-onnx soundfile earshot
 ```
 
-**Each run**
+**Optional fixture smoke test** (marked do-not-publish, never for publishing)
 
 ```text
 python scripts/make-sfx.py
-npx tsx scripts/prepare-narration.ts
-python scripts/kokoro-segment.py
-npm run make -- --dry
+npx tsx scripts/make.ts --dry
 ```
 
-**Where things land:** `out/final-episode-d.mp4`, the package in `out/runs/episode-d-fixture/output/`, stills for review in `review/index.html` (`npm run review-pack`).
+**Where things land:** `videos/episode-d-fixture/final-episode-d.mp4`, the package in `out/runs/episode-d-fixture/output/`, stills for review in `videos/episode-d-fixture/review/index.html` (`npm run review-pack`). New projects keep their brief, JSON, media, reviews, and final MP4 in `videos/<episode-id>/`; dated research goes in `latest news/YYYY-MM-DD/`.
 
-**Mock idea path (no AI key):** `npm run make -- --dry --idea "How to compare job offers" --plan-only` writes an editable draft under `out/mock-episodes/`. Remove `--plan-only` to synthesize narration and render a local, watermarked MP4. The rule-based draft prioritizes US jobs, pay, layoffs and AI, with a general structure for other topics. It is a test scaffold, not factual research or an AI-written script, and its package is marked `doNotPublish`.
+**Mock idea path (no AI key):** `npx tsx scripts/make.ts --dry --idea "How to compare job offers" --plan-only` writes an editable draft under `out/mock-episodes/`. Remove `--plan-only` to synthesize narration and render a local, fixture MP4. The rule-based draft prioritizes US jobs, pay, layoffs and AI, with a general structure for other topics. It is a test scaffold, not factual research or an AI-written script, and its package is marked `doNotPublish`.
 
 **Advanced Remotion shots:** The Episode D storyboard accepts optional `shotPurpose`, `subject`, phrase-timed `actions`, and local-media trim/crop controls. The kit includes `ComparisonStage`, `EvidenceFocus`, `TimelineReveal`, and `BeforeAfter`. See the [agent guide](docs/full-script-to-mp4-agent-guide.md) and [implementation progress](docs/advanced-remotion-implementation-progress.md). After rendering an episode, use `npm run audit-cuts -- --video <mp4> --spec <episode-spec.json>` for decoded boundary stills and `npm run episode-review -- --video <mp4> --spec <episode-spec.json>` for a beat-seekable review page. `npm run serve-review -- out` serves the local review page with video seeking support.
 
@@ -44,7 +50,7 @@ To use creator-owned or licensed local footage, add a `media` object to a scene 
 
 **Environment variables (all optional offline):** `ANTHROPIC_API_KEY` (live Claude only), `CONTENT_WORKFLOW_LIVE_CLAUDE`, `FFMPEG_PATH`, `FFPROBE_PATH`, `REMOTION_IMAGE`.
 
-**Which video is this?** After a run, `npm run which-video` prints the video, when and from which commit it was built, and warns if the code changed after it was rendered. `out/last-run.json` has the details. A failed run deletes the old video instead of leaving it behind. The renderer image is rebuilt automatically whenever the kit changes (its tag carries a hash of the code), so a stale image can no longer be reused.
+**Which video is this?** After a run, `npm run which-video` prints the video, when and from which commit it was built, and warns if the code changed after it was rendered. `out/last-run.json` has the details. A failed run deletes the old video instead of leaving it behind. The renderer image is rebuilt automatically whenever the kit changes (an embedded label records the code hash), so a stale image can no longer be reused.
 
 Before committing, run `npm run verify` and `npm run secrets-scan`.
 
@@ -75,7 +81,7 @@ idea → claims draft → human gate 0 (claim ledger approved)
   approve / rephrase / remove before scripting. Editing the ledger invalidates the gate.
 - 11 deterministic guards cover numbers, claim use, wording, banned phrases, pace,
   variation, safe zones, contrast, source cards, disclosures, and fixture state.
-- Fixtures A/B/C are offline QA samples. They always display `FIXTURE: DO NOT PUBLISH`
+- Fixtures A/B/C are offline QA samples. Their metadata and packages mark them `FIXTURE: DO NOT PUBLISH`
   and cannot be packaged without the explicit `--allow-fixture` override.
 - No publishing, upload, MCP, cloud storage, or authentication.
 

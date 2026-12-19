@@ -40,7 +40,12 @@ export type MouthShape = "closed" | "small" | "wide" | "o";
 export const POSES: Pose[] = ["standing", "explain", "point", "shrug", "thinking", "surprised", "smug", "seated"];
 export const MOUTH_SHAPES: MouthShape[] = ["closed", "small", "wide", "o"];
 
+/** Original illustrated people inspired by the requested human character-sheet format. */
+export const CHARACTER_PROFILES = ["teacher-man", "office-man", "clerk-woman", "phone-woman"] as const;
+export type CharacterProfile = typeof CHARACTER_PROFILES[number];
+
 export interface CharacterParams {
+  profile?: CharacterProfile;
   pose: Pose;
   /** Previous pose for a spring blend. */
   fromPose?: Pose;
@@ -225,14 +230,39 @@ export function browPath(side: "left" | "right", state: BrowState): string {
 function mouthPart(shape: MouthShape, ink: string): RigPart {
   switch (shape) {
     case "small":
-      return { id: "mouth", kind: "ellipse", cx: 100, cy: 79, rx: 6, ry: 3, fill: ink };
+      return { id: "mouth", kind: "ellipse", cx: 100, cy: 80, rx: 4, ry: 2, fill: ink };
     case "wide":
-      return { id: "mouth", kind: "ellipse", cx: 100, cy: 79, rx: 11, ry: 5, fill: ink };
+      return { id: "mouth", kind: "path", d: "M92 78 Q100 88 108 78 Q100 82 92 78 Z", fill: ink };
     case "o":
-      return { id: "mouth", kind: "ellipse", cx: 100, cy: 79, rx: 5, ry: 7, fill: ink };
+      return { id: "mouth", kind: "ellipse", cx: 100, cy: 80, rx: 4, ry: 5, fill: ink };
     default:
-      return { id: "mouth", kind: "path", d: "M92 78 Q100 82 108 78", fill: "none", stroke: ink, strokeWidth: 2 };
+      return { id: "mouth", kind: "path", d: "M93 79 Q100 84 107 79", fill: "none", stroke: ink, strokeWidth: 1.8 };
   }
+}
+
+function wardrobe(params: CharacterParams) {
+  switch (params.profile) {
+    case "teacher-man": return { skin: "#bc8664", hair: "#3b322f", outer: "#34454d", inner: "#6e9bb2", trousers: "#a8987d", shoes: "#30312f", detail: "#d4e5e8", longHair: false, glasses: true, tie: false };
+    case "office-man": return { skin: "#bd8063", hair: "#3c2c27", outer: "#e3e9db", inner: "#f7f5ed", trousers: "#353337", shoes: "#332e2e", detail: "#627447", longHair: false, glasses: true, tie: true };
+    case "clerk-woman": return { skin: "#e7b48f", hair: "#ae794f", outer: "#b8c1c4", inner: "#3979a6", trousers: "#c5cac6", shoes: "#343b3d", detail: "#3979a6", longHair: true, glasses: false, tie: false };
+    case "phone-woman": return { skin: "#b9795f", hair: "#342a2d", outer: "#759b78", inner: "#f1eee1", trousers: "#ae8766", shoes: "#d5b78f", detail: "#5b7e5e", longHair: true, glasses: true, tie: false };
+    default: return { skin: params.skin, hair: params.hair, outer: params.jacket, inner: params.shirt, trousers: params.trousers, shoes: params.hair, detail: params.accent, longHair: (params.hairStyle ?? 0) >= 6, glasses: params.glasses ?? false, tie: true };
+  }
+}
+
+function sleeve(id: string, start: readonly [number, number], end: readonly [number, number], startWidth: number, endWidth: number, fill: string): RigPart {
+  const dx = end[0] - start[0]; const dy = end[1] - start[1]; const len = Math.max(1, Math.hypot(dx, dy));
+  const nx = -dy / len; const ny = dx / len;
+  const p = (at: readonly [number, number], width: number, sign: number) => `${(at[0] + nx * width * sign).toFixed(2)} ${(at[1] + ny * width * sign).toFixed(2)}`;
+  return { id, kind: "path", d: `M${p(start, startWidth, 1)} L${p(end, endWidth, 1)} Q${end[0]} ${end[1] + 3} ${p(end, endWidth, -1)} L${p(start, startWidth, -1)} Z`, fill };
+}
+
+function profileHair(profile: CharacterProfile | undefined, fallback: number): string {
+  if (profile === "teacher-man") return "M70 56 Q69 26 96 25 Q123 22 131 49 Q116 34 104 39 Q85 34 74 57 Z";
+  if (profile === "office-man") return "M70 58 Q70 24 100 24 Q130 24 130 57 Q118 35 105 39 Q87 35 72 58 Z";
+  if (profile === "clerk-woman") return "M67 61 Q63 25 98 23 Q128 22 135 57 L127 62 Q120 42 107 39 Q90 49 73 57 Z";
+  if (profile === "phone-woman") return "M69 61 Q62 31 90 24 Q119 18 131 42 L130 83 Q122 76 121 56 Q108 42 94 45 Q84 55 70 62 Z";
+  return hairPath(fallback);
 }
 
 /** Darken a #rrggbb colour by `amount` (0..1). Used so facial features never take the theme accent. */
@@ -247,9 +277,10 @@ export function darkenHex(hex: string, amount: number): string {
 
 export function characterParts(params: CharacterParams): RigPart[] {
   const pose = poseFor(params);
-  const skin = params.skin;
-  const sleeves = params.jacket;
-  const ink = params.accent; // tie only
+  const style = wardrobe(params);
+  const skin = style.skin;
+  const sleeves = style.outer;
+  const ink = style.detail;
   // Facial features come from the skin tone, never from the theme accent (no blue lips).
   const faceInk = darkenHex(skin, 0.6);
   const leftAngles: [number, number] = params.handTargets?.left
@@ -266,58 +297,65 @@ export function characterParts(params: CharacterParams): RigPart[] {
   const breath = params.breathing ?? 0;
   const bob = params.headBob ?? 0;
   const blink = Math.max(0, Math.min(1, params.blink ?? 0));
-  const eyeRy = Math.max(0.8, 5 * (1 - blink));
+  const eyeRy = Math.max(0.35, 2.15 * (1 - blink));
   const hairStyle = params.hairStyle ?? 0;
   const parts: RigPart[] = [
     // legs and shoes first so the torso overlaps them
-    { id: "leg-left", kind: "rect", x: 74, y: 236, width: 22, height: seated ? 92 : 128, rx: 9, fill: params.trousers, transform: seated ? "rotate(72 85 236)" : params.legSwingDeg ? `rotate(${params.legSwingDeg} 85 236)` : undefined },
-    { id: "leg-right", kind: "rect", x: 104, y: 236, width: 22, height: seated ? 92 : 128, rx: 9, fill: params.trousers, transform: seated ? "rotate(-72 115 236)" : params.legSwingDeg ? `rotate(${-params.legSwingDeg} 115 236)` : undefined },
-    { id: "shoe-left", kind: "rect", x: 62, y: seated ? 318 : 356, width: 40, height: 16, rx: 8, fill: params.hair },
-    { id: "shoe-right", kind: "rect", x: 98, y: seated ? 318 : 356, width: 40, height: 16, rx: 8, fill: params.hair },
+    { id: "leg-left", kind: "path", d: "M69 234 L98 234 L95 348 Q93 356 82 356 L75 350 Z", fill: style.trousers, transform: seated ? "rotate(68 84 238)" : params.legSwingDeg ? `rotate(${params.legSwingDeg} 84 238)` : undefined },
+    { id: "leg-right", kind: "path", d: "M101 234 L131 234 L124 350 Q116 358 106 351 L104 298 Z", fill: style.trousers, transform: seated ? "rotate(-68 116 238)" : params.legSwingDeg ? `rotate(${-params.legSwingDeg} 116 238)` : undefined },
+    { id: "shoe-left", kind: "path", d: `M75 ${seated ? 316 : 347} Q84 ${seated ? 313 : 350} 96 ${seated ? 316 : 351} L102 ${seated ? 330 : 364} Q88 ${seated ? 337 : 371} 61 ${seated ? 331 : 365} Q61 ${seated ? 324 : 357} 75 ${seated ? 316 : 347} Z`, fill: style.shoes },
+    { id: "shoe-right", kind: "path", d: `M105 ${seated ? 316 : 349} Q118 ${seated ? 314 : 351} 126 ${seated ? 316 : 347} Q140 ${seated ? 324 : 357} 139 ${seated ? 331 : 365} Q112 ${seated ? 337 : 371} 99 ${seated ? 330 : 364} Z`, fill: style.shoes },
+    ...(style.longHair ? [{ id: "hair-back", kind: "path" as const, d: params.profile === "clerk-woman" ? "M66 49 Q67 20 102 22 Q136 24 139 53 L141 122 Q134 131 125 119 L120 86 L75 88 L76 119 Q65 130 60 116 Z" : "M67 52 Q67 21 102 23 Q134 25 136 55 L139 139 Q131 148 120 139 L121 86 L77 89 L80 137 Q70 147 60 137 Z", fill: style.hair }] : []),
     // torso (breathing expands it by 2 px)
     {
       id: "torso",
       kind: "path",
-      d: `M64 108 Q100 ${92 - breath * 2} 136 108 L146 246 Q100 258 54 246 Z`,
+      d: `M66 109 Q77 ${102 - breath} 92 103 L108 103 Q123 ${102 - breath} 134 109 Q144 129 141 159 L132 246 Q100 255 68 246 L59 159 Q56 129 66 109 Z`,
       fill: sleeves,
     },
     {
       id: "shirt",
       kind: "path",
-      d: "M92 104 L108 104 L116 246 L84 246 Z",
-      fill: params.shirt,
+      d: "M89 103 Q100 110 111 103 L117 240 Q100 244 83 240 Z",
+      fill: style.inner,
     },
-    { id: "tie", kind: "path", d: "M97 108 L103 108 L108 168 L100 190 L92 168 Z", fill: ink },
+    { id: "collar-left", kind: "path", d: "M89 104 L99 115 L90 129 L80 108 Z", fill: style.inner },
+    { id: "collar-right", kind: "path", d: "M111 104 L101 115 L110 129 L120 108 Z", fill: style.inner },
+    ...(style.tie ? [{ id: "tie", kind: "path" as const, d: "M97 115 L103 115 L106 121 L102 126 L105 161 L100 170 L95 161 L98 126 L94 121 Z", fill: ink }] : []),
+    ...(params.profile === "teacher-man" ? [{ id: "lapel-left", kind: "path" as const, d: "M79 106 L91 117 L82 146 L91 183 L67 145 Z", fill: "#293b43" }, { id: "lapel-right", kind: "path" as const, d: "M121 106 L109 117 L118 146 L109 183 L133 145 Z", fill: "#293b43" }] : []),
     // head group: neck, face, hair, features
-    { id: "neck", kind: "rect", x: 92, y: 84, width: 16, height: 24, rx: 5, fill: skin },
-    { id: "head", kind: "circle", cx: 100, cy: 62 + bob, r: 30, fill: skin },
-    { id: "hair", kind: "path", d: hairPath(hairStyle), fill: params.hair, transform: `translate(0 ${bob})` },
-    { id: "eye-left", kind: "ellipse", cx: 88, cy: 58 + bob, rx: 5.5, ry: eyeRy, fill: "white" },
-    { id: "eye-right", kind: "ellipse", cx: 112, cy: 58 + bob, rx: 5.5, ry: eyeRy, fill: "white" },
-    { id: "pupil-left", kind: "circle", cx: 88 + lookX, cy: 58 + bob + lookY, r: Math.max(0.6, 2.6 * (1 - blink)), fill: params.hair },
-    { id: "pupil-right", kind: "circle", cx: 112 + lookX, cy: 58 + bob + lookY, r: Math.max(0.6, 2.6 * (1 - blink)), fill: params.hair },
-    { id: "brow-left", kind: "path", d: browPath("left", params.brow ?? "neutral"), fill: "none", stroke: params.hair, strokeWidth: 2.5, transform: `translate(0 ${bob})` },
-    { id: "brow-right", kind: "path", d: browPath("right", params.brow ?? "neutral"), fill: "none", stroke: params.hair, strokeWidth: 2.5, transform: `translate(0 ${bob})` },
-    { id: "nose", kind: "path", d: "M100 62 L96 70 L103 70", fill: "none", stroke: faceInk, strokeWidth: 1.5 },
+    { id: "neck", kind: "path", d: "M92 85 L108 85 L109 107 Q100 112 91 107 Z", fill: skin },
+    { id: "ear-left", kind: "ellipse", cx: 72, cy: 69 + bob, rx: 4.5, ry: 8, fill: skin },
+    { id: "ear-right", kind: "ellipse", cx: 128, cy: 69 + bob, rx: 4.5, ry: 8, fill: skin },
+    { id: "head", kind: "path", d: "M100 30 C82 30 72 42 73 62 C74 84 86 98 100 99 C114 98 126 84 127 62 C128 42 118 30 100 30 Z", fill: skin, transform: `translate(0 ${bob})` },
+    { id: "hair", kind: "path", d: profileHair(params.profile, hairStyle), fill: style.hair, transform: `translate(0 ${bob})` },
+    { id: "eye-left", kind: "ellipse", cx: 89, cy: 62 + bob, rx: 2.35, ry: eyeRy, fill: style.hair },
+    { id: "eye-right", kind: "ellipse", cx: 111, cy: 62 + bob, rx: 2.35, ry: eyeRy, fill: style.hair },
+    { id: "pupil-left", kind: "circle", cx: 89 + lookX, cy: 62 + bob + lookY, r: Math.max(0.3, 1.1 * (1 - blink)), fill: style.hair },
+    { id: "pupil-right", kind: "circle", cx: 111 + lookX, cy: 62 + bob + lookY, r: Math.max(0.3, 1.1 * (1 - blink)), fill: style.hair },
+    { id: "brow-left", kind: "path", d: browPath("left", params.brow ?? "neutral"), fill: "none", stroke: style.hair, strokeWidth: 2, transform: `translate(0 ${bob + 10})` },
+    { id: "brow-right", kind: "path", d: browPath("right", params.brow ?? "neutral"), fill: "none", stroke: style.hair, strokeWidth: 2, transform: `translate(0 ${bob + 10})` },
+    { id: "nose", kind: "path", d: "M100 63 Q97 70 99 74 L102 74", fill: "none", stroke: faceInk, strokeWidth: 1.3 },
     mouthPart(params.mouth ?? "closed", faceInk),
     // arms as two segments plus a hand
-    { id: `${left.prefix}-upper`, kind: "rect", x: left.midUpper[0] - 8, y: left.midUpper[1] - 22, width: 16, height: 44, rx: 8, fill: sleeves, transform: `rotate(${leftAngles[0]} ${left.midUpper[0]} ${left.midUpper[1]})` },
-    { id: `${left.prefix}-lower`, kind: "rect", x: left.midLower[0] - 7, y: left.midLower[1] - 20, width: 14, height: 40, rx: 7, fill: sleeves, transform: `rotate(${leftAngles[0] + leftAngles[1]} ${left.midLower[0]} ${left.midLower[1]})` },
-    { id: `${left.prefix}-hand`, kind: "circle", cx: left.hand[0], cy: left.hand[1], r: 8, fill: skin },
-    { id: `${right.prefix}-upper`, kind: "rect", x: right.midUpper[0] - 8, y: right.midUpper[1] - 22, width: 16, height: 44, rx: 8, fill: sleeves, transform: `rotate(${rightAngles[0]} ${right.midUpper[0]} ${right.midUpper[1]})` },
-    { id: `${right.prefix}-lower`, kind: "rect", x: right.midLower[0] - 7, y: right.midLower[1] - 20, width: 14, height: 40, rx: 7, fill: sleeves, transform: `rotate(${rightAngles[0] + rightAngles[1]} ${right.midLower[0]} ${right.midLower[1]})` },
-    { id: `${right.prefix}-hand`, kind: "circle", cx: right.hand[0], cy: right.hand[1], r: 8, fill: skin },
+    sleeve(`${left.prefix}-upper`, [72, 112], left.elbow, 10, 8, sleeves),
+    sleeve(`${left.prefix}-lower`, left.elbow, left.hand, 8, 5.5, sleeves),
+    { id: `${left.prefix}-hand`, kind: "ellipse", cx: left.hand[0], cy: left.hand[1], rx: 6, ry: 9, fill: skin },
+    sleeve(`${right.prefix}-upper`, [128, 112], right.elbow, 10, 8, sleeves),
+    sleeve(`${right.prefix}-lower`, right.elbow, right.hand, 8, 5.5, sleeves),
+    { id: `${right.prefix}-hand`, kind: "ellipse", cx: right.hand[0], cy: right.hand[1], rx: 6, ry: 9, fill: skin },
   ];
-  if (params.glasses) {
+  if (style.glasses) {
     parts.push(
-      { id: "glasses-left", kind: "rect", x: 79, y: 52 + bob, width: 18, height: 12, rx: 4, fill: "none", stroke: params.hair, strokeWidth: 2 },
-      { id: "glasses-right", kind: "rect", x: 103, y: 52 + bob, width: 18, height: 12, rx: 4, fill: "none", stroke: params.hair, strokeWidth: 2 },
-      { id: "glasses-bridge", kind: "rect", x: 96, y: 56 + bob, width: 8, height: 2, rx: 1, fill: params.hair },
+      { id: "glasses-left", kind: "rect", x: 80, y: 57 + bob, width: 17, height: 11, rx: 4, fill: "none", stroke: style.hair, strokeWidth: 1.5 },
+      { id: "glasses-right", kind: "rect", x: 103, y: 57 + bob, width: 17, height: 11, rx: 4, fill: "none", stroke: style.hair, strokeWidth: 1.5 },
+      { id: "glasses-bridge", kind: "rect", x: 96, y: 61 + bob, width: 8, height: 1.5, rx: 0.75, fill: style.hair },
     );
   }
+  if (params.profile === "phone-woman") parts.push({ id: "phone", kind: "rect", x: right.hand[0] - 5, y: right.hand[1] - 12, width: 10, height: 18, rx: 2, fill: "#30393d", stroke: "#d8e1df", strokeWidth: 1 });
   if (pose.headTilt) {
     for (const part of parts) {
-      if (["head", "hair", "eye-left", "eye-right", "pupil-left", "pupil-right", "brow-left", "brow-right", "nose", "mouth", "glasses-left", "glasses-right", "glasses-bridge"].includes(part.id)) {
+      if (["head", "hair", "ear-left", "ear-right", "eye-left", "eye-right", "pupil-left", "pupil-right", "brow-left", "brow-right", "nose", "mouth", "glasses-left", "glasses-right", "glasses-bridge"].includes(part.id)) {
         part.transform = `${part.transform ?? ""} rotate(${pose.headTilt} 100 ${62 + bob})`.trim();
       }
     }

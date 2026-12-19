@@ -123,13 +123,17 @@ describe("caption pages", () => {
     expect(max).toBeLessThanOrEqual(1);
   });
 
-  it("keeps the active word readable when accent text lacks contrast on yellow", () => {
+  it("highlights only the active letters, without boxes or underline", () => {
     const theme = paperOffice as KitTheme;
     const frame = Math.round(words[0].startSec * FPS);
     const markup = renderToStaticMarkup(React.createElement(CaptionTrack, { theme, words, globalFrame: frame, fps: FPS, fallback: "" }));
     const activeStyle = markup.match(/data-word="0" style="([^"]+)"/)?.[1];
-    expect(activeStyle).toContain(`color:${theme.palette.ink.toLowerCase()}`);
-    expect(activeStyle).toContain("text-decoration:underline");
+    expect(activeStyle?.toLowerCase()).toContain(`color:${theme.palette.highlight.toLowerCase()}`);
+    expect(activeStyle).toContain("text-shadow:");
+    expect(activeStyle).not.toContain("background-color");
+    expect(activeStyle).not.toContain("text-decoration");
+    const otherStyle = markup.match(/data-word="1" style="([^"]+)"/)?.[1];
+    expect(otherStyle?.toLowerCase()).toContain(`color:${theme.palette.white.toLowerCase()}`);
   });
 
   it("never leaves the band empty while words are being spoken or doubles caption pages", () => {

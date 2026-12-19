@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mediaFramingStyle } from "./mediaFraming.js";
+import { mediaFramingStyle, mediaWashGradient } from "./mediaFraming.js";
 import type { EpisodeMedia } from "./episode.js";
 
 const media: EpisodeMedia = {
@@ -19,5 +19,15 @@ describe("media framing", () => {
     expect(last.transform).toBe("translate(-3%, 2%) scale(1.15)");
     expect(middle.transform).not.toBe(first.transform);
     expect(middle.transform).not.toBe(last.transform);
+  });
+  it("makes the default paper scrim adjustable for reviewed stock footage", () => {
+    expect(mediaWashGradient("#F5F1E8", 0.5)).toContain("#F5F1E880 0%");
+    expect(mediaWashGradient("#F5F1E8", 0.5)).toContain("#F5F1E840 40%");
+  });
+  it("softens only scene media and applies a bounded tone without changing text layers", () => {
+    const styled = mediaFramingStyle({ ...media, blurPx: 7, gradePreset: "warm" }, 50, 100);
+    expect(styled.filter).toContain("blur(7px)");
+    expect(styled.filter).toContain("sepia(0.06)");
+    expect(styled.transform).toContain("scale(1.09");
   });
 });

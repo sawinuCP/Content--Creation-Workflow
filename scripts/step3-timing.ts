@@ -8,6 +8,7 @@
  */
 
 import { readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import {
   buildSentenceTimings,
@@ -28,11 +29,14 @@ interface ManifestSentence {
   startSec: number;
   seconds: number;
   sha256: string;
+  pauseAfterMs?: number;
+  speed?: number;
 }
 
 interface Manifest {
   episodeId?: string;
   scriptSha256?: string;
+  inputSha256?: string;
   engine: string;
   engineVersion: string;
   voice: string;
@@ -72,6 +76,8 @@ async function main(): Promise<void> {
   if (manifest.episodeId !== script.episodeId || manifest.scriptSha256 !== spokenTextSha256(script)) {
     throw new Error(`out/narration is for "${manifest.episodeId}" / another version of the script, not "${script.episodeId}". Run prepare-narration.ts and kokoro-segment.py again.`);
   }
+  const currentInput = JSON.parse(await readFile(path.join(ROOT, "out", "narration-input.json"), "utf8")) as { inputSha256?: string };
+  if (manifest.inputSha256 && currentInput.inputSha256 !== manifest.inputSha256) throw new Error("Narration direction changed after synthesis; rerun Kokoro before timing");
   const wav = decodePcm16Wav(await readFile(path.join(ROOT, manifest.output)));
   if (Math.abs(wav.durationSec - manifest.durationSec) > 0.001) {
     throw new Error(
@@ -82,7 +88,7 @@ async function main(): Promise<void> {
   const timings = buildSentenceTimings(
     manifest.sentences.map((sentence) => sentence.text),
     manifest.sentences.map((sentence) => sentence.seconds),
-    { gapMs: manifest.gapMs },
+    { gapMs: manifest.gapMs, gapMsBySentence: manifest.sentences.map((sentence) => sentence.pauseAfterMs ?? manifest.gapMs) },
   );
   const tailSec = manifest.tailSec ?? 0;
   if (Math.abs(timings.durationSec + tailSec - manifest.durationSec) > 0.001) {
@@ -108,6 +114,8 @@ async function main(): Promise<void> {
   const timing = {
     episodeId: manifest.episodeId,
     scriptSha256: manifest.scriptSha256,
+    narrationInputSha256: manifest.inputSha256,
+    deliverySha256: script.narrationDirection ? createHash("sha256").update(JSON.stringify(script.narrationDirection)).digest("hex") : undefined,
     method: "sentence-exact+heuristic-words",
     accuracyBasis: "self-measured (same energy signal)",
     engine: manifest.engine,

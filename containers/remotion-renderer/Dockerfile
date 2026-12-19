@@ -40,6 +40,8 @@ RUN node -e "import('@remotion/renderer').then(({ensureBrowser}) => ensureBrowse
 COPY containers/remotion-renderer/tsconfig.json ./
 COPY containers/remotion-renderer/src ./src
 COPY packages/composition-templates/src/kit ./src/kit
+ARG KIT_SHA256
+LABEL org.content-workflow.kit-sha256=$KIT_SHA256
 RUN npm run build
 ENV NODE_ENV=production
 ENTRYPOINT ["node", "dist/render.js"]

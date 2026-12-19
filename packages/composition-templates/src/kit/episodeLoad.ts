@@ -35,14 +35,22 @@ export function loadEpisodeFixtures(repoRoot = process.cwd(), episodeDir?: strin
   const dirTiming = path.join(dir, "timing.json");
   let timingPath: string;
   if (existsSync(outTiming)) {
-    const generated = JSON.parse(readFileSync(outTiming, "utf8")) as TimingData & { scriptSha256?: string };
-    if (generated.scriptSha256 !== spokenSha256(script)) {
+    const generated = JSON.parse(readFileSync(outTiming, "utf8")) as TimingData & { scriptSha256?: string; deliverySha256?: string; speed?: number };
+    const deliverySha256 = script.narrationDirection ? createHash("sha256").update(JSON.stringify(script.narrationDirection)).digest("hex") : undefined;
+    if (generated.scriptSha256 !== spokenSha256(script) || generated.deliverySha256 !== deliverySha256 || (generated.speed !== undefined && generated.speed !== (script.narrationSpeed ?? 1))) {
       throw new StaleTimingError(
         `${path.relative(repoRoot, outTiming)} was built from a different version of the script. Run: npx tsx scripts/prepare-narration.ts, python scripts/kokoro-segment.py, npx tsx scripts/step3-timing.ts`,
       );
     }
     timingPath = outTiming;
   } else if (existsSync(dirTiming)) {
+    if (script.narrationDirection) {
+      const saved = JSON.parse(readFileSync(dirTiming, "utf8")) as TimingData & { deliverySha256?: string };
+      const deliverySha256 = createHash("sha256").update(JSON.stringify(script.narrationDirection)).digest("hex");
+      if (saved.deliverySha256 !== deliverySha256) {
+        throw new StaleTimingError(`Episode timing.json predates the current narration direction. Regenerate narration and timing before rendering.`);
+      }
+    }
     timingPath = dirTiming;
   } else {
     throw new Error(

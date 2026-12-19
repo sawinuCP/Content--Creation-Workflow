@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0",
+  "status": "DRAFT",
+  "episodeId": "junior-developers-claim-example",
+  "title": "Has AI replaced most junior developers?",
+  "topic": "Test a viral claim about AI and junior developer jobs",
+  "audience": "Job seekers and technology workers in the United States",
+  "angle": "What can current labor projections actually tell us about junior roles?",
+  "storytellingStyle": "claim-testing explainer",
+  "tone": "skeptical, fair, clear",
+  "hook": "Has AI already replaced most junior developers?",
+  "takeaway": "Overall occupation forecasts cannot prove a claim about most junior openings today.",
+  "targetDurationSec": 58,
+  "narrationWpm": 140,
+  "pauseSeconds": 2,
+  "sources": [
+    {
+      "id": "bls-ooh",
+      "title": "BLS Occupational Outlook Handbook: Software Developers, Quality Assurance Analysts, and Testers",
+      "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+      "role": "primary",
+      "dataPeriod": "2025–2035 projections"
+    },
+    {
+      "id": "bls-ai",
+      "title": "BLS: Artificial intelligence, information technology, and employment, 2024–34",
+      "url": "https://www.bls.gov/ted/2026/artificial-intelligence-information-technology-and-employment-2024-34.htm",
+      "role": "primary",
+      "publishedAt": "2026-07-16",
+      "dataPeriod": "2024–2034 projections"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1", "text": "BLS projects employment growth for software developers overall in its 2025–35 outlook.",
+      "kind": "factual", "sourceIds": ["bls-ooh"]
+    },
+    {
+      "id": "c2", "text": "An occupation-wide projection cannot establish how many junior openings exist today or prove that most junior developers have been replaced.",
+      "kind": "interpretation", "sourceIds": ["bls-ooh"]
+    },
+    {
+      "id": "c3", "text": "AI may change work tasks and employer decisions, but its full employment effects remain uncertain.",
+      "kind": "interpretation", "sourceIds": ["bls-ai"]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook", "kind": "hook",
+      "narration": "Has AI already replaced most junior developers? That claim sounds huge. But before believing it, ask a smaller question: what exactly was counted?",
+      "onScreenText": "Most junior developers?", "purpose": "State the exact claim being tested",
+      "visualIdea": "Large claim text shrinks to the word most and an empty denominator", "motionIdea": "Isolate most, then reveal the missing measure",
+      "emotionalTone": "curious skepticism", "emphasis": "most", "claimIds": []
+    },
+    {
+      "id": "scope", "kind": "context",
+      "narration": "One company's hiring freeze is real for those applicants. It does not tell us what happened to every entry-level role across an industry.",
+      "onScreenText": "One company ≠ whole industry", "purpose": "Distinguish an individual event from a population claim",
+      "visualIdea": "One company card beside a much larger field of job postings", "motionIdea": "Pull back from a single card to the larger unanswered question",
+      "emotionalTone": "measured", "claimIds": []
+    },
+    {
+      "id": "evidence", "kind": "fact",
+      "narration": "The U.S. Bureau of Labor Statistics still projects growth for software developers overall. But that forecast groups experience levels together; it cannot answer how many junior openings exist today.",
+      "onScreenText": "Overall forecast ≠ junior openings", "purpose": "Show what the official data supports and cannot show",
+      "visualIdea": "Official source card with the occupation label and an explicit scope note", "motionIdea": "Reveal source, then highlight overall and the scope limit",
+      "emotionalTone": "clarity", "emphasis": "overall", "claimIds": ["c1", "c2"]
+    },
+    {
+      "id": "answer", "kind": "payoff",
+      "narration": "So the honest answer is narrower: AI may change tasks and hiring choices, but this source does not prove that most junior developers have already been replaced.",
+      "onScreenText": "Evidence does not prove most", "purpose": "Give the calibrated answer",
+      "visualIdea": "Claim is stamped unproven rather than false", "motionIdea": "Replace the oversized headline with the precise conclusion",
+      "emotionalTone": "firm but fair", "claimIds": ["c2", "c3"]
+    },
+    {
+      "id": "close", "kind": "question",
+      "narration": "If someone says most, ask for the denominator, the time period, and the definition of junior. Without those, the headline is louder than the evidence.",
+      "onScreenText": "Denominator • period • definition", "purpose": "Leave the viewer with a reusable test",
+      "visualIdea": "Three evidence questions appear as the final frame", "motionIdea": "Reveal each question as spoken, then hold",
+      "emotionalTone": "empowering", "emphasis": "denominator", "claimIds": []
+    }
+  ]
+}

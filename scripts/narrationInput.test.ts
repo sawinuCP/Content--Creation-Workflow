@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import { applyPronunciations, buildNarrationInput, splitSentences, spokenTextSha256 } from "./narrationInput";
-import { episodeDirFromArgv, finalVideoName } from "./episodeArgs";
+import { episodeDirFromArgv, finalVideoName, finalVideoPath } from "./episodeArgs";
 
 const overrides = [
   { surface: "LLM", replacement: "L L M" },
@@ -50,6 +50,30 @@ describe("narration input", () => {
     const b = { episodeId: "t", beats: [{ id: "a", spokenText: "Two.", sentenceIndexes: [0] }] };
     expect(spokenTextSha256(a)).not.toBe(spokenTextSha256(b));
   });
+  test("sentence delivery changes the synthesis input without changing the approved words", () => {
+    const base = { episodeId: "t", beats: [{ id: "a", spokenText: "Wait. Look again.", sentenceIndexes: [0, 1] }] };
+    const normal = buildNarrationInput(base, []);
+    const directed = buildNarrationInput({ ...base, narrationDirection: { voice: "af_sarah", sentences: [{ tone: "curious", speed: 0.85, pauseAfterMs: 500 }, { tone: "clear", speed: 1, pauseAfterMs: 180 }] } }, []);
+    expect(directed.sentences.map((sentence) => sentence.text)).toEqual(normal.sentences.map((sentence) => sentence.text));
+    expect(directed.sentences[0]).toMatchObject({ speed: 0.85, pauseAfterMs: 500, tone: "curious" });
+    expect(directed.inputSha256).not.toBe(normal.inputSha256);
+    expect(directed.scriptSha256).toBe(normal.scriptSha256);
+  });
+  test("rejects unsupported delivery structure", () => {
+    const base = { episodeId: "t", beats: [{ id: "a", spokenText: "One. Two.", sentenceIndexes: [0, 1] }] };
+    expect(() => buildNarrationInput({ ...base, narrationDirection: { sentences: [{ speed: 1 }] } }, [])).toThrow(/one entry per sentence/);
+    expect(() => buildNarrationInput({ ...base, narrationDirection: { sentences: [{ speed: 1.8 }, {}] } }, [])).toThrow(/speed/);
+  });
+  test("voice blending and full phonemes affect synthesis input only", () => {
+    const base = { episodeId: "t", beats: [{ id: "a", spokenText: "Look again.", sentenceIndexes: [0] }] };
+    const normal = buildNarrationInput(base, []);
+    const directed = buildNarrationInput({ ...base, narrationDirection: { voice: "af_sarah", sentences: [{ blendVoice: "af_aoede", blendWeight: 0.2, phonemes: "lʊk əɡˈɛn." }] } }, []);
+    expect(directed.sentences[0]).toMatchObject({ text: "Look again.", blendVoice: "af_aoede", blendWeight: 0.2, phonemes: "lʊk əɡˈɛn." });
+    expect(directed.scriptSha256).toBe(normal.scriptSha256);
+    expect(directed.inputSha256).not.toBe(normal.inputSha256);
+    expect(() => buildNarrationInput({ ...base, narrationDirection: { sentences: [{ blendVoice: "af_aoede", blendWeight: 0.5 }] } }, [])).toThrow(/blendWeight/);
+    expect(() => buildNarrationInput({ ...base, narrationDirection: { sentences: [{ phonemes: "[Look](/lʊk/)" }] } }, [])).toThrow(/full Kokoro phoneme/);
+  });
 });
 
 describe("episode args", () => {
@@ -61,6 +85,10 @@ describe("episode args", () => {
   test("video names", () => {
     expect(finalVideoName("episode-d-fixture", "paper-office")).toBe("final-episode-d.mp4");
     expect(finalVideoName("ep-9", "evidence-navy")).toBe("final-ep-9-evidence-navy.mp4");
+  });
+  test("final video stays in its safe project folder", () => {
+    expect(finalVideoPath("/repo", "topic-1", "paper-office")).toMatch(/[\\/]videos[\\/]topic-1[\\/]final-topic-1\.mp4$/);
+    expect(() => finalVideoPath("/repo", "../escape", "paper-office")).toThrow(/safe folder/);
   });
 });
 

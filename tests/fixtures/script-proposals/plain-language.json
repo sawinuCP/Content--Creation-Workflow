@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "status": "DRAFT",
+  "episodeId": "plain-language-example",
+  "title": "Why simple instructions can feel impossible",
+  "topic": "Why written instructions are hard to follow",
+  "audience": "People who receive workplace or public notices",
+  "angle": "What changes when an instruction puts the main point first?",
+  "storytellingStyle": "relatable explanatory story",
+  "tone": "curious, reassuring, practical",
+  "hook": "Why do simple instructions sometimes feel impossible to follow?",
+  "takeaway": "A message should make sense on first hearing; put its purpose and next step first.",
+  "targetDurationSec": 58,
+  "narrationWpm": 155,
+  "pauseSeconds": 2,
+  "sources": [
+    {
+      "id": "cdc-plain-language",
+      "title": "CDC Plain Language Materials & Resources",
+      "url": "https://www.cdc.gov/health-literacy/php/develop-materials/plain-language.html",
+      "role": "primary"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "CDC plain-language guidance recommends putting the important message first, using familiar words, and keeping sentences focused.",
+      "kind": "factual",
+      "sourceIds": ["cdc-plain-language"]
+    },
+    {
+      "id": "c2",
+      "text": "A notice that hides its point may make readers work harder to understand it.",
+      "kind": "interpretation",
+      "sourceIds": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "narration": "Why do simple instructions sometimes feel impossible to follow? Imagine opening a notice that tells you everything except what to do first.",
+      "onScreenText": "What do I do first?",
+      "purpose": "Set up a familiar confusion",
+      "visualIdea": "A person faces a dense notice with no visible action step",
+      "motionIdea": "Reveal lines quickly, then hold on the missing next step",
+      "emotionalTone": "recognition",
+      "emphasis": "what to do first",
+      "soundIdea": "soft paper movement",
+      "claimIds": []
+    },
+    {
+      "id": "problem",
+      "kind": "story",
+      "narration": "You read it again, then once more. The problem may not be you. If the first sentence hides the point, every detail after it has to work harder.",
+      "onScreenText": "Where is the point?",
+      "purpose": "Name the friction without blaming the reader",
+      "visualIdea": "The same notice is reread; its key action remains buried",
+      "motionIdea": "Camera follows repeated scanning, then stops",
+      "emotionalTone": "mild frustration",
+      "emphasis": "not be you",
+      "claimIds": ["c2"]
+    },
+    {
+      "id": "evidence",
+      "kind": "fact",
+      "narration": "The CDC's plain-language guidance says to put the main message first, use familiar words, and keep each sentence focused on one idea. That sounds obvious, but think about the last confusing notice you saw.",
+      "onScreenText": "Main message first",
+      "purpose": "Give the evidence-backed principle",
+      "visualIdea": "Source card and three short rules replace the dense page",
+      "motionIdea": "Reveal one rule per phrase",
+      "emotionalTone": "clarity",
+      "emphasis": "main message first",
+      "claimIds": ["c1"]
+    },
+    {
+      "id": "example",
+      "kind": "step",
+      "narration": "Try the same message in reverse: here is what changed, here is who it affects, and here is your next step. Now the details have somewhere to land.",
+      "onScreenText": "Change → impact → next step",
+      "purpose": "Demonstrate the principle with a visual rewrite",
+      "visualIdea": "Three concise lines replace the confusing notice",
+      "motionIdea": "Build the three lines in spoken order",
+      "emotionalTone": "relief",
+      "claimIds": []
+    },
+    {
+      "id": "payoff",
+      "kind": "payoff",
+      "narration": "Good writing is not writing that sounds clever. It is writing someone can understand the first time they hear it. If you need a second reading, the message may need a rewrite.",
+      "onScreenText": "Understand it the first time",
+      "purpose": "Deliver the takeaway and answer the hook",
+      "visualIdea": "One clean message remains on screen beside the reader",
+      "motionIdea": "Settle the frame and hold the final phrase",
+      "emotionalTone": "confident",
+      "emphasis": "first time",
+      "claimIds": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "engine": "Episode D / Remotion",
+  "capabilities": [
+    { "id": "editorial-headline", "status": "supported", "mechanism": "EditorialHeadline component in a hero slot; hero.emphasis reveal action", "component": "EditorialHeadline" },
+    { "id": "editorial-footnote", "status": "supported", "mechanism": "Unboxed EditorialFootnote component in a footer slot", "component": "EditorialFootnote" },
+    { "id": "evidence-closeup", "status": "supported", "mechanism": "EvidenceFocus and SourceCard components with source ledger", "component": "EvidenceFocus" },
+    { "id": "comparison", "status": "supported", "mechanism": "ComparisonStage component and word-anchored reveals", "component": "ComparisonStage" },
+    { "id": "timeline", "status": "supported", "mechanism": "TimelineReveal component and step reveal actions", "component": "TimelineReveal" },
+    { "id": "human-illustration", "status": "supported", "mechanism": "Single Character profile across an episode", "component": "Character" },
+    { "id": "licensed-real-media", "status": "supported-with-assets", "mechanism": "Local storyboard media with source/license and tested crop" },
+    { "id": "layered-parallax", "status": "supported-with-assets", "mechanism": "Up to three transparent mediaLayers with transforms" },
+    { "id": "custom-dashboard", "status": "requires-implementation", "mechanism": "Add a validated Episode D component, then inspect MP4" },
+    { "id": "three-dimensional-science", "status": "requires-implementation", "mechanism": "Develop a deterministic 3D composition and asset path" },
+    { "id": "motion-tracked-title", "status": "requires-implementation", "mechanism": "Add tracking data and a renderer binding" },
+    { "id": "photoreal-generated-actor", "status": "requires-external-provider", "mechanism": "Current SVG cast and stock media cannot generate a new photoreal performance" },
+    { "id": "emotional-voice-acting", "status": "requires-external-provider", "mechanism": "Current Kokoro path exposes voice and speed; emotion labels are review notes" },
+    { "id": "arbitrary-3d-reconstruction", "status": "not-currently-feasible", "mechanism": "No depth/geometry capture and reconstruction path" }
+  ]
+}

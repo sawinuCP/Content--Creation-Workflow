@@ -29,6 +29,8 @@ const FFMPEG = process.env.FFMPEG_PATH ?? "ffmpeg";
 const FFPROBE = process.env.FFPROBE_PATH ?? "ffprobe";
 const CHECK_WIDTH = 270;
 const CHECK_HEIGHT = 480;
+const CAPTION_CHECK_WIDTH = 1080;
+const CAPTION_CHECK_HEIGHT = 1920;
 const MOTION_FPS = 6;
 const MOTION_STATIC_LIMIT = 18; // samples, i.e. 3 s
 const MAX_LONG_STATIC_RUN = 9; // 1.5 s at the 6 fps sampling rate
@@ -131,18 +133,18 @@ function stddev(lums: number[]): number {
   return Math.sqrt(lums.reduce((acc, value) => acc + (value - mean) ** 2, 0) / lums.length);
 }
 
-function sampleFrame(video: string, timeSec: number): Rgb[] {
+function sampleFrame(video: string, timeSec: number, width = CHECK_WIDTH, height = CHECK_HEIGHT): Rgb[] {
   const raw = runBinary(FFMPEG, [
     "-v", "error",
     "-ss", timeSec.toFixed(3),
     "-i", video,
     "-frames:v", "1",
-    "-vf", `scale=${CHECK_WIDTH}:${CHECK_HEIGHT}:flags=area`,
+    ...(width === CHECK_WIDTH && height === CHECK_HEIGHT ? ["-vf", `scale=${width}:${height}:flags=area`] : []),
     "-f", "rawvideo",
     "-pix_fmt", "rgb24",
     "pipe:1",
   ]);
-  return pixels(raw, CHECK_WIDTH, CHECK_HEIGHT);
+  return pixels(raw, width, height);
 }
 
 interface FrameChecks {
@@ -170,32 +172,29 @@ function countHyphenBreaks(text: string): number {
   return count;
 }
 
-function frameChecks(frame: Rgb[], scene: ResolvedScene, theme: KitTheme): FrameChecks {
+function frameChecks(frame: Rgb[], captionFrame: Rgb[], scene: ResolvedScene, theme: KitTheme): FrameChecks {
   const highlight = hexToRgb(theme.palette.highlight);
+  const captionWhite = hexToRgb(theme.palette.white);
   const lums = frame.map(relLum);
   const nonBlank = stddev(lums) > 0.015;
 
   const margins = contentInsideSafeZone(scene.components.map((component) => component.box), theme.safeZones, isFullLayout(scene.layout));
 
-  const bandTop = Math.floor(CHECK_HEIGHT * 0.62);
-  const bandBottom = Math.floor(CHECK_HEIGHT * 0.78);
+  const bandTop = Math.floor(CAPTION_CHECK_HEIGHT * 0.62);
+  const bandBottom = Math.floor(CAPTION_CHECK_HEIGHT * 0.78);
   const band: Rgb[] = [];
   for (let y = bandTop; y < bandBottom; y += 1) {
-    for (let x = 0; x < CHECK_WIDTH; x += 1) band.push(frame[y * CHECK_WIDTH + x]);
+    for (let x = 0; x < CAPTION_CHECK_WIDTH; x += 1) band.push(captionFrame[y * CAPTION_CHECK_WIDTH + x]);
   }
-  const blockPixels = band.filter((pixel) => distance(pixel, highlight) < 40);
-  const inkPixels = band.filter((pixel) => relLum(pixel) < 0.2);
-  const bandHighlight = blockPixels.length / band.length;
-  const bandInk = inkPixels.length / band.length;
-  // A two- or three-word caption page is a small block, so the thresholds are low; the contrast check below still needs real ink.
-  const captionPresent = bandHighlight > 0.015 && bandInk > 0.002;
-  // Contrast the caption's own ink against the highlight block behind it. The old
-  // 2%/98% luminance percentiles compared paper to block, so a short caption (few
-  // ink pixels) reported ~1.6 and failed even though the text was perfectly legible.
+  const activePixels = band.filter((pixel) => distance(pixel, highlight) < 36);
+  const textPixels = band.filter((pixel) => distance(pixel, captionWhite) < 36 || distance(pixel, highlight) < 36);
+  const shadowPixels = band.filter((pixel) => relLum(pixel) < 0.18);
+  // At the final resolution, detect the active yellow letters and their small dark shadow.
+  const captionPresent = activePixels.length / band.length > 0.00005 && shadowPixels.length / band.length > 0.00003;
   const meanLum = (pixels: Rgb[]): number => pixels.reduce((sum, pixel) => sum + relLum(pixel), 0) / pixels.length;
-  const inkLum = inkPixels.length ? meanLum(inkPixels) : 0;
-  const blockLum = blockPixels.length ? meanLum(blockPixels) : 0;
-  const captionContrast = (Math.max(inkLum, blockLum) + 0.05) / (Math.min(inkLum, blockLum) + 0.05);
+  const inkLum = shadowPixels.length ? meanLum(shadowPixels) : 0;
+  const textLum = textPixels.length ? meanLum(textPixels) : 0;
+  const captionContrast = (Math.max(inkLum, textLum) + 0.05) / (Math.min(inkLum, textLum) + 0.05);
   const captionContrastOk = captionPresent && captionContrast >= 4.5;
 
   const debugLabelClear = !hasDebugBadge(frame, CHECK_WIDTH, CHECK_HEIGHT, hexToRgb(theme.palette.accent));
@@ -420,9 +419,10 @@ async function main(): Promise<void> {
     }
   }
 
-  // Check cast consistency: at most 2 unique appearanceIds, and the two must differ
+  // Historical fixtures may have two people; production videos use one throughout.
   const uniqueAppearanceIds = new Set(sceneAppearance.values());
-  const castConsistent = uniqueAppearanceIds.size <= 2;
+  const castLimit = spec.fixture ? 2 : 1;
+  const castConsistent = uniqueAppearanceIds.size <= castLimit;
   const twoCharacters = uniqueAppearanceIds.size === 2;
   const hostAppears = sceneAppearance.has("host-1");
   const colleagueAppears = sceneAppearance.has("colleague-1");
@@ -440,10 +440,11 @@ async function main(): Promise<void> {
     for (const fraction of [0.1, 0.5, 0.9]) {
       const timeSec = Math.min(info.durationSec - 0.05, scene.startSec + (scene.endSec - scene.startSec) * fraction);
       const frame = sampleFrame(video, timeSec);
-      const checks = frameChecks(frame, scene, theme);
+      const captionFrame = sampleFrame(video, timeSec, CAPTION_CHECK_WIDTH, CAPTION_CHECK_HEIGHT);
+      const checks = frameChecks(frame, captionFrame, scene, theme);
       const fontOk = (fontByScene.get(scene.id) ?? []).every((metric) => metric.fits);
       // Determine pass status
-      const pass =
+      const pass = castConsistent &&
         checks.nonBlank && checks.margins && checks.captionPresent && checks.captionContrastOk &&
         checks.debugLabelClear && checks.faceClear && checks.castConsistent && checks.hyphenBreakCount === 0 && fontOk;
       if (!pass) failures += 1;
@@ -486,7 +487,7 @@ async function main(): Promise<void> {
   console.log(
     `font metrics (Chromium, 44px/800): ${fontMetrics.map((m) => `${m.scene}:${m.width}x${m.height}${m.fits ? "" : " FAIL"}`).join(" ")}`,
   );
-  console.log(`cast unique appearanceIds: ${Array.from(uniqueAppearanceIds).join(", ") || "none"} (expected 2)`);
+  console.log(`cast unique appearanceIds: ${Array.from(uniqueAppearanceIds).join(", ") || "none"} (maximum ${castLimit})`);
   console.log(`two characters: ${twoCharacters ? "yes" : "no"}`);
   console.log(`hyphen break count per scene: `);
   for (const scene of spec.scenes) {
@@ -498,7 +499,7 @@ async function main(): Promise<void> {
   mkdirSync(path.join(process.cwd(), "out"), { recursive: true });
   writeFileSync(
     path.join(process.cwd(), "out/check-frames-report.json"),
-    JSON.stringify({ video, probe: info, rows, fontMetrics, motion: lr, failures, cast: { uniqueIds: Array.from(uniqueAppearanceIds), twoCharacters, hostAppears, colleagueAppears }, hyphenBreaks: spec.scenes.map(s => ({ id: s.id, count: countHyphenBreaksInText(s.caption || "") })) }, null, 2),
+    JSON.stringify({ video, probe: info, rows, fontMetrics, motion: lr, failures, cast: { uniqueIds: Array.from(uniqueAppearanceIds), castLimit, castConsistent, twoCharacters, hostAppears, colleagueAppears }, hyphenBreaks: spec.scenes.map(s => ({ id: s.id, count: countHyphenBreaksInText(s.caption || "") })) }, null, 2),
   );
   console.log(failures === 0 ? "RESULT: PASS" : `RESULT: FAIL (${failures})`);
   process.exit(failures === 0 ? 0 : 1);

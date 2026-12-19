@@ -26,6 +26,7 @@
     "episode-review": "tsx scripts/episode-review.ts",
     "serve-review": "tsx scripts/serve-review.ts",
     "spec-checks": "tsx scripts/spec-checks.ts",
+    "production-plan:check": "tsx scripts/productionPlan.ts",
     "make": "tsx scripts/make.ts",
     "make:dry": "tsx scripts/make.ts --dry",
     "make:g-story": "tsx scripts/make.ts --dry --episode tests/fixtures/episode-g-story",
@@ -37,7 +38,8 @@
     "claims-page": "tsx scripts/claims-page.ts",
     "which-video": "tsx scripts/which-video.ts",
     "motion-check": "tsx scripts/motion-check.ts",
-    "pixabay": "tsx scripts/pixabay.ts"
+    "pixabay": "tsx scripts/pixabay.ts",
+    "topic-radar": "tsx scripts/topicRadar.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

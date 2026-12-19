@@ -21,6 +21,8 @@ export interface SentenceTiming {
 
 export interface TimingOptions {
   gapMs?: number;
+  /** Optional pause after each sentence; the final value is ignored. */
+  gapMsBySentence?: number[];
 }
 
 const DIGITS = [
@@ -169,7 +171,7 @@ export function distributeWords(
   return timings;
 }
 
-/** Build sentence timings from exact per-sentence durations and a fixed gap. */
+/** Build sentence timings from exact per-sentence durations and measured/selected gaps. */
 export function buildSentenceTimings(
   sentences: string[],
   durationsSec: number[],
@@ -178,6 +180,7 @@ export function buildSentenceTimings(
   if (sentences.length !== durationsSec.length) {
     throw new Error("sentence and duration counts differ");
   }
+  if (options.gapMsBySentence && options.gapMsBySentence.length !== sentences.length) throw new Error("gap count differs from sentence count");
   const gap = (options.gapMs ?? 180) / 1000;
   const out: SentenceTiming[] = [];
   const words: WordTiming[] = [];
@@ -187,7 +190,9 @@ export function buildSentenceTimings(
     const endSec = startSec + durationsSec[i];
     out.push({ sentenceIndex: i, text: sentences[i], startSec, endSec });
     words.push(...distributeWords(sentences[i], startSec, endSec, i));
-    cursor = endSec + (i < sentences.length - 1 ? gap : 0);
+    const gapAfter = options.gapMsBySentence ? options.gapMsBySentence[i] / 1000 : gap;
+    if (!Number.isFinite(gapAfter) || gapAfter < 0 || gapAfter > 1.2) throw new Error(`invalid gap after sentence ${i}`);
+    cursor = endSec + (i < sentences.length - 1 ? gapAfter : 0);
   }
   return { sentences: out, words, durationSec: cursor };
 }

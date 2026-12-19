@@ -14,6 +14,7 @@ import {
   type EpisodeLayoutId,
 } from "./episodeLayout.js";
 import type { KitTheme } from "./theme.js";
+import { CHARACTER_PROFILES, type CharacterProfile } from "./rig.js";
 
 export const EPISODE_COMPONENT_NAMES = [
   "BigNumber",
@@ -27,6 +28,8 @@ export const EPISODE_COMPONENT_NAMES = [
   "StatCompare",
   "Callout",
   "ComparisonStage",
+  "EditorialHeadline",
+  "EditorialFootnote",
   "EvidenceFocus",
   "TimelineReveal",
   "BeforeAfter",
@@ -90,6 +93,11 @@ export interface EpisodeScript {
   fps: number;
   /** Optional Kokoro speed (0.7-1.2). Default 1. Slower speech helps longer scripts stay within the format's words-per-minute range. */
   narrationSpeed?: number;
+  /** Executable sentence speed/pause and optional auditioned voice blend/phonemes; tone is editorial. */
+  narrationDirection?: {
+    voice?: string;
+    sentences: Array<{ tone?: string; speed?: number; pauseAfterMs?: number; blendVoice?: string; blendWeight?: number; phonemes?: string }>;
+  };
   beats: ScriptBeat[];
 }
 
@@ -125,6 +133,16 @@ export interface EpisodeMedia {
   source: string;
   license: string;
   attribution?: string;
+  providerAssetId?: string;
+  retrievedAt?: string;
+  /** Agent-reviewed visual link between this asset and the spoken scene. */
+  selectionRationale?: string;
+  /** Paper scrim over footage: 0 is clear; default 0.7 preserves the established look. */
+  washOpacity?: number;
+  /** Background-only softening for media underneath text and graphics. */
+  blurPx?: number;
+  /** Restrained media-only tone; graphics and captions are never graded. */
+  gradePreset?: "neutral" | "warm" | "cool";
   /** Source in-point for a video. The selected interval must still cover the whole scene. */
   trimStartSec?: number;
   /** Normalized position of the important subject within the source. */
@@ -206,6 +224,8 @@ export interface EpisodeStoryboard {
   themePreference: string;
   /** "cinematic" (default) adds slow camera push, vignette, light leak and grain; "clean" is flat. */
   look?: "clean" | "cinematic";
+  /** One original human design for all character shots in this episode. */
+  characterProfile?: CharacterProfile;
   /** Up to four recurring people (none needed if no Character is used); every Character must name one by appearanceId. */
   cast?: EpisodeCast;
   scenes: EpisodeSceneDef[];
@@ -276,6 +296,7 @@ export interface EpisodeSpec {
   title: string;
   fps: number;
   look: "clean" | "cinematic";
+  characterProfile: CharacterProfile;
   width: number;
   height: number;
   durationSec: number;
@@ -301,6 +322,8 @@ export const REQUIRED_COMPONENTS: Record<EpisodeLayoutId, EpisodeComponentName[]
   hero: [],
   duo: [],
   "hero-side": [],
+  "presenter-left": [],
+  "presenter-right": [],
 };
 
 export const CUE_NAMES: SoundCue["cue"][] = ["pop", "whoosh", "ping", "record-scratch", "paper"];
@@ -310,6 +333,7 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 export function validateScript(script: EpisodeScript): void {
+  assert(typeof script.episodeId === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(script.episodeId), "episodeId must be a short lowercase slug (letters, numbers, hyphens)");
   assert(typeof script.fixture === "boolean", "script must set fixture to true or false");
   if (script.fixture) assert(script.watermark === FIXTURE_WATERMARK, `fixture script watermark must be ${FIXTURE_WATERMARK}`);
   assert(script.fps === EPISODE_FPS, `script fps must be ${EPISODE_FPS}`);
@@ -337,6 +361,8 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
   );
   const cast = storyboard.cast ?? {};
   const castList = Object.values(cast);
+  assert(storyboard.characterProfile === undefined || (CHARACTER_PROFILES as readonly string[]).includes(storyboard.characterProfile), `unknown characterProfile ${String(storyboard.characterProfile)}`);
+  if (!storyboard.fixture) assert(castList.length <= 1, "production episodes may use only one human character identity");
   assert(castList.length <= MAX_CAST, `storyboard cast has ${castList.length} people; the maximum is ${MAX_CAST}`);
   const castIds = new Set(castList.map((member) => member.appearanceId));
   assert(castIds.size === castList.length, "cast appearanceIds must be unique");
@@ -362,6 +388,10 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
       const extension = media.file.toLowerCase().split(".").pop();
       assert(media.kind === "image" ? ["png", "jpg", "jpeg", "webp"].includes(extension ?? "") : ["mp4", "mov", "webm"].includes(extension ?? ""), `scene ${scene.id} media file type does not match ${media.kind}`);
       assert(media.source.trim().length > 0 && media.license.trim().length > 0, `scene ${scene.id} media needs source and license`);
+      assert(media.washOpacity === undefined || (Number.isFinite(media.washOpacity) && media.washOpacity >= 0 && media.washOpacity <= 0.85), `scene ${scene.id} media washOpacity must be within 0-0.85`);
+      assert(media.blurPx === undefined || (Number.isFinite(media.blurPx) && media.blurPx >= 0 && media.blurPx <= 14), `scene ${scene.id} media blurPx must be within 0-14`);
+      assert(media.gradePreset === undefined || ["neutral", "warm", "cool"].includes(media.gradePreset), `scene ${scene.id} media gradePreset is unknown`);
+      assert(media.selectionRationale === undefined || (typeof media.selectionRationale === "string" && media.selectionRationale.trim().length >= 12 && media.selectionRationale.length <= 300), `scene ${scene.id} media selectionRationale must explain the visual match in 12-300 characters`);
       assert(media.trimStartSec === undefined || (media.kind === "video" && Number.isFinite(media.trimStartSec) && media.trimStartSec >= 0), `scene ${scene.id} media trimStartSec needs a non-negative video offset`);
       if (media.focalPoint) {
         assert([media.focalPoint.x, media.focalPoint.y].every((value) => Number.isFinite(value) && value >= 0 && value <= 1), `scene ${scene.id} media focalPoint must be within 0-1`);
@@ -420,6 +450,21 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
         const source = component.props.source;
         assert(source === undefined || (typeof source === "string" && source.length <= 100), `scene ${scene.id} ComparisonStage source is too long`);
       }
+      if (component.type === "EditorialHeadline") {
+        for (const field of ["headline", "emphasis"] as const) {
+          const value = component.props[field];
+          const limit = field === "headline" ? 90 : 48;
+          assert(typeof value === "string" && value.trim().length > 0 && value.length <= limit, `scene ${scene.id} EditorialHeadline needs ${field} (1-${limit} characters)`);
+        }
+        for (const field of ["eyebrow", "detail"] as const) {
+          const value = component.props[field];
+          assert(value === undefined || (typeof value === "string" && value.length <= 90), `scene ${scene.id} EditorialHeadline ${field} is too long`);
+        }
+      }
+      if (component.type === "EditorialFootnote") {
+        const value = component.props.text;
+        assert(typeof value === "string" && value.trim().length > 0 && value.length <= 75, `scene ${scene.id} EditorialFootnote needs text (1-75 characters)`);
+      }
       if (component.type === "EvidenceFocus") {
         for (const field of ["title", "excerpt", "highlight", "source"] as const) {
           const value = component.props[field];
@@ -455,7 +500,7 @@ export function validateStoryboard(storyboard: EpisodeStoryboard): void {
       const [slot, part, extra] = action.target.split(".");
       const component = scene.components.find((item) => item.slot === slot);
       assert(component && !extra, `scene ${scene.id} action target ${action.target} has no component slot`);
-      const supportedParts = component.type === "ComparisonStage" ? ["left", "right", "takeaway"] : component.type === "EvidenceFocus" ? ["highlight"] : component.type === "BeforeAfter" ? ["after"] : component.type === "TimelineReveal" ? ["step1", "step2", "step3", "step4"] : [];
+      const supportedParts = component.type === "ComparisonStage" ? ["left", "right", "takeaway"] : component.type === "EditorialHeadline" ? ["emphasis"] : component.type === "EvidenceFocus" ? ["highlight"] : component.type === "BeforeAfter" ? ["after"] : component.type === "TimelineReveal" ? ["step1", "step2", "step3", "step4"] : [];
       assert(part === undefined || (action.kind === "reveal" && supportedParts.includes(part)), `scene ${scene.id} action target ${action.target} is unsupported`);
       if (part?.startsWith("step")) {
         const items = component.props.items;
@@ -592,6 +637,7 @@ export function buildEpisodeSpec(
 
   const built: EpisodeSpec = {
     fixture: script.fixture,
+    characterProfile: storyboard.characterProfile ?? "office-man",
     look: ((): "clean" | "cinematic" => {
       const look = storyboard.look ?? "cinematic";
       assert(look === "clean" || look === "cinematic", `storyboard look must be "clean" or "cinematic" (got ${String(look)})`);

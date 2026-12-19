@@ -9,3 +9,17 @@ docs
 **/*.test.ts
 **/*.test.tsx
 *.log
+.venv-earshot
+.playwright-mcp
+.agents
+assets
+apps
+config
+ContentWorkflow
+episodes
+python
+review
+scripts
+skills
+tests
+vendor

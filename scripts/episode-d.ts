@@ -3,12 +3,12 @@
  * contact sheet -> motion strip -> decoded-frame checks.
  *
  * Usage:
- *   npm run episode-d                     # paper-office -> out/final-episode-d.mp4
+ *   npm run episode-d                     # paper-office -> videos/episode-d-fixture/final-episode-d.mp4
  *   npm run episode-d -- --theme evidence-navy
  *   npm run episode-d -- --skip-build     # reuse the pinned image
  */
-import { episodeDirFromArgv, finalVideoName } from "./episodeArgs.js";
-import { episodeInputsHash, imageTagFor, renderInputsHash, runRecordPath } from "./renderImage.js";
+import { episodeDirFromArgv, finalVideoPath } from "./episodeArgs.js";
+import { episodeInputsHash, imageMatchesKit, imageTagFor, renderInputsHash, runRecordPath } from "./renderImage.js";
 import { stageEpisodeMedia } from "./episodeMedia.js";
 import { snapshotEpisodeAudio } from "./audioSnapshot.js";
 import { acquireWorkflowLock } from "./workflowLock.js";
@@ -20,10 +20,12 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { decodePcm16Wav } from "@content-workflow/media-production-tool";
-import { buildEpisodeSpec, type EpisodeSpec } from "../packages/composition-templates/src/kit/episode.js";
+import { buildEpisodeSpec, validateScript, type EpisodeSpec } from "../packages/composition-templates/src/kit/episode.js";
 import { loadEpisodeFixtures, spokenSha256 } from "../packages/composition-templates/src/kit/episodeLoad.js";
 import { makeEnvelope, mouthFramesFromEnvelope } from "../packages/composition-templates/src/kit/rig.js";
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
+import { checkEpisodeProductionPlan } from "./productionPlan.js";
+import { writeThumbnail } from "./thumbnail.js";
 
 const FFMPEG = process.env.FFMPEG_PATH ?? "ffmpeg";
 const CONTRACT = "4.0.548";
@@ -70,6 +72,7 @@ function dockerPath(p: string): string {
 
 function buildSpec(options: Options, narration: string): { spec: EpisodeSpec; timingSource: string } {
   const { script, storyboard, timing, timingSource } = loadEpisodeFixtures(root, options.episodeDir);
+  checkEpisodeProductionPlan(options.episodeDir, script, storyboard);
   if (!timing.accuracyBasis) throw new Error("timing.json is missing accuracyBasis");
   const themeJson = JSON.parse(
     readFileSync(path.join(root, "config", "themes", `${options.theme}.json`), "utf8"),
@@ -105,7 +108,8 @@ function writeJob(spec: EpisodeSpec, theme: ThemeId): { jobPath: string; renderD
 }
 
 function mux(theme: ThemeId, visual: string, episodeId: string, buildNote: string, mix: string): string {
-  const finalPath = path.join(out, finalVideoName(episodeId, theme));
+  const finalPath = finalVideoPath(root, episodeId, theme);
+  mkdirSync(path.dirname(finalPath), { recursive: true });
   if (!existsSync(mix)) throw new Error(`Missing ${mix}; run the Step 1 mixer first.`);
   const ceiling = (JSON.parse(readFileSync(path.join(root, "config", "audio.json"), "utf8")) as { truePeakDb: number }).truePeakDb;
   // Limit transients before AAC: the encoder can overshoot a compliant WAV by
@@ -172,9 +176,9 @@ function motionStrip(theme: ThemeId, spec: EpisodeSpec, finalPath: string): void
 /** True when the Kokoro output on disk was made from exactly the narration input that was just written. */
 function narrationIsCurrent(): boolean {
   try {
-    const input = JSON.parse(readFileSync(path.join(out, "narration-input.json"), "utf8")) as { episodeId: string; scriptSha256: string; speed: number };
-    const manifest = JSON.parse(readFileSync(path.join(out, "segments", "manifest.json"), "utf8")) as { episodeId?: string; scriptSha256?: string; speed?: number };
-    return manifest.episodeId === input.episodeId && manifest.scriptSha256 === input.scriptSha256 && manifest.speed === input.speed && existsSync(path.join(out, "narration-seg.wav"));
+    const input = JSON.parse(readFileSync(path.join(out, "narration-input.json"), "utf8")) as { episodeId: string; scriptSha256: string; speed: number; inputSha256?: string };
+    const manifest = JSON.parse(readFileSync(path.join(out, "segments", "manifest.json"), "utf8")) as { episodeId?: string; scriptSha256?: string; speed?: number; inputSha256?: string; gapPolicyVersion?: number };
+    return Boolean(input.inputSha256) && manifest.episodeId === input.episodeId && manifest.scriptSha256 === input.scriptSha256 && manifest.speed === input.speed && manifest.inputSha256 === input.inputSha256 && manifest.gapPolicyVersion === 2 && existsSync(path.join(out, "narration-seg.wav"));
   } catch {
     return false;
   }
@@ -202,6 +206,7 @@ function main(): void {
 
   const runId = new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14);
   const prepared = loadEpisodeFixtures(root, options.episodeDir);
+  validateScript(prepared.script);
   const visualFindings = auditVisualClaims(prepared.script, prepared.storyboard, prepared.claims as Parameters<typeof auditVisualClaims>[2]);
   if (visualFindings.length) throw new Error(`Visible-number claim audit failed: ${visualFindings.map((item) => `${item.sceneId}: ${item.message}`).join("; ")}`);
   const audio = snapshotEpisodeAudio(root, prepared.script.episodeId, spokenSha256(prepared.script));
@@ -214,27 +219,31 @@ function main(): void {
   writeFileSync(specPath, JSON.stringify(spec, null, 2));
   log("spec", path.relative(root, specPath));
 
-  // The kit is baked into the image, so the image tag carries a hash of every file that goes into it.
+  // The stable local image is reused while its embedded code hash matches the current kit.
   const kitHash = renderInputsHash(root);
   // The spec depends on these inputs, so record them: a later storyboard/script/timing/theme
   // change must invalidate this video instead of being silently reused by --skip-render.
   const inputsSha256 = episodeInputsHash(root, options.episodeDir, options.theme);
   const IMAGE = imageTagFor(kitHash);
-  const imageExists = spawnSync("docker", ["image", "inspect", IMAGE], { encoding: "utf8" }).status === 0;
-  if (imageExists) {
+  const inspected = spawnSync("docker", ["image", "inspect", IMAGE, "--format", "{{ index .Config.Labels \"org.content-workflow.kit-sha256\" }}"], { encoding: "utf8" });
+  const imageCurrent = inspected.status === 0 && imageMatchesKit(inspected.stdout.trim(), kitHash);
+  if (imageCurrent) {
     log("docker-build", `image ${IMAGE} already matches the current code; reusing it`);
   } else if (options.skipBuild) {
-    throw new Error(`--skip-build refused: no image for the current code (${IMAGE}). The kit changed since the last build. Run again without --skip-build.`);
+    throw new Error(`--skip-build refused: ${IMAGE} is missing or its embedded kit hash differs. Run again without --skip-build.`);
   } else {
-    run("docker", ["build", "-f", "containers/remotion-renderer/Dockerfile", "-t", IMAGE, "."], "docker-build");
+    run("docker", ["build", "-f", "containers/remotion-renderer/Dockerfile", "--build-arg", `KIT_SHA256=${kitHash}`, "-t", IMAGE, "."], "docker-build");
   }
 
   const { jobPath, renderDir } = writeJob(spec, options.theme);
   // A failed run must never leave an older video behind that looks like the new one.
   rmSync(path.join(renderDir, "visual.mp4"), { force: true });
-  rmSync(path.join(out, finalVideoName(spec.episodeId, options.theme)), { force: true });
+  const targetVideo = finalVideoPath(root, spec.episodeId, options.theme);
+  rmSync(targetVideo, { force: true });
+  rmSync(path.join(path.dirname(targetVideo), "thumbnail.png"), { force: true });
+  rmSync(path.join(path.dirname(targetVideo), "thumbnail.json"), { force: true });
   rmSync(path.join(out, "last-run.json"), { force: true });
-  rmSync(runRecordPath(root, path.join(out, finalVideoName(spec.episodeId, options.theme))), { force: true });
+  rmSync(runRecordPath(root, targetVideo), { force: true });
   const workDir = path.join(out, "docker-work");
   mkdirSync(workDir, { recursive: true });
   const visual = path.join(renderDir, "visual.mp4");
@@ -292,6 +301,10 @@ function main(): void {
     "check-frames",
   );
 
+  const thumbSec = Math.max(0.1, Math.min(2, spec.scenes[0].endSec * 0.45));
+  writeThumbnail(finalPath, thumbSec, FFMPEG, process.env.FFPROBE_PATH ?? "ffprobe");
+  log("thumbnail", `thumbnail.png from ${thumbSec.toFixed(2)}s; review or select another frame with scripts/thumbnail.ts`);
+
   // A render is current only after all required checks have passed. A failed
   // check leaves no last-run record, so make/which-video cannot certify it.
   writeFileSync(path.join(out, "last-run.json"), `${JSON.stringify(record, null, 2)}\n`, "utf8");
@@ -309,7 +322,7 @@ function main(): void {
     scenes: spec.scenes.map((scene) => ({ id: scene.id, startSec: scene.startSec, endSec: scene.endSec })),
   };
   writeFileSync(path.join(out, `episode-d-report-${options.theme}.json`), JSON.stringify(report, null, 2));
-  log("done", `out/${path.basename(finalPath)}`);
+  log("done", path.relative(root, finalPath));
 }
 
 try {

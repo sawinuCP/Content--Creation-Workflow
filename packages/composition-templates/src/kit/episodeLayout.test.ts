@@ -63,7 +63,8 @@ describe("episode layout rules", () => {
       const top = Math.min(...boxes.map((b) => b.box.top));
       const bottom = Math.max(...boxes.map((b) => b.box.bottom));
       expect(top, layout).toBeLessThanOrEqual(200);
-      expect(bottom, layout).toBeGreaterThanOrEqual(1500);
+      // Presenter layouts intentionally stop above the caption band; their lower frame is reserved for speech and UI.
+      expect(bottom, layout).toBeGreaterThanOrEqual(layout.startsWith("presenter-") ? 1150 : 1500);
       for (const b of boxes) {
         expect(b.box.left, layout).toBeGreaterThanOrEqual(100);
         expect(b.box.right, layout).toBeLessThanOrEqual(980);

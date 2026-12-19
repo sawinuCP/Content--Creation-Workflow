@@ -48,9 +48,13 @@ export function renderInputsHash(root: string): string {
   return h.digest("hex");
 }
 
-/** A different kit means a different tag, so an old image can never be used for new code. */
-export function imageTagFor(hash: string): string {
-  return `${IMAGE_REPO}:${REMOTION_VERSION}-${hash.slice(0, 12)}`;
+/** One stable local renderer tag. The image label records the current kit hash. */
+export function imageTagFor(_hash: string): string {
+  return `${IMAGE_REPO}:${REMOTION_VERSION}-local`;
+}
+
+export function imageMatchesKit(labelHash: string | undefined, kitHash: string): boolean {
+  return labelHash === kitHash;
 }
 
 function hashFile(h: ReturnType<typeof createHash>, label: string, abs: string): void {

@@ -9,6 +9,7 @@ import { loadEpisodeFixtures } from "../packages/composition-templates/src/kit/e
 import { episodeDirFromArgv } from "./episodeArgs.js";
 import { runSpecChecks } from "./frameChecks.js";
 import type { KitTheme } from "../packages/composition-templates/src/kit/theme.js";
+import { checkEpisodeProductionPlan } from "./productionPlan.js";
 
 const root = process.cwd();
 const episodeDir = episodeDirFromArgv(process.argv, root);
@@ -16,6 +17,9 @@ const themeArg = process.argv.slice(2).find((a, i, all) => !a.startsWith("--") &
 const themeId = themeArg ?? "paper-office";
 const theme = JSON.parse(readFileSync(path.join(root, "config/themes", `${themeId}.json`), "utf8")) as KitTheme;
 const f = loadEpisodeFixtures(root, episodeDir);
+if (checkEpisodeProductionPlan(episodeDir, f.script, f.storyboard)) {
+  console.log("PASS production-plan  all planned shots have executable bindings");
+}
 const spec = buildEpisodeSpec(f.script, f.storyboard, f.timing, theme);
 const results = runSpecChecks(spec, (text) => text.length * 44 * 0.6);
 let failed = 0;

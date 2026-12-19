@@ -1,0 +1,359 @@
+{
+  "fixture": false,
+  "schemaVersion": "1.0",
+  "themePreference": "paper-office",
+  "look": "clean",
+  "scenes": [
+    {
+      "id": "s1-tuition-question",
+      "layout": "presenter-left",
+      "beatId": "hook",
+      "shotPurpose": "Pose a student-facing hypothetical without depicting a real Rutgers course. A single illustrated presenter responds beside the key visual.",
+      "subject": "Tuition receipt with explicit question marks",
+      "setting": "void",
+      "transition": "cut",
+      "components": [
+        {
+          "type": "ArtifactPop",
+          "slot": "hero",
+          "props": {
+            "kind": "receipt",
+            "title": "COLLEGE TUITION",
+            "lines": [
+              "Course taught by AI?",
+              "Human signs off?"
+            ]
+          }
+        },
+        {
+          "type": "QuestionCard",
+          "slot": "detail",
+          "props": {
+            "question": "Would you pay?"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "appearanceId": "guide-1",
+            "pose": "surprised",
+            "enter": "left",
+            "brow": "neutral"
+          }
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "paper",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "s2-contract-context",
+      "layout": "presenter-right",
+      "beatId": "context",
+      "claimIds": [
+        "c1"
+      ],
+      "shotPurpose": "Move from the hypothetical receipt to the real Rutgers contract dispute. A single illustrated presenter responds beside the key visual.",
+      "subject": "Dated contract-talks document graphic",
+      "setting": "office",
+      "transition": "cut",
+      "components": [
+        {
+          "type": "ArtifactPop",
+          "slot": "hero",
+          "props": {
+            "kind": "document",
+            "title": "RUTGERS CONTRACT TALKS",
+            "lines": [
+              "Faculty union proposal",
+              "University response",
+              "AI and teaching"
+            ]
+          }
+        },
+        {
+          "type": "Callout",
+          "slot": "detail",
+          "props": {
+            "text": "A real contract fight"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "appearanceId": "guide-1",
+            "pose": "explain",
+            "enter": "right",
+            "brow": "neutral"
+          }
+        }
+      ],
+      "soundCues": []
+    },
+    {
+      "id": "s3-union-proposal",
+      "layout": "presenter-left",
+      "beatId": "union_ask",
+      "claimIds": [
+        "c2"
+      ],
+      "shotPurpose": "Give the union's actual requested wording a readable close-up. A single illustrated presenter responds beside the key visual.",
+      "subject": "Attributed union proposal excerpt",
+      "setting": "void",
+      "transition": "slide",
+      "components": [
+        {
+          "type": "EvidenceFocus",
+          "slot": "hero",
+          "props": {
+            "title": "THE UNION'S REQUEST",
+            "excerpt": "All courses must be taught by human instructors.",
+            "highlight": "taught by human instructors",
+            "source": "Rutgers AAUP-AFT proposal"
+          }
+        },
+        {
+          "type": "Callout",
+          "slot": "detail",
+          "props": {
+            "text": "Human teaches"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "appearanceId": "guide-1",
+            "pose": "point",
+            "enter": "left",
+            "brow": "neutral"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "kind": "reveal",
+          "target": "hero.highlight",
+          "wordIndex": 41
+        }
+      ],
+      "soundCues": []
+    },
+    {
+      "id": "s4-rutgers-response",
+      "layout": "presenter-right",
+      "beatId": "university_reply",
+      "claimIds": [
+        "c3"
+      ],
+      "shotPurpose": "Contrast teaching with Rutgers' human-responsibility wording. A single illustrated presenter responds beside the key visual.",
+      "subject": "Union and university wording side by side",
+      "setting": "office",
+      "transition": "cut",
+      "components": [
+        {
+          "type": "ComparisonStage",
+          "slot": "hero",
+          "props": {
+            "title": "UNION REQUEST  /  RUTGERS REPLY",
+            "left": "Human teaches",
+            "right": "Human responsible",
+            "takeaway": "The reply stops short of a teaching guarantee."
+          }
+        },
+        {
+          "type": "Callout",
+          "slot": "detail",
+          "props": {
+            "text": "Different promises"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "appearanceId": "guide-1",
+            "pose": "explain",
+            "enter": "right",
+            "brow": "neutral"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "kind": "reveal",
+          "target": "hero.right",
+          "wordIndex": 55
+        },
+        {
+          "kind": "reveal",
+          "target": "hero.takeaway",
+          "wordIndex": 61
+        }
+      ],
+      "soundCues": [
+        {
+          "cue": "paper",
+          "wordIndex": 55
+        }
+      ]
+    },
+    {
+      "id": "s5-union-concern",
+      "layout": "presenter-left",
+      "beatId": "why_it_matters",
+      "claimIds": [
+        "c4"
+      ],
+      "shotPurpose": "Translate the wording gap into the union's possible future concern. A single illustrated presenter responds beside the key visual.",
+      "subject": "Teaching and supervision roles compared",
+      "setting": "void",
+      "transition": "cut",
+      "components": [
+        {
+          "type": "BeforeAfter",
+          "slot": "hero",
+          "props": {
+            "title": "THE UNION'S CONCERN",
+            "label": "POSSIBLE FUTURE",
+            "before": "Human teaches the course",
+            "after": "Human oversees AI instruction"
+          }
+        },
+        {
+          "type": "Callout",
+          "slot": "detail",
+          "props": {
+            "text": "Teach or supervise?"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "appearanceId": "guide-1",
+            "pose": "thinking",
+            "enter": "left",
+            "brow": "worried"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "kind": "reveal",
+          "target": "hero.after",
+          "wordIndex": 84
+        }
+      ],
+      "soundCues": []
+    },
+    {
+      "id": "s6-status-boundary",
+      "layout": "presenter-right",
+      "beatId": "boundary",
+      "claimIds": [
+        "c5"
+      ],
+      "shotPurpose": "Make the absence of an announced replacement plan unmistakable. A single illustrated presenter responds beside the key visual.",
+      "subject": "Neutral current-status cards",
+      "setting": "office",
+      "transition": "cut",
+      "components": [
+        {
+          "type": "ArtifactPop",
+          "slot": "hero",
+          "props": {
+            "kind": "document",
+            "title": "CURRENT STATUS",
+            "lines": [
+              "No replacement plan announced",
+              "Contract talks ongoing"
+            ]
+          }
+        },
+        {
+          "type": "Callout",
+          "slot": "detail",
+          "props": {
+            "text": "Proposals, not plans"
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "appearanceId": "guide-1",
+            "pose": "explain",
+            "enter": "right",
+            "brow": "neutral"
+          }
+        }
+      ],
+      "soundCues": []
+    },
+    {
+      "id": "s7-final-question",
+      "layout": "presenter-left",
+      "beatId": "payoff",
+      "shotPurpose": "Unite student tuition and faculty work in the final viewer question. A single illustrated presenter responds beside the key visual.",
+      "subject": "Final tuition and teaching decision",
+      "setting": "void",
+      "transition": "cut",
+      "components": [
+        {
+          "type": "QuestionCard",
+          "slot": "hero",
+          "props": {
+            "question": "Enough for you?"
+          }
+        },
+        {
+          "type": "ArtifactPop",
+          "slot": "detail",
+          "props": {
+            "kind": "receipt",
+            "title": "TUITION",
+            "lines": [
+              "AI teaches?",
+              "Human signs off?"
+            ]
+          }
+        },
+        {
+          "type": "Character",
+          "slot": "character",
+          "props": {
+            "appearanceId": "guide-1",
+            "pose": "thinking",
+            "enter": "left",
+            "brow": "worried"
+          }
+        }
+      ],
+      "soundCues": [],
+      "effects": [
+        {
+          "type": "punch",
+          "wordIndex": 130
+        }
+      ]
+    }
+  ],
+  "characterProfile": "teacher-man",
+  "cast": {
+    "guide": {
+      "appearanceId": "guide-1",
+      "seed": 21,
+      "skin": 2,
+      "hair": 3,
+      "hairStyle": 1,
+      "jacket": 4,
+      "glasses": false
+    }
+  }
+}

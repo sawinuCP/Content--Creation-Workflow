@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "skills": [
+    {
+      "id": "trending-topic-discovery", "intents": ["discover_topics"],
+      "tasks": ["current topic research", "dated idea shortlist"], "triggers": ["ideas", "trending", "what should I cover"],
+      "inputs": ["topic area or audience"], "outputs": ["dated idea brief"], "dependencies": [], "conflicts": [],
+      "tools": ["web research", "topicRadar optional"], "context": "SKILL.md, then topic guide only if selected", "approval": "creator chooses an idea", "status": "ready"
+    },
+    {
+      "id": "expert-short-scriptwriter", "intents": ["write_script", "revise_script"],
+      "tasks": ["source-grounded script", "hook and ending revision"], "triggers": ["write a script", "rewrite this script"],
+      "inputs": ["chosen topic or draft"], "outputs": ["reviewable sourced proposal"], "dependencies": [], "conflicts": [],
+      "tools": ["web research", "scriptProposal.ts"], "context": "SKILL.md, proposal template when selected", "approval": "creator approves exact narration", "status": "ready"
+    },
+    {
+      "id": "professional-video-production", "intents": ["create_video", "revise_video"],
+      "tasks": ["shot direction", "episode plan", "MP4 review"], "triggers": ["make a video from a complete script", "revise rendered video"],
+      "inputs": ["approved script brief"], "outputs": ["Episode D storyboard and production-plan.json"], "dependencies": [], "conflicts": [],
+      "tools": ["Episode D", "productionPlan.ts", "spec-checks.ts"], "context": "SKILL.md and capability map after approval", "approval": "script, claims and preview gates", "status": "ready"
+    },
+    {
+      "id": "professional-video-graphic-design", "intents": ["create_video", "revise_video", "improve_animation"],
+      "tasks": ["visual hierarchy", "typography", "motion design", "mixed media"], "triggers": ["visual design", "more cinematic animation", "graphic quality"],
+      "inputs": ["approved shot purpose or current MP4"], "outputs": ["visual treatment mapped to storyboard mechanisms"], "dependencies": [], "conflicts": [],
+      "tools": ["Remotion kit", "frame review"], "context": "SKILL.md; inspect relevant component code only for changes", "approval": "creator preview review", "status": "ready"
+    },
+    {
+      "id": "remotion-best-practices", "intents": ["create_video", "revise_video", "improve_animation", "fix_render"],
+      "tasks": ["frame-driven animation", "render debugging", "Remotion implementation"], "triggers": ["Remotion", "render error", "new component"],
+      "inputs": ["specific renderer task"], "outputs": ["tested Remotion code or diagnosis"], "dependencies": [], "conflicts": [],
+      "tools": ["Remotion docs", "render CLI"], "context": "router SKILL.md; load only relevant Remotion reference", "approval": "none beyond video review", "status": "ready"
+    },
+    {
+      "id": "youtube-publishing-handoff", "intents": ["publish_handoff"],
+      "tasks": ["review local publish package", "manual YouTube handoff"], "triggers": ["publish", "upload to YouTube", "metadata handoff"],
+      "inputs": ["approved final package"], "outputs": ["reviewable publishing handoff"], "dependencies": [], "conflicts": [],
+      "tools": ["local package inspection"], "context": "SKILL.md only when publishing handoff requested", "approval": "creator controls publication", "status": "ready"
+    }
+  ]
+}

@@ -112,7 +112,7 @@ Each run writes `final.mp4`, `final.srt`, `cover.png`, `transcript.txt`, `credit
 `asset-ledger.json`, `compliance-checklist.md`, `publish-pack.json`, `manifest.json`,
 and `qc-report.json` under `ContentWorkflow/projects/<fixture>/output/`.
 
-Fixtures always show `FIXTURE: DO NOT PUBLISH` in the video and in the package. They
+Fixtures carry `FIXTURE: DO NOT PUBLISH` in metadata and the package, without a visible video overlay. They
 are refused by default; pass `--allow-fixture` (the default for `sample:render`) to
 build the QA package. Use `--no-allow-fixture` to verify the refusal path.
 

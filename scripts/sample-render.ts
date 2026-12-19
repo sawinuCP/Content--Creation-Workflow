@@ -160,14 +160,6 @@ async function renderEpisode(
     return file;
   }
 
-  const watermark = await textFile("watermark", FIXTURE_WATERMARK);
-  filters.push(
-    `drawtext=textfile=${filterPath(watermark)}:fontfile=${filterPath(fontFile)}:fontsize=38:fontcolor=0xFFFFFF:x=(w-text_w)/2:y=52:box=1:boxcolor=0xA9321B@1.0:boxborderw=18`,
-  );
-  const label = await textFile("label", "EVIDENCE + OFFICE  ·  FIXTURE EPISODE");
-  filters.push(
-    `drawtext=textfile=${filterPath(label)}:fontfile=${filterPath(fontFile)}:fontsize=26:fontcolor=0x3B556D:x=72:y=150`,
-  );
 
   for (const c of episode.components) {
     const enable = `between(t,${(c.startMs / 1000).toFixed(3)},${(c.endMs / 1000).toFixed(3)})`;

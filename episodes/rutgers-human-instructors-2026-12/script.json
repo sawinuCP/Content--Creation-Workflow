@@ -1,0 +1,76 @@
+{
+  "fixture": false,
+  "episodeId": "rutgers-human-instructors-2026-12",
+  "title": "Would You Pay Tuition for an AI-Taught Class?",
+  "fps": 30,
+  "narrationSpeed": 0.86,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "sentenceIndexes": [
+        0
+      ],
+      "spokenText": "Would you pay college tuition if an AI taught the class and a human just signed off?",
+      "onScreenText": "Would you pay for this class?"
+    },
+    {
+      "id": "context",
+      "kind": "context",
+      "sentenceIndexes": [
+        1
+      ],
+      "spokenText": "At Rutgers University, that question has become part of a faculty contract fight.",
+      "onScreenText": "Rutgers contract talks"
+    },
+    {
+      "id": "union_ask",
+      "kind": "fact",
+      "sentenceIndexes": [
+        2
+      ],
+      "spokenText": "In April, the union proposed a promise that every course be taught by a human instructor.",
+      "onScreenText": "Union: human teaches"
+    },
+    {
+      "id": "university_reply",
+      "kind": "fact",
+      "sentenceIndexes": [
+        3
+      ],
+      "spokenText": "Rutgers' November reply put courses under a human instructor's direction and responsibility, but did not promise that a human would do the teaching.",
+      "onScreenText": "Reply: human responsible"
+    },
+    {
+      "id": "why_it_matters",
+      "kind": "story",
+      "sentenceIndexes": [
+        4,
+        5
+      ],
+      "spokenText": "That's the gap: supervising a course and teaching it are different jobs. The union worries AI could take over more instruction while a person oversees it.",
+      "onScreenText": "Supervise ≠ teach"
+    },
+    {
+      "id": "boundary",
+      "kind": "fact",
+      "sentenceIndexes": [
+        6,
+        7
+      ],
+      "spokenText": "Rutgers has not announced plans to replace professors with chatbots. These are proposals in an ongoing negotiation.",
+      "onScreenText": "No replacement plan announced"
+    },
+    {
+      "id": "payoff",
+      "kind": "question",
+      "sentenceIndexes": [
+        8,
+        9,
+        10
+      ],
+      "spokenText": "For students, it's about what tuition buys. For faculty, it's about who does the work. If AI did the teaching, would a human signature be enough for you?",
+      "onScreenText": "Would a human signature be enough?"
+    }
+  ]
+}
